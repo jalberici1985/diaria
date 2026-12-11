@@ -39,3 +39,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# el ejemplo de variables sí se versiona
+!.env.example
+
+scripts/retoque/_*.jpg
+scripts/retoque/pantalla_*.png
+scripts/retoque/__pycache__/

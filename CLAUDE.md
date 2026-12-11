@@ -1,0 +1,56 @@
+# DIARIA — Capacitación docente
+
+Academia de formación docente en línea (Argentina). El sitio es este proyecto Next.js (el prototipo HTML original se retiró porque tenía credenciales de prueba en el código).
+
+## Stack
+- Next.js 15 (App Router) + TypeScript + Tailwind 4.
+- PostgreSQL con Drizzle (`lib/db/schema.ts`, migraciones en `drizzle/`). En producción: Supabase (región San Pablo). Hosting: Vercel.
+- Pagos: Mercado Pago (ARS) y Stripe (USD), con confirmación por webhook.
+- Correos: Resend. Certificados: PDF generado en el servidor con código de verificación.
+- Comandos: `npm run dev`, `npm test`, `npm run db:generate`, `npm run db:migrate`, `npm run db:seed`.
+
+## Identidad
+- Nombre: DIARIA. Slogan: "Capacitación docente" (debajo del nombre en el logo).
+- Tipografía: Plus Jakarta Sans. Excepción: los nombres de los cursos y la frase inicial de la portada usan Source Serif 4 (`font-display`). Nada más usa esa tipografía.
+- Nombres de los cursos: siempre dentro del recuadro verde #315242 (componente `CourseTitle`).
+- Logo: componente `components/Logo.tsx` (isotipo de cuatro bloques con calendario, verdes de la marca). Archivos en `public/brand/`.
+- Colores: verde bosque #1F3A2E, verde salvia profundo #3B5948, menta suave #E6EFEA, fondo #F5F6F5, bordes #E2E6E4.
+- Tono institucional, sobrio y directo. Sin eslóganes comerciales ni textos de relleno.
+- Dirección académica: Prof. Mg. Javier Alberici (UADE, sin negrita; sin mención a UBA; miembro de ATEDU).
+
+## Reglas de contenido
+- Vocabulario prohibido: "clave" (usar "contraseña", "código de acceso", "central", "fundamental"), "cátedra" (usar "asignatura", "materia", "equipo docente"), "desgranamiento" (usar "abandono temprano" o "retención de matrícula"), "microcredenciales" y "pedagógicas" (usar "trayectos").
+- Imágenes: sin rostros visibles (única excepción: la portada), sin representación afrodescendiente, mesas únicas y computadoras de oficina comunes, estética sobria (nada de cerebros digitales ni neones). 6 banners: portada 21:9 y uno 16:9 por curso, en `public/banners/`.
+- Los certificados NO conducen a título oficial (Leyes 26.206 y 24.521). Mantener el aviso legal.
+
+## Cursos (5, todos con la misma estructura)
+Imagen superior, título, duración y modalidad, propósito, 4 contenidos, entregable, precio ARS + USD y botón "Agregar al carrito".
+1. Claude para Docencia e Investigación
+2. Gemini Notebook en Educación Superior (ex NotebookLM)
+3. Evaluación y Seguimiento del Estudiante con IA
+4. Indicadores Académicos y Tableros de Control con Power BI
+5. Redacción Académica y Elaboración de Apuntes Asistida por IA
+
+## Comercio
+- $25.000 ARS por curso; desde el exterior, precio fijo US$ 25 por curso (no se convierte con tipo de cambio).
+- 15% de descuento automático desde 3 cursos; código promocional de prueba BIENVENIDA10. Los descuentos no se suman: se aplica el mayor.
+- Reglas de precio solo en `lib/pricing.ts`; el servidor siempre recalcula el total.
+- Mercado Pago para ARS; Stripe para USD. Pago todavía no habilitado.
+
+## Campus
+Propio, dentro del mismo sitio (no Moodle): páginas internas. Roles: estudiante y administrador.
+- Administrador: ingresa en `/campus` y ve todos los cursos (también los ocultos) sin comprarlos. Usuario y contraseña solo en variables de entorno (`ADMIN_USER`, `ADMIN_PASSWORD_HASH`, `SESSION_SECRET`); la contraseña se guarda cifrada con scrypt (`npm run admin:clave`). Código en `lib/auth/`.
+- Módulos con texto y archivos PDF.
+- Entregable: revisión automática; el certificado se emite al subirlo.
+
+## Pendiente (en orden)
+1. ~~Pasar el prototipo a un proyecto con servidor y base de datos.~~ Hecho: sitio público, catálogo en base de datos y carrito con cálculo en el servidor. Falta conectar Supabase y Vercel.
+2. Campus propio: usuarios, contraseña, cursos comprados, módulos, entregables y certificados.
+3. Integrar Mercado Pago con confirmación por webhook; inscripción automática al pagar.
+4. Panel de administración real (cursos, ocultar o mostrar, precios, alumnos). Ya hecho: acceso de administrador al campus con credenciales en variables de entorno; se quitó el acceso de prueba del prototipo.
+5. Correos transaccionales, facturación, términos y condiciones, privacidad y botón de arrepentimiento.
+6. ~~Incorporar los 6 banners y el logo definitivo.~~ Hecho. Banners retocados (sin rostros, pantallas en castellano, logos de Claude, Gemini Notebook y Power BI). La portada es la imagen completa, con rostros, y es la única excepción. Todo se regenera con `python3 scripts/retoque/build.py`. Pendiente: revisión final en celular.
+7. Antes de lanzar: verificar la marca DIARIA en el INPI (clase 41).
+
+## Regla de trabajo
+Nunca poner credenciales en el código ni en el repositorio: usar variables de entorno.

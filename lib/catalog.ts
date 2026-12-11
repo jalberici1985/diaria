@@ -1,0 +1,51 @@
+import "server-only";
+import { and, asc, eq, inArray } from "drizzle-orm";
+import { db, schema } from "./db";
+import type { Course, CourseModule } from "./db/schema";
+
+export type CourseWithModules = Course & { modules: CourseModule[] };
+
+const { courses, courseModules, promoCodes } = schema;
+
+async function attachModules(list: Course[]): Promise<CourseWithModules[]> {
+  if (!list.length) return [];
+  const mods = await db
+    .select()
+    .from(courseModules)
+    .where(inArray(courseModules.courseId, list.map((c) => c.id)))
+    .orderBy(asc(courseModules.position));
+  return list.map((c) => ({ ...c, modules: mods.filter((m) => m.courseId === c.id) }));
+}
+
+/** Cursos visibles en el sitio público, en el orden definido por el administrador. */
+export async function getVisibleCourses() {
+  const list = await db.select().from(courses).where(eq(courses.hidden, false)).orderBy(asc(courses.position));
+  return attachModules(list);
+}
+
+export async function getCourseBySlug(slug: string) {
+  const [c] = await db
+    .select()
+    .from(courses)
+    .where(and(eq(courses.slug, slug), eq(courses.hidden, false)));
+  return c ? (await attachModules([c]))[0] : null;
+}
+
+export async function getCoursesBySlugs(slugs: string[]) {
+  if (!slugs.length) return [];
+  return db
+    .select()
+    .from(courses)
+    .where(and(inArray(courses.slug, slugs), eq(courses.hidden, false)));
+}
+
+export async function getActivePromos(): Promise<Record<string, number>> {
+  const rows = await db.select().from(promoCodes).where(eq(promoCodes.active, true));
+  return Object.fromEntries(rows.map((r) => [r.code, Number(r.rate)]));
+}
+
+/** Solo para el administrador: todos los cursos, incluidos los ocultos. */
+export async function getAllCourses() {
+  const list = await db.select().from(courses).orderBy(asc(courses.position));
+  return attachModules(list);
+}

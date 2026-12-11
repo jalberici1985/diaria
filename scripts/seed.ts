@@ -1,0 +1,49 @@
+// Carga inicial: los 5 cursos y el código de prueba. Se puede correr más de una vez.
+import { drizzle } from "drizzle-orm/postgres-js";
+import { eq } from "drizzle-orm";
+import postgres from "postgres";
+import * as schema from "../lib/db/schema";
+import { ACCREDITATION, DEFAULTS, SEED_COURSES } from "../content/courses";
+
+const url = process.env.DATABASE_URL;
+if (!url) throw new Error("Falta DATABASE_URL");
+const client = postgres(url, { max: 1 });
+const db = drizzle(client, { schema });
+
+async function main() {
+  for (const [i, c] of SEED_COURSES.entries()) {
+    const values = {
+      slug: c.slug,
+      category: c.category,
+      title: c.title,
+      duration: DEFAULTS.duration,
+      modality: DEFAULTS.modality,
+      purpose: c.purpose,
+      deliverable: c.deliverable,
+      rationale: c.rationale,
+      audience: c.audience,
+      objective: c.objective,
+      accreditation: ACCREDITATION,
+      banner: c.banner,
+      priceArs: DEFAULTS.priceArs,
+      priceUsd: DEFAULTS.priceUsd,
+      position: i,
+    };
+    const [row] = await db
+      .insert(schema.courses)
+      .values(values)
+      .onConflictDoUpdate({ target: schema.courses.slug, set: { ...values, updatedAt: new Date() } })
+      .returning({ id: schema.courses.id });
+    await db.delete(schema.courseModules).where(eq(schema.courseModules.courseId, row.id));
+    await db.insert(schema.courseModules).values(
+      c.modules.map(([title, summary], position) => ({ courseId: row.id, position, title, summary })),
+    );
+  }
+  await db
+    .insert(schema.promoCodes)
+    .values({ code: "BIENVENIDA10", rate: "0.10" })
+    .onConflictDoNothing();
+  console.log(`Cargados ${SEED_COURSES.length} cursos.`);
+}
+
+main().finally(() => client.end());
