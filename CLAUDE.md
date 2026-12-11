@@ -5,7 +5,8 @@ Academia de formación docente en línea (Argentina). El sitio es este proyecto 
 ## Stack
 - Next.js 15 (App Router) + TypeScript + Tailwind 4.
 - PostgreSQL con Drizzle (`lib/db/schema.ts`, migraciones en `drizzle/`). En producción: Supabase (región San Pablo). Hosting: Vercel.
-- Dominio: diariacapacitacion.com.ar (registrado en NIC Argentina; renovación anual). Correo: contacto@diariacapacitacion.com.ar (constante `EMAIL` en `lib/site.ts`). Falta apuntar el dominio a Vercel.
+- Dominio: diariacapacitacion.com.ar (registrado en NIC Argentina; renovación anual). Correo: contacto@diariacapacitacion.com.ar en Google Workspace (constante `EMAIL` en `lib/site.ts`).
+- Publicado en Vercel (proyecto "diaria", https://diaria-six.vercel.app; plan Pro Trial: revisar antes de lanzar, el gratuito es no comercial). Base: Supabase proyecto en San Pablo (sa-east-1), Transaction pooler. Variables cargadas en Vercel: DATABASE_URL, NEXT_PUBLIC_SITE_URL, ADMIN_USER, ADMIN_PASSWORD, SESSION_SECRET. Campus funcionando. Cada push a `main` se publica solo. El proyecto viejo de Supabase en Oregon no se usa (se puede borrar).
 - Pagos: Mercado Pago (ARS) y Stripe (USD), con confirmación por webhook.
 - Correos: Resend. Certificados: PDF generado en el servidor con código de verificación.
 - Supabase: en cada publicación de Vercel corre `npm run vercel-build` → `scripts/preparar-base.ts` (aplica migraciones pendientes y, si no hay cursos, los carga). Solo hace falta `DATABASE_URL` (Transaction pooler, puerto 6543). Alternativa manual: `scripts/supabase-inicial.sql` en el SQL Editor. Tablas con RLS activado sin políticas: la API pública de Supabase no las expone; el sitio se conecta como dueño. Cambios posteriores: migraciones de Drizzle (`npm run db:migrate`).
@@ -48,8 +49,15 @@ Propio, dentro del mismo sitio (no Moodle): páginas internas. Roles: estudiante
 - Las respuestas correctas nunca llegan al navegador; las opciones se reordenan solas (`content/campus/index.ts`). `npm test` revisa vocabulario prohibido, cantidad de preguntas y respuestas válidas.
 - Reglas de avance en `lib/campus/rules.ts`; certificado en `lib/campus/certificate-pdf.ts`.
 
+## Próximo paso (retomar acá)
+Conectar el dominio a Vercel SIN cortar el correo de Google Workspace:
+1. En Vercel ya están agregados `diariacapacitacion.com.ar` (redirige 308 a www) y `www.diariacapacitacion.com.ar` (Production); falta que NIC delegue.
+2. Pedir captura de las delegaciones actuales en nic.ar (Mis dominios) para saber dónde están hoy los registros DNS de Google (verificación TXT, MX, SPF, DKIM `google._domainkey`). No cambiar nada todavía.
+3. Copiar esos registros en Vercel DNS (MX `smtp.google.com` prioridad 1; TXT `v=spf1 include:_spf.google.com ~all`; verificación de Google y DKIM tal como estén).
+4. Recién después, en nic.ar delegar a `ns1.vercel-dns.com` y `ns2.vercel-dns.com` (quitar las anteriores). Esperar propagación y verificar correo y sitio.
+
 ## Pendiente (en orden)
-1. ~~Pasar el prototipo a un proyecto con servidor y base de datos.~~ Hecho: sitio público, catálogo en base de datos y carrito con cálculo en el servidor. Falta conectar Supabase y Vercel.
+1. ~~Pasar el prototipo a un proyecto con servidor y base de datos.~~ Hecho: sitio público, catálogo en base de datos y carrito con cálculo en el servidor. Supabase y Vercel conectados; falta el dominio.
 2. ~~Campus propio: usuarios, contraseña, cursos comprados, módulos, entregables y certificados.~~ Hecho. Falta grabar las microclases (guiones listos).
 3. Integrar Mercado Pago con confirmación por webhook; inscripción automática al pagar (links de pago y descuento).
 4. Panel de administración real (cursos, ocultar o mostrar, precios, alumnos). Ya hecho: acceso de administrador al campus con credenciales en variables de entorno; se quitó el acceso de prueba del prototipo.
