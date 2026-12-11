@@ -1,10 +1,10 @@
 import CopyEmail from "@/components/CopyEmail";
+import { INSTAGRAM, INSTAGRAM_URL } from "@/lib/site";
 
 export const metadata = { title: "Contacto" };
 
 // Pendiente: reemplazar por una dirección con el dominio de DIARIA.
 const EMAIL = "javieralberici@gmail.com";
-const INSTAGRAM = "diaria.pedagogia";
 
 export default function Contacto() {
   return (
@@ -36,7 +36,7 @@ export default function Contacto() {
             <span className="text-base font-semibold text-navy">@{INSTAGRAM}</span>
           </div>
           <a
-            href={`https://www.instagram.com/${INSTAGRAM}/`}
+            href={INSTAGRAM_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="rounded-xl border border-navy px-4 py-2 text-center text-sm font-bold text-navy hover:bg-navy hover:text-white"

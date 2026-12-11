@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Logo from "./Logo";
 import { NAV } from "@/lib/nav";
+import { INSTAGRAM, INSTAGRAM_URL } from "@/lib/site";
 
 export default function Footer() {
   return (
@@ -17,6 +18,14 @@ export default function Footer() {
                 {n.label}
               </Link>
             ))}
+            <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:text-white">
+              <svg aria-hidden="true" viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2">
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+              </svg>
+              @{INSTAGRAM}
+            </a>
           </nav>
         </div>
         <p className="text-[0.72rem] leading-relaxed text-slate-400">
