@@ -41,7 +41,7 @@ export default function Institucional() {
             </div>
             <p className="text-sm leading-relaxed text-slate-700">
               Actualmente se desempeña como Director Académico del Departamento de Salud y Profesor Asociado de Metodología de la
-              Investigación y Trabajo Final Integrador en la Universidad Argentina de la Empresa (UADE), donde también desarrolla
+              Investigación en la Universidad Argentina de la Empresa (UADE), donde también desarrolla
               tareas de investigación en el Instituto de Ciencias Sociales y Disciplinas Proyectuales (INSOD).
             </p>
             <p className="text-sm leading-relaxed text-slate-700">
@@ -49,7 +49,7 @@ export default function Institucional() {
               Entornos Virtuales de Aprendizaje (UCSE), Especialista en Investigación en Salud (Universidad Europea del Atlántico),
               Diplomado Superior en Inteligencia Artificial en Educación (UNAJ), Diplomado en Dirección de Instituciones Educativas
               (UFASTA) y Diplomado en Docencia en Ciencias de la Salud (UCES). Ejerció cargos en CEMIC y UCES. Miembro de ATEDU
-              (Asociación de Tecnólogos Educativos).
+              (Asociación de Tecnólogos Educativos de Argentina).
             </p>
           </div>
         </div>
