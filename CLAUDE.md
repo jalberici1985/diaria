@@ -5,7 +5,7 @@ Academia de formación docente en línea (Argentina). El sitio es este proyecto 
 ## Stack
 - Next.js 15 (App Router) + TypeScript + Tailwind 4.
 - PostgreSQL con Drizzle (`lib/db/schema.ts`, migraciones en `drizzle/`). En producción: Supabase (región San Pablo). Hosting: Vercel.
-- Dominio: diariacapacitacion.com.ar (registrado en NIC Argentina; renovación anual). Falta apuntarlo a Vercel y crear el correo.
+- Dominio: diariacapacitacion.com.ar (registrado en NIC Argentina; renovación anual). Correo: contacto@diariacapacitacion.com.ar (constante `EMAIL` en `lib/site.ts`). Falta apuntar el dominio a Vercel.
 - Pagos: Mercado Pago (ARS) y Stripe (USD), con confirmación por webhook.
 - Correos: Resend. Certificados: PDF generado en el servidor con código de verificación.
 - Comandos: `npm run dev`, `npm test`, `npm run db:generate`, `npm run db:migrate`, `npm run db:seed`.

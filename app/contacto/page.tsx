@@ -1,10 +1,8 @@
 import CopyEmail from "@/components/CopyEmail";
-import { INSTAGRAM, INSTAGRAM_URL } from "@/lib/site";
+import { EMAIL, INSTAGRAM, INSTAGRAM_URL } from "@/lib/site";
 
 export const metadata = { title: "Contacto" };
 
-// Pendiente: reemplazar por una dirección con el dominio de DIARIA.
-const EMAIL = "javieralberici@gmail.com";
 
 export default function Contacto() {
   return (

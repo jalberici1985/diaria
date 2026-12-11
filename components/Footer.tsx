@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Logo from "./Logo";
 import { NAV } from "@/lib/nav";
-import { INSTAGRAM, INSTAGRAM_URL } from "@/lib/site";
+import { EMAIL, INSTAGRAM, INSTAGRAM_URL } from "@/lib/site";
 
 export default function Footer() {
   return (
@@ -18,6 +18,9 @@ export default function Footer() {
                 {n.label}
               </Link>
             ))}
+            <a href={`mailto:${EMAIL}`} className="hover:text-white">
+              {EMAIL}
+            </a>
             <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:text-white">
               <svg aria-hidden="true" viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2">
                 <rect x="3" y="3" width="18" height="18" rx="5" />
