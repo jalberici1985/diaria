@@ -25,8 +25,8 @@ export default function Institucional() {
             <Image
               src="/equipo/javier-alberici.jpg"
               alt="Prof. Mg. Javier Alberici"
-              width={800}
-              height={800}
+              width={900}
+              height={900}
               sizes="240px"
               className="aspect-square w-full max-w-[240px] rounded-2xl border border-line object-cover"
             />
