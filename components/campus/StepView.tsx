@@ -1,19 +1,26 @@
 import type { Step } from "@/content/campus/types";
-import Markdown from "./Markdown";
+import { mediaKind } from "@/lib/campus/media";
+import Markdown, { Inline } from "./Markdown";
+import MindMap from "./MindMap";
+import MediaAdmin from "./MediaAdmin";
+import EntregaForm from "./EntregaForm";
 import Diagram from "./Diagram";
 import Flashcards from "./Flashcards";
 import CopyPrompt from "./CopyPrompt";
 
-/** Convierte un enlace de YouTube o Vimeo en su dirección para insertar (con privacidad reforzada en YouTube). */
-export function embedUrl(url: string) {
-  const yt = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([\w-]{11})/);
-  if (yt) return `https://www.youtube-nocookie.com/embed/${yt[1]}`;
-  const vm = url.match(/vimeo\.com\/(\d+)/);
-  if (vm) return `https://player.vimeo.com/video/${vm[1]}`;
-  return null;
-}
+export type StepContext = {
+  slug: string;
+  module: number;
+  admin: boolean;
+  mediaUrl?: string;
+  /** Textos para NotebookLM (solo administrador) */
+  notebook?: { source: string; instructions: string };
+  submission?: { body: string; sentAt: string | null };
+  /** Entregas cerradas: ya se envió el entregable final */
+  locked: boolean;
+};
 
-export default function StepView({ step }: { step: Step }) {
+export default function StepView({ step, ctx }: { step: Step; ctx: StepContext }) {
   switch (step.kind) {
     case "lectura":
       return <Markdown source={step.body} />;
@@ -25,26 +32,59 @@ export default function StepView({ step }: { step: Step }) {
           {step.caption && <p className="text-sm italic text-slate-500">{step.caption}</p>}
         </div>
       );
-    case "video": {
-      const src = step.url ? embedUrl(step.url) : null;
-      if (src)
-        return (
+    case "audiovisual": {
+      const m = ctx.mediaUrl ? mediaKind(ctx.mediaUrl) : null;
+      const player = m ? (
+        m.type === "audio" ? (
+          <audio controls preload="none" src={m.src} className="w-full">Tu navegador no reproduce audio.</audio>
+        ) : (
           <div className="aspect-video overflow-hidden rounded-xl bg-black">
-            <iframe src={src} title={step.title} className="h-full w-full" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" loading="lazy" />
+            <iframe src={m.src} title={step.title} className="h-full w-full" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" loading="lazy" />
           </div>
-        );
+        )
+      ) : null;
+      if (!ctx.admin) return player;
+      const what = step.format === "video" ? "el video" : "el resumen en audio (podcast)";
       return (
-        <div className="space-y-3 rounded-xl border border-dashed border-amber-300 bg-amber-50 p-4">
-          <p className="text-sm font-semibold text-amber-800">
-            Video pendiente de grabar. Solo lo ve el administrador: los estudiantes no ven este paso hasta que se cargue el video.
-          </p>
-          <p className="text-sm font-bold text-navy">Guion sugerido ({step.minutes} min)</p>
-          <ol className="list-decimal space-y-1.5 pl-5 text-sm text-slate-700">
-            {step.script.map((l, i) => <li key={i}>{l}</li>)}
-          </ol>
+        <div className="space-y-4">
+          {player}
+          <div className="space-y-4 rounded-xl border border-dashed border-amber-300 bg-amber-50 p-4">
+            <p className="text-sm font-semibold text-amber-800">
+              Solo lo ve el administrador. {ctx.mediaUrl ? "Ya hay un enlace cargado: los estudiantes ven este paso." : "Los estudiantes no ven este paso hasta que cargues el enlace."}
+            </p>
+            <div>
+              <p className="mb-1 text-sm font-bold text-navy">Cómo generar {what} en NotebookLM</p>
+              <ol className="list-decimal space-y-1 pl-5 text-sm text-slate-700">
+                <li>Creá un cuaderno nuevo con el nombre del módulo.</li>
+                <li>Agregá como fuente el <strong>documento fuente</strong> de abajo (opción de pegar texto copiado).</li>
+                <li>Pedí {step.format === "video" ? "un resumen en video" : "un resumen en audio"} y, en sus opciones de personalización, pegá las <strong>instrucciones</strong>. Elegí español como idioma.</li>
+                <li>Revisalo completo antes de publicarlo: que no tenga errores ni datos que no estén en la fuente.</li>
+                <li>
+                  {step.format === "video"
+                    ? "Descargalo y subilo a YouTube como «no listado» (o a Google Drive, compartido con «cualquier persona con el enlace»)."
+                    : "Descargá el audio y subilo a Google Drive, compartido con «cualquier persona con el enlace»."}{" "}
+                  Pegá ese enlace acá abajo.
+                </li>
+              </ol>
+            </div>
+            {ctx.notebook && (
+              <>
+                <CopyPrompt title="1 · Documento fuente para NotebookLM" text={ctx.notebook.source} />
+                <CopyPrompt title="2 · Instrucciones de personalización" text={ctx.notebook.instructions} />
+              </>
+            )}
+            <MediaAdmin slug={ctx.slug} module={ctx.module} current={ctx.mediaUrl} />
+          </div>
         </div>
       );
     }
+    case "infografia":
+      return (
+        <div className="space-y-4">
+          <p className="text-slate-700">{step.intro}</p>
+          <MindMap map={step.map} />
+        </div>
+      );
     case "recursos":
       return (
         <div className="space-y-3">
@@ -84,6 +124,20 @@ export default function StepView({ step }: { step: Step }) {
             <ul className="space-y-1.5 text-sm text-slate-700">
               {step.checklist.map((c, i) => <li key={i} className="flex gap-2"><span className="text-brand">☐</span>{c}</li>)}
             </ul>
+          </div>
+          <div className="rounded-xl border-2 border-brand/30 p-4">
+            <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Entrega del módulo {ctx.module} · parte {ctx.module} de 4 del entregable final · máximo {step.entrega.maxWords} palabras</p>
+            <p className="mb-1 font-bold text-navy">{step.entrega.title}</p>
+            <p className="mb-3 text-sm text-slate-700"><Inline text={step.entrega.ask} /></p>
+            <EntregaForm
+              slug={ctx.slug}
+              module={ctx.module}
+              maxWords={step.entrega.maxWords}
+              initial={ctx.submission?.body ?? ""}
+              sentAt={ctx.submission?.sentAt ?? null}
+              locked={ctx.locked}
+              admin={ctx.admin}
+            />
           </div>
         </div>
       );

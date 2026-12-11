@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { EMAIL } from "@/lib/site";
 import { useCart } from "@/components/CartProvider";
 import { BULK_MIN_ITEMS, formatArs, formatUsd, type Quote } from "@/lib/pricing";
 
@@ -33,8 +34,8 @@ export default function Carrito() {
         ) : !n ? (
           <p className="text-sm text-slate-500">
             Tu carrito está vacío.{" "}
-            <Link href="/trayectos" className="font-semibold text-brand underline">
-              Ver trayectos
+            <Link href="/cursos" className="font-semibold text-brand underline">
+              Ver cursos
             </Link>
           </p>
         ) : (
@@ -101,6 +102,13 @@ export default function Carrito() {
             <button disabled className="w-full cursor-not-allowed rounded-full bg-brand/50 py-2.5 font-bold text-white">
               Finalizar compra
             </button>
+            <p className="text-xs leading-relaxed text-slate-600">
+              Al registrarse, usted acepta los{" "}
+              <Link href="/terminos" className="font-semibold text-brand underline">Términos y Condiciones</Link>.
+            </p>
+            <p className="text-xs leading-relaxed text-slate-600">
+              Si necesita una factura, por favor envíe un mail dentro de las 24 horas de realizado el pago a {EMAIL}.
+            </p>
           </>
         )}
       </div>

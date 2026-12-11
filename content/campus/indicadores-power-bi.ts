@@ -61,7 +61,11 @@ La aprobación «sobre inscriptos» y «sobre los que rindieron» pueden diferir
 
 ## Menos es más
 
-Un tablero de gestión con **5 a 7 indicadores** bien definidos sirve más que uno con 30. Cada indicador tiene que tener alguien que lo mire y una decisión posible asociada.`,
+Un tablero de gestión con **5 a 7 indicadores** bien definidos sirve más que uno con 30. Cada indicador tiene que tener alguien que lo mire y una decisión posible asociada.
+
+:::idea Para seguir aprendiendo
+Este curso mira los indicadores desde la gestión institucional. Si te interesa el seguimiento cotidiano dentro de una materia (alertas tempranas, intervenciones y mensajes de contacto), lo trabajamos en el curso **Evaluación y Seguimiento del Estudiante con IA**.
+:::`,
         },
         {
           kind: "esquema",
@@ -79,15 +83,18 @@ Un tablero de gestión con **5 a 7 indicadores** bien definidos sirve más que u
           },
         },
         {
-          kind: "video",
-          title: "Microclase: cinco indicadores para un instituto",
-          minutes: 6,
-          script: [
-            "Partir de tres preguntas reales de un equipo de gestión.",
-            "Traducir cada pregunta en un indicador con fórmula.",
-            "Mostrar cómo cambia la aprobación según el denominador.",
-            "Completar una ficha técnica con ayuda de la IA.",
-          ],
+          kind: "audiovisual",
+            format: "video",
+            title: "Video: cinco indicadores para un instituto",
+            minutes: 6,
+            script: [
+              "Apertura: un tablero empieza con preguntas de gestión, no con gráficos.",
+              "Tres preguntas reales y el indicador que responde cada una.",
+              "Por qué el denominador cambia todo: la tasa de aprobación calculada de dos maneras.",
+              "La ficha técnica: nombre, fórmula, fuente, frecuencia, responsable y decisión asociada.",
+              "Menos es más: de cinco a siete indicadores bien definidos.",
+              "Cierre: cómo puede ayudar la IA a redactar fichas que después revisa el equipo."
+            ]
         },
         {
           kind: "recursos",
@@ -137,6 +144,11 @@ Señalá los indicadores cuyo denominador puede interpretarse de más de una man
             "Hay un responsable y una frecuencia por indicador.",
             "No son más de 7.",
           ],
+          entrega: {
+            title: "Las fichas técnicas de tus indicadores",
+            ask: "Escribí tus tres preguntas de gestión y las fichas de tus cinco indicadores: nombre, fórmula (con numerador y denominador explícitos), fuente de datos, frecuencia, responsable y qué decisión puede tomarse con cada uno.",
+            maxWords: 650
+          },
         },
         {
           kind: "repaso",
@@ -150,6 +162,10 @@ Señalá los indicadores cuyo denominador puede interpretarse de más de una man
             { front: "¿Cuántos indicadores conviene tener en un tablero de gestión?", back: "Entre 5 y 7 bien definidos." },
           ],
         },
+      ],
+      bibliografia: [
+        "Tinto, V. (1975). Dropout from higher education: A theoretical synthesis of recent research. *Review of Educational Research, 45*(1), 89–125. [https://doi.org/10.3102/00346543045001089](https://doi.org/10.3102/00346543045001089)",
+        "Microsoft. (s. f.). *Get started with Microsoft Power BI* [Ruta de aprendizaje]. Microsoft Learn. [https://learn.microsoft.com/en-us/training/paths/get-started-power-bi/](https://learn.microsoft.com/en-us/training/paths/get-started-power-bi/)"
       ],
       quiz: [
         {
@@ -253,16 +269,61 @@ Copilot en Power BI y otros asistentes pueden explicarte un error, sugerir trans
           caption: "Cada dimensión se relaciona con los hechos por un identificador.",
         },
         {
-          kind: "video",
-          title: "Microclase: de la planilla desordenada a la tabla ordenada",
-          minutes: 6,
-          script: [
-            "Mostrar una planilla de asistencia típica, con datos ficticios.",
-            "Importarla en Power Query y quitar filas de encabezado sobrantes.",
-            "Anular la dinamización de las columnas de fechas.",
-            "Normalizar nombres de materias con reemplazar valores.",
-            "Quitar columnas con datos personales y actualizar con un archivo nuevo.",
-          ],
+          kind: "audiovisual",
+            format: "podcast",
+            title: "Podcast: de la planilla desordenada a la tabla ordenada",
+            minutes: 8,
+            script: [
+              "Apertura: por qué las planillas institucionales casi nunca están listas para analizar.",
+              "Qué es una tabla ordenada: una fila por observación, una columna por variable, un valor por celda.",
+              "La ventaja de Power Query: cada paso queda registrado y se repite solo al actualizar.",
+              "Transformaciones frecuentes contadas con ejemplos: encabezados sobrantes, fechas en columnas, nombres sin normalizar.",
+              "El modelo en estrella: hechos en el centro y dimensiones alrededor.",
+              "Datos personales desde el primer paso y cómo describirle la estructura a la IA sin pegar datos reales."
+            ]
+        },
+        {
+          kind: "infografia",
+            title: "Mapa del módulo",
+            minutes: 2,
+            intro: "El ordenamiento de planillas y el modelo de datos, de un vistazo.",
+            map: {
+              center: "Datos ordenados para un tablero",
+              branches: [
+                {
+                  title: "Tabla ordenada",
+                  items: [
+                    "Una fila por observación",
+                    "Una columna por variable",
+                    "Un valor por celda"
+                  ]
+                },
+                {
+                  title: "Power Query",
+                  items: [
+                    "Pasos registrados",
+                    "Se repiten al actualizar",
+                    "El archivo original no se toca"
+                  ]
+                },
+                {
+                  title: "Modelo en estrella",
+                  items: [
+                    "Hechos: inscripciones, notas, asistencias",
+                    "Dimensiones: estudiantes, materias, calendario",
+                    "Relacionadas por códigos"
+                  ]
+                },
+                {
+                  title: "Datos personales",
+                  items: [
+                    "Quitar lo que el tablero no usa",
+                    "Nombre reemplazado por código",
+                    "A la IA, solo la estructura"
+                  ]
+                }
+              ]
+            }
         },
         {
           kind: "recursos",
@@ -294,7 +355,7 @@ Copilot en Power BI y otros asistentes pueden explicarte un error, sugerir trans
           minutes: 30,
           intro: "Segunda pieza del entregable: un modelo de datos ordenado, con datos ficticios o anonimizados.",
           steps: [
-            "Instalá Power BI Desktop (gratuito para Windows) o usá Power Query en Excel.",
+            "Abrí Power BI Desktop o Power Query en Excel (las dos opciones sirven para esta práctica).",
             "Prepará una planilla de ejemplo con 30 estudiantes ficticios, 3 materias y 2 cohortes.",
             "Importala y aplicá al menos tres transformaciones de la tabla de la lectura.",
             "Separá una tabla de estudiantes y una de materias, y relacionalas con la tabla de hechos.",
@@ -312,6 +373,11 @@ Explicame los pasos en la interfaz de Power Query, uno por uno, y al final el c�
             "Al actualizar con un archivo nuevo, los pasos se repiten sin errores.",
             "Las tablas están relacionadas en la vista de modelo.",
           ],
+          entrega: {
+            title: "Tu modelo de datos",
+            ask: "Describí tu modelo: qué tablas armaste (hechos y dimensiones) con sus columnas, cómo se relacionan, qué tres transformaciones aplicaste y qué columnas con datos personales quitaste o reemplazaste por un código.",
+            maxWords: 450
+          },
         },
         {
           kind: "repaso",
@@ -325,6 +391,11 @@ Explicame los pasos en la interfaz de Power Query, uno por uno, y al final el c�
             { front: "¿Qué datos personales conviene quitar en Power Query?", back: "Los que el tablero no necesita: documento, domicilio, teléfono, correo; el nombre se reemplaza por un código." },
           ],
         },
+      ],
+      bibliografia: [
+        "Microsoft. (s. f.). *Power Query documentation*. Microsoft Learn. [https://learn.microsoft.com/en-us/power-query/](https://learn.microsoft.com/en-us/power-query/)",
+        "Wickham, H. (2014). Tidy data. *Journal of Statistical Software, 59*(10), 1–23. [https://doi.org/10.18637/jss.v059.i10](https://doi.org/10.18637/jss.v059.i10)",
+        "Ley 25.326 de Protección de los Datos Personales. (2000). Boletín Oficial de la República Argentina. [https://servicios.infoleg.gob.ar/infolegInternet/anexos/60000-64999/64790/texact.htm](https://servicios.infoleg.gob.ar/infolegInternet/anexos/60000-64999/64790/texact.htm)"
       ],
       quiz: [
         {
@@ -429,16 +500,18 @@ Copilot en Power BI (según la licencia) y otros asistentes pueden **escribir y 
           },
         },
         {
-          kind: "video",
-          title: "Microclase: la tasa de aprobación, de la fórmula al gráfico",
-          minutes: 7,
-          script: [
-            "Crear las medidas Inscriptos, Aprobados y Tasa de aprobación.",
-            "Verificar el resultado con un cálculo manual para una materia.",
-            "Mostrar cómo cambia la medida al filtrar por cohorte.",
-            "Armar una tarjeta y un gráfico de barras ordenado.",
-            "Reescribir el título del gráfico para que diga el mensaje.",
-          ],
+          kind: "audiovisual",
+            format: "video",
+            title: "Video: la tasa de aprobación, de la fórmula al gráfico",
+            minutes: 7,
+            script: [
+              "Apertura: qué es una medida y por qué conviene escribirla en lugar de calcular a mano.",
+              "Tres medidas encadenadas: inscriptos, aprobados y tasa de aprobación.",
+              "Verificar cada medida con un cálculo manual sobre una materia.",
+              "Cómo responde la medida cuando se filtra por cohorte o por carrera.",
+              "Elegir la visualización según la pregunta: comparar, ver evolución o ver composición.",
+              "Títulos que dicen el mensaje, y la IA como ayuda para escribir y explicar fórmulas."
+            ]
         },
         {
           kind: "recursos",
@@ -488,6 +561,11 @@ Escribí cada medida, explicá qué hace cada función y decime cómo verificar 
             "Verificaste cada medida con un cálculo manual.",
             "Cada gráfico responde una pregunta y su título lo dice.",
           ],
+          entrega: {
+            title: "Tus medidas y visualizaciones",
+            ask: "Pegá las fórmulas de tus medidas (al menos tres indicadores), el resultado de la verificación manual de cada una y, para cada pregunta de gestión, qué visualización elegiste, por qué y el título que dice el mensaje.",
+            maxWords: 500
+          },
         },
         {
           kind: "repaso",
@@ -501,6 +579,10 @@ Escribí cada medida, explicá qué hace cada función y decime cómo verificar 
             { front: "¿Qué tiene que decir el título de un gráfico?", back: "El mensaje principal, no solo qué se mide." },
           ],
         },
+      ],
+      bibliografia: [
+        "Microsoft. (s. f.). *DAX reference*. Microsoft Learn. [https://learn.microsoft.com/en-us/dax/](https://learn.microsoft.com/en-us/dax/)",
+        "Microsoft. (s. f.). *Power BI documentation*. Microsoft Learn. [https://learn.microsoft.com/en-us/power-bi/](https://learn.microsoft.com/en-us/power-bi/)"
       ],
       quiz: [
         {
@@ -603,16 +685,60 @@ Existen plantillas de tableros de retención para educación superior que muestr
           },
         },
         {
-          kind: "video",
-          title: "Microclase: armar la página principal del tablero",
-          minutes: 7,
-          script: [
-            "Ubicar encabezado, filtros y tarjetas en la parte superior.",
-            "Agregar la evolución por cohorte y las barras por materia.",
-            "Sumar la tabla de detalle con formato condicional.",
-            "Configurar una segmentación por carrera y probar la interacción.",
-            "Mostrar dónde configurar el acceso y por qué no usar Publicar en la Web.",
-          ],
+          kind: "audiovisual",
+            format: "podcast",
+            title: "Podcast: un tablero que se entiende en un minuto",
+            minutes: 8,
+            script: [
+              "Apertura: un tablero sirve si alguien responde sus preguntas sin ayuda.",
+              "La estructura de una página: lectura en Z, tarjetas arriba, evolución y comparación en el medio, detalle abajo.",
+              "Interacción con criterio: filtros y obtención de detalles.",
+              "Probar con usuarios reales: tres preguntas y observar dónde dudan.",
+              "Publicar con seguridad: acceso limitado, seguridad de nivel de fila y por qué no publicar en la web con datos de estudiantes.",
+              "La IA como asistente de diseño y las plantillas como punto de partida."
+            ]
+        },
+        {
+          kind: "infografia",
+            title: "Mapa del módulo",
+            minutes: 2,
+            intro: "El prototipo de tablero, del diseño a la publicación segura.",
+            map: {
+              center: "Un tablero que se entiende en un minuto",
+              branches: [
+                {
+                  title: "Estructura",
+                  items: [
+                    "Lectura en Z",
+                    "Tarjetas con los indicadores centrales",
+                    "Evolución, comparación y detalle"
+                  ]
+                },
+                {
+                  title: "Interacción",
+                  items: [
+                    "Pocos filtros, bien elegidos",
+                    "Detalle al hacer foco en una materia"
+                  ]
+                },
+                {
+                  title: "Prueba con usuarios",
+                  items: [
+                    "Tres preguntas reales",
+                    "Observar dónde dudan",
+                    "Ajustar y volver a probar"
+                  ]
+                },
+                {
+                  title: "Publicación segura",
+                  items: [
+                    "Acceso solo a quien corresponde",
+                    "Seguridad de nivel de fila",
+                    "Nunca publicación abierta con datos de estudiantes"
+                  ]
+                }
+              ]
+            }
         },
         {
           kind: "recursos",
@@ -661,6 +787,11 @@ Para cada gráfico, sugerí un título que diga el mensaje.`,
             "Una persona usuaria la probó y se hicieron ajustes.",
             "El plan de publicación no usa Publicar en la Web y limita el acceso.",
           ],
+          entrega: {
+            title: "Tu prototipo de tablero",
+            ask: "Describí la página de tu tablero: audiencia, las tres preguntas que responde, qué hay en cada zona y qué cambiaste después de la prueba con un usuario. Agregá tu plan de publicación (quién accede, cómo y con qué datos). Si podés, pegá el enlace a la captura final.",
+            maxWords: 550
+          },
         },
         {
           kind: "repaso",
@@ -674,6 +805,10 @@ Para cada gráfico, sugerí un título que diga el mensaje.`,
             { front: "¿Para qué sirve la seguridad de nivel de fila?", back: "Para que cada persona vea solo los datos que le corresponden." },
           ],
         },
+      ],
+      bibliografia: [
+        "Microsoft. (s. f.). *Publish to web from Power BI*. Microsoft Learn. [https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-publish-to-web](https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-publish-to-web)",
+        "Ley 25.326 de Protección de los Datos Personales. (2000). Boletín Oficial de la República Argentina. [https://servicios.infoleg.gob.ar/infolegInternet/anexos/60000-64999/64790/texact.htm](https://servicios.infoleg.gob.ar/infolegInternet/anexos/60000-64999/64790/texact.htm)"
       ],
       quiz: [
         {
@@ -726,6 +861,10 @@ Para cada gráfico, sugerí un título que diga el mensaje.`,
       "Los datos personales fueron minimizados desde Power Query.",
       "El plan de publicación limita el acceso y no usa Publicar en la Web.",
     ],
+    integracion: {
+      ask: "Contá cómo se conectan las piezas en tu institución: qué preguntas responde el tablero, quién lo va a mirar y con qué frecuencia, qué decisiones podría habilitar y qué pasos faltan para pasar del prototipo a un tablero en uso.",
+      maxWords: 300
+    },
   },
   final: [
     {

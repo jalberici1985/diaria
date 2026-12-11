@@ -9,7 +9,7 @@ import { parse } from "@/lib/campus/markdown";
 
 export function Inline({ text }: { text: string }) {
   const parts: ReactNode[] = [];
-  const re = /\*\*(.+?)\*\*|\*(.+?)\*|`(.+?)`|\[(.+?)\]\((https?:\/\/[^\s)]+)\)/g;
+  const re = /\*\*(.+?)\*\*|\*(.+?)\*|`(.+?)`|\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g;
   let last = 0;
   let m: RegExpExecArray | null;
   let k = 0;

@@ -21,13 +21,32 @@ describe("contenido del campus", () => {
         expect(hits).toBeNull();
       });
 
-      it("tiene 4 módulos con todos los tipos de paso", () => {
+      it("tiene 4 módulos con todos los tipos de paso: 2 videos y 2 podcasts, con mapa en los de podcast", () => {
         expect(c.modules).toHaveLength(4);
-        for (const m of c.modules) {
+        c.modules.forEach((m, i) => {
           const kinds = m.steps.map((s) => s.kind);
           expect(new Set(kinds).size).toBe(kinds.length);
-          for (const k of ["lectura", "esquema", "video", "recursos", "practica", "repaso"]) expect(kinds).toContain(k);
+          for (const k of ["lectura", "esquema", "audiovisual", "recursos", "practica", "repaso"]) expect(kinds).toContain(k);
+          const av = m.steps.find((s) => s.kind === "audiovisual");
+          const fmt = av?.kind === "audiovisual" ? av.format : null;
+          expect(fmt).toBe(i % 2 === 0 ? "video" : "podcast");
+          if (fmt === "podcast") expect(kinds).toContain("infografia");
+          if (av?.kind === "audiovisual") expect(av.script.length).toBeGreaterThanOrEqual(5);
+        });
+      });
+
+      it("cada módulo tiene entrega con límite de palabras y bibliografía citada", () => {
+        for (const m of c.modules) {
+          const p = m.steps.find((s) => s.kind === "practica");
+          expect(p?.kind === "practica" && p.entrega.maxWords).toBeGreaterThanOrEqual(200);
+          expect(p?.kind === "practica" && p.entrega.ask.length).toBeGreaterThan(40);
+          expect(m.bibliografia.length).toBeGreaterThanOrEqual(1);
+          for (const b of m.bibliografia) {
+            expect(b).toMatch(/\(\d{4}|\(s\. f\.\)/); // año o "s. f."
+            for (const [, url] of b.matchAll(/\]\((.+?)\)/g)) expect(url).toMatch(/^https:\/\//);
+          }
         }
+        expect(c.deliverable.integracion.maxWords).toBeGreaterThanOrEqual(150);
       });
 
       it("evaluaciones de 5 preguntas por módulo y 10 en la final, con respuestas válidas", () => {
@@ -51,6 +70,10 @@ describe("contenido del campus", () => {
             if (s.kind === "recursos") for (const r of s.items) expect(r.url).toMatch(/^https:\/\//);
             if (s.kind === "lectura") {
               for (const b of parse(s.body)) if (b.t === "box") expect(BOXES).toContain(b.kind);
+            }
+            if (s.kind === "infografia") {
+              expect(s.map.branches.length).toBeGreaterThanOrEqual(3);
+              for (const b of s.map.branches) expect(b.items.length).toBeGreaterThanOrEqual(2);
             }
           }
         }

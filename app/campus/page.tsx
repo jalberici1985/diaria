@@ -4,7 +4,7 @@ import CampusBar from "@/components/campus/CampusBar";
 import ProgressBar from "@/components/campus/ProgressBar";
 import CourseTitle from "@/components/CourseTitle";
 import { campusEnabled, getSessionUser } from "@/lib/auth/session";
-import { doneByCourse, myCourses } from "@/lib/campus/data";
+import { allMedia, doneByCourse, myCourses } from "@/lib/campus/data";
 import { percent } from "@/lib/campus/rules";
 import { getContent } from "@/content/campus";
 import { EMAIL } from "@/lib/site";
@@ -31,14 +31,14 @@ export default async function Campus() {
           ) : (
             <p className="text-sm text-slate-600">El campus se habilita con la apertura de inscripciones.</p>
           )}
-          <Link href="/trayectos" className="inline-block text-sm font-semibold text-brand underline">Ver trayectos</Link>
+          <Link href="/cursos" className="inline-block text-sm font-semibold text-brand underline">Ver cursos</Link>
         </div>
       </section>
     );
   }
 
   const list = await myCourses(user);
-  const done = await doneByCourse(user.id, list.map((c) => c.id));
+  const [done, media] = await Promise.all([doneByCourse(user.id, list.map((c) => c.id)), allMedia()]);
   const admin = user.role === "admin";
   return (
     <>
@@ -56,7 +56,7 @@ export default async function Campus() {
           <div className="grid gap-5 md:grid-cols-2">
             {list.map((c) => {
               const content = getContent(c.slug);
-              const pct = content ? percent(content, done.get(c.id) ?? new Set(), admin) : 0;
+              const pct = content ? percent(content, done.get(c.id) ?? new Set(), admin, media[c.slug]) : 0;
               return (
                 <Link key={c.id} href={`/campus/${c.slug}`} className="group overflow-hidden rounded-2xl border border-line bg-white transition hover:shadow-md">
                   {c.banner && (

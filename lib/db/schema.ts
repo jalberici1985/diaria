@@ -126,6 +126,34 @@ export const certificates = pgTable(
   (t) => [uniqueIndex("certificates_user_course").on(t.userId, t.courseId)],
 ).enableRLS();
 
+/** Entrega parcial de cada módulo (construye el entregable final). Borrador hasta que el estudiante la envía. */
+export const submissions = pgTable(
+  "submissions",
+  {
+    id: serial("id").primaryKey(),
+    userId: integer("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+    courseId: integer("course_id").notNull().references(() => courses.id, { onDelete: "cascade" }),
+    /** 1 a 4: módulo; 0: reflexión final del cierre */
+    module: integer("module").notNull(),
+    body: text("body").notNull(),
+    submittedAt: timestamp("submitted_at", { withTimezone: true }),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [uniqueIndex("submissions_user_course_module").on(t.userId, t.courseId, t.module)],
+).enableRLS();
+
+/** Enlace del video o podcast de cada módulo (YouTube, Vimeo o Google Drive). Lo carga el administrador desde el campus. */
+export const moduleMedia = pgTable(
+  "module_media",
+  {
+    courseSlug: text("course_slug").notNull(),
+    module: integer("module").notNull(),
+    url: text("url").notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [uniqueIndex("module_media_course_module").on(t.courseSlug, t.module)],
+).enableRLS();
+
 export type User = typeof users.$inferSelect;
 export type Certificate = typeof certificates.$inferSelect;
 export type Course = typeof courses.$inferSelect;

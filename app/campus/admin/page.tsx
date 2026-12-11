@@ -4,6 +4,7 @@ import { db, schema } from "@/lib/db";
 import { requireAdmin } from "@/lib/auth/session";
 import { getContent } from "@/content/campus";
 import { percent } from "@/lib/campus/rules";
+import { allMedia } from "@/lib/campus/data";
 import AltaForm from "./AltaForm";
 import NuevoEnlace from "./NuevoEnlace";
 
@@ -17,6 +18,7 @@ export default async function Admin() {
   const enr = await db.select().from(schema.enrollments);
   const prog = await db.select().from(schema.progress);
   const certs = await db.select().from(schema.certificates);
+  const media = await allMedia();
   const byId = new Map(courses.map((c) => [c.id, c]));
 
   return (
@@ -28,7 +30,7 @@ export default async function Admin() {
             <h1 className="text-2xl font-bold text-navy">Estudiantes</h1>
             <p className="text-sm text-slate-600">
               Alta manual mientras el pago en línea no está habilitado. Al dar de alta se genera un enlace para que el estudiante cree su contraseña; por ahora
-              lo enviás vos por correo o WhatsApp. Cuando se conecten los pagos y los correos, esto será automático.
+              lo enviás vos por correo (el panel te da el correo de bienvenida listo para copiar). Cuando se conecten los pagos y los correos, esto será automático.
             </p>
           </div>
           <div className="rounded-2xl border border-line bg-white p-5">
@@ -54,7 +56,7 @@ export default async function Admin() {
                           const cert = certs.find((x) => x.userId === s.id && x.courseId === c.id);
                           return (
                             <li key={e.id} className="text-xs text-slate-700">
-                              {c.title} · <strong className="text-navy">{content ? percent(content, done) : 0}%</strong>
+                              {c.title} · <strong className="text-navy">{content ? percent(content, done, false, media[c.slug]) : 0}%</strong>
                               {cert && <span className="ml-1 rounded-full bg-mint px-2 py-0.5 font-semibold text-brand">certificado {cert.code}</span>}
                             </li>
                           );

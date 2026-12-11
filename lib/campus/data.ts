@@ -1,10 +1,12 @@
 import "server-only";
-import { and, asc, eq, inArray } from "drizzle-orm";
+import { and, asc, desc, eq, inArray } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
 import type { SessionUser } from "@/lib/auth/session";
 import { getContent } from "@/content/campus";
 
-const { courses, enrollments, progress, certificates, quizAttempts } = schema;
+import type { MediaMap } from "./rules";
+
+const { courses, enrollments, progress, certificates, quizAttempts, submissions, moduleMedia, users } = schema;
 
 /** Cursos del usuario: el administrador ve todos (también los ocultos), el estudiante, los que tiene inscriptos. */
 export async function myCourses(u: SessionUser) {
@@ -85,4 +87,61 @@ export async function certificateByCode(code: string) {
     .innerJoin(courses, eq(certificates.courseId, courses.id))
     .where(eq(certificates.code, code.toUpperCase()));
   return row ?? null;
+}
+
+// ---------- Videos y podcasts ----------
+
+export async function mediaFor(slug: string): Promise<MediaMap> {
+  const rows = await db.select().from(moduleMedia).where(eq(moduleMedia.courseSlug, slug));
+  return Object.fromEntries(rows.map((r) => [r.module, r.url]));
+}
+
+/** Todos los enlaces, por curso (para los paneles con varios cursos). */
+export async function allMedia(): Promise<Record<string, MediaMap>> {
+  const out: Record<string, MediaMap> = {};
+  for (const r of await db.select().from(moduleMedia)) (out[r.courseSlug] ??= {})[r.module] = r.url;
+  return out;
+}
+
+export async function setMedia(slug: string, module: number, url: string | null) {
+  if (!url) {
+    await db.delete(moduleMedia).where(and(eq(moduleMedia.courseSlug, slug), eq(moduleMedia.module, module)));
+    return;
+  }
+  await db
+    .insert(moduleMedia)
+    .values({ courseSlug: slug, module, url })
+    .onConflictDoUpdate({ target: [moduleMedia.courseSlug, moduleMedia.module], set: { url, updatedAt: new Date() } });
+}
+
+// ---------- Entregas ----------
+
+export type Submission = typeof submissions.$inferSelect;
+
+/** Entregas del estudiante en un curso, por módulo (0 = texto de integración del cierre). */
+export async function submissionsFor(userId: number, courseId: number) {
+  const rows = await db.select().from(submissions).where(and(eq(submissions.userId, userId), eq(submissions.courseId, courseId)));
+  return new Map(rows.map((r) => [r.module, r]));
+}
+
+export async function saveSubmission(userId: number, courseId: number, module: number, body: string, submit: boolean) {
+  const now = new Date();
+  await db
+    .insert(submissions)
+    .values({ userId, courseId, module, body, submittedAt: submit ? now : null, updatedAt: now })
+    .onConflictDoUpdate({
+      target: [submissions.userId, submissions.courseId, submissions.module],
+      set: { body, updatedAt: now, ...(submit ? { submittedAt: now } : {}) },
+    });
+}
+
+/** Para el administrador: entregas enviadas, con estudiante y curso, de la más reciente a la más antigua. */
+export async function sentSubmissions() {
+  return db
+    .select({ s: submissions, user: { id: users.id, name: users.name, email: users.email }, course: { id: courses.id, slug: courses.slug, title: courses.title } })
+    .from(submissions)
+    .innerJoin(users, eq(submissions.userId, users.id))
+    .innerJoin(courses, eq(submissions.courseId, courses.id))
+    .where(and(eq(users.role, "student")))
+    .orderBy(desc(submissions.updatedAt));
 }

@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { getSessionUser } from "@/lib/auth/session";
 import { certificateFor, courseForUser } from "@/lib/campus/data";
 import { certificatePdf } from "@/lib/campus/certificate-pdf";
-import { SITE_URL } from "@/lib/site";
+import { EMAIL, SITE_URL } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 
@@ -27,7 +27,9 @@ export async function GET(req: Request, { params }: { params: Promise<{ slug: st
     finalScore: cert?.finalScore ?? 100,
     issuedAt: cert?.issuedAt ?? new Date(),
     code,
-    verifyUrl: `${SITE_URL.replace(/^https?:\/\//, "")}/certificados/${code}`,
+    verifyUrl: `${SITE_URL}/certificados/${code}`,
+    site: SITE_URL,
+    email: EMAIL,
     preview: !cert,
   });
   return new NextResponse(Buffer.from(bytes), {

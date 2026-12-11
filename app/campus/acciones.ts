@@ -6,11 +6,13 @@ import { and, eq, gt, isNull } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
 import { endSession, login, requireAdmin, requireUser, startSession } from "@/lib/auth/session";
 import { certificateCode, hashPassword, hashToken, newAccessToken } from "@/lib/auth/token";
-import { bestFinalScore, certificateFor, courseForUser, doneSet, markDone, saveAttempt } from "@/lib/campus/data";
+import { bestFinalScore, certificateFor, courseForUser, doneSet, markDone, mediaFor, saveAttempt, saveSubmission, setMedia, submissionsFor } from "@/lib/campus/data";
+import { mediaKind } from "@/lib/campus/media";
 import {
-  DELIVERABLE_KEY, FINAL_KEY, FINAL_PASS, MODULE_PASS, canCertify, finalUnlocked, grade, moduleUnlocked, passed, stepKey, visibleSteps,
+  DELIVERABLE_KEY, FINAL_KEY, FINAL_PASS, MODULE_PASS, canCertify, countWords, finalUnlocked, grade, moduleUnlocked, passed, stepKey, visibleSteps,
 } from "@/lib/campus/rules";
 import { SITE_URL } from "@/lib/site";
+import { bienvenidaAsunto, bienvenidaTexto } from "@/lib/email/bienvenida";
 
 // ---------- Ingreso ----------
 
@@ -67,21 +69,69 @@ async function load(slug: string) {
   return { u, ...data, done, admin: u.role === "admin" };
 }
 
-/** Marca un paso como hecho. Las evaluaciones no pasan por acá: se marcan solo al aprobar. */
+/**
+ * Marca un paso como hecho. Las evaluaciones no pasan por acá (se marcan al aprobar),
+ * ni la práctica ni el entregable (se marcan al enviar la entrega).
+ */
 export async function completarPaso(slug: string, key: string) {
   const { u, course, content, done, admin } = await load(slug);
-  if (key === DELIVERABLE_KEY) {
-    if (!finalUnlocked(content, done, admin)) return;
-  } else {
-    const m = key.match(/^m(\d+)\.(\w+)$/);
-    if (!m) return;
-    const n = Number(m[1]);
-    const mod = content.modules[n - 1];
-    if (!mod || !moduleUnlocked(n, done, admin)) return;
-    if (!visibleSteps(mod.steps, admin).some((s) => stepKey(n, s.kind) === key)) return;
-  }
+  const m = key.match(/^m(\d+)\.(\w+)$/);
+  if (!m || m[2] === "practica" || m[2] === "evaluacion") return;
+  const n = Number(m[1]);
+  const mod = content.modules[n - 1];
+  if (!mod || !moduleUnlocked(n, done, admin)) return;
+  const media = await mediaFor(slug);
+  if (!visibleSteps(mod.steps, admin, media[n]).some((s) => stepKey(n, s.kind) === key)) return;
   await markDone(u.id, course.id, key);
   revalidatePath(`/campus/${slug}`, "layout");
+}
+
+export type EntregaResult = { ok: true; sent: boolean } | { ok: false; error: string };
+
+/**
+ * Guarda (borrador) o envía la entrega de un módulo (1 a 4) o el texto de integración del cierre (0).
+ * Enviar la del módulo marca la práctica; enviar la integración marca el entregable final.
+ * Mientras el entregable final no esté enviado, se puede corregir y volver a enviar.
+ */
+export async function guardarEntrega(slug: string, module: number, body: string, submit: boolean): Promise<EntregaResult> {
+  const { u, course, content, done, admin } = await load(slug);
+  if (admin) return { ok: false, error: "Como administrador ves la consigna; las entregas las hacen los estudiantes." };
+  if (done.has(DELIVERABLE_KEY)) return { ok: false, error: "Ya enviaste el entregable final: tus entregas quedaron cerradas." };
+  const text = String(body ?? "").replace(/\r\n/g, "\n").trim();
+  let max: number;
+  if (module === 0) {
+    if (!finalUnlocked(content, done, false)) return { ok: false, error: "Primero aprobá los cuatro módulos." };
+    max = content.deliverable.integracion.maxWords;
+  } else {
+    const mod = content.modules[module - 1];
+    const p = mod?.steps.find((s) => s.kind === "practica");
+    if (!mod || !p || p.kind !== "practica" || !moduleUnlocked(module, done, false)) return { ok: false, error: "Este módulo todavía no está habilitado." };
+    max = p.entrega.maxWords;
+  }
+  const words = countWords(text);
+  if (words > max) return { ok: false, error: `Tu texto tiene ${words} palabras: el máximo es ${max}.` };
+  if (submit && words < 30) return { ok: false, error: "Para enviar, escribí al menos 30 palabras." };
+  if (module === 0 && submit) {
+    const subs = await submissionsFor(u.id, course.id);
+    const missing = content.modules.map((_, i) => i + 1).filter((n) => !subs.get(n)?.submittedAt);
+    if (missing.length) return { ok: false, error: `Antes enviá la entrega de ${missing.length > 1 ? "los módulos" : "el módulo"} ${missing.join(", ")}.` };
+  }
+  await saveSubmission(u.id, course.id, module, text, submit);
+  if (submit) await markDone(u.id, course.id, module === 0 ? DELIVERABLE_KEY : stepKey(module, "practica"));
+  revalidatePath(`/campus/${slug}`, "layout");
+  return { ok: true, sent: submit };
+}
+
+/** El administrador carga (o borra) el enlace del video o podcast de un módulo. */
+export async function guardarMedio(slug: string, module: number, url: string): Promise<string | null> {
+  const u = await requireAdmin();
+  const data = await courseForUser(u, slug);
+  if (!data || !data.content.modules[module - 1]) return "Módulo inexistente.";
+  const clean = url.trim();
+  if (clean && !mediaKind(clean)) return "Pegá un enlace de YouTube, Vimeo, Google Drive o un archivo de audio (.mp3, .m4a, .wav).";
+  await setMedia(slug, module, clean || null);
+  revalidatePath(`/campus/${slug}`, "layout");
+  return null;
 }
 
 export type QuizResult = { score: number; total: number; passed: boolean; results: boolean[]; explanations?: string[] };
@@ -120,7 +170,7 @@ export async function responderEvaluacion(slug: string, quizKey: string, answers
 export async function emitirCertificado(slug: string, _prev: string | null, form: FormData): Promise<string | null> {
   const { u, course, done } = await load(slug);
   if (u.role === "admin") return "El administrador ve una vista previa: los certificados se emiten a estudiantes.";
-  if (!canCertify(done)) return "Para emitir el certificado tenés que aprobar la evaluación final y marcar el entregable.";
+  if (!canCertify(done)) return "Para emitir el certificado tenés que enviar el entregable final y aprobar la evaluación final.";
   const fullName = String(form.get("nombre") ?? "").replace(/\s+/g, " ").trim();
   if (fullName.length < 5 || fullName.length > 90) return "Escribí tu nombre y apellido completos.";
   if (!(await certificateFor(u.id, course.id))) {
@@ -133,13 +183,22 @@ export async function emitirCertificado(slug: string, _prev: string | null, form
 
 // ---------- Administración de estudiantes ----------
 
+/** Dirección desde la que se está usando el sitio (sirve antes de conectar el dominio propio). */
+async function origin() {
+  const h = await headers();
+  const host = h.get("x-forwarded-host") ?? h.get("host");
+  if (!host) return SITE_URL;
+  const proto = h.get("x-forwarded-proto") ?? (host.startsWith("localhost") || host.startsWith("127.") ? "http" : "https");
+  return `${proto}://${host}`;
+}
+
 async function newLink(userId: number) {
   const { token, hash } = newAccessToken();
   await db.insert(schema.accessTokens).values({ tokenHash: hash, userId, expiresAt: new Date(Date.now() + 14 * 24 * 3600 * 1000) });
-  return `${SITE_URL}/campus/activar/${token}`;
+  return `${await origin()}/campus/activar/${token}`;
 }
 
-export type AltaResult = { ok: true; link: string; name: string } | { ok: false; error: string } | null;
+export type AltaResult = { ok: true; link: string; name: string; subject: string; mail: string } | { ok: false; error: string } | null;
 
 export async function crearAlumno(_prev: AltaResult, form: FormData): Promise<AltaResult> {
   await requireAdmin();
@@ -156,8 +215,10 @@ export async function crearAlumno(_prev: AltaResult, form: FormData): Promise<Al
     await db.insert(schema.enrollments).values({ userId, courseId, source: "admin" }).onConflictDoNothing();
   }
   const link = await newLink(userId);
+  const titles = (await db.select({ id: schema.courses.id, title: schema.courses.title }).from(schema.courses)).filter((c) => courseIds.includes(c.id)).map((c) => c.title);
+  const mailData = { name: existing?.name ?? name, email, courses: titles, activationLink: link, siteUrl: await origin() };
   revalidatePath("/campus/admin");
-  return { ok: true, link, name };
+  return { ok: true, link, name, subject: bienvenidaAsunto(mailData), mail: bienvenidaTexto(mailData) };
 }
 
 export async function generarEnlace(userId: number): Promise<string> {

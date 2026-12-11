@@ -78,16 +78,18 @@ Una devolución sirve si llega **antes** de la próxima tarea. Por eso conviene 
           caption: "Basado en Hattie y Timperley (2007).",
         },
         {
-          kind: "video",
-          title: "Microclase: una pregunta bisagra y su devolución",
-          minutes: 6,
-          script: [
-            "Elegir un punto crítico de una clase real.",
-            "Pedir a la IA una pregunta bisagra con opciones que reflejen errores frecuentes.",
-            "Mostrar qué indica cada opción y qué hacer en cada caso.",
-            "Redactar una devolución con las tres preguntas a partir de notas propias.",
-            "Recordar la anonimización de cualquier trabajo que se use.",
-          ],
+          kind: "audiovisual",
+            format: "video",
+            title: "Video: una pregunta bisagra y su devolución",
+            minutes: 6,
+            script: [
+              "Apertura: qué es la evaluación formativa y por qué mejora el aprendizaje.",
+              "Las tres preguntas de una buena devolución: hacia dónde voy, cómo voy y cuál es el próximo paso.",
+              "La pregunta bisagra: una pregunta en un punto crítico de la clase, con opciones que reflejan errores frecuentes.",
+              "Qué indica cada opción y qué hace el docente según lo que responde el grupo.",
+              "El ticket de salida y por qué la devolución tiene que llegar antes de la próxima tarea.",
+              "Cierre: cómo puede ayudar la IA y por qué los trabajos se anonimizan antes de usarla."
+            ]
         },
         {
           kind: "recursos",
@@ -144,6 +146,11 @@ Para cada opción, decime qué significa que un estudiante la elija y qué harí
             "Sabés qué hacer según la respuesta mayoritaria.",
             "Los tres momentos tienen fecha en el cronograma.",
           ],
+          entrega: {
+            title: "Tu plan formativo de una unidad",
+            ask: "Describí tus tres momentos formativos con su fecha: las dos preguntas bisagra (con sus opciones y qué error representa cada opción incorrecta) y el ticket de salida. Agregá qué vas a hacer con el grupo según lo que respondan.",
+            maxWords: 500
+          },
         },
         {
           kind: "repaso",
@@ -157,6 +164,11 @@ Para cada opción, decime qué significa que un estudiante la elija y qué harí
             { front: "¿Qué hacés antes de usar un trabajo de un estudiante con IA?", back: "Lo anonimizás: sin nombre ni datos personales." },
           ],
         },
+      ],
+      bibliografia: [
+        "Black, P., & Wiliam, D. (1998). Assessment and classroom learning. *Assessment in Education: Principles, Policy & Practice, 5*(1), 7–74. [https://doi.org/10.1080/0969595980050102](https://doi.org/10.1080/0969595980050102)",
+        "Hattie, J., & Timperley, H. (2007). The power of feedback. *Review of Educational Research, 77*(1), 81–112. [https://doi.org/10.3102/003465430298487](https://doi.org/10.3102/003465430298487)",
+        "Wisniewski, B., Zierer, K., & Hattie, J. (2020). The power of feedback revisited: A meta-analysis of educational feedback research. *Frontiers in Psychology, 10*, 3087. [https://doi.org/10.3389/fpsyg.2019.03087](https://doi.org/10.3389/fpsyg.2019.03087)"
       ],
       quiz: [
         {
@@ -256,15 +268,61 @@ Para que la evaluación muestre el aprendizaje del estudiante, sumá **evidencia
           },
         },
         {
-          kind: "video",
-          title: "Microclase: someter un caso a la prueba de la IA",
-          minutes: 6,
-          script: [
-            "Presentar una consigna tradicional y resolverla con IA en segundos.",
-            "Reescribirla como caso situado con datos de la cursada.",
-            "Volver a resolverla con IA y aplicar la rúbrica a la respuesta.",
-            "Agregar una evidencia de proceso y la regla de declaración de uso de IA.",
-          ],
+          kind: "audiovisual",
+            format: "podcast",
+            title: "Podcast: un caso que la IA no resuelve sola",
+            minutes: 8,
+            script: [
+              "Apertura: por qué las consignas de definir o resumir dejaron de mostrar aprendizaje.",
+              "Qué tiene un buen caso: datos concretos, una tensión y una decisión fundamentada.",
+              "Del caso a la consigna: situarlo con datos y situaciones de la cursada.",
+              "La IA como diseñadora: variantes, respuestas débiles anticipadas y ambigüedades.",
+              "La prueba: pedirle a una IA que lo resuelva y evaluar esa respuesta con tus criterios.",
+              "Evidencias de proceso y la regla de uso de IA dentro de la consigna."
+            ]
+        },
+        {
+          kind: "infografia",
+            title: "Mapa del módulo",
+            minutes: 2,
+            intro: "Las piezas de una evaluación sumativa basada en casos.",
+            map: {
+              center: "Casos que piden pensar",
+              branches: [
+                {
+                  title: "Un buen caso",
+                  items: [
+                    "Datos concretos",
+                    "Una tensión o dilema",
+                    "Una decisión fundamentada"
+                  ]
+                },
+                {
+                  title: "Situarlo",
+                  items: [
+                    "Datos y situaciones de tu cursada",
+                    "Conceptos en juego sin nombrarlos",
+                    "Variantes por grupo"
+                  ]
+                },
+                {
+                  title: "Probarlo con IA",
+                  items: [
+                    "Pedir que lo resuelva",
+                    "Aplicar tus criterios a esa respuesta",
+                    "Si aprueba fácil, ajustar"
+                  ]
+                },
+                {
+                  title: "Evidencias de proceso",
+                  items: [
+                    "Borradores y notas de análisis",
+                    "Defensa oral breve",
+                    "Regla de uso de IA y declaración"
+                  ]
+                }
+              ]
+            }
         },
         {
           kind: "recursos",
@@ -312,6 +370,11 @@ Después, generá dos variantes del caso con datos distintos y la misma dificult
             "Aclara qué uso de IA está permitido y cómo declararlo.",
             "Una respuesta generada solo con IA no alcanza para aprobar.",
           ],
+          entrega: {
+            title: "Tu caso evaluativo",
+            ask: "Pegá el caso final y su consigna. Contá qué respondió la IA al resolverlo, cómo la evaluaste con tus criterios y qué agregaste (datos, proceso o defensa oral) para que exija elaboración propia. Incluí la regla de uso de IA.",
+            maxWords: 550
+          },
         },
         {
           kind: "repaso",
@@ -325,6 +388,10 @@ Después, generá dos variantes del caso con datos distintos y la misma dificult
             { front: "¿Para qué sirve la IA al diseñar casos?", back: "Para generar variantes, anticipar respuestas débiles y revisar ambigüedades." },
           ],
         },
+      ],
+      bibliografia: [
+        "Miao, F., & Holmes, W. (2024). *Guía para el uso de IA generativa en educación e investigación*. UNESCO. [https://unesdoc.unesco.org/ark:/48223/pf0000389227](https://unesdoc.unesco.org/ark:/48223/pf0000389227)",
+        "McAdoo, T., Denneny, A., & Lee, C. (2025, 9 de septiembre). *Citing generative AI in APA Style: Part 1—Reference formats*. APA Style Blog. [https://apastyle.apa.org/blog/cite-generative-ai-references](https://apastyle.apa.org/blog/cite-generative-ai-references)"
       ],
       quiz: [
         {
@@ -406,6 +473,10 @@ Jonsson y Svingby (2007) revisaron 75 estudios y concluyeron que las rúbricas m
 
 :::atencion Corrección automática
 Usar la IA para **calificar** trabajos reales exige mucho cuidado: puede ser inconsistente, puede tener sesgos y los datos de estudiantes no deben salir de los sistemas institucionales. En este curso la usamos para **diseñar y calibrar** la rúbrica; la evaluación sigue siendo docente.
+:::
+
+:::idea Para seguir aprendiendo
+Una vez que tu rúbrica está calibrada, se puede convertir en una herramienta interactiva que calcula la nota y arma la devolución, o en una autoevaluación para estudiantes. Eso lo trabajamos con artefactos en el curso **Claude para Docencia e Investigación**.
 :::`,
         },
         {
@@ -425,16 +496,18 @@ Usar la IA para **calificar** trabajos reales exige mucho cuidado: puede ser inc
           },
         },
         {
-          kind: "video",
-          title: "Microclase: de la rúbrica vaga a la rúbrica observable",
-          minutes: 6,
-          script: [
-            "Mostrar una rúbrica con descriptores vagos.",
-            "Pedir a la IA que detecte los adjetivos vagos y proponga descriptores observables.",
-            "Aplicar la rúbrica nueva a dos trabajos de ejemplo.",
-            "Ajustar un descriptor donde hubo duda.",
-            "Generar la versión para estudiantes como lista de autoevaluación.",
-          ],
+          kind: "audiovisual",
+            format: "video",
+            title: "Video: de la rúbrica vaga a la rúbrica observable",
+            minutes: 6,
+            script: [
+              "Apertura: qué es una rúbrica analítica y qué dice la investigación sobre su uso.",
+              "Alinear criterios con los objetivos de la tarea, sin superposiciones.",
+              "Del adjetivo vago al descriptor observable, con dos ejemplos.",
+              "Calibrar: aplicar la rúbrica a dos ejemplos de distinta calidad y ajustar donde hubo duda.",
+              "La versión para estudiantes como lista de autoevaluación, compartida antes de la tarea.",
+              "Cierre: la IA ayuda a diseñar y calibrar; la evaluación sigue siendo docente."
+            ]
         },
         {
           kind: "recursos",
@@ -482,6 +555,11 @@ Al final, señalá el descriptor que te parezca más difícil de aplicar y por q
             "La rúbrica se probó con al menos dos ejemplos.",
             "Hay una versión en lenguaje claro para estudiantes.",
           ],
+          entrega: {
+            title: "La rúbrica de tu caso",
+            ask: "Pegá tu rúbrica (criterios, niveles y descriptores, en texto o tabla simple), contá qué descriptor ajustaste después de calibrarla con los dos ejemplos y pegá la versión para estudiantes.",
+            maxWords: 600
+          },
         },
         {
           kind: "repaso",
@@ -495,6 +573,10 @@ Al final, señalá el descriptor que te parezca más difícil de aplicar y por q
             { front: "¿Qué mostró Panadero y Jonsson (2013)?", back: "Que el uso formativo de rúbricas favorece la autorregulación." },
           ],
         },
+      ],
+      bibliografia: [
+        "Jonsson, A., & Svingby, G. (2007). The use of scoring rubrics: Reliability, validity and educational consequences. *Educational Research Review, 2*(2), 130–144. [https://doi.org/10.1016/j.edurev.2007.05.002](https://doi.org/10.1016/j.edurev.2007.05.002)",
+        "Panadero, E., & Jonsson, A. (2013). The use of scoring rubrics for formative assessment purposes revisited: A review. *Educational Research Review, 9*, 129–144. [https://doi.org/10.1016/j.edurev.2013.01.002](https://doi.org/10.1016/j.edurev.2013.01.002)"
       ],
       quiz: [
         {
@@ -599,16 +681,61 @@ Para quien quiera ir más allá, el curso **Indicadores Académicos y Tableros d
           },
         },
         {
-          kind: "video",
-          title: "Microclase: una planilla de seguimiento que avisa sola",
-          minutes: 6,
-          script: [
-            "Mostrar una planilla de ejemplo con datos inventados.",
-            "Pedir a la IA la fórmula que marca una alerta con dos ausencias seguidas o una entrega faltante.",
-            "Aplicar formato condicional para ver las alertas de un vistazo.",
-            "Redactar un mensaje de contacto con la IA y adaptarlo.",
-            "Recordar que los datos reales no salen de la planilla institucional.",
-          ],
+          kind: "audiovisual",
+            format: "podcast",
+            title: "Podcast: una planilla de seguimiento que avisa a tiempo",
+            minutes: 8,
+            script: [
+              "Apertura: para qué sirve el seguimiento del avance y por qué importa el primer tramo de la cursada.",
+              "Indicadores simples, registrados siempre: asistencia, entregas y participación.",
+              "Definir la regla de alerta antes de mirar los datos.",
+              "Del dato a la acción: una intervención definida para cada alerta.",
+              "Dónde ayuda la IA: fórmulas de alerta y mensajes de contacto, con datos ficticios.",
+              "Cuidado con las etiquetas: la alerta describe una situación, no a una persona."
+            ]
+        },
+        {
+          kind: "infografia",
+            title: "Mapa del módulo",
+            minutes: 2,
+            intro: "El seguimiento del avance, del registro a la intervención.",
+            map: {
+              center: "Seguimiento que llega a tiempo",
+              branches: [
+                {
+                  title: "Indicadores",
+                  items: [
+                    "3 o 4, simples",
+                    "Registrados siempre",
+                    "Asistencia, entregas, participación"
+                  ]
+                },
+                {
+                  title: "Alertas",
+                  items: [
+                    "Regla definida de antemano",
+                    "Fórmula en la planilla",
+                    "Formato condicional"
+                  ]
+                },
+                {
+                  title: "Intervenciones",
+                  items: [
+                    "Contacto personal",
+                    "Tutoría o consulta",
+                    "Derivación"
+                  ]
+                },
+                {
+                  title: "Cuidados",
+                  items: [
+                    "Datos reales en sistemas institucionales",
+                    "Nada de datos reales en la IA",
+                    "Describir situaciones, no rotular personas"
+                  ]
+                }
+              ]
+            }
         },
         {
           kind: "recursos",
@@ -655,6 +782,11 @@ Uso datos ficticios: no te voy a pasar datos reales.`,
             "El mensaje de contacto es breve, cálido y concreto.",
             "Los datos reales quedan en los sistemas institucionales.",
           ],
+          entrega: {
+            title: "Tu sistema de seguimiento",
+            ask: "Describí tus indicadores y la regla que dispara cada alerta, la fórmula que usaste en la planilla (con datos ficticios), la intervención asociada a cada alerta y el mensaje modelo de contacto.",
+            maxWords: 500
+          },
         },
         {
           kind: "repaso",
@@ -668,6 +800,10 @@ Uso datos ficticios: no te voy a pasar datos reales.`,
             { front: "¿Por qué evitar el rótulo «estudiante en riesgo»?", back: "Porque la alerta describe una situación, no a una persona." },
           ],
         },
+      ],
+      bibliografia: [
+        "Tinto, V. (1975). Dropout from higher education: A theoretical synthesis of recent research. *Review of Educational Research, 45*(1), 89–125. [https://doi.org/10.3102/00346543045001089](https://doi.org/10.3102/00346543045001089)",
+        "Ley 25.326 de Protección de los Datos Personales. (2000). Boletín Oficial de la República Argentina. [https://servicios.infoleg.gob.ar/infolegInternet/anexos/60000-64999/64790/texact.htm](https://servicios.infoleg.gob.ar/infolegInternet/anexos/60000-64999/64790/texact.htm)"
       ],
       quiz: [
         {
@@ -720,6 +856,10 @@ Uso datos ficticios: no te voy a pasar datos reales.`,
       "El seguimiento tiene reglas de alerta e intervenciones definidas.",
       "No se usaron datos personales reales de estudiantes con herramientas de IA.",
     ],
+    integracion: {
+      ask: "Contá cómo se conectan las cuatro piezas a lo largo de la unidad: cuándo usás los momentos formativos, cuándo se resuelve el caso, cuándo compartís la rúbrica con tus estudiantes y cómo el seguimiento te avisa a quién acompañar.",
+      maxWords: 300
+    },
   },
   final: [
     {

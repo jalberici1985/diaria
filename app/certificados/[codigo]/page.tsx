@@ -17,7 +17,7 @@ export default async function Verificar({ params }: { params: Promise<{ codigo: 
           <>
             <p className="inline-flex items-center gap-2 rounded-full bg-mint px-3 py-1 text-sm font-bold text-brand">✓ Certificado válido</p>
             <h1 className="text-2xl font-bold text-navy">{row.cert.fullName}</h1>
-            <p className="text-sm text-slate-600">aprobó el trayecto de formación continua</p>
+            <p className="text-sm text-slate-600">aprobó el curso de formación continua</p>
             <CourseTitle>{row.course.title}</CourseTitle>
             <dl className="grid grid-cols-2 gap-3 text-sm">
               <div><dt className="text-slate-500">Carga horaria</dt><dd className="font-semibold text-navy">{row.course.duration}</dd></div>
@@ -26,7 +26,7 @@ export default async function Verificar({ params }: { params: Promise<{ codigo: 
               <div><dt className="text-slate-500">Código</dt><dd className="font-semibold text-navy">{row.cert.code}</dd></div>
             </dl>
             <p className="text-xs text-slate-500">
-              Trayecto de capacitación y actualización profesional continua. No conduce a título de grado ni de posgrado oficial (Leyes 26.206 y 24.521).
+              Capacitación y actualización profesional continua. No conduce a título de grado ni de posgrado oficial (Leyes 26.206 y 24.521).
             </p>
           </>
         ) : (

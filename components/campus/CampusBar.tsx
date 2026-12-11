@@ -10,6 +10,7 @@ export default function CampusBar({ user }: { user: SessionUser }) {
           <Link href="/campus" className="font-bold text-navy">Campus DIARIA</Link>
           <Link href="/campus" className="text-slate-600 hover:text-navy">Mis cursos</Link>
           {user.role === "admin" && <Link href="/campus/admin" className="text-slate-600 hover:text-navy">Estudiantes</Link>}
+          {user.role === "admin" && <Link href="/campus/admin/entregas" className="text-slate-600 hover:text-navy">Entregas</Link>}
         </div>
         <div className="flex items-center gap-3">
           <span className="text-slate-500">{user.role === "admin" ? "Administrador · ve todos los cursos" : user.name}</span>

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { CourseContent } from "@/content/campus/types";
-import { allKeys, canCertify, finalUnlocked, grade, moduleUnlocked, passed, percent, visibleSteps, MODULE_PASS, FINAL_PASS } from "./rules";
+import { allKeys, countWords, canCertify, finalUnlocked, grade, moduleUnlocked, passed, percent, visibleSteps, MODULE_PASS, FINAL_PASS } from "./rules";
 
 const q = { prompt: "p", options: ["a", "b"], correct: 1, explanation: "" };
 const course: CourseContent = {
@@ -12,11 +12,12 @@ const course: CourseContent = {
     goal: "",
     steps: [
       { kind: "lectura", title: "", minutes: 5, body: "" },
-      { kind: "video", title: "", minutes: 3, script: [] },
+      { kind: "audiovisual", format: "podcast", title: "", minutes: 3, script: [] },
     ],
+    bibliografia: [],
     quiz: [q],
   })),
-  deliverable: { title: "", description: "", steps: [], criteria: [] },
+  deliverable: { title: "", description: "", steps: [], criteria: [], integracion: { ask: "", maxWords: 100 } },
   final: [q],
 };
 
@@ -25,6 +26,13 @@ describe("reglas del campus", () => {
     expect(visibleSteps(course.modules[0].steps, false)).toHaveLength(1);
     expect(visibleSteps(course.modules[0].steps, true)).toHaveLength(2);
     expect(allKeys(course)).toEqual(["m1.lectura", "m1.evaluacion", "m2.lectura", "m2.evaluacion", "final.entregable", "final.evaluacion"]);
+    // con el enlace cargado, el estudiante lo ve y cuenta
+    expect(visibleSteps(course.modules[0].steps, false, "https://youtu.be/abc")).toHaveLength(2);
+    expect(allKeys(course, false, { 2: "https://youtu.be/abc" })).toContain("m2.audiovisual");
+  });
+  it("cuenta palabras", () => {
+    expect(countWords("  hola   mundo\n docente ")).toBe(3);
+    expect(countWords("")).toBe(0);
   });
   it("porcentaje de avance", () => {
     expect(percent(course, new Set())).toBe(0);

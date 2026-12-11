@@ -9,7 +9,7 @@ Academia de formación docente en línea (Argentina). El sitio es este proyecto 
 - Publicado en Vercel (proyecto "diaria", https://diaria-six.vercel.app; plan Pro Trial: revisar antes de lanzar, el gratuito es no comercial). Base: Supabase proyecto en San Pablo (sa-east-1), Transaction pooler. Variables cargadas en Vercel: DATABASE_URL, NEXT_PUBLIC_SITE_URL, ADMIN_USER, ADMIN_PASSWORD, SESSION_SECRET. Campus funcionando. Cada push a `main` se publica solo. El proyecto viejo de Supabase en Oregon no se usa (se puede borrar).
 - Pagos: Mercado Pago (ARS) y Stripe (USD), con confirmación por webhook.
 - Correos: Resend. Certificados: PDF generado en el servidor con código de verificación.
-- Supabase: en cada publicación de Vercel corre `npm run vercel-build` → `scripts/preparar-base.ts` (aplica migraciones pendientes y, si no hay cursos, los carga). Solo hace falta `DATABASE_URL` (Transaction pooler, puerto 6543). Alternativa manual: `scripts/supabase-inicial.sql` en el SQL Editor. Tablas con RLS activado sin políticas: la API pública de Supabase no las expone; el sitio se conecta como dueño. Cambios posteriores: migraciones de Drizzle (`npm run db:migrate`).
+- Supabase: en cada publicación de Vercel corre `npm run vercel-build` → `scripts/preparar-base.ts` (aplica migraciones pendientes y sincroniza siempre el catálogo desde `content/courses.ts`, respetando cursos ocultos). Solo hace falta `DATABASE_URL` (Transaction pooler, puerto 6543). Alternativa manual: `scripts/supabase-inicial.sql` en el SQL Editor. Tablas con RLS activado sin políticas: la API pública de Supabase no las expone; el sitio se conecta como dueño. Cambios posteriores: migraciones de Drizzle (`npm run db:migrate`).
 - Comandos: `npm run dev`, `npm test`, `npm run db:generate`, `npm run db:migrate`, `npm run db:seed`.
 
 ## Identidad
@@ -22,7 +22,11 @@ Academia de formación docente en línea (Argentina). El sitio es este proyecto 
 - Dirección académica: Prof. Mg. Javier Alberici (UADE, sin negrita; sin mención a UBA; miembro de ATEDU, Asociación de Tecnólogos Educativos de Argentina).
 
 ## Reglas de contenido
-- Vocabulario prohibido: "clave" (usar "contraseña", "código de acceso", "central", "fundamental"), "cátedra" (usar "asignatura", "materia", "equipo docente"), "desgranamiento" (usar "abandono temprano" o "retención de matrícula"), "microcredenciales" y "pedagógicas" (usar "trayectos").
+- Vocabulario prohibido: "clave" (usar "contraseña", "código de acceso", "central", "fundamental"), "cátedra" (usar "asignatura", "materia", "equipo docente"), "desgranamiento" (usar "abandono temprano" o "retención de matrícula"), "microcredenciales" y "pedagógicas".
+- En el sitio se dice "cursos", no "trayectos" (la sección es `/cursos`; `/trayectos` redirige).
+- Los cursos enseñan secuencias de pasos generales que llevan al entregable, no botones ni menús que cambian con cada actualización.
+- Los cursos no se superponen: cada uno muestra lo mejor de su herramienta; donde se tocan, un recuadro "Para seguir aprendiendo" recomienda el otro curso.
+- Bibliografía: al menos una referencia por módulo, en APA 7, verificada y con enlace si está en la web. Nunca inventar direcciones.
 - Imágenes: sin rostros visibles (única excepción: la portada), sin representación afrodescendiente, mesas únicas y computadoras de oficina comunes, estética sobria (nada de cerebros digitales ni neones). 6 banners: portada 21:9 y uno 16:9 por curso, en `public/banners/`.
 - Los certificados NO conducen a título oficial (Leyes 26.206 y 24.521). Mantener el aviso legal.
 
@@ -44,8 +48,13 @@ Imagen superior, título, duración y modalidad, propósito, 4 contenidos, entre
 Propio, dentro del mismo sitio (no Moodle): páginas internas. Roles: estudiante y administrador.
 - Administrador: ingresa en `/campus` y ve todos los cursos (también los ocultos) sin comprarlos ni aprobar módulos. Usuario y contraseña solo en variables de entorno (`ADMIN_USER`, `ADMIN_PASSWORD_HASH` o `ADMIN_PASSWORD`, `SESSION_SECRET` de 32+ caracteres). En Vercel se usa `ADMIN_PASSWORD` (Vercel la guarda cifrada); `npm run admin:clave` genera la versión cifrada con scrypt. Código en `lib/auth/`.
 - Estudiantes: el administrador los da de alta en `/campus/admin` (nombre, correo, cursos) y obtiene un enlace de activación (vence en 14 días, sirve una vez) para que creen su contraseña. Mientras no esté el envío por correo, el enlace se manda a mano.
-- Contenido de cursada en `content/campus/<slug>.ts` (tipos en `types.ts`). Cada curso: 4 módulos con lectura, esquema, microclase en video, recursos, práctica guiada, tarjetas de repaso y tarjetas de evaluación (5 preguntas, se aprueba con 4 y se habilita el módulo siguiente). Cierre: entregable (autodeclarado con lista de control) + evaluación final (10 preguntas, se aprueba con 7) → certificado PDF descargable con código de verificación (`/certificados/<código>`).
-- Videos: cada microclase tiene su guion; los estudiantes no ven el paso hasta que se carga la dirección de YouTube o Vimeo en el campo `url`.
+- Contenido de cursada en `content/campus/<slug>.ts` (tipos en `types.ts`). Cada curso: 4 módulos con lectura, esquema, audiovisual (módulos 1 y 3: video; 2 y 4: podcast + mapa ilustrado), recursos, práctica con entrega, tarjetas de repaso, bibliografía citada y tarjetas de evaluación (5 preguntas, se aprueba con 4 y se habilita el módulo siguiente).
+- Entregas (tabla `submissions`): cada módulo tiene una entrega con límite de palabras (borrador o enviada, mínimo 30 palabras para enviar). Las 4 entregas forman el entregable final, que se integra y envía en el cierre (módulo 0). Se pueden corregir hasta enviar el entregable final. El administrador las ve en `/campus/admin/entregas`.
+- Cierre: entregable final enviado + evaluación final (10 preguntas, se aprueba con 7) → certificado PDF con firma del director (`lib/campus/firma.ts`, solo la firma, sin sello), código QR y código de verificación (`/certificados/<código>`; también se verifica desde la portada o `/certificados`).
+- Videos y podcasts: se generan en NotebookLM. El administrador ve en cada paso audiovisual los dos textos para copiar (documento fuente e instrucciones, `lib/campus/notebook.ts`) y un campo para pegar el enlace (YouTube, Vimeo, Google Drive o archivo de audio; tabla `module_media`). Los estudiantes no ven el paso hasta que hay enlace. Los mapas ilustrados los dibuja el sitio (`components/campus/MindMap.tsx`).
+- Guía descargable por curso (`/campus/<slug>/guia`, PDF de `lib/campus/guia-pdf.ts`): recursos generales (`content/campus/recursos-generales.ts`), herramienta, consigna, lista de control, recursos y bibliografía de cada módulo.
+- Correo de bienvenida: `lib/email/bienvenida.ts` (asunto, texto y HTML, con enlace de activación, sin contraseña). Por ahora el administrador lo copia al dar de alta; con Resend se enviará solo.
+- Términos y Condiciones en `/terminos`; preguntas frecuentes en la portada (`components/Faq.tsx`). Revisar los términos con un abogado antes de lanzar.
 - Las respuestas correctas nunca llegan al navegador; las opciones se reordenan solas (`content/campus/index.ts`). `npm test` revisa vocabulario prohibido, cantidad de preguntas y respuestas válidas.
 - Reglas de avance en `lib/campus/rules.ts`; certificado en `lib/campus/certificate-pdf.ts`.
 
@@ -58,11 +67,12 @@ Conectar el dominio a Vercel SIN cortar el correo de Google Workspace:
 
 ## Pendiente (en orden)
 1. ~~Pasar el prototipo a un proyecto con servidor y base de datos.~~ Hecho: sitio público, catálogo en base de datos y carrito con cálculo en el servidor. Supabase y Vercel conectados; falta el dominio.
-2. ~~Campus propio: usuarios, contraseña, cursos comprados, módulos, entregables y certificados.~~ Hecho. Falta grabar las microclases (guiones listos).
+2. ~~Campus propio: usuarios, contraseña, cursos comprados, módulos, entregables y certificados.~~ Hecho (entregas por módulo, guía PDF, certificado con firma y QR).
 3. Integrar Mercado Pago con confirmación por webhook; inscripción automática al pagar (links de pago y descuento).
 4. Panel de administración real (cursos, ocultar o mostrar, precios, alumnos). Ya hecho: acceso de administrador al campus con credenciales en variables de entorno; se quitó el acceso de prueba del prototipo.
-5. Envío del acceso al campus por correo (Resend), correos transaccionales, facturación, términos y condiciones, privacidad y botón de arrepentimiento.
-6. ~~Incorporar los 6 banners y el logo definitivo.~~ Hecho. Banners retocados (sin rostros, pantallas en castellano, logos de Claude, Gemini Notebook y Power BI). La portada es la imagen completa, con rostros, y es la única excepción. Todo se regenera con `python3 scripts/retoque/build.py`. Pendiente: revisión final en celular.
+5. Envío del acceso al campus por correo (Resend; plantilla lista), correos transaccionales, facturación, privacidad y botón de arrepentimiento. Términos y condiciones: hecho (revisión legal pendiente).
+8. Grabar en NotebookLM los 2 videos y 2 podcasts de cada curso y pegar los enlaces en el campus.
+6. ~~Incorporar los 6 banners y el logo definitivo.~~ Hecho. Banners retocados (sin rostros, pantallas en castellano, logos de Claude, Gemini Notebook y Power BI). La portada es la imagen completa, con rostros, y es la única excepción. Todo se regenera con `python3 scripts/retoque/build.py` (pantallas de Claude y Gemini realineadas al marco). El logo de la portada va sin recuadro blanco. Pendiente: revisión final en celular.
 7. Antes de lanzar: verificar la marca DIARIA en el INPI (clase 41).
 
 ## Regla de trabajo

@@ -18,6 +18,9 @@ export type Diagram =
   | { type: "capas"; layers: { title: string; text: string }[] };
 type Cell = { title: string; text: string };
 
+/** Mapa mental ilustrado: idea central y ramas con ideas breves. */
+export type MindMap = { center: string; branches: { title: string; items: string[] }[] };
+
 export type Resource = {
   title: string;
   url: string;
@@ -33,14 +36,16 @@ export type Step =
   | { kind: "lectura"; title: string; minutes: number; body: string }
   | { kind: "esquema"; title: string; minutes: number; intro: string; diagram: Diagram; caption?: string }
   | {
-      kind: "video";
+      /** Video o podcast generado en NotebookLM. El enlace lo carga el administrador desde el campus (tabla module_media);
+       *  sin enlace, el paso solo lo ve el administrador, con los textos para NotebookLM. */
+      kind: "audiovisual";
+      format: "video" | "podcast";
       title: string;
       minutes: number;
-      /** Dirección del video (YouTube o Vimeo). Sin video cargado, el paso solo lo ve el administrador, con el guion. */
-      url?: string;
-      /** Guion sugerido para grabar la microclase */
+      /** Ideas en orden: base del documento fuente que se sube a NotebookLM (ver lib/campus/notebook.ts) */
       script: string[];
     }
+  | { kind: "infografia"; title: string; minutes: number; intro: string; map: MindMap }
   | { kind: "recursos"; title: string; minutes: number; intro: string; items: Resource[] }
   | {
       kind: "practica";
@@ -52,6 +57,8 @@ export type Step =
       steps: string[];
       /** Lista de control para revisar el resultado */
       checklist: string[];
+      /** Parte del entregable final que se escribe y envía desde el campus */
+      entrega: { title: string; ask: string; maxWords: number };
     }
   | { kind: "repaso"; title: string; minutes: number; cards: { front: string; back: string }[] };
 
@@ -62,6 +69,8 @@ export type Module = {
   /** Qué va a poder hacer al terminar el módulo */
   goal: string;
   steps: Step[];
+  /** Bibliografía citada en el módulo, en formato APA 7 (markdown: los enlaces van como [texto](url)) */
+  bibliografia: string[];
   /** Tarjetas de evaluación (5 preguntas; se aprueba con 4) */
   quiz: Question[];
 };
@@ -73,7 +82,14 @@ export type CourseContent = {
   /** Lo que el estudiante va a poder hacer al terminar */
   outcomes: string[];
   modules: Module[];
-  deliverable: { title: string; description: string; steps: string[]; criteria: string[] };
+  deliverable: {
+    title: string;
+    description: string;
+    steps: string[];
+    criteria: string[];
+    /** Texto de integración que se escribe en el cierre, además de las cuatro entregas de los módulos */
+    integracion: { ask: string; maxWords: number };
+  };
   /** Evaluación final (10 preguntas; se aprueba con 7) */
   final: Question[];
 };

@@ -12,8 +12,8 @@ export const dynamic = "force-dynamic";
 
 export default async function CoursePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const { user, course, content, done, admin } = await loadCourse(slug);
-  const pct = percent(content, done, admin);
+  const { user, course, content, done, admin, media } = await loadCourse(slug);
+  const pct = percent(content, done, admin, media);
   const cert = await certificateFor(user.id, course.id);
   const finalOpen = finalUnlocked(content, done, admin);
   // primer módulo sin aprobar: es donde sigue
@@ -57,7 +57,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
               {content.modules.map((m, i) => {
                 const n = i + 1;
                 const open = moduleUnlocked(n, done, admin);
-                const steps = visibleSteps(m.steps, admin);
+                const steps = visibleSteps(m.steps, admin, media[n]);
                 const keys = [...steps.map((s) => stepKey(n, s.kind)), stepKey(n, "evaluacion")];
                 const k = keys.filter((x) => done.has(x)).length;
                 const approved = done.has(stepKey(n, "evaluacion"));
@@ -104,9 +104,14 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
                   {content.outcomes.map((o, i) => <li key={i} className="flex gap-2"><span className="text-brand">✓</span>{o}</li>)}
                 </ul>
               </div>
+              <div className="rounded-2xl border border-brand/30 bg-mint p-4 text-sm text-slate-700">
+                <p className="mb-1 font-bold text-navy">Guía de herramientas y recursos</p>
+                <p className="mb-3">Consignas listas para adaptar, listas de control, recursos seleccionados y bibliografía de los cuatro módulos, en un PDF para guardar.</p>
+                <a href={`/campus/${slug}/guia`} className="inline-block rounded-full bg-brand px-4 py-2 text-xs font-bold text-white hover:bg-navy">Descargar la guía (PDF)</a>
+              </div>
               <div className="rounded-2xl border border-line bg-white p-4 text-sm text-slate-600">
                 <p className="mb-1 font-bold text-navy">Cómo se aprueba</p>
-                <p>Cada módulo cierra con 5 tarjetas de evaluación: con 4 correctas se habilita el siguiente. Al final, un entregable y una evaluación de 10 preguntas (se aprueba con 7). Podés reintentar las veces que necesites.</p>
+                <p>En cada módulo enviás una parte de tu entregable y respondés 5 tarjetas de evaluación: con 4 correctas se habilita el siguiente. Al final integrás las cuatro partes en el entregable y hacés una evaluación de 10 preguntas (se aprueba con 7). Podés reintentar las veces que necesites.</p>
               </div>
             </aside>
           </div>

@@ -1,10 +1,11 @@
 import { PDFDocument, StandardFonts, rgb, type PDFFont, degrees } from "pdf-lib";
+import QRCode from "qrcode";
+import { FIRMA_PNG_BASE64 } from "./firma";
 
 const NAVY = rgb(0x1f / 255, 0x3a / 255, 0x2e / 255);
 const BRAND = rgb(0x3b / 255, 0x59 / 255, 0x48 / 255);
 const TITULO = rgb(0x31 / 255, 0x52 / 255, 0x42 / 255);
 const SAGE = rgb(0x8d / 255, 0xb0 / 255, 0x9c / 255);
-const MINT = rgb(0xe6 / 255, 0xef / 255, 0xea / 255);
 const GREY = rgb(0.38, 0.42, 0.45);
 
 export type CertData = {
@@ -15,7 +16,11 @@ export type CertData = {
   finalScore: number;
   issuedAt: Date;
   code: string;
+  /** Dirección completa de verificación (https://…/certificados/CÓDIGO): va en el texto y en el código QR */
   verifyUrl: string;
+  /** Sitio y correo de DIARIA, impresos dentro del marco */
+  site: string;
+  email: string;
   preview?: boolean;
 };
 
@@ -23,7 +28,7 @@ const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "
 export const fechaLarga = (d: Date) => `${d.getDate()} de ${MESES[d.getMonth()]} de ${d.getFullYear()}`;
 
 /** Las fuentes estándar del PDF no tienen todos los caracteres: se reemplazan los que no se pueden escribir. */
-function safe(font: PDFFont, text: string) {
+export function safe(font: PDFFont, text: string) {
   const ok = (ch: string) => {
     try {
       font.encodeText(ch);
@@ -42,7 +47,7 @@ function safe(font: PDFFont, text: string) {
 }
 
 /** Corta un texto en líneas que entren en el ancho dado. */
-function wrap(font: PDFFont, text: string, size: number, width: number) {
+export function wrap(font: PDFFont, text: string, size: number, width: number) {
   const words = text.split(" ");
   const lines: string[] = [];
   let line = "";
@@ -80,14 +85,15 @@ export async function certificatePdf(c: CertData) {
     }
   };
 
-  // marco
+  // marco: franja lateral y doble filete
   page.drawRectangle({ x: 0, y: 0, width: W, height: H, color: rgb(1, 1, 1) });
-  page.drawRectangle({ x: 0, y: 0, width: 14, height: H, color: NAVY });
-  page.drawRectangle({ x: 14, y: 0, width: 5, height: H, color: SAGE });
-  page.drawRectangle({ x: 40, y: 28, width: W - 68, height: H - 56, borderColor: MINT, borderWidth: 1.2 });
+  page.drawRectangle({ x: 0, y: 0, width: 22, height: H, color: NAVY });
+  page.drawRectangle({ x: 22, y: 0, width: 7, height: H, color: SAGE });
+  page.drawRectangle({ x: 44, y: 22, width: W - 66, height: H - 44, borderColor: BRAND, borderWidth: 3.2 });
+  page.drawRectangle({ x: 52, y: 30, width: W - 82, height: H - 60, borderColor: SAGE, borderWidth: 0.9 });
 
   // logo: cuatro bloques, uno con calendario
-  const lx = 64, ly = H - 92, s = 17, g = 4;
+  const lx = 74, ly = H - 98, s = 17, g = 4;
   page.drawRectangle({ x: lx, y: ly + s + g, width: s, height: s, color: NAVY });
   page.drawRectangle({ x: lx + s + g, y: ly + s + g, width: s, height: s, borderColor: BRAND, borderWidth: 2.2 });
   page.drawRectangle({ x: lx + s + g + 4, y: ly + 2 * s + g - 2, width: 2, height: 4, color: BRAND });
@@ -110,7 +116,7 @@ export async function certificatePdf(c: CertData) {
   center(name, H - 236, sansB, nameSize, NAVY);
   page.drawLine({ start: { x: W / 2 - 170, y: H - 248 }, end: { x: W / 2 + 170, y: H - 248 }, thickness: 0.8, color: SAGE });
 
-  center("aprobó el trayecto de formación continua", H - 276, sans, 12, GREY);
+  center("aprobó el curso de formación continua", H - 276, sans, 12, GREY);
 
   // nombre del curso dentro del recuadro verde (regla de identidad)
   const tSize = 17;
@@ -123,19 +129,44 @@ export async function certificatePdf(c: CertData) {
   const detail = `con una carga horaria de ${c.duration}, modalidad ${c.modality.toLowerCase()}, y evaluación final aprobada con ${c.finalScore}%.`;
   wrap(sans, safe(sans, detail), 11, W - 240).forEach((l, i) => center(l, boxTop - boxH - 26 - i * 15, sans, 11, GREY));
 
-  // firma y fecha
-  const fy = 118;
+  // firma (imagen del trazo) y puesto
+  const fy = 124;
+  const firma = await pdf.embedPng(Buffer.from(FIRMA_PNG_BASE64, "base64"));
+  const fh = 90;
+  const fw = (firma.width / firma.height) * fh;
+  page.drawImage(firma, { x: 225 - fw / 2, y: fy + 2, width: fw, height: fh });
   page.drawLine({ start: { x: 120, y: fy }, end: { x: 330, y: fy }, thickness: 0.8, color: NAVY });
-  page.drawText("Prof. Mg. Javier Alberici", { x: 120, y: fy - 15, size: 11, font: sansB, color: NAVY });
-  page.drawText("Director Académico · DIARIA", { x: 120, y: fy - 29, size: 9.5, font: sans, color: GREY });
+  const firmante = "Prof. Mg. Javier Alberici";
+  page.drawText(firmante, { x: 225 - sansB.widthOfTextAtSize(firmante, 11) / 2, y: fy - 15, size: 11, font: sansB, color: NAVY });
+  const puesto = safe(sans, "Director académico");
+  page.drawText(puesto, { x: 225 - sans.widthOfTextAtSize(puesto, 9.5) / 2, y: fy - 29, size: 9.5, font: sans, color: GREY });
 
-  page.drawText(safe(sans, `Emitido el ${fechaLarga(c.issuedAt)}`), { x: W - 330, y: fy - 15, size: 10.5, font: sans, color: NAVY });
-  page.drawText(`Código de verificación: ${c.code}`, { x: W - 330, y: fy - 30, size: 9.5, font: sansB, color: BRAND });
-  page.drawText(safe(sans, c.verifyUrl), { x: W - 330, y: fy - 43, size: 8, font: sans, color: GREY });
+  // verificación: fecha, código, dirección y código QR
+  const qr = QRCode.create(c.verifyUrl, { errorCorrectionLevel: "M" });
+  const n = qr.modules.size;
+  const qs = 74;
+  const cell = qs / n;
+  const qx = W - 74 - qs;
+  const qy = fy - 40;
+  for (let r = 0; r < n; r++)
+    for (let k = 0; k < n; k++)
+      if (qr.modules.get(r, k)) page.drawRectangle({ x: qx + k * cell, y: qy + qs - (r + 1) * cell, width: cell + 0.05, height: cell + 0.05, color: NAVY });
+  const tx = qx - 14;
+  const right = (t: string, y: number, font: PDFFont, size: number, color = NAVY) => {
+    const v = safe(font, t);
+    page.drawText(v, { x: tx - font.widthOfTextAtSize(v, size), y, size, font, color });
+  };
+  right(`Emitido el ${fechaLarga(c.issuedAt)}`, fy + 12, sans, 10.5);
+  right(`Código de verificación: ${c.code}`, fy - 3, sansB, 9.5, BRAND);
+  right("Verificalo escaneando el código QR o en", fy - 17, sans, 8, GREY);
+  right(c.verifyUrl.replace(/^https?:\/\//, ""), fy - 28, sans, 8, GREY);
 
-  const legal =
-    "Trayecto de capacitación y actualización profesional continua. No conduce a título de grado ni de posgrado oficial en los términos de la Ley de Educación Nacional N° 26.206 y la Ley de Educación Superior N° 24.521.";
-  wrap(sans, legal, 7.5, W - 160).forEach((l, i) => center(l, 52 - i * 10, sans, 7.5, GREY));
+  // datos de DIARIA y aviso legal (una sola línea), dentro del marco
+  center(`${c.site.replace(/^https?:\/\//, "")}  ·  ${c.email}`, 52, sansB, 8.5, BRAND);
+  const legal = "Formación continua. No conduce a título de grado ni de posgrado oficial (Leyes N° 26.206 y 24.521).";
+  let ls = 7;
+  while (sans.widthOfTextAtSize(legal, ls) > W - 140 && ls > 5) ls -= 0.25;
+  center(legal, 40, sans, ls, GREY);
 
   if (c.preview) {
     page.drawText("VISTA PREVIA", { x: 230, y: 170, size: 80, font: sansB, color: rgb(0.85, 0.2, 0.2), opacity: 0.13, rotate: degrees(22) });

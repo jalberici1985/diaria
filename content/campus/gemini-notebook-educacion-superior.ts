@@ -76,16 +76,18 @@ Durante 2026, NotebookLM pasó a llamarse **Gemini Notebook** y se integró más
           },
         },
         {
-          kind: "video",
-          title: "Microclase: armar el cuaderno de una unidad",
-          minutes: 6,
-          script: [
-            "Mostrar una carpeta real con archivos mal nombrados.",
-            "Aplicar los criterios: qué entra, qué queda afuera y por qué.",
-            "Crear el cuaderno, cargar las fuentes y renombrarlas.",
-            "Escribir la nota de guía en pantalla.",
-            "Primera pregunta de prueba y revisión de las citas.",
-          ],
+          kind: "audiovisual",
+            format: "video",
+            title: "Video: armar el cuaderno de una unidad",
+            minutes: 6,
+            script: [
+              "Apertura: un cuaderno responde tan bien como las fuentes que le das; la idea de material cerrado.",
+              "Criterios de curaduría: qué fuentes entran, cuáles quedan afuera y por qué.",
+              "Nombrar cada fuente con autor, año y título breve, y describirla en una línea.",
+              "La nota de guía: qué trabaja la unidad y qué preguntas orientan el estudio.",
+              "La primera pregunta de control y cómo revisar que las citas lleven al párrafo correcto.",
+              "Cierre: derechos sobre el material y nada de datos personales de estudiantes."
+            ]
         },
         {
           kind: "recursos",
@@ -133,6 +135,11 @@ Usá solo la información de las fuentes y citá cada afirmación.`,
             "No hay datos personales de estudiantes.",
             "La nota de guía fue revisada y corregida por vos.",
           ],
+          entrega: {
+            title: "Tu cuaderno curado",
+            ask: "Listá las fuentes de tu cuaderno (autor, año, título breve y una línea de descripción de cada una), pegá tu nota de guía y contá qué respondió a tu pregunta de control y si las citas llevaban al lugar correcto.",
+            maxWords: 450
+          },
         },
         {
           kind: "repaso",
@@ -146,6 +153,10 @@ Usá solo la información de las fuentes y citá cada afirmación.`,
             { front: "¿Qué nombre tiene NotebookLM desde 2026?", back: "Gemini Notebook." },
           ],
         },
+      ],
+      bibliografia: [
+        "Google. (s. f.). *Información sobre NotebookLM* [Centro de ayuda de NotebookLM]. [https://support.google.com/notebooklm/answer/16164461](https://support.google.com/notebooklm/answer/16164461)",
+        "Miao, F., & Holmes, W. (2024). *Guía para el uso de IA generativa en educación e investigación*. UNESCO. [https://unesdoc.unesco.org/ark:/48223/pf0000389227](https://unesdoc.unesco.org/ark:/48223/pf0000389227)"
       ],
       quiz: [
         {
@@ -225,7 +236,11 @@ Cuando una respuesta te sirve, guardala como **nota** dentro del cuaderno. Las n
 
 ## Uso con estudiantes
 
-Una actividad muy formativa es darles a tus estudiantes una respuesta del cuaderno **con un error plantado** y pedirles que lo encuentren con las citas. Entrena exactamente la habilidad que más necesitan con estas herramientas: leer críticamente y volver a la fuente.`,
+Una actividad muy formativa es darles a tus estudiantes una respuesta del cuaderno **con un error plantado** y pedirles que lo encuentren con las citas. Entrena exactamente la habilidad que más necesitan con estas herramientas: leer críticamente y volver a la fuente.
+
+:::idea Para seguir aprendiendo
+Si querés llevar estas síntesis a fichas de lectura y a un apunte propio citado en APA, con una biblioteca ordenada en Zotero, eso lo trabajamos en el curso **Elaboración de Apuntes y Gestión Bibliográfica con IA**.
+:::`,
         },
         {
           kind: "esquema",
@@ -244,16 +259,62 @@ Una actividad muy formativa es darles a tus estudiantes una respuesta del cuader
           },
         },
         {
-          kind: "video",
-          title: "Microclase: una síntesis con un error escondido",
-          minutes: 6,
-          script: [
-            "Hacer una pregunta comparativa entre dos autores, pidiendo tabla y citas.",
-            "Recorrer las citas una por una en pantalla.",
-            "Encontrar una afirmación que mezcla dos fuentes o saca una frase de contexto.",
-            "Corregirla y guardar la nota verificada.",
-            "Proponer la actividad del error plantado para estudiantes.",
-          ],
+          kind: "audiovisual",
+            format: "podcast",
+            title: "Podcast: cuando la síntesis esconde un error",
+            minutes: 8,
+            script: [
+              "Apertura: qué es una síntesis cruzada y por qué es lo más valioso de trabajar con un cuaderno.",
+              "Cinco tipos de preguntas que cruzan fuentes: comparar, rastrear un concepto, contrastar, ordenar y detectar huecos.",
+              "Por qué una respuesta con citas no es automáticamente correcta.",
+              "La rutina de verificación en cuatro pasos, contada con un ejemplo de dos autores.",
+              "Las frases que merecen doble revisión: «todos los autores coinciden», «es ampliamente aceptado».",
+              "Del chat a la nota verificada, y la actividad del error plantado para estudiantes."
+            ]
+        },
+        {
+          kind: "infografia",
+            title: "Mapa del módulo",
+            minutes: 2,
+            intro: "La síntesis cruzada y su verificación, de un vistazo.",
+            map: {
+              center: "Síntesis cruzada verificada",
+              branches: [
+                {
+                  title: "Preguntas que cruzan",
+                  items: [
+                    "Comparar dos autores",
+                    "Rastrear un concepto",
+                    "Detectar huecos entre fuentes"
+                  ]
+                },
+                {
+                  title: "Citas",
+                  items: [
+                    "Permiten verificar",
+                    "No garantizan que el resumen sea fiel",
+                    "Cada una lleva a un párrafo concreto"
+                  ]
+                },
+                {
+                  title: "Rutina de verificación",
+                  items: [
+                    "Abrir la cita y leer el párrafo",
+                    "¿El autor sostiene la idea?",
+                    "¿Mezcla fuentes?",
+                    "Marcar o corregir"
+                  ]
+                },
+                {
+                  title: "Con estudiantes",
+                  items: [
+                    "Notas verificadas para compartir",
+                    "Actividad del error plantado",
+                    "Leer críticamente y volver a la fuente"
+                  ]
+                }
+              ]
+            }
         },
         {
           kind: "recursos",
@@ -300,6 +361,11 @@ Al final, señalá una tensión entre ambos que podría servir para un debate en
             "Corregiste al menos una imprecisión (si no hubo ninguna, revisá de nuevo las generalizaciones).",
             "Las tres notas quedaron guardadas y marcadas como verificadas.",
           ],
+          entrega: {
+            title: "Tres preguntas cruzadas, verificadas",
+            ask: "Para cada una de tus tres preguntas cruzadas, escribí la pregunta, un resumen de la respuesta en dos o tres líneas y qué encontraste al verificar las citas (si algo estaba mal, qué corregiste).",
+            maxWords: 450
+          },
         },
         {
           kind: "repaso",
@@ -313,6 +379,10 @@ Al final, señalá una tensión entre ambos que podría servir para un debate en
             { front: "¿Qué es la actividad del error plantado?", back: "Dar a los estudiantes una respuesta con un error a propósito para que lo encuentren usando las citas." },
           ],
         },
+      ],
+      bibliografia: [
+        "Google. (s. f.). *Información sobre NotebookLM* [Centro de ayuda de NotebookLM]. [https://support.google.com/notebooklm/answer/16164461](https://support.google.com/notebooklm/answer/16164461)",
+        "Walters, W. H., & Wilder, E. I. (2023). Fabrication and errors in the bibliographic citations generated by ChatGPT. *Scientific Reports, 13*, 14045. [https://doi.org/10.1038/s41598-023-41032-5](https://doi.org/10.1038/s41598-023-41032-5)"
       ],
       quiz: [
         {
@@ -401,7 +471,11 @@ Proponé un esquema de práctica distribuida: tarjetas el día de la clase, el c
 
 ## La guía de aprendizaje
 
-Según la versión, el cuaderno también ofrece un modo de **guía de aprendizaje** que, en lugar de dar respuestas, hace preguntas abiertas y acompaña paso a paso. Es una buena opción para que tus estudiantes estudien con el cuaderno sin que la herramienta piense por ellos.`,
+Según la versión, el cuaderno también ofrece un modo de **guía de aprendizaje** que, en lugar de dar respuestas, hace preguntas abiertas y acompaña paso a paso. Es una buena opción para que tus estudiantes estudien con el cuaderno sin que la herramienta piense por ellos.
+
+:::idea Para seguir aprendiendo
+Una guía de estudio acompaña a un texto; no lo reemplaza. Si lo que necesitás es escribir tu propio apunte de la materia, con tu voz y bibliografía verificada, el curso **Elaboración de Apuntes y Gestión Bibliográfica con IA** se dedica a eso.
+:::`,
         },
         {
           kind: "esquema",
@@ -422,16 +496,18 @@ Según la versión, el cuaderno también ofrece un modo de **guía de aprendizaj
           caption: "Arriba a la derecha: las actividades que más aprendizaje generan.",
         },
         {
-          kind: "video",
-          title: "Microclase: de las tarjetas genéricas a la buena práctica",
-          minutes: 6,
-          script: [
-            "Generar tarjetas y un cuestionario desde el cuaderno de una unidad.",
-            "Marcar en pantalla las tarjetas que solo piden repetir definiciones.",
-            "Reescribir dos tarjetas para que pidan aplicar.",
-            "Mejorar las opciones incorrectas de una pregunta del cuestionario.",
-            "Mostrar el esquema de práctica distribuida para los estudiantes.",
-          ],
+          kind: "audiovisual",
+            format: "video",
+            title: "Video: de las tarjetas genéricas a la buena práctica",
+            minutes: 6,
+            script: [
+              "Apertura: qué formatos de estudio puede generar un cuaderno a partir de las fuentes.",
+              "Lo que dice la investigación: práctica de recuperación y práctica distribuida.",
+              "Cómo reconocer una tarjeta que solo pide repetir una definición.",
+              "Reescribir tarjetas para que pidan aplicar, con dos ejemplos.",
+              "Cuestionarios con opciones incorrectas que reflejan errores reales.",
+              "Un esquema de repaso distribuido en varios días para tus estudiantes."
+            ]
         },
         {
           kind: "recursos",
@@ -489,6 +565,11 @@ Ninguna pregunta tiene que poder responderse copiando una frase textual. Citá l
             "Las opciones incorrectas del cuestionario son errores verosímiles.",
             "Incluiste un esquema de repaso distribuido en varios días.",
           ],
+          entrega: {
+            title: "La guía de lectura de tu unidad",
+            ask: "Pegá las preguntas de antes, durante y después de la lectura, tres de tus mejores tarjetas (indicando cuáles reescribiste para que pidan aplicar), una pregunta del cuestionario con sus opciones y tu esquema de repaso distribuido.",
+            maxWords: 550
+          },
         },
         {
           kind: "repaso",
@@ -502,6 +583,10 @@ Ninguna pregunta tiene que poder responderse copiando una frase textual. Citá l
             { front: "¿Qué conviene más: 60 tarjetas generadas o 10 revisadas?", back: "10 revisadas: verificadas, pertinentes y que pidan aplicar." },
           ],
         },
+      ],
+      bibliografia: [
+        "Dunlosky, J., Rawson, K. A., Marsh, E. J., Nathan, M. J., & Willingham, D. T. (2013). Improving students' learning with effective learning techniques. *Psychological Science in the Public Interest, 14*(1), 4–58. [https://doi.org/10.1177/1529100612453266](https://doi.org/10.1177/1529100612453266)",
+        "Google. (s. f.). *Información sobre NotebookLM* [Centro de ayuda de NotebookLM]. [https://support.google.com/notebooklm/answer/16164461](https://support.google.com/notebooklm/answer/16164461)"
       ],
       quiz: [
         {
@@ -611,16 +696,61 @@ Tres usos que funcionan:
           },
         },
         {
-          kind: "video",
-          title: "Microclase: personalizar y revisar un resumen en audio",
-          minutes: 6,
-          script: [
-            "Mostrar las instrucciones de personalización antes de generar.",
-            "Reproducir un fragmento del audio generado.",
-            "Detectar una simplificación y compararla con el texto fuente.",
-            "Ajustar las instrucciones y regenerar.",
-            "Mostrar el texto de presentación para estudiantes.",
-          ],
+          kind: "audiovisual",
+            format: "podcast",
+            title: "Podcast: un resumen en audio con oído docente",
+            minutes: 8,
+            script: [
+              "Apertura: para qué sirve un resumen en audio y para qué no.",
+              "Personalizar antes de generar: audiencia, foco, tono, límites y cierre.",
+              "Escuchar con oído docente: precisión, pronunciación, nivel y duración.",
+              "Qué recomiendan los principios del aprendizaje multimedia: segmentar, señalizar y evitar lo accesorio.",
+              "Tres formas de integrarlo en la cursada: antes de leer, como repaso y como objeto de análisis.",
+              "Cierre: presentarlo con honestidad como un resumen generado con IA."
+            ]
+        },
+        {
+          kind: "infografia",
+            title: "Mapa del módulo",
+            minutes: 2,
+            intro: "El resumen en audio de una unidad, de la personalización a la cursada.",
+            map: {
+              center: "Resumen en audio de una unidad",
+              branches: [
+                {
+                  title: "Para qué sirve",
+                  items: [
+                    "Puerta de entrada antes de leer",
+                    "Repaso después de la clase",
+                    "No reemplaza la lectura"
+                  ]
+                },
+                {
+                  title: "Personalizar",
+                  items: [
+                    "Audiencia y nivel",
+                    "Foco y tono",
+                    "Límites y cierre"
+                  ]
+                },
+                {
+                  title: "Escuchar con oído docente",
+                  items: [
+                    "Precisión respecto de las fuentes",
+                    "Pronunciación y nivel",
+                    "Duración razonable"
+                  ]
+                },
+                {
+                  title: "Integrarlo",
+                  items: [
+                    "Presentarlo como generado con IA",
+                    "Combinarlo con tarjetas",
+                    "Pedir que encuentren una simplificación"
+                  ]
+                }
+              ]
+            }
         },
         {
           kind: "recursos",
@@ -643,7 +773,7 @@ Tres usos que funcionan:
           minutes: 25,
           intro: "Cuarta pieza del entregable: un resumen en audio personalizado, revisado y presentado.",
           steps: [
-            "En el cuaderno de tu unidad, abrí la opción de resumen en audio y elegí personalizar.",
+            "En el cuaderno de tu unidad, pedí un resumen en audio y buscá sus opciones de personalización.",
             "Pegá las instrucciones de abajo, completando los corchetes.",
             "Escuchalo entero y completá la lista de control.",
             "Si hubo problemas, ajustá las instrucciones y regeneralo.",
@@ -662,6 +792,11 @@ Cierre: terminá con dos preguntas para pensar antes de la próxima clase.`,
             "Termina con preguntas que conectan con la clase.",
             "Tiene un texto de presentación honesto para los estudiantes.",
           ],
+          entrega: {
+            title: "El resumen en audio de tu unidad",
+            ask: "Pegá las instrucciones de personalización que usaste, contá qué encontraste al escucharlo (al menos un problema y cómo lo resolviste) y pegá el texto de presentación para tus estudiantes.",
+            maxWords: 450
+          },
         },
         {
           kind: "repaso",
@@ -675,6 +810,10 @@ Cierre: terminá con dos preguntas para pensar antes de la próxima clase.`,
             { front: "¿Qué tiene que decir el texto de presentación?", back: "Qué es (un resumen generado con IA), para qué usarlo y qué no reemplaza." },
           ],
         },
+      ],
+      bibliografia: [
+        "Google. (s. f.). *Generar un resumen en audio* [Centro de ayuda de NotebookLM]. [https://support.google.com/notebooklm/answer/16212820](https://support.google.com/notebooklm/answer/16212820)",
+        "Mayer, R. E. (2021). *Multimedia learning* (3.ª ed.). Cambridge University Press."
       ],
       quiz: [
         {
@@ -727,6 +866,10 @@ Cierre: terminá con dos preguntas para pensar antes de la próxima clase.`,
       "El audio está presentado honestamente como resumen generado con IA.",
       "Se entiende cómo se usa cada material y en qué momento de la cursada.",
     ],
+    integracion: {
+      ask: "Contá cómo vas a integrar estos materiales en la cursada: en qué momento compartís el cuaderno o las notas verificadas, cuándo usan la guía y las tarjetas, cuándo escuchan el audio y cómo vas a presentar a tus estudiantes el uso de IA.",
+      maxWords: 300
+    },
   },
   final: [
     {

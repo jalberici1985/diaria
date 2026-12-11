@@ -18,6 +18,8 @@ export default function Footer() {
                 {n.label}
               </Link>
             ))}
+            <Link href="/terminos" className="hover:text-white">Términos y Condiciones</Link>
+            <Link href="/certificados" className="hover:text-white">Verificar certificado</Link>
             <a href={`mailto:${EMAIL}`} className="hover:text-white">
               {EMAIL}
             </a>
@@ -32,7 +34,7 @@ export default function Footer() {
           </nav>
         </div>
         <p className="text-[0.72rem] leading-relaxed text-slate-400">
-          Aviso institucional: Los cursos de DIARIA constituyen trayectos de formación continua y actualización profesional no
+          Aviso institucional: Los cursos de DIARIA constituyen propuestas de formación continua y actualización profesional no
           conducentes a título de grado ni posgrado oficial en los términos de la Ley de Educación Nacional N° 26.206 y la Ley de
           Educación Superior N° 24.521.
         </p>

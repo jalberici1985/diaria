@@ -21,7 +21,7 @@ export default function CourseGrid({ entries, categories }: { entries: Entry[]; 
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder="Buscar por tema, herramienta o contenido..."
-          aria-label="Buscar trayectos"
+          aria-label="Buscar cursos"
           className="flex-1 rounded-xl border border-line bg-surf px-3 py-2 text-sm focus:border-brand focus:outline-none"
         />
         <select

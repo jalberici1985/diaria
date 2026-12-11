@@ -8,24 +8,30 @@ export const stepKey = (module: number, kind: StepKind | "evaluacion") => `m${mo
 export const FINAL_KEY = "final.evaluacion";
 export const DELIVERABLE_KEY = "final.entregable";
 
-/** Pasos que ve el estudiante: un video sin dirección cargada solo lo ve el administrador. */
-export function visibleSteps(steps: Step[], isAdmin: boolean) {
-  return steps.filter((s) => s.kind !== "video" || s.url || isAdmin);
+/** Enlaces cargados de videos y podcasts, por número de módulo. */
+export type MediaMap = Record<number, string>;
+
+/** Pasos que ve el estudiante: un video o podcast sin enlace cargado solo lo ve el administrador. */
+export function visibleSteps(steps: Step[], isAdmin: boolean, mediaUrl?: string) {
+  return steps.filter((s) => s.kind !== "audiovisual" || mediaUrl || isAdmin);
 }
 
+/** Palabras de un texto (para el límite de las entregas). */
+export const countWords = (t: string) => (t.trim().match(/\S+/g) ?? []).length;
+
 /** Todas las claves que cuentan para el porcentaje de avance. */
-export function allKeys(c: CourseContent, isAdmin = false) {
+export function allKeys(c: CourseContent, isAdmin = false, media: MediaMap = {}) {
   const keys: string[] = [];
   c.modules.forEach((m, i) => {
-    for (const s of visibleSteps(m.steps, isAdmin)) keys.push(stepKey(i + 1, s.kind));
+    for (const s of visibleSteps(m.steps, isAdmin, media[i + 1])) keys.push(stepKey(i + 1, s.kind));
     keys.push(stepKey(i + 1, "evaluacion"));
   });
   keys.push(DELIVERABLE_KEY, FINAL_KEY);
   return keys;
 }
 
-export function percent(c: CourseContent, done: Set<string>, isAdmin = false) {
-  const keys = allKeys(c, isAdmin);
+export function percent(c: CourseContent, done: Set<string>, isAdmin = false, media: MediaMap = {}) {
+  const keys = allKeys(c, isAdmin, media);
   return Math.round((keys.filter((k) => done.has(k)).length / keys.length) * 100);
 }
 
@@ -51,12 +57,16 @@ export function grade(questions: { correct: number }[], answers: number[]) {
 
 export const passed = (score: number, total: number, threshold: number) => total > 0 && score / total >= threshold - 1e-9;
 
+/** Etiqueta de un paso concreto (distingue video de podcast). */
+export const stepLabel = (s: Step) => (s.kind === "audiovisual" ? (s.format === "video" ? "Video" : "Podcast") : STEP_LABEL[s.kind]);
+
 export const STEP_LABEL: Record<StepKind | "evaluacion", string> = {
   lectura: "Lectura",
   esquema: "Esquema visual",
-  video: "Microclase en video",
+  audiovisual: "Video o podcast",
+  infografia: "Mapa ilustrado",
   recursos: "Recursos seleccionados",
-  practica: "Práctica guiada",
+  practica: "Práctica y entrega",
   repaso: "Tarjetas de repaso",
   evaluacion: "Tarjetas de evaluación",
 };

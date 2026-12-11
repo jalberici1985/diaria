@@ -1,5 +1,5 @@
 // Contenido inicial de los cursos (sale del prototipo original, ya retirado del proyecto).
-// Se carga en la base con `npm run db:seed`; después se edita desde el panel de administración.
+// Se sincroniza con la base en cada publicación (scripts/preparar-base.ts) y con `npm run db:seed`.
 
 export const CATEGORIES = [
   "IA en Docencia y Contenidos",
@@ -9,7 +9,7 @@ export const CATEGORIES = [
 ] as const;
 
 export const ACCREDITATION =
-  "Certificado digital de aprobación emitido por DIARIA tras la entrega del producto final. Trayecto de capacitación no conducente a título oficial (Leyes N° 26.206 y N° 24.521).";
+  "Certificado digital de aprobación emitido por DIARIA tras la entrega del producto final y la evaluación final, con código de verificación. Formación continua no conducente a título oficial (Leyes N° 26.206 y N° 24.521).";
 
 export type SeedCourse = {
   slug: string;
@@ -38,17 +38,17 @@ export const SEED_COURSES: SeedCourse[] = [
     title: "Claude para Docencia e Investigación",
     banner: "/banners/claude-docencia-investigacion.jpg",
     purpose:
-      "Diseño de secuencias didácticas, consignas de evaluación, rúbricas analíticas y asistentes de tutoría estructurada, siempre bajo criterio docente.",
-    deliverable: "Kit completo de planificación y rúbricas listo para implementar en una asignatura.",
+      "Lo mejor de Claude para la tarea docente: proyectos por materia, secuencias didácticas, materiales interactivos y rúbricas automáticas con artefactos, y asistentes de tutoría, siempre bajo criterio docente.",
+    deliverable: "Kit de planificación de una unidad: secuencia, material interactivo, rúbrica automática y asistente de tutoría probado.",
     rationale:
-      "Las conversaciones aisladas con asistentes de IA producen resultados dispersos. Este trayecto organiza el trabajo en torno a la planificación, la evaluación y la tutoría de una asignatura concreta.",
+      "Las conversaciones aisladas con asistentes de IA producen resultados dispersos. Este curso organiza el trabajo en torno a la planificación, la evaluación y la tutoría de una asignatura concreta.",
     audience: "Docentes de distintos niveles, investigadores y equipos de gestión académica.",
     objective:
-      "Diseñar secuencias, consignas y rúbricas con apoyo de IA y configurar un asistente de tutoría acotado al programa de la materia.",
+      "Diseñar una unidad con Claude, crear materiales interactivos y una rúbrica automática con artefactos, y configurar un asistente de tutoría acotado al programa de la materia.",
     modules: [
       ["Diseño de secuencias didácticas", "Objetivos, actividades y tiempos de una unidad."],
-      ["Consignas de evaluación", "Actividades y casos con criterios explícitos."],
-      ["Rúbricas analíticas", "Criterios y descriptores por nivel de logro."],
+      ["Materiales interactivos con artefactos", "Cuestionarios con devolución, simuladores de caso y exploradores de conceptos."],
+      ["Rúbricas automáticas con artefactos", "Corrector docente y autoevaluación para estudiantes a partir de una rúbrica."],
       ["Asistentes de tutoría estructurada", "Instrucciones, fuentes y límites del asistente."],
     ],
   },
@@ -69,7 +69,7 @@ export const SEED_COURSES: SeedCourse[] = [
       ["Curaduría de fuentes propias", "Selección y organización de documentos por unidad."],
       ["Síntesis cruzada de documentos", "Consultas con verificación de citas."],
       ["Guías de estudio", "Esquemas de lectura y cuestionarios orientadores."],
-      ["Resúmenes en audio", "Audio Overviews de una unidad temática."],
+      ["Resúmenes en audio", "Resúmenes en audio personalizados de una unidad."],
     ],
   },
   {
@@ -108,7 +108,7 @@ export const SEED_COURSES: SeedCourse[] = [
     modules: [
       ["Indicadores de gestión educativa", "Retención, aprobación, abandono temprano y rendimiento."],
       ["Ordenamiento de planillas", "Limpieza de registros con Power Query."],
-      ["Tarjetas y gráficos", "Indicadores, gráficos de torta y de anillo, filtros."],
+      ["Tarjetas y gráficos", "Medidas, tarjetas y gráficos elegidos según la pregunta."],
       ["Prototipo de tablero", "Integración y presentación del tablero."],
     ],
   },
@@ -121,7 +121,7 @@ export const SEED_COURSES: SeedCourse[] = [
       "Elaboración de apuntes de clase, fichas de lectura y material didáctico propio para el dictado, con búsqueda y sistematización bibliográfica rigurosa.",
     deliverable: "Juego de apuntes y fichas de lectura de una unidad, con bibliografía sistematizada y verificada.",
     rationale:
-      "Preparar clases exige material propio y fuentes controladas. Este trayecto ordena la búsqueda bibliográfica y la redacción de apuntes.",
+      "Preparar clases exige material propio y fuentes controladas. Este curso ordena la búsqueda bibliográfica y la redacción de apuntes.",
     audience: "Docentes universitarios, tesistas y autores de materiales didácticos.",
     objective:
       "Sistematizar bibliografía y elaborar apuntes, fichas y material didáctico para el dictado de clases.",

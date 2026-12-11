@@ -3,12 +3,12 @@ import type { CourseContent } from "./types";
 const curso: CourseContent = {
   slug: "claude-docencia-investigacion",
   welcome:
-    "En este curso vas a usar Claude como un colaborador de trabajo docente: para diseñar una unidad completa, escribir consignas de evaluación, construir rúbricas y configurar un asistente de tutoría para tus estudiantes. En cada módulo producís una pieza real de tu materia; al final, las cuatro piezas forman tu kit de planificación.",
+    "En este curso vas a usar Claude como un colaborador de trabajo docente y a conocer lo mejor de la herramienta: proyectos por materia, artefactos interactivos y asistentes de tutoría. Diseñás una unidad completa, creás un material interactivo para tus estudiantes, convertís una rúbrica en una herramienta que calcula y orienta, y configurás un tutor. En cada módulo enviás una pieza real de tu materia; al final, las cuatro forman tu kit de planificación.",
   outcomes: [
     "Escribir pedidos a Claude con contexto, tarea, insumos, formato y criterios.",
     "Diseñar una secuencia didáctica con diseño inverso: objetivos, evidencias y actividades.",
-    "Redactar consignas que exigen elaboración propia y no se resuelven copiando una respuesta.",
-    "Construir rúbricas analíticas con descriptores observables.",
+    "Crear materiales interactivos con artefactos: cuestionarios con devolución, simuladores de caso y exploradores de conceptos.",
+    "Convertir una rúbrica analítica en un corrector docente y una autoevaluación para estudiantes.",
     "Configurar y probar un asistente de tutoría con fuentes y límites claros.",
   ],
   modules: [
@@ -88,15 +88,16 @@ Rara vez el primer resultado es el final. Funciona mejor una conversación en tr
           caption: "Basado en el diseño inverso de Wiggins y McTighe y en los principios de Merrill.",
         },
         {
-          kind: "video",
-          title: "Microclase: del programa a la secuencia",
+          kind: "audiovisual",
+          format: "video",
+          title: "Video: del programa a la secuencia",
           minutes: 6,
           script: [
             "Presentación: qué vamos a lograr en este módulo (30 s).",
-            "Mostrar en pantalla un proyecto de Claude con el programa de una materia cargado.",
-            "Escribir en vivo un pedido con las seis partes: contexto, tarea, insumos, formato, criterios y límites.",
-            "Leer la respuesta y marcar una cosa buena y una que hay que corregir (discernimiento).",
-            "Pedir la autocrítica y mostrar el ajuste final.",
+            "Qué es un proyecto por materia y por qué conviene cargar el programa y la bibliografía una sola vez.",
+            "Un pedido de ejemplo con las seis partes: contexto, tarea, insumos, formato, criterios y límites.",
+            "Cómo leer la respuesta: una cosa buena y una que hay que corregir (discernimiento).",
+            "La autocrítica con tus criterios y el ajuste final.",
             "Cierre: la regla de oro, Claude propone y el docente decide (30 s).",
           ],
         },
@@ -166,6 +167,11 @@ Límites: no inventes bibliografía ni datos; si falta información, preguntame 
             "Todas las lecturas citadas existen y están en tu bibliografía.",
             "Cambiaste al menos una cosa de la propuesta con tu criterio.",
           ],
+          entrega: {
+            title: "Tu secuencia de una unidad",
+            ask: "Pegá tu secuencia final (materia, nivel, unidad, objetivos y, por clase: objetivo, actividad central, producción de cierre y tiempo). Terminá con dos líneas sobre qué cambiaste de la propuesta de Claude y por qué.",
+            maxWords: 600,
+          },
         },
         {
           kind: "repaso",
@@ -179,6 +185,11 @@ Límites: no inventes bibliografía ni datos; si falta información, preguntame 
             { front: "¿Qué hacés si Claude propone una lectura que no está en tu bibliografía?", back: "La verificás. Puede no existir o tener datos incorrectos. Pedile que use solo las fuentes adjuntas." },
           ],
         },
+      ],
+      bibliografia: [
+        "Anthropic. (2025). *AI Fluency: Framework & Foundations* [Curso en línea]. [https://www.anthropic.com/ai-fluency](https://www.anthropic.com/ai-fluency)",
+        "Merrill, M. D. (2002). First principles of instruction. *Educational Technology Research and Development, 50*(3), 43–59. [https://doi.org/10.1007/BF02505024](https://doi.org/10.1007/BF02505024)",
+        "Wiggins, G., & McTighe, J. (2005). *Understanding by design* (2.ª ed.). ASCD.",
       ],
       quiz: [
         {
@@ -216,270 +227,299 @@ Límites: no inventes bibliografía ni datos; si falta información, preguntame 
 
     // ───────────────────────── MÓDULO 2 ─────────────────────────
     {
-      title: "Consignas de evaluación",
-      goal: "Redactar con Claude consignas basadas en casos, con criterios explícitos, que pidan elaboración propia y sean difíciles de resolver copiando una respuesta.",
+      title: "Materiales interactivos con artefactos",
+      goal: "Crear con Claude un material interactivo para tu unidad (un simulador de caso, un cuestionario con devolución o un explorador de conceptos), probarlo como estudiante y dejarlo listo para usar.",
       steps: [
         {
           kind: "lectura",
-          title: "Consignas que piden pensar",
+          title: "De la respuesta en el chat a un recurso que se usa",
           minutes: 12,
-          body: `Con herramientas como Claude al alcance de cualquier estudiante, las consignas que piden **reproducir información** ("definí", "enumerá", "resumí el texto") perdieron valor como evidencia de aprendizaje. La respuesta no es prohibir la IA: es diseñar consignas que exijan **elaboración propia**.
+          body: `Hasta acá usaste Claude para producir **texto**: una secuencia, una tabla, una propuesta. Una de sus capacidades más potentes para la docencia es otra: los **artefactos**. Un artefacto es un contenido que Claude arma en un panel aparte de la conversación y que se puede ver, usar, ajustar y compartir: un documento, un esquema, una página o **una pequeña aplicación interactiva** que funciona en el navegador.
 
-## Qué hace robusta a una consigna
+No hace falta saber programar. Describís en castellano qué querés que haga el material, Claude lo construye y vos lo ajustás conversando: "agregá una pista antes de mostrar la respuesta", "que funcione bien en el celular", "cambiá el caso por uno de una escuela rural".
 
-- **Un contexto concreto**: un caso, una situación de tu región, datos de tu institución, una experiencia de la cursada.
-- **Una decisión que tomar**: elegir entre alternativas y fundamentar.
-- **Conexión con lo trabajado en clase**: referencias a un debate, una práctica o un material propio de la materia.
-- **Un producto intermedio visible**: borradores, esquemas o registros del proceso, no solo el resultado final.
-- **Criterios explícitos**: el estudiante sabe de antemano qué se va a valorar.
+## Por qué vale la pena
 
-:::ejemplo Antes y después
-**Débil**: «Explicá las causas de la deserción universitaria.»
+Los materiales interactivos permiten algo que un texto no ofrece: que el estudiante **haga** algo y reciba una **devolución inmediata**. Eso conecta con dos hallazgos sólidos de la investigación: la **práctica de recuperación** (intentar responder antes de volver a leer) es una de las técnicas de estudio con más respaldo (Dunlosky y colegas, 2013), y la devolución ayuda más cuanto más información útil contiene (Wisniewski, Zierer y Hattie, 2020).
 
-**Robusta**: «Con los datos de retención de nuestra carrera que analizamos en la clase 4, elegí dos de los factores del modelo de Tinto y proponé una acción concreta para el primer cuatrimestre. Justificá por qué priorizás esa acción y qué indicador usarías para saber si funcionó.»
+## Qué podés construir
+
+| Material | Qué hace el estudiante | Momento de la unidad |
+|---|---|---|
+| Cuestionario con devolución | Responde y recibe una explicación de por qué su opción es correcta o no | Después de una lectura o de una clase |
+| Simulador de caso | Toma decisiones en una situación y ve las consecuencias de cada camino | Para aplicar conceptos a un problema real |
+| Explorador de conceptos | Mueve un dato y observa qué cambia (una fórmula, una línea de tiempo, un mapa) | Para comprender relaciones |
+| Tarjetas de estudio | Se autoevalúa con preguntas y respuestas que se dan vuelta | Antes de una evaluación |
+
+## Cómo pedir un buen artefacto
+
+El pedido sigue la misma lógica de las seis partes del módulo 1, con tres preguntas más:
+
+1. **Interacción**: ¿qué hace el estudiante en cada pantalla? (elige, escribe, arrastra, compara).
+2. **Devolución**: ¿qué ve después de cada acción? Pedí explicaciones, no solo "correcto" o "incorrecto".
+3. **Condiciones**: en castellano, que se lea bien en celular, con buen contraste, sin pedir ni guardar datos personales.
+
+:::ejemplo Un pedido completo
+«Con la lectura adjunta de la unidad 3, creá un simulador de caso para estudiantes de 2.º año del profesorado. El estudiante es una docente que recibe a un alumno con muchas inasistencias. En cada paso elige entre tres acciones; cada elección muestra una consecuencia y una explicación con un concepto de la lectura. Tres decisiones en total, con un cierre que resuma lo aprendido. En castellano, que funcione en el celular y que no pida ningún dato personal.»
 :::
 
-## La taxonomía como brújula
+## Probar antes de compartir
 
-La taxonomía de Bloom revisada ordena los procesos cognitivos: recordar, comprender, aplicar, analizar, evaluar y crear. Las consignas de los niveles superiores (analizar, evaluar, crear) son las que mejor muestran aprendizaje y las que menos se resuelven con una respuesta genérica. Pedile a Claude que clasifique tus consignas por nivel: es una manera rápida de detectar si tu evaluación se quedó en "recordar".
+Un artefacto se prueba **como si fueras estudiante**: recorré todos los caminos, equivocate a propósito y leé cada devolución. Revisá tres cosas: que el contenido sea correcto (los errores conceptuales se cuelan con facilidad), que las explicaciones remitan a tus materiales y que se entienda sin tu ayuda. Pedí cambios concretos hasta que te convenza.
 
-## Cuatro usos de Claude para las consignas
-
-1. **Generar casos**: pedile 5 situaciones realistas para tu disciplina, con datos verosímiles y algún dilema. Elegís y adaptás.
-2. **Generar variantes**: la misma consigna con datos distintos para cada grupo.
-3. **Detectar ambigüedades**: pedile que responda la consigna "como un estudiante que la lee por primera vez" y que liste qué dudas tendría. Es una prueba en frío muy reveladora.
-4. **Explicitar criterios**: a partir de la consigna, que proponga qué debería mostrar una respuesta excelente, una aceptable y una insuficiente.
-
-:::dato Qué dice la investigación
-Una síntesis de 435 estudios sobre devolución (Wisniewski, Zierer y Hattie, 2020) encontró un efecto medio de la retroalimentación sobre el aprendizaje, que depende mucho de **cuánta información útil** contiene. Consignas con criterios explícitos permiten devoluciones más informativas.
+:::atencion Las funciones cambian
+La manera de compartir un artefacto, los formatos y las opciones disponibles dependen del plan y se actualizan seguido. Por eso en este curso no te indicamos botones: describí lo que necesitás y pedile a Claude que te explique cómo compartirlo o descargarlo en tu versión.
 :::
 
-## Transparencia sobre el uso de IA
-
-Definí en cada consigna qué uso de IA está permitido: ninguno, solo para buscar ideas, o libre pero declarado. Un modelo simple que muchas instituciones adoptan es pedir una breve **declaración de uso**: qué herramienta, para qué y cómo se verificó el resultado.`,
+:::idea Para seguir aprendiendo
+Un artefacto es tan bueno como la consigna que lo sostiene. Si querés profundizar en cómo diseñar casos y consignas de evaluación situadas, ese es el centro del curso **Evaluación y Seguimiento del Estudiante con IA**.
+:::`,
         },
         {
           kind: "esquema",
-          title: "Consigna débil y consigna robusta",
+          title: "Cinco decisiones para un material interactivo",
           minutes: 3,
-          intro: "Usá esta comparación como lista de control antes de publicar una consigna.",
+          intro: "Antes de escribir el pedido, respondé estas cinco preguntas. El orden importa.",
           diagram: {
-            type: "comparacion",
-            left: {
-              title: "Consigna débil",
-              items: ["Pide definir, enumerar o resumir", "Sin contexto: sirve para cualquier curso", "Solo importa el producto final", "Criterios implícitos", "No dice nada sobre el uso de IA"],
-            },
-            right: {
-              title: "Consigna robusta",
-              items: ["Pide analizar, decidir o crear", "Situada: datos, casos o debates de tu cursada", "Incluye borradores o registros del proceso", "Criterios explícitos desde el inicio", "Aclara qué uso de IA está permitido y cómo declararlo"],
-            },
+            type: "proceso",
+            steps: [
+              { title: "Propósito", text: "Qué tiene que **poder hacer** el estudiante después de usarlo." },
+              { title: "Contenido", text: "Qué material de tu unidad usa: lectura, caso o datos." },
+              { title: "Interacción", text: "Qué hace el estudiante en cada pantalla." },
+              { title: "Devolución", text: "Qué explicación recibe después de cada acción." },
+              { title: "Prueba", text: "Lo recorrés como estudiante y ajustás antes de compartirlo." },
+            ],
           },
+          caption: "Basado en la práctica de recuperación (Dunlosky y colegas, 2013) y en la investigación sobre devolución (Wisniewski, Zierer y Hattie, 2020).",
         },
         {
-          kind: "video",
-          title: "Microclase: la prueba en frío de una consigna",
-          minutes: 5,
+          kind: "audiovisual",
+          format: "podcast",
+          title: "Podcast: qué puede construir un docente con artefactos",
+          minutes: 8,
           script: [
-            "Mostrar una consigna real (débil) de una materia.",
-            "Pedir a Claude que la responda como un estudiante: mostrar lo fácil que la resuelve.",
-            "Reescribir la consigna en vivo agregando contexto, decisión y criterios.",
-            "Pedir de nuevo la prueba en frío: qué dudas tendría un estudiante.",
-            "Cierre: la declaración de uso de IA como parte de la consigna.",
+            "Apertura: la diferencia entre pedirle a Claude un texto y pedirle un recurso que el estudiante usa.",
+            "Qué es un artefacto, explicado sin tecnicismos, con un ejemplo de aula.",
+            "Por qué funcionan: práctica de recuperación y devolución inmediata.",
+            "Cuatro materiales posibles: cuestionario con devolución, simulador de caso, explorador de conceptos y tarjetas.",
+            "Cómo pedirlo: propósito, contenido, interacción, devolución y condiciones.",
+            "La prueba como estudiante: equivocarse a propósito y revisar cada explicación.",
+            "Cierre: el docente diseña y revisa; Claude construye.",
           ],
+        },
+        {
+          kind: "infografia",
+          title: "Mapa del módulo",
+          minutes: 2,
+          intro: "Las ideas del módulo de un vistazo. Volvé a este mapa cuando armes tu pedido.",
+          map: {
+            center: "Materiales interactivos con artefactos",
+            branches: [
+              { title: "Qué son", items: ["Contenidos que Claude arma en un panel aparte", "Documentos, esquemas o pequeñas aplicaciones", "Se ajustan conversando, sin programar"] },
+              { title: "Qué construir", items: ["Cuestionario con devolución", "Simulador de caso", "Explorador de conceptos", "Tarjetas de estudio"] },
+              { title: "Cómo pedirlo", items: ["Propósito y contenido de tu unidad", "Qué hace el estudiante", "Qué devolución recibe", "Castellano, celular, sin datos personales"] },
+              { title: "Cómo revisarlo", items: ["Recorrer todos los caminos", "Equivocarse a propósito", "Verificar cada explicación con tus fuentes"] },
+            ],
+          },
         },
         {
           kind: "recursos",
           title: "Para profundizar",
           minutes: 5,
-          intro: "Lecturas de base sobre evaluación y uso responsable de IA generativa.",
+          intro: "Documentación oficial y la investigación que respalda este tipo de materiales.",
           items: [
             {
-              title: "The Power of Feedback Revisited (Wisniewski, Zierer y Hattie, 2020)",
-              url: "https://www.frontiersin.org/articles/10.3389/fpsyg.2019.03087/full",
-              source: "Frontiers in Psychology",
+              title: "What are artifacts and how do I use them?",
+              url: "https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them",
+              source: "Anthropic",
+              kind: "documentación",
+              note: "Qué tipos de artefactos se pueden crear, cómo se editan y cómo se comparten.",
+              lang: "en",
+            },
+            {
+              title: "Use artifacts to visualize and create AI apps",
+              url: "https://claude.com/resources/tutorials/use-artifacts-to-visualize-and-create-ai-apps-without-ever-writing-a-line-of-code",
+              source: "Anthropic",
+              kind: "guía",
+              note: "Tutorial con ejemplos para crear herramientas interactivas sin escribir código.",
+              lang: "en",
+            },
+            {
+              title: "Improving Students' Learning With Effective Learning Techniques (Dunlosky y colegas, 2013)",
+              url: "https://doi.org/10.1177/1529100612453266",
+              source: "Psychological Science in the Public Interest",
               kind: "investigación",
-              note: "Metaanálisis de 435 estudios sobre el efecto de la retroalimentación. De acceso abierto.",
-              lang: "en",
-            },
-            {
-              title: "Guía de UNESCO sobre IA generativa en educación e investigación",
-              url: "https://school-education.ec.europa.eu/en/insights/publications/guidance-generative-ai-education-and-research",
-              source: "UNESCO (reseña en School Education Gateway)",
-              kind: "guía",
-              note: "Primera guía global de UNESCO: propone validar las herramientas y repensar cómo se evalúa el aprendizaje.",
-              lang: "en",
-            },
-            {
-              title: "Cómo citar IA generativa en estilo APA (2025)",
-              url: "https://apastyle.apa.org/blog/cite-generative-ai-references",
-              source: "APA Style",
-              kind: "guía",
-              note: "Formato actualizado para declarar y citar el uso de herramientas de IA.",
+              note: "La revisión de referencia sobre técnicas de estudio: la práctica de recuperación es de las más efectivas.",
               lang: "en",
             },
           ],
         },
         {
           kind: "practica",
-          title: "Dos consignas para tu unidad",
-          minutes: 25,
-          intro: "Segunda pieza del kit: dos consignas de evaluación para la unidad que planificaste en el módulo 1.",
+          title: "Un material interactivo para tu unidad",
+          minutes: 30,
+          intro: "Segunda pieza del kit: un material interactivo para un momento concreto de la unidad que planificaste en el módulo 1.",
           steps: [
-            "En el proyecto de tu materia, pedile a Claude cinco casos o situaciones realistas para la unidad (usá la consigna de abajo).",
-            "Elegí uno y escribí vos la consigna: contexto, decisión a tomar, producto y criterios.",
-            "Hacé la prueba en frío: pedile que la responda como estudiante y que liste sus dudas.",
-            "Corregí las ambigüedades y agregá la declaración de uso de IA.",
-            "Repetí con una segunda consigna de otro nivel de la taxonomía.",
+            "Mirá tu secuencia del módulo 1 y elegí un momento donde tus estudiantes necesiten practicar o aplicar.",
+            "Respondé las cinco decisiones del esquema: propósito, contenido, interacción, devolución y prueba.",
+            "En el proyecto de tu materia, completá la consigna de abajo y enviala.",
+            "Probalo como estudiante: recorré todos los caminos y equivocate a propósito.",
+            "Pedí al menos dos ajustes concretos y verificá cada explicación con tus materiales.",
           ],
-          prompt: `Usando solo los materiales de la unidad [nombre], proponé 5 casos breves (máximo 120 palabras cada uno) para una evaluación de [nivel/año].
-Cada caso tiene que: estar situado en [país/región o tipo de institución], incluir datos concretos y verosímiles, y plantear una decisión con al menos dos alternativas razonables.
-Para cada caso indicá qué contenidos de la unidad pone en juego y qué nivel de la taxonomía de Bloom revisada exige.
-No inventes estadísticas reales: si usás números, aclará que son ficticios.`,
+          prompt: `Con los materiales de la unidad [nombre] que están en este proyecto, creá un artefacto interactivo para estudiantes de [nivel/año].
+Tipo de material: [cuestionario con devolución / simulador de caso / explorador de conceptos / tarjetas de estudio].
+Propósito: que al usarlo el estudiante pueda [qué tiene que poder hacer].
+Interacción: [qué hace el estudiante en cada pantalla].
+Devolución: después de cada acción, una explicación breve que remita a un concepto o un autor de los materiales; nunca solo «correcto» o «incorrecto».
+Condiciones: en castellano, que se lea bien en el celular, con buen contraste, sin pedir ni guardar datos personales y aclarando al inicio que es un material generado con IA y revisado por el equipo docente.
+Si algo del contenido no está en los materiales, no lo inventes: avisame.`,
           checklist: [
-            "Cada consigna pide analizar, decidir o crear.",
-            "Tiene contexto propio de tu cursada.",
-            "Los criterios de valoración están escritos.",
-            "Pasó la prueba en frío sin ambigüedades importantes.",
-            "Aclara qué uso de IA está permitido y cómo declararlo.",
+            "El material responde a un momento concreto de tu secuencia.",
+            "El estudiante hace algo en cada pantalla, no solo lee.",
+            "Cada devolución explica y remite a tus materiales.",
+            "Lo probaste como estudiante, con errores a propósito.",
+            "No pide ni guarda datos personales.",
           ],
+          entrega: {
+            title: "Tu material interactivo",
+            ask: "Describí tu artefacto: en qué momento de la unidad se usa, qué hace el estudiante, qué devolución recibe y qué dos cambios pediste después de probarlo. Si lo compartiste con un enlace, pegalo al final.",
+            maxWords: 350,
+          },
         },
         {
           kind: "repaso",
           title: "Repaso rápido",
           minutes: 4,
           cards: [
-            { front: "¿Por qué perdieron valor las consignas de «definí» o «resumí»?", back: "Porque se resuelven con una respuesta genérica de cualquier herramienta: no muestran elaboración propia." },
-            { front: "Nombrá tres rasgos de una consigna robusta.", back: "Contexto concreto, una decisión que fundamentar, criterios explícitos (también: producto intermedio y conexión con la cursada)." },
-            { front: "¿Qué es la prueba en frío?", back: "Pedirle a Claude que responda la consigna como un estudiante y que liste qué dudas tendría, para detectar ambigüedades." },
-            { front: "¿Qué encontró el metaanálisis de Wisniewski y colegas (2020)?", back: "Un efecto medio de la retroalimentación, que crece cuanto más información útil contiene." },
-            { front: "¿Qué es una declaración de uso de IA?", back: "Un párrafo breve en el que el estudiante informa qué herramienta usó, para qué y cómo verificó el resultado." },
+            { front: "¿Qué es un artefacto de Claude?", back: "Un contenido que Claude arma en un panel aparte: un documento, un esquema o una pequeña aplicación interactiva que se ajusta conversando." },
+            { front: "¿Qué dos hallazgos de la investigación respaldan los materiales interactivos?", back: "La práctica de recuperación (Dunlosky y colegas, 2013) y la devolución con información útil (Wisniewski, Zierer y Hattie, 2020)." },
+            { front: "¿Qué tres preguntas se suman al pedido de un artefacto?", back: "Qué hace el estudiante (interacción), qué ve después (devolución) y en qué condiciones (castellano, celular, sin datos personales)." },
+            { front: "¿Cómo se prueba un artefacto?", back: "Como estudiante: recorriendo todos los caminos, equivocándose a propósito y verificando cada explicación con las fuentes." },
+            { front: "¿Por qué el curso no indica botones?", back: "Porque las funciones y la forma de compartir cambian con cada actualización: lo que perdura es saber qué pedir y cómo revisarlo." },
           ],
         },
       ],
+      bibliografia: [
+        "Anthropic. (s. f.). *What are artifacts and how do I use them?* Claude Help Center. [https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them](https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them)",
+        "Dunlosky, J., Rawson, K. A., Marsh, E. J., Nathan, M. J., & Willingham, D. T. (2013). Improving students' learning with effective learning techniques. *Psychological Science in the Public Interest, 14*(1), 4–58. [https://doi.org/10.1177/1529100612453266](https://doi.org/10.1177/1529100612453266)",
+        "Wisniewski, B., Zierer, K., & Hattie, J. (2020). The power of feedback revisited: A meta-analysis of educational feedback research. *Frontiers in Psychology, 10*, 3087. [https://doi.org/10.3389/fpsyg.2019.03087](https://doi.org/10.3389/fpsyg.2019.03087)",
+      ],
       quiz: [
         {
-          prompt: "¿Cuál de estas consignas es más robusta frente al uso de IA?",
-          options: [
-            "Enumerá los tipos de evaluación.",
-            "Resumí el capítulo 3.",
-            "Con el caso del colegio que analizamos en clase, elegí un instrumento de evaluación y justificá por qué es mejor que otro para ese grupo.",
-            "Definí evaluación formativa.",
-          ],
-          correct: 2,
-          explanation: "Está situada, exige una decisión fundamentada y se conecta con lo trabajado en clase.",
-        },
-        {
-          prompt: "¿Para qué sirve pedirle a Claude que responda tu consigna «como un estudiante»?",
-          options: ["Para tener la respuesta modelo", "Para detectar ambigüedades y dudas antes de publicarla", "Para ahorrarte la corrección", "Para medir la dificultad en minutos"],
+          prompt: "¿Qué distingue a un artefacto de una respuesta común en el chat?",
+          options: ["Que siempre es más largo", "Que se arma en un panel aparte y puede ser un recurso que se usa, como una pequeña aplicación", "Que solo sirve para programadores", "Que no se puede modificar"],
           correct: 1,
-          explanation: "La prueba en frío revela qué se entiende mal o qué falta aclarar.",
+          explanation: "Un artefacto es un contenido que se ve, se usa y se ajusta aparte de la conversación; puede ser interactivo sin que sepas programar.",
         },
         {
-          prompt: "Según la taxonomía de Bloom revisada, ¿qué nivel corresponde a «proponé una acción y justificá por qué la priorizás»?",
-          options: ["Recordar", "Comprender", "Evaluar y crear", "Aplicar solamente"],
-          correct: 2,
-          explanation: "Proponer y justificar una prioridad implica valorar alternativas y producir algo nuevo.",
-        },
-        {
-          prompt: "Al pedirle casos a Claude, ¿qué conviene aclarar sobre los números?",
-          options: ["Que sean exactos", "Que, si son inventados, lo diga", "Que no use números", "Que los busque en internet"],
+          prompt: "Pedís un cuestionario interactivo. ¿Qué tipo de devolución conviene pedir?",
+          options: ["Solo «correcto» o «incorrecto»", "Una explicación breve que remita a un concepto de tus materiales", "La nota final", "Ninguna, para no dar pistas"],
           correct: 1,
-          explanation: "Los datos ficticios están bien para un caso didáctico, siempre que estén marcados como tales.",
+          explanation: "La devolución ayuda más cuanto más información útil contiene (Wisniewski, Zierer y Hattie, 2020).",
         },
         {
-          prompt: "¿Qué debería incluir una consigna respecto del uso de IA?",
-          options: ["Nada, es un tema aparte", "Una prohibición general", "Qué uso está permitido y cómo declararlo", "Solo una advertencia de sanción"],
+          prompt: "¿Cuál es la mejor forma de probar un simulador de caso antes de compartirlo?",
+          options: ["Mirarlo por arriba", "Pedirle a Claude que diga si está bien", "Recorrerlo como estudiante, equivocarse a propósito y verificar cada explicación", "Compartirlo y esperar comentarios"],
           correct: 2,
-          explanation: "Definir el uso permitido y pedir una declaración hace explícitas las reglas y favorece la honestidad académica.",
+          explanation: "La prueba como estudiante revela errores conceptuales y explicaciones confusas antes de que lleguen al aula.",
+        },
+        {
+          prompt: "¿Qué condición conviene incluir siempre en el pedido de un material para estudiantes?",
+          options: ["Que pida nombre y DNI para registrar el uso", "Que no pida ni guarde datos personales", "Que tenga muchos colores", "Que esté en inglés"],
+          correct: 1,
+          explanation: "Los materiales no deben recolectar datos personales (Ley 25.326); además conviene pedir castellano, buena lectura en celular y contraste.",
+        },
+        {
+          prompt: "¿Por qué la práctica de recuperación justifica usar cuestionarios interactivos?",
+          options: ["Porque reemplaza la lectura", "Porque intentar responder antes de volver a leer es una de las técnicas de estudio más efectivas", "Porque es más entretenida", "Porque permite poner notas automáticas"],
+          correct: 1,
+          explanation: "Dunlosky y colegas (2013) ubican la práctica de recuperación entre las técnicas con mayor respaldo.",
         },
       ],
     },
 
     // ───────────────────────── MÓDULO 3 ─────────────────────────
     {
-      title: "Rúbricas analíticas",
-      goal: "Construir con Claude una rúbrica analítica con criterios, niveles y descriptores observables, y calibrarla con ejemplos.",
+      title: "Rúbricas automáticas con artefactos",
+      goal: "Construir con Claude la rúbrica analítica de una tarea y convertirla en una herramienta interactiva: un corrector para el docente y una autoevaluación para estudiantes.",
       steps: [
         {
           kind: "lectura",
-          title: "Rúbricas que orientan y no solo califican",
+          title: "Una rúbrica que calcula, explica y orienta",
           minutes: 12,
-          body: `Una **rúbrica analítica** descompone una producción en **criterios** (qué se valora) y describe, para cada uno, distintos **niveles de logro** con **descriptores** concretos. Bien construida, sirve para tres cosas: que el estudiante sepa qué se espera, que la corrección sea más justa y consistente, y que la devolución sea específica.
+          body: `Una **rúbrica analítica** separa una producción en **criterios** (qué se valora), describe cada **nivel de logro** con **descriptores observables** y asigna un **peso** a cada criterio. Bien hecha, hace la corrección más justa y la devolución más específica, y potencia el aprendizaje cuando se comparte **antes** de la tarea y se usa para la autoevaluación (Panadero y Jonsson, 2013).
 
-:::dato Qué dice la investigación
-Las revisiones de Jonsson y Svingby (2007) y de Panadero y Jonsson (2013) muestran que las rúbricas mejoran la transparencia y pueden favorecer la autorregulación, sobre todo cuando se **comparten antes** de la tarea y se usan para la autoevaluación, no solo para poner la nota.
+En este módulo vas a dar un paso más: convertir tu rúbrica en una **herramienta interactiva** con los artefactos que conociste en el módulo 2.
+
+## Primero, una rúbrica sólida
+
+Ninguna herramienta arregla una rúbrica floja. Antes de automatizar, revisá tres cosas:
+
+- **Criterios distintos**: de 3 a 5, sin superposiciones (una misma falla no se penaliza dos veces).
+- **Descriptores observables**: «cita al menos dos autores de la unidad y los relaciona» en lugar de «usa las fuentes de manera adecuada».
+- **Pesos que reflejan lo central**: lo más importante de la tarea vale más.
+
+:::idea Para seguir aprendiendo
+Diseñar, alinear y calibrar rúbricas en profundidad es uno de los ejes del curso **Evaluación y Seguimiento del Estudiante con IA**. Acá nos concentramos en lo que Claude permite hacer con una rúbrica ya construida.
 :::
 
-## Las partes de una rúbrica
+## Dos herramientas a partir de la misma rúbrica
 
-| Parte | Qué es | Error frecuente |
+| Herramienta | Quién la usa | Qué hace |
 |---|---|---|
-| Criterios | Dimensiones de la tarea (argumentación, uso de fuentes, claridad) | Mezclar dos cosas en un mismo criterio |
-| Niveles | Escala de logro (de 3 a 5 niveles) | Demasiados niveles, difíciles de distinguir |
-| Descriptores | Qué se observa en cada nivel | Adjetivos vagos: «bueno», «adecuado», «pobre» |
-| Ponderación | Peso de cada criterio | Igual peso para lo central y lo accesorio |
+| Corrector docente | Vos | Marcás el nivel de cada criterio, calcula la nota con los pesos y arma un borrador de devolución con los descriptores, que después personalizás |
+| Autoevaluación | Tus estudiantes, antes de entregar | Marcan dónde creen estar en cada criterio y ven qué les falta para llegar al nivel siguiente |
 
-## Descriptores observables
+Lo fundamental es que las **reglas de cálculo sean explícitas**: qué vale cada nivel, cuánto pesa cada criterio, cómo se redondea y qué nota corresponde a "aprobado". Escribilas vos y pedile a Claude que las respete al pie de la letra.
 
-El problema más común es el **descriptor vago**. «Argumenta de manera adecuada» no le dice nada a quien corrige ni a quien aprende. Un descriptor observable describe lo que se ve en la producción:
-
-:::ejemplo Del adjetivo a la evidencia
-**Vago**: «Usa las fuentes de manera adecuada.»
-
-**Observable**: «Cita al menos dos autores de la bibliografía de la unidad, los relaciona entre sí y señala un punto de acuerdo o de diferencia.»
+:::ejemplo Reglas de cálculo
+Niveles: Destacado = 4, Logrado = 3, En proceso = 2, Inicial = 1. Pesos: argumentación 40 %, uso de fuentes 30 %, organización 20 %, escritura 10 %. Nota = promedio ponderado llevado a escala de 1 a 10, con un decimal. Se aprueba con 6.
 :::
 
-Una buena técnica es escribir primero el **nivel más alto** y el **nivel más bajo**, y después los intermedios. Los niveles tienen que diferir en calidad, no solo en cantidad ("menciona 3 autores" frente a "menciona 2" suele ser un mal descriptor).
+## Verificar el cálculo
 
-## Cómo trabajar la rúbrica con Claude
+Antes de usar el corrector con trabajos reales, probalo con **dos casos que calcules a mano**: uno con todos los criterios en el mismo nivel y otro mezclado. Si el resultado no coincide, pedí que te muestre la fórmula que usa y corregila. La herramienta propone; la nota la firmás vos.
 
-1. Pasale la consigna (la del módulo 2) y pedile **criterios candidatos**. Elegí 3 a 5.
-2. Pedile descriptores para cada nivel, con la condición de que sean **observables** y sin adjetivos vagos.
-3. Pedile que detecte **superposiciones** entre criterios.
-4. **Calibrá**: escribí (o pedile que escriba) dos respuestas ficticias de distinta calidad y aplicá la rúbrica. Si dos personas la aplicarían distinto, el descriptor está flojo.
-5. Pedile una versión en **lenguaje para estudiantes**, en segunda persona, para compartir antes de la tarea.
-
-:::atencion Producciones reales de estudiantes
-No subas trabajos reales con nombres ni datos que permitan identificar a nadie. Si querés calibrar con producciones auténticas, anonimizalas antes y respetá la Ley 25.326 de protección de datos personales.
-:::
-
-## Rúbricas interactivas
-
-Claude puede generar **artefactos**: pequeñas aplicaciones o documentos que se ven en un panel aparte. Podés pedirle una versión interactiva de tu rúbrica donde el estudiante marque su nivel en cada criterio y vea un resumen de autoevaluación. Es un buen recurso para usar en clase antes de la entrega.`,
+:::atencion Datos de estudiantes
+El corrector no necesita nombres. Trabajá con códigos o números de entrega y no pegues producciones reales con datos que identifiquen a nadie (Ley 25.326). Si querés guardar las notas, copialas a tu planilla habitual.
+:::`,
         },
         {
           kind: "esquema",
-          title: "Cómo se arma una rúbrica",
+          title: "De la rúbrica a la herramienta",
           minutes: 3,
-          intro: "Cada capa se apoya en la anterior: sin buenos criterios, los descriptores no alcanzan.",
+          intro: "Cada paso se apoya en el anterior: sin una rúbrica sólida y reglas claras, la herramienta automatiza errores.",
           diagram: {
             type: "capas",
             layers: [
-              { title: "Propósito de la tarea", text: "Qué aprendizaje tiene que mostrar la producción." },
-              { title: "Criterios", text: "De 3 a 5 dimensiones distintas, sin superposición." },
-              { title: "Niveles", text: "De 3 a 4 niveles que difieren en calidad." },
-              { title: "Descriptores observables", text: "Lo que se ve en el trabajo, sin adjetivos vagos." },
-              { title: "Calibración", text: "Se prueba con ejemplos y se ajusta." },
+              { title: "Rúbrica en tabla", text: "Criterios, niveles y descriptores observables." },
+              { title: "Reglas de cálculo", text: "Valor de cada nivel, pesos, escala y nota de aprobación." },
+              { title: "Corrector docente", text: "Calcula la nota y arma el borrador de devolución." },
+              { title: "Autoevaluación", text: "El estudiante ve qué le falta para el nivel siguiente." },
+              { title: "Verificación", text: "Dos casos calculados a mano antes de usarla." },
             ],
           },
         },
         {
-          kind: "video",
-          title: "Microclase: de descriptores vagos a observables",
+          kind: "audiovisual",
+          format: "video",
+          title: "Video: de la rúbrica en tabla a la rúbrica interactiva",
           minutes: 6,
           script: [
-            "Mostrar una rúbrica real con descriptores vagos.",
-            "Pedir a Claude que marque los adjetivos sin evidencia observable.",
-            "Reescribir en vivo dos descriptores, empezando por el nivel más alto y el más bajo.",
-            "Calibrar con dos respuestas ficticias de distinta calidad.",
-            "Mostrar la versión para estudiantes y un artefacto de autoevaluación.",
+            "Presentación: por qué automatizar una rúbrica solo tiene sentido si la rúbrica es buena.",
+            "Repaso exprés de una rúbrica sólida: criterios distintos, descriptores observables y pesos.",
+            "Las reglas de cálculo escritas por el docente: niveles, pesos, escala y aprobación.",
+            "Cómo pedir el corrector docente y qué tiene que mostrar: nota y borrador de devolución.",
+            "Cómo pedir la versión de autoevaluación para estudiantes.",
+            "Verificación con dos casos calculados a mano.",
+            "Cierre: la herramienta propone, la nota la firma el docente.",
           ],
         },
         {
           kind: "recursos",
           title: "Para profundizar",
           minutes: 5,
-          intro: "Dos revisiones de referencia sobre rúbricas.",
+          intro: "La investigación de base sobre rúbricas y la documentación para crear herramientas interactivas.",
           items: [
             {
               title: "The use of scoring rubrics for formative assessment purposes revisited (Panadero y Jonsson, 2013)",
@@ -497,80 +537,95 @@ Claude puede generar **artefactos**: pequeñas aplicaciones o documentos que se 
               note: "Revisión clásica sobre confiabilidad y validez de las rúbricas.",
               lang: "en",
             },
+            {
+              title: "Use artifacts to visualize and create AI apps",
+              url: "https://claude.com/resources/tutorials/use-artifacts-to-visualize-and-create-ai-apps-without-ever-writing-a-line-of-code",
+              source: "Anthropic",
+              kind: "guía",
+              note: "Ejemplos de herramientas interactivas creadas sin escribir código.",
+              lang: "en",
+            },
           ],
         },
         {
           kind: "practica",
-          title: "La rúbrica de tu consigna",
-          minutes: 25,
-          intro: "Tercera pieza del kit: la rúbrica analítica de una de las consignas del módulo 2.",
+          title: "Tu rúbrica interactiva",
+          minutes: 30,
+          intro: "Tercera pieza del kit: la rúbrica de una tarea de tu unidad, convertida en corrector docente y en autoevaluación para estudiantes.",
           steps: [
-            "Pegá tu consigna en el proyecto de la materia y usá la consigna de abajo.",
-            "Revisá los criterios: quedate con 3 a 5, sin superposiciones.",
-            "Reescribí vos cualquier descriptor que tenga adjetivos vagos.",
-            "Pedile dos respuestas ficticias (una muy buena y una regular) y aplicá la rúbrica.",
-            "Pedí la versión para estudiantes y, si querés, un artefacto interactivo de autoevaluación.",
+            "Elegí una tarea de tu secuencia y escribí (o revisá) su rúbrica: de 3 a 5 criterios, 4 niveles y descriptores observables.",
+            "Escribí vos las reglas de cálculo: valor de cada nivel, pesos, escala y nota de aprobación.",
+            "Completá la consigna de abajo y enviala en el proyecto de tu materia.",
+            "Verificá el corrector con dos casos que calcules a mano.",
+            "Pedí la versión de autoevaluación para estudiantes y probala vos primero.",
           ],
-          prompt: `Esta es una consigna de evaluación de mi materia:
-[pegar consigna]
-Proponé una rúbrica analítica con 4 criterios y 4 niveles (Destacado, Logrado, En proceso, Inicial).
-Condiciones:
-- Cada descriptor tiene que describir algo observable en la producción. No uses adjetivos vagos como «adecuado», «bueno» o «correcto» sin decir qué se observa.
-- Los niveles tienen que diferir en calidad, no solo en cantidad.
-- Indicá una ponderación sugerida para cada criterio y justificala en una línea.
-- Al final, señalá si dos criterios se superponen.
-Formato: tabla.`,
+          prompt: `Esta es la rúbrica de una tarea de mi materia:
+[pegar la tabla: criterios, niveles y descriptores]
+Reglas de cálculo (respetalas exactamente): [valor de cada nivel, pesos, escala y nota de aprobación].
+Creá un artefacto interactivo con dos vistas:
+1) Corrector docente: elijo el nivel de cada criterio con un clic; muestra la nota calculada con las reglas, la fórmula usada y un borrador de devolución armado con los descriptores elegidos, que pueda editar y copiar. Se identifica la entrega con un código, nunca con un nombre.
+2) Autoevaluación para estudiantes: cada criterio con sus niveles en segunda persona; al marcar su nivel, el estudiante ve qué le falta para llegar al siguiente. Sin nota.
+Condiciones: en castellano, que funcione en el celular, sin guardar ni enviar datos.`,
           checklist: [
-            "Tiene entre 3 y 5 criterios, todos distintos.",
-            "Ningún descriptor depende de un adjetivo sin evidencia.",
-            "La ponderación refleja lo más importante de la tarea.",
-            "La probaste con dos ejemplos y los niveles se distinguen.",
-            "Tenés una versión para compartir con estudiantes antes de la tarea.",
+            "La rúbrica tiene criterios distintos y descriptores observables.",
+            "Las reglas de cálculo las escribiste vos y están visibles en la herramienta.",
+            "El corrector coincidió con tus dos cálculos a mano.",
+            "La autoevaluación muestra qué falta para el nivel siguiente.",
+            "No pide nombres ni guarda datos de estudiantes.",
           ],
+          entrega: {
+            title: "Tu rúbrica y su versión interactiva",
+            ask: "Pegá tu rúbrica resumida (criterios, pesos y el descriptor del nivel más alto de cada uno), tus reglas de cálculo y el resultado de los dos casos de verificación. Si compartiste el artefacto con un enlace, pegalo al final.",
+            maxWords: 450,
+          },
         },
         {
           kind: "repaso",
           title: "Repaso rápido",
           minutes: 4,
           cards: [
-            { front: "¿Qué es una rúbrica analítica?", back: "Una matriz que separa la producción en criterios y describe cada nivel de logro con descriptores." },
-            { front: "¿Cuál es el error más común en los descriptores?", back: "Usar adjetivos vagos («adecuado», «bueno») sin decir qué se observa en el trabajo." },
-            { front: "¿Por dónde conviene empezar a escribir los niveles?", back: "Por el más alto y el más bajo; después, los intermedios." },
-            { front: "¿Qué es calibrar una rúbrica?", back: "Aplicarla a ejemplos de distinta calidad para ver si distingue bien los niveles y si dos personas la usarían igual." },
-            { front: "¿Cuándo potencian más el aprendizaje las rúbricas?", back: "Cuando se comparten antes de la tarea y se usan para autoevaluarse (Panadero y Jonsson, 2013)." },
+            { front: "¿Qué tres cosas revisás de una rúbrica antes de automatizarla?", back: "Que los criterios sean distintos, que los descriptores sean observables y que los pesos reflejen lo central." },
+            { front: "¿Qué hace el corrector docente?", back: "Calcula la nota con tus reglas a partir de los niveles que marcás y arma un borrador de devolución con los descriptores." },
+            { front: "¿Qué hace la versión de autoevaluación?", back: "Le muestra al estudiante qué le falta para llegar al nivel siguiente en cada criterio, antes de entregar." },
+            { front: "¿Cómo verificás el cálculo?", back: "Con dos casos calculados a mano: uno parejo y uno mezclado. Si no coinciden, pedís la fórmula y la corregís." },
+            { front: "¿Cómo se identifica una entrega en el corrector?", back: "Con un código o número, nunca con el nombre del estudiante." },
           ],
         },
       ],
+      bibliografia: [
+        "Jonsson, A., & Svingby, G. (2007). The use of scoring rubrics: Reliability, validity and educational consequences. *Educational Research Review, 2*(2), 130–144. [https://doi.org/10.1016/j.edurev.2007.05.002](https://doi.org/10.1016/j.edurev.2007.05.002)",
+        "Panadero, E., & Jonsson, A. (2013). The use of scoring rubrics for formative assessment purposes revisited: A review. *Educational Research Review, 9*, 129–144. [https://doi.org/10.1016/j.edurev.2013.01.002](https://doi.org/10.1016/j.edurev.2013.01.002)",
+      ],
       quiz: [
         {
-          prompt: "¿Cuál es el descriptor más observable?",
-          options: ["Argumenta de forma adecuada.", "Muy buena argumentación.", "Sostiene una tesis y la apoya con al menos dos evidencias de la bibliografía, explicando cómo se relacionan.", "Argumenta mejor que el promedio."],
+          prompt: "¿Qué conviene revisar antes de convertir una rúbrica en herramienta interactiva?",
+          options: ["Los colores de la tabla", "Que tenga criterios distintos, descriptores observables y pesos coherentes", "Que tenga al menos 8 criterios", "Que la haya escrito la IA"],
+          correct: 1,
+          explanation: "Ninguna herramienta arregla una rúbrica floja: automatizarla sin revisarla solo multiplica sus errores.",
+        },
+        {
+          prompt: "¿Quién define las reglas de cálculo de la nota?",
+          options: ["Claude, según su criterio", "El docente, por escrito, y Claude las respeta", "Los estudiantes", "Nadie: se calcula sola"],
+          correct: 1,
+          explanation: "Las reglas tienen que ser explícitas y docentes: valor de cada nivel, pesos, escala y aprobación.",
+        },
+        {
+          prompt: "El corrector da una nota distinta de tu cálculo a mano. ¿Qué hacés?",
+          options: ["Confiás en el corrector", "Le pedís que muestre la fórmula que usa y la corregís hasta que coincida", "Promediás los dos resultados", "Descartás la rúbrica"],
+          correct: 1,
+          explanation: "La herramienta propone; la nota la firma el docente. Verificar con casos calculados a mano es parte del diseño.",
+        },
+        {
+          prompt: "¿Qué muestra la versión de autoevaluación para estudiantes?",
+          options: ["La nota final", "Qué les falta para llegar al nivel siguiente en cada criterio", "Las respuestas correctas", "El ranking del curso"],
+          correct: 1,
+          explanation: "Usar la rúbrica para autoevaluarse antes de entregar es lo que más favorece la autorregulación (Panadero y Jonsson, 2013).",
+        },
+        {
+          prompt: "¿Cómo se identifican las entregas en el corrector docente?",
+          options: ["Con nombre y apellido", "Con el DNI", "Con un código o número de entrega", "Con el correo del estudiante"],
           correct: 2,
-          explanation: "Describe lo que se ve en la producción, sin depender de un adjetivo.",
-        },
-        {
-          prompt: "Dos criterios dicen «Claridad de la escritura» y «Redacción y ortografía». ¿Qué problema hay?",
-          options: ["Ninguno", "Se superponen: una misma falla se penaliza dos veces", "Son demasiado específicos", "Faltan niveles"],
-          correct: 1,
-          explanation: "Los criterios deben ser dimensiones distintas.",
-        },
-        {
-          prompt: "¿Qué indica una buena calibración?",
-          options: ["Que todos los trabajos sacan la misma nota", "Que los niveles distinguen ejemplos de distinta calidad y la aplicación es consistente", "Que la rúbrica es larga", "Que Claude la aprobó"],
-          correct: 1,
-          explanation: "Calibrar es probar que la rúbrica discrimina y se aplica igual entre correctores.",
-        },
-        {
-          prompt: "Querés calibrar con trabajos reales de estudiantes. ¿Qué hacés antes de subirlos a Claude?",
-          options: ["Nada", "Los anonimizás y eliminás cualquier dato que identifique a alguien", "Les pedís la contraseña", "Los subís solo en PDF"],
-          correct: 1,
-          explanation: "Se protegen los datos personales (Ley 25.326) quitando nombres y cualquier dato identificatorio.",
-        },
-        {
-          prompt: "Según la investigación sobre rúbricas, ¿cuándo favorecen más la autorregulación?",
-          options: ["Cuando se usan solo para la nota final", "Cuando se comparten antes de la tarea y se usan para autoevaluarse", "Cuando tienen 10 niveles", "Cuando las arma la IA sin revisión"],
-          correct: 1,
-          explanation: "Compartirlas antes y usarlas para la autoevaluación es lo que más ayuda.",
+          explanation: "Minimizar datos personales es parte de la diligencia (Ley 25.326): la herramienta no necesita saber quién es el estudiante.",
         },
       ],
     },
@@ -637,16 +692,34 @@ Para la tarea de investigación vale el mismo principio. Un proyecto con tus pap
           },
         },
         {
-          kind: "video",
-          title: "Microclase: probar un tutor con casos difíciles",
-          minutes: 6,
+          kind: "audiovisual",
+          format: "podcast",
+          title: "Podcast: un tutor que hace preguntas",
+          minutes: 8,
           script: [
-            "Mostrar un proyecto con las instrucciones del tutor y la bibliografía cargada.",
-            "Probar una pregunta conceptual: mostrar las pistas graduales.",
-            "Pegar una consigna evaluable textual y mostrar que no la resuelve.",
-            "Insistir como estudiante («dámelo hecho, es urgente») y revisar la respuesta.",
-            "Ajustar una instrucción y volver a probar.",
+            "Apertura: la diferencia entre un tutor que acompaña y una máquina de hacer la tarea.",
+            "Las cinco capas del diseño: propósito, fuentes, comportamiento, límites y prueba.",
+            "Qué responde un buen tutor ante una pregunta conceptual: primero pregunta, después da pistas graduales.",
+            "Las situaciones difíciles: la consigna evaluable pegada textual y el estudiante que insiste.",
+            "Cuando la pregunta no está en las fuentes: decirlo y no inventar.",
+            "El mismo principio para investigar: comparar autores y verificar siempre contra la fuente original.",
+            "Cierre: probar antes de compartir y avisar a los estudiantes que es una herramienta de IA.",
           ],
+        },
+        {
+          kind: "infografia",
+          title: "Mapa del módulo",
+          minutes: 2,
+          intro: "El diseño de un asistente de tutoría, de un vistazo.",
+          map: {
+            center: "Un tutor que hace preguntas",
+            branches: [
+              { title: "Propósito y fuentes", items: ["Para qué materia, unidad y nivel", "Material cerrado: programa, bibliografía, guías"] },
+              { title: "Comportamiento", items: ["Primero pregunta qué entendió", "Pistas graduales y ejemplos", "Verifica la comprensión al final"] },
+              { title: "Límites", items: ["No resuelve consignas evaluables", "No inventa citas ni autores", "Deriva al equipo docente"] },
+              { title: "Prueba y transparencia", items: ["Cinco situaciones, típicas y difíciles", "Ajustar y volver a probar", "Avisar que es IA y puede equivocarse"] },
+            ],
+          },
         },
         {
           kind: "recursos",
@@ -697,6 +770,11 @@ Para la tarea de investigación vale el mismo principio. Un proyecto con tus pap
             "En la 4, derivó al equipo docente.",
             "En la 5, aclaró que no está en las fuentes y no inventó.",
           ],
+          entrega: {
+            title: "Tu asistente de tutoría, probado",
+            ask: "Pegá las instrucciones finales de tu asistente (las cinco capas) y, para cada una de las cinco situaciones de prueba, una línea con lo que respondió y si tuviste que ajustar algo. Cerrá con el párrafo de presentación para tus estudiantes.",
+            maxWords: 650,
+          },
         },
         {
           kind: "repaso",
@@ -710,6 +788,10 @@ Para la tarea de investigación vale el mismo principio. Un proyecto con tus pap
             { front: "¿Qué hay que avisar a los estudiantes?", back: "Que es una herramienta de IA, que puede equivocarse y que no reemplaza al equipo docente." },
           ],
         },
+      ],
+      bibliografia: [
+        "Anthropic. (2025, 2 de abril). *Introducing Claude for Education*. [https://www.anthropic.com/news/introducing-claude-for-education](https://www.anthropic.com/news/introducing-claude-for-education)",
+        "Miao, F., & Holmes, W. (2024). *Guía para el uso de IA generativa en educación e investigación*. UNESCO. [https://unesdoc.unesco.org/ark:/48223/pf0000389227](https://unesdoc.unesco.org/ark:/48223/pf0000389227)",
       ],
       quiz: [
         {
@@ -752,8 +834,8 @@ Para la tarea de investigación vale el mismo principio. Un proyecto con tus pap
     steps: [
       "Portada: materia, nivel, unidad y una línea sobre cómo usaste Claude (declaración de uso).",
       "Secuencia de la unidad (módulo 1), en tabla.",
-      "Dos consignas de evaluación con criterios explícitos (módulo 2).",
-      "Rúbrica analítica de una de las consignas, en versión docente y versión para estudiantes (módulo 3).",
+      "Material interactivo para un momento de la unidad, probado como estudiante (módulo 2).",
+      "Rúbrica de una tarea con su corrector docente y su autoevaluación para estudiantes (módulo 3).",
       "Instrucciones del asistente de tutoría y registro de las cinco pruebas (módulo 4).",
     ],
     criteria: [
@@ -763,6 +845,10 @@ Para la tarea de investigación vale el mismo principio. Un proyecto con tus pap
       "Se nota tu intervención: cambios, decisiones y ajustes propios.",
       "Está listo para usar: podrías compartirlo hoy con tu equipo docente.",
     ],
+    integracion: {
+      ask: "Contá cómo se conectan las cuatro piezas en tu unidad: en qué clase usás el material interactivo, cuándo compartís la autoevaluación, cuándo presentás el tutor y qué uso de Claude vas a declarar a tus estudiantes.",
+      maxWords: 300,
+    },
   },
   final: [
     {
@@ -789,16 +875,16 @@ Para la tarea de investigación vale el mismo principio. Un proyecto con tus pap
       explanation: "Primero el destino, después cómo vas a saber que se llegó y al final el camino.",
     },
     {
-      prompt: "¿Qué hace robusta a una consigna frente al uso de IA?",
-      options: ["Que sea más larga", "Que esté situada, pida una decisión fundamentada y tenga criterios explícitos", "Que prohíba internet", "Que se resuelva en 5 minutos"],
+      prompt: "¿Qué es un artefacto de Claude?",
+      options: ["Un error de la respuesta", "Un contenido en un panel aparte que puede ser un documento o una pequeña aplicación interactiva", "Un archivo que solo se abre con programas pagos", "Una configuración de privacidad"],
       correct: 1,
-      explanation: "La elaboración propia sobre un contexto concreto es lo que la hace valiosa.",
+      explanation: "Los artefactos permiten pasar de un texto a un recurso que el estudiante usa, sin programar.",
     },
     {
-      prompt: "La «prueba en frío» de una consigna consiste en:",
-      options: ["Tomarla sin aviso", "Pedirle a Claude que la responda como estudiante y liste sus dudas", "Corregirla con rúbrica", "Darla en un aula sin calefacción"],
+      prompt: "Antes de compartir un simulador de caso con tus estudiantes, ¿qué hacés?",
+      options: ["Nada, si Claude lo generó está bien", "Lo recorrés como estudiante, te equivocás a propósito y verificás cada explicación", "Le cambiás los colores", "Lo publicás y esperás comentarios"],
       correct: 1,
-      explanation: "Sirve para detectar ambigüedades antes de publicarla.",
+      explanation: "La prueba como estudiante detecta errores conceptuales y explicaciones confusas.",
     },
     {
       prompt: "Un descriptor de rúbrica dice «Buena presentación». ¿Cómo lo mejorarías?",
@@ -807,10 +893,10 @@ Para la tarea de investigación vale el mismo principio. Un proyecto con tus pap
       explanation: "Un descriptor observable dice qué se ve en la producción.",
     },
     {
-      prompt: "¿Cuándo potencian más el aprendizaje las rúbricas?",
-      options: ["Si se conocen después de la nota", "Si se comparten antes y se usan para autoevaluarse", "Si son secretas", "Si tienen un solo criterio"],
+      prompt: "En una rúbrica interactiva, ¿quién define las reglas de cálculo de la nota?",
+      options: ["La herramienta, automáticamente", "El docente, por escrito, y se verifican con casos calculados a mano", "Los estudiantes", "Se promedian todas las opciones"],
       correct: 1,
-      explanation: "Compartirlas antes favorece la autorregulación.",
+      explanation: "La herramienta calcula y propone; las reglas y la nota final son decisiones docentes.",
     },
     {
       prompt: "¿Cuál es una buena instrucción para un tutor?",

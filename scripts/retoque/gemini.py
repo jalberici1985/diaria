@@ -54,7 +54,7 @@ s.save(os.path.join(os.path.dirname(os.path.abspath(__file__)),'pantalla_gemini.
 s=Image.eval(s,lambda v:int(v*0.96))
 # pegar en la tablet, sin tapar los ganchos del soporte
 orig=im.copy()
-paste_quad(im,s,[(283,320),(800,272),(976,705),(528,868)],soften=0.6)
+paste_quad(im,s,[(286,316),(780,258),(981,697),(540,863)],soften=0.6)
 keep=Image.new('L',im.size,0); dk=ImageDraw.Draw(keep)
 dk.polygon([(700,826),(752,808),(764,830),(764,866),(698,872)],fill=255)
 dk.polygon([(818,790),(858,762),(904,752),(910,802),(820,814)],fill=255)

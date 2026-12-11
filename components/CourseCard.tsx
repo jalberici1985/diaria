@@ -44,7 +44,7 @@ export default function CourseCard({ c }: { c: CourseWithModules }) {
           <span className="text-xs font-bold text-navy">Entregable</span>
           <p className="text-sm leading-snug text-slate-800">{c.deliverable}</p>
         </div>
-        <Link href={`/trayectos/${c.slug}`} className="text-xs font-semibold text-brand underline">
+        <Link href={`/cursos/${c.slug}`} className="text-xs font-semibold text-brand underline">
           Ver programa completo
         </Link>
         <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-line pt-3">

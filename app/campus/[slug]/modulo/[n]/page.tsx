@@ -6,21 +6,32 @@ import MarkDone, { Check } from "@/components/campus/MarkDone";
 import QuizCards from "@/components/campus/QuizCards";
 import StepView from "@/components/campus/StepView";
 import { loadCourse } from "@/lib/campus/page-data";
-import { STEP_LABEL, moduleUnlocked, stepKey, visibleSteps } from "@/lib/campus/rules";
+import Markdown from "@/components/campus/Markdown";
+import { DELIVERABLE_KEY, moduleUnlocked, stepKey, stepLabel, visibleSteps } from "@/lib/campus/rules";
+import { notebookInstructions, notebookSource } from "@/lib/campus/notebook";
 
 export const dynamic = "force-dynamic";
 
 export default async function ModulePage({ params }: { params: Promise<{ slug: string; n: string }> }) {
   const { slug, n: raw } = await params;
   const n = Number(raw);
-  const { user, course, content, done, admin } = await loadCourse(slug);
+  const { user, course, content, done, admin, media, subs } = await loadCourse(slug);
   const mod = content.modules[n - 1];
   if (!Number.isInteger(n) || !mod) notFound();
   if (!moduleUnlocked(n, done, admin)) redirect(`/campus/${slug}`);
 
-  const steps = visibleSteps(mod.steps, admin);
+  const steps = visibleSteps(mod.steps, admin, media[n]);
   const quizKey = stepKey(n, "evaluacion");
-  const items = [...steps.map((s) => ({ key: stepKey(n, s.kind), label: s.title, kind: STEP_LABEL[s.kind], min: s.minutes })), { key: quizKey, label: "Tarjetas de evaluación", kind: STEP_LABEL.evaluacion, min: 10 }];
+  const items = [...steps.map((s) => ({ key: stepKey(n, s.kind), label: s.title })), { key: quizKey, label: "Tarjetas de evaluación" }];
+  const sub = subs.get(n);
+  const ctx = {
+    slug,
+    module: n,
+    admin,
+    mediaUrl: media[n],
+    submission: sub ? { body: sub.body, sentAt: sub.submittedAt?.toISOString() ?? null } : undefined,
+    locked: done.has(DELIVERABLE_KEY),
+  };
   const k = items.filter((i) => done.has(i.key)).length;
   const approved = done.has(quizKey);
   const last = n === content.modules.length;
@@ -66,15 +77,30 @@ export default async function ModulePage({ params }: { params: Promise<{ slug: s
                 const key = stepKey(n, s.kind);
                 return (
                   <article key={key} id={key} className="scroll-mt-4 rounded-2xl border border-line bg-white p-5 sm:p-6">
-                    <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Paso {i + 1} · {STEP_LABEL[s.kind]} · {s.minutes} min</p>
+                    <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Paso {i + 1} · {stepLabel(s)} · {s.minutes} min</p>
                     <h2 className="mb-4 text-xl font-bold text-navy">{s.title}</h2>
-                    <StepView step={s} />
-                    <div className="mt-5 border-t border-line pt-4">
-                      <MarkDone slug={slug} stepKey={key} done={done.has(key)} />
-                    </div>
+                    <StepView
+                      step={s}
+                      ctx={s.kind === "audiovisual" && admin ? { ...ctx, notebook: { source: notebookSource(course.title, n, mod, s), instructions: notebookInstructions(n, mod, s) } } : ctx}
+                    />
+                    {s.kind !== "practica" && (
+                      <div className="mt-5 border-t border-line pt-4">
+                        <MarkDone slug={slug} stepKey={key} done={done.has(key)} />
+                      </div>
+                    )}
                   </article>
                 );
               })}
+
+              {mod.bibliografia.length > 0 && (
+                <section className="rounded-2xl border border-line bg-white p-5 sm:p-6">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Módulo {n}</p>
+                  <h2 className="mb-3 text-lg font-bold text-navy">Bibliografía citada</h2>
+                  <div className="space-y-2 text-sm text-slate-700 [&_a]:break-all">
+                    {mod.bibliografia.map((b, i) => <Markdown key={i} source={b} />)}
+                  </div>
+                </section>
+              )}
 
               <article id={quizKey} className="scroll-mt-4 rounded-2xl border-2 border-brand/30 bg-white p-5 sm:p-6">
                 <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Cierre del módulo · 5 tarjetas · se aprueba con 4</p>

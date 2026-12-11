@@ -1,0 +1,51 @@
+import Link from "next/link";
+import { EMAIL } from "@/lib/site";
+
+const PREGUNTAS: { q: string; a: React.ReactNode }[] = [
+  {
+    q: "¿Qué son los cursos de DIARIA?",
+    a: "Cursos cortos de formación docente continua sobre herramientas digitales, evaluación e inteligencia artificial. Cada uno se centra en una herramienta y termina con un material propio aplicado a tu materia.",
+  },
+  {
+    q: "¿Cómo me inscribo?",
+    a: "Elegís uno o más cursos, los agregás al carrito y completás el pago. Después recibís un correo de bienvenida con un enlace para crear tu contraseña e ingresar al campus.",
+  },
+  {
+    q: "¿Qué contenidos tiene cada curso?",
+    a: "Cuatro módulos. Cada uno incluye lectura, esquema visual, video o podcast con mapa ilustrado, recursos seleccionados, una práctica con entrega, tarjetas de repaso y bibliografía citada. Además, una guía descargable de herramientas y recursos.",
+  },
+  {
+    q: "¿Hay horarios fijos?",
+    a: "No. La cursada es asincrónica y autogestionada: empezás cuando quieras y avanzás a tu ritmo. Cada módulo se habilita al aprobar las tarjetas de evaluación del anterior.",
+  },
+  {
+    q: "¿Cómo obtengo el certificado?",
+    a: "Al enviar el entregable final y aprobar la evaluación final descargás un certificado digital en PDF, con código de verificación y código QR. Es formación continua: no conduce a título oficial (Leyes N° 26.206 y 24.521).",
+  },
+  {
+    q: "¿Cuáles son los términos y condiciones?",
+    a: (
+      <>
+        El acceso es personal e intransferible y el material es para uso propio. Podés arrepentirte de la compra dentro de los 10 días corridos (Ley 24.240).
+        Si necesitás factura, escribí a {EMAIL} dentro de las 24 horas de realizado el pago.{" "}
+        <Link href="/terminos" className="font-semibold text-brand underline">Leer los términos completos</Link>.
+      </>
+    ),
+  },
+];
+
+export default function Faq() {
+  return (
+    <div className="space-y-2">
+      {PREGUNTAS.map((p) => (
+        <details key={p.q} className="group rounded-xl border border-line bg-white p-4">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-semibold text-navy">
+            {p.q}
+            <span className="text-brand transition group-open:rotate-45">+</span>
+          </summary>
+          <p className="mt-2 text-sm leading-relaxed text-slate-700">{p.a}</p>
+        </details>
+      ))}
+    </div>
+  );
+}

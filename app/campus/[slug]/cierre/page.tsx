@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import CampusBar from "@/components/campus/CampusBar";
-import MarkDone from "@/components/campus/MarkDone";
+import EntregaForm from "@/components/campus/EntregaForm";
 import QuizCards from "@/components/campus/QuizCards";
 import CourseTitle from "@/components/CourseTitle";
 import { loadCourse } from "@/lib/campus/page-data";
@@ -13,7 +13,7 @@ export const dynamic = "force-dynamic";
 
 export default async function Cierre({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const { user, course, content, done, admin } = await loadCourse(slug);
+  const { user, course, content, done, admin, subs } = await loadCourse(slug);
   if (!finalUnlocked(content, done, admin)) redirect(`/campus/${slug}`);
   const cert = await certificateFor(user.id, course.id);
   const d = content.deliverable;
@@ -33,14 +33,48 @@ export default async function Cierre({ params }: { params: Promise<{ slug: strin
             <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Paso 1 · Entregable</p>
             <h2 className="mb-2 text-xl font-bold text-navy">{d.title}</h2>
             <p className="mb-4 text-slate-700">{d.description}</p>
-            <p className="mb-2 text-sm font-bold text-navy">Cómo armarlo</p>
+            <p className="mb-2 text-sm font-bold text-navy">Tus cuatro entregas</p>
+            <ol className="mb-4 space-y-2">
+              {content.modules.map((m, i) => {
+                const sub = subs.get(i + 1);
+                const p = m.steps.find((x) => x.kind === "practica");
+                return (
+                  <li key={i} className="rounded-xl border border-line p-3">
+                    <details>
+                      <summary className="flex cursor-pointer flex-wrap items-center justify-between gap-2 text-sm">
+                        <span className="font-semibold text-navy">Módulo {i + 1} · {p && p.kind === "practica" ? p.entrega.title : m.title}</span>
+                        <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${sub?.submittedAt ? "bg-mint text-brand" : "bg-amber-50 text-amber-800"}`}>
+                          {sub?.submittedAt ? "✓ Enviada" : sub ? "Borrador" : "Pendiente"}
+                        </span>
+                      </summary>
+                      <div className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-slate-700">
+                        {sub?.body || <Link href={`/campus/${slug}/modulo/${i + 1}#m${i + 1}.practica`} className="font-semibold text-brand underline">Ir a la entrega del módulo {i + 1}</Link>}
+                      </div>
+                    </details>
+                  </li>
+                );
+              })}
+            </ol>
+            <p className="mb-2 text-sm font-bold text-navy">Cómo integrarlo</p>
             <ol className="mb-4 list-decimal space-y-1.5 pl-5 text-sm text-slate-700">{d.steps.map((s, i) => <li key={i}>{s}</li>)}</ol>
-            <div className="rounded-xl bg-mint p-4">
-              <p className="mb-2 text-sm font-bold text-navy">Antes de marcarlo, verificá que cumpla con</p>
+            <div className="mb-4 rounded-xl bg-mint p-4">
+              <p className="mb-2 text-sm font-bold text-navy">Antes de enviarlo, verificá que cumpla con</p>
               <ul className="space-y-1.5 text-sm text-slate-700">{d.criteria.map((c, i) => <li key={i} className="flex gap-2"><span className="text-brand">☐</span>{c}</li>)}</ul>
             </div>
-            <div className="mt-5 border-t border-line pt-4">
-              <MarkDone slug={slug} stepKey={DELIVERABLE_KEY} done={done.has(DELIVERABLE_KEY)} label="Ya completé mi entregable" />
+            <div className="rounded-xl border-2 border-brand/30 p-4">
+              <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Integración final · máximo {d.integracion.maxWords} palabras</p>
+              <p className="mb-3 text-sm text-slate-700">{d.integracion.ask}</p>
+              <EntregaForm
+                slug={slug}
+                module={0}
+                maxWords={d.integracion.maxWords}
+                initial={subs.get(0)?.body ?? ""}
+                sentAt={subs.get(0)?.submittedAt?.toISOString() ?? null}
+                locked={done.has(DELIVERABLE_KEY)}
+                admin={admin}
+                sendLabel="Enviar entregable final"
+              />
+              {done.has(DELIVERABLE_KEY) && <p className="mt-2 text-xs text-slate-500">Entregable final enviado: tus entregas quedaron cerradas.</p>}
             </div>
           </article>
 
@@ -76,10 +110,10 @@ export default async function Cierre({ params }: { params: Promise<{ slug: strin
             ) : ready ? (
               <CertForm slug={slug} defaultName={user.name} />
             ) : (
-              <p className="text-sm text-slate-600">Se habilita cuando marques el entregable y apruebes la evaluación final.</p>
+              <p className="text-sm text-slate-600">Se habilita cuando envíes el entregable final y apruebes la evaluación final.</p>
             )}
             <p className="mt-4 text-xs text-slate-500">
-              El certificado acredita la aprobación de un trayecto de formación continua. No conduce a título de grado ni posgrado oficial (Leyes 26.206 y 24.521).
+              El certificado acredita la aprobación de un curso de formación continua. No conduce a título de grado ni posgrado oficial (Leyes 26.206 y 24.521).
             </p>
           </article>
         </div>
