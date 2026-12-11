@@ -8,6 +8,7 @@ Academia de formación docente en línea (Argentina). El sitio es este proyecto 
 - Dominio: diariacapacitacion.com.ar (registrado en NIC Argentina; renovación anual). Correo: contacto@diariacapacitacion.com.ar (constante `EMAIL` en `lib/site.ts`). Falta apuntar el dominio a Vercel.
 - Pagos: Mercado Pago (ARS) y Stripe (USD), con confirmación por webhook.
 - Correos: Resend. Certificados: PDF generado en el servidor con código de verificación.
+- Supabase: carga inicial con `scripts/supabase-inicial.sql` (pegar en SQL Editor, una sola vez). Tablas con RLS activado sin políticas: la API pública de Supabase no las expone; el sitio se conecta como dueño. Cambios posteriores: migraciones de Drizzle (`npm run db:migrate`).
 - Comandos: `npm run dev`, `npm test`, `npm run db:generate`, `npm run db:migrate`, `npm run db:seed`.
 
 ## Identidad
