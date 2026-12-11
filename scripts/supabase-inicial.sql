@@ -87,6 +87,4 @@ SELECT pg_catalog.setval('public.course_modules_id_seq', 40, true);
 SELECT pg_catalog.setval('public.courses_id_seq', 10, true);
 
 
-SELECT setval(pg_get_serial_sequence('courses','id'), (SELECT max(id) FROM courses));
-SELECT setval(pg_get_serial_sequence('course_modules','id'), (SELECT max(id) FROM course_modules));
 COMMIT;
