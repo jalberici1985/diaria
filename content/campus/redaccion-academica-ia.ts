@@ -1,0 +1,819 @@
+import type { CourseContent } from "./types";
+
+const curso: CourseContent = {
+  slug: "redaccion-academica-ia",
+  welcome:
+    "Elaborar buenos apuntes y sostener una bibliografía ordenada lleva horas. En este curso vas a combinar buscadores académicos, un gestor bibliográfico como Zotero y herramientas de IA para buscar, sistematizar, fichar y convertir lecturas en material didáctico, con una regla que atraviesa todo el curso: ninguna referencia se usa sin verificar.",
+  outcomes: [
+    "Buscar bibliografía académica con estrategias y fuentes confiables.",
+    "Organizar una biblioteca en Zotero con colecciones, etiquetas y citas automáticas.",
+    "Elaborar fichas de lectura con ayuda de IA, conservando la lectura propia.",
+    "Convertir lecturas en apuntes y material didáctico claros para tus estudiantes.",
+    "Verificar referencias y declarar el uso de IA según las normas APA.",
+  ],
+  modules: [
+    // ───────────────────────── MÓDULO 1 ─────────────────────────
+    {
+      title: "Búsqueda y sistematización bibliográfica",
+      goal: "Buscar bibliografía en fuentes académicas confiables y sistematizarla en una biblioteca de Zotero lista para citar.",
+      steps: [
+        {
+          kind: "lectura",
+          title: "Buscar bien y guardar mejor",
+          minutes: 12,
+          body: `Una buena bibliografía empieza por una buena **búsqueda** y se sostiene con una buena **organización**. La IA puede ayudar en ambas, pero tiene un límite importante: los chats generales pueden **inventar referencias** que parecen reales.
+
+:::dato Qué dice la investigación
+Walters y Wilder (2023) analizaron 636 citas generadas por ChatGPT para trabajos académicos: el 55% de las citas de GPT-3.5 y el 18% de las de GPT-4 eran inventadas, y muchas de las reales tenían errores. Los modelos mejoraron desde entonces, pero la regla sigue vigente: **toda referencia se verifica en una fuente académica**.
+:::
+
+## Dónde buscar
+
+| Fuente | Para qué sirve |
+|---|---|
+| Google Académico | Búsqueda amplia, citas recibidas, versiones de acceso abierto |
+| Semantic Scholar | Búsqueda con resúmenes breves y artículos relacionados |
+| Crossref | Verificar metadatos y DOI de un artículo |
+| Repositorios institucionales y SciELO, Redalyc | Producción académica de América Latina, en castellano |
+| Catálogo de tu biblioteca | Libros y bases de datos suscriptas por tu institución |
+
+## Estrategia de búsqueda
+
+1. Escribí tu **pregunta** en una oración.
+2. Extraé los **conceptos** centrales y sus sinónimos (también en inglés).
+3. Combinalos: comillas para frases exactas («evaluación formativa»), OR para sinónimos, y filtros por año.
+4. Leé títulos y resúmenes; seguí las **referencias** de los artículos más útiles y las publicaciones que **los citan**.
+
+:::idea La IA para buscar, no para inventar
+Usá la IA para **ampliar palabras de búsqueda**, traducir conceptos o sugerir autores para rastrear. Después buscá cada sugerencia en una fuente académica. Las herramientas que buscan en bases reales y enlazan cada fuente son más seguras que un chat general, pero igual conviene abrir cada enlace.
+:::
+
+## Zotero: tu biblioteca
+
+**Zotero** es un gestor bibliográfico gratuito y de código abierto. Con su conector para el navegador, guardás una referencia con un clic desde Google Académico, una revista o un catálogo, con sus metadatos y, si está disponible, el PDF. Después:
+
+- Organizás en **colecciones** (por proyecto, materia o unidad) y **etiquetas** (por tema o estado de lectura).
+- Leés y **subrayás** los PDF dentro de Zotero; las anotaciones quedan guardadas.
+- Insertás **citas y bibliografía** en Word, LibreOffice o Google Docs en el estilo que elijas (APA 7, por ejemplo).
+- Sumás **complementos** para tareas como verificar DOI o ver cómo citan otros artículos a una fuente.
+
+:::atencion Los metadatos también se verifican
+Zotero guarda lo que encuentra en la página. Revisá autor, año, título y DOI de cada referencia antes de citar: un error en los metadatos se repite en todas las bibliografías.
+:::`,
+        },
+        {
+          kind: "esquema",
+          title: "De la pregunta a la biblioteca",
+          minutes: 3,
+          intro: "Cinco pasos para una bibliografía que se puede usar.",
+          diagram: {
+            type: "proceso",
+            steps: [
+              { title: "Pregunta", text: "Qué necesitás saber, en una oración." },
+              { title: "Conceptos", text: "Palabras de búsqueda, sinónimos y traducciones (la IA ayuda)." },
+              { title: "Fuentes", text: "Google Académico, Semantic Scholar, SciELO, tu biblioteca." },
+              { title: "Guardar", text: "Conector de Zotero, colección y etiquetas." },
+              { title: "Verificar", text: "Metadatos y DOI revisados antes de citar." },
+            ],
+          },
+        },
+        {
+          kind: "video",
+          title: "Microclase: de una pregunta a diez referencias verificadas",
+          minutes: 7,
+          script: [
+            "Formular una pregunta de búsqueda y pedir a la IA palabras y sinónimos.",
+            "Buscar en Google Académico y Semantic Scholar con comillas y filtros.",
+            "Guardar referencias con el conector de Zotero en una colección.",
+            "Verificar un DOI en Crossref y corregir un metadato.",
+            "Insertar una cita APA en un documento.",
+          ],
+        },
+        {
+          kind: "recursos",
+          title: "Para profundizar",
+          minutes: 5,
+          intro: "Fuentes de búsqueda, Zotero y la evidencia sobre referencias inventadas.",
+          items: [
+            {
+              title: "Zotero 7: novedades",
+              url: "https://www.zotero.org/blog/zotero-7/",
+              source: "Zotero",
+              kind: "documentación",
+              note: "Presentación de la versión con el lector de PDF y las anotaciones integradas.",
+              lang: "en",
+            },
+            {
+              title: "Complementos de Zotero",
+              url: "https://www.zotero.org/support/plugins",
+              source: "Zotero",
+              kind: "documentación",
+              note: "Listado oficial de complementos, entre ellos los de gestión de DOI.",
+              lang: "en",
+            },
+            {
+              title: "Fabrication and errors in the bibliographic citations generated by ChatGPT (Walters y Wilder, 2023)",
+              url: "https://doi.org/10.1038/s41598-023-41032-5",
+              source: "Scientific Reports",
+              kind: "investigación",
+              note: "El estudio sobre citas inventadas por modelos de lenguaje. Acceso abierto.",
+              lang: "en",
+            },
+            {
+              title: "Google Académico",
+              url: "https://scholar.google.com",
+              source: "Google",
+              kind: "documentación",
+              note: "Buscador académico general, con citas recibidas y versiones de acceso abierto.",
+            },
+            {
+              title: "Semantic Scholar",
+              url: "https://www.semanticscholar.org",
+              source: "Allen Institute for AI",
+              kind: "documentación",
+              note: "Buscador académico con resúmenes breves y artículos relacionados.",
+              lang: "en",
+            },
+          ],
+        },
+        {
+          kind: "practica",
+          title: "Tu biblioteca de una unidad",
+          minutes: 30,
+          intro: "Primera pieza del entregable: una colección de Zotero con al menos 10 referencias verificadas.",
+          steps: [
+            "Instalá Zotero y su conector para tu navegador.",
+            "Escribí la pregunta de búsqueda de una unidad de tu materia.",
+            "Usá la consigna de abajo para ampliar las palabras de búsqueda.",
+            "Buscá en al menos dos fuentes y guardá 10 referencias en una colección.",
+            "Verificá autor, año, título y DOI de cada una, y etiquetalas por tema.",
+          ],
+          prompt: `Estoy buscando bibliografía académica para esta pregunta: [pregunta].
+Proponé:
+1. Los conceptos centrales, con sinónimos en castellano y su traducción al inglés.
+2. Tres cadenas de búsqueda para Google Académico usando comillas y OR.
+3. Áreas o autores de referencia que conviene rastrear.
+No inventes referencias ni títulos de artículos: solo términos y estrategias de búsqueda.`,
+          checklist: [
+            "La colección tiene al menos 10 referencias de fuentes académicas.",
+            "Cada referencia tiene metadatos verificados.",
+            "Hay etiquetas por tema o estado de lectura.",
+            "Ninguna referencia viene solo de un chat de IA sin verificar.",
+          ],
+        },
+        {
+          kind: "repaso",
+          title: "Repaso rápido",
+          minutes: 4,
+          cards: [
+            { front: "¿Qué encontraron Walters y Wilder (2023)?", back: "Que un 55% (GPT-3.5) y un 18% (GPT-4) de las citas generadas eran inventadas." },
+            { front: "¿Para qué conviene usar la IA en la búsqueda?", back: "Para ampliar palabras de búsqueda, traducir conceptos y sugerir qué rastrear; no para obtener referencias." },
+            { front: "¿Para qué sirve Crossref?", back: "Para verificar metadatos y DOI de un artículo." },
+            { front: "¿Qué hace el conector de Zotero?", back: "Guarda la referencia con sus metadatos (y el PDF si está disponible) con un clic." },
+            { front: "¿Qué revisás de cada referencia guardada?", back: "Autor, año, título y DOI." },
+          ],
+        },
+      ],
+      quiz: [
+        {
+          prompt: "Un chat de IA te sugiere un artículo con autor, año y revista. ¿Qué hacés?",
+          options: ["Lo citás", "Lo buscás en una fuente académica antes de usarlo", "Lo agregás a la bibliografía sin leerlo", "Le pedís otro"],
+          correct: 1,
+          explanation: "Las referencias generadas pueden ser inventadas.",
+        },
+        {
+          prompt: "¿Qué fuente usás para verificar el DOI de un artículo?",
+          options: ["Un chat general", "Crossref", "Una red social", "Wikipedia"],
+          correct: 1,
+          explanation: "Crossref registra los metadatos de los DOI.",
+        },
+        {
+          prompt: "¿Para qué sirven las comillas en una búsqueda?",
+          options: ["Para buscar una frase exacta", "Para excluir palabras", "Para traducir", "No sirven"],
+          correct: 0,
+          explanation: "Buscan la frase tal como está escrita.",
+        },
+        {
+          prompt: "¿Qué ventaja tiene Zotero para citar?",
+          options: ["Escribe el trabajo por vos", "Inserta citas y bibliografía en el estilo elegido de forma automática", "Inventa referencias", "Traduce artículos"],
+          correct: 1,
+          explanation: "Las citas se generan desde la biblioteca, en APA u otro estilo.",
+        },
+        {
+          prompt: "¿Dónde buscás producción académica latinoamericana en castellano?",
+          options: ["Solo en inglés", "SciELO, Redalyc y repositorios institucionales", "Redes sociales", "Foros"],
+          correct: 1,
+          explanation: "Son fuentes centrales de la región.",
+        },
+      ],
+    },
+
+    // ───────────────────────── MÓDULO 2 ─────────────────────────
+    {
+      title: "Fichas de lectura",
+      goal: "Elaborar fichas de lectura completas con ayuda de IA, separando lo que dice el autor de tu propia interpretación.",
+      steps: [
+        {
+          kind: "lectura",
+          title: "Fichar para pensar",
+          minutes: 12,
+          body: `Una **ficha de lectura** registra lo central de un texto para poder usarlo después: en una clase, un apunte o una publicación. Bien hecha, ahorra releer y evita citar de memoria.
+
+## Qué tiene una ficha completa
+
+| Campo | Contenido |
+|---|---|
+| Referencia | En formato APA, desde Zotero |
+| Tema y pregunta | De qué trata y qué pregunta responde |
+| Tesis | La idea principal del autor, en una oración |
+| Argumentos | Los principales apoyos de la tesis |
+| Conceptos | Términos centrales con su definición en el texto |
+| Citas textuales | Entre comillas, con página |
+| Comentario propio | Tu lectura: acuerdos, dudas, relación con otros autores |
+| Uso posible | En qué clase o actividad lo vas a usar |
+
+:::idea Tres voces separadas
+En la ficha conviven tres voces: **lo que dice el autor** (paráfrasis), **cómo lo dice** (cita textual con página) y **lo que pensás vos** (comentario). Mantenerlas separadas evita el plagio involuntario y te permite usar la ficha con confianza meses después.
+:::
+
+## La IA como asistente de fichado
+
+Con el texto cargado en una herramienta que trabaje sobre tus documentos (por ejemplo, Gemini Notebook o un proyecto de Claude), podés pedir un **primer borrador** de los campos descriptivos: tema, tesis, argumentos, conceptos. Ahorra tiempo, sobre todo con textos largos.
+
+Pero hay campos que **no se delegan**:
+
+- **Citas textuales**: verificalas con el PDF, palabra por palabra y con la página. Los modelos pueden alterar una frase y presentarla como textual.
+- **Comentario propio**: es tu lectura; si lo escribe la IA, deja de ser tuyo.
+- **Uso posible**: depende de tu materia y tus estudiantes.
+
+:::atencion Leer sigue siendo necesario
+Un resumen generado no reemplaza la lectura: puede omitir matices, aplanar debates o atribuir al autor ideas que el autor discute. Usá el borrador para **orientar** tu lectura, no para evitarla.
+:::
+
+## Fichas en Zotero
+
+Podés guardar la ficha como **nota** dentro de la referencia en Zotero. Así queda junto al PDF y sus subrayados, y aparece cuando buscás por autor, tema o etiqueta. Las anotaciones hechas en el lector de Zotero pueden convertirse en una nota con un clic, con el número de página incluido.`,
+        },
+        {
+          kind: "esquema",
+          title: "Qué se delega y qué no",
+          minutes: 3,
+          intro: "La IA acelera los campos descriptivos; los campos interpretativos son tuyos.",
+          diagram: {
+            type: "comparacion",
+            left: {
+              title: "Borrador con IA (y revisión)",
+              items: ["Tema y pregunta del texto", "Tesis en una oración", "Argumentos principales", "Conceptos y definiciones"],
+            },
+            right: {
+              title: "Siempre propio",
+              items: ["Citas textuales verificadas con página", "Comentario y postura", "Relación con otros autores", "Uso posible en la materia"],
+            },
+          },
+        },
+        {
+          kind: "video",
+          title: "Microclase: una ficha en quince minutos",
+          minutes: 6,
+          script: [
+            "Cargar un artículo en una herramienta que trabaje sobre documentos.",
+            "Pedir el borrador de los campos descriptivos con citas.",
+            "Verificar una cita textual en el PDF y corregir la página.",
+            "Escribir el comentario propio y el uso posible.",
+            "Guardar la ficha como nota en Zotero.",
+          ],
+        },
+        {
+          kind: "recursos",
+          title: "Para profundizar",
+          minutes: 5,
+          intro: "Normas para citar y parafrasear.",
+          items: [
+            {
+              title: "Cómo citar la IA generativa en estilo APA",
+              url: "https://apastyle.apa.org/blog/cite-generative-ai-references",
+              source: "APA Style",
+              kind: "guía",
+              note: "Actualización de 2025 sobre cómo citar y declarar el uso de herramientas de IA.",
+              lang: "en",
+            },
+            {
+              title: "Zotero 7: lector de PDF y anotaciones",
+              url: "https://www.zotero.org/blog/zotero-7/",
+              source: "Zotero",
+              kind: "documentación",
+              note: "Cómo leer, anotar y convertir anotaciones en notas.",
+              lang: "en",
+            },
+          ],
+        },
+        {
+          kind: "practica",
+          title: "Tres fichas de lectura",
+          minutes: 30,
+          intro: "Segunda pieza del entregable: tres fichas completas de textos de tu biblioteca.",
+          steps: [
+            "Elegí tres textos centrales de la colección del módulo 1.",
+            "Cargá el primero en una herramienta que trabaje sobre documentos y usá la consigna de abajo.",
+            "Leé el texto y corregí el borrador; verificá cada cita textual con el PDF.",
+            "Escribí el comentario propio y el uso posible.",
+            "Repetí con los otros dos textos y guardá las fichas como notas en Zotero.",
+          ],
+          prompt: `Con el documento cargado, prepará el borrador de una ficha de lectura con estos campos:
+Tema y pregunta del texto | Tesis en una oración | Argumentos principales (3 a 5) | Conceptos centrales con su definición según el texto | 3 citas textuales con número de página.
+Reglas: usá solo el documento; separá con claridad paráfrasis y cita textual; si un dato no está en el texto, escribí «no consta».
+No escribas comentario personal ni valoración: esa parte la hago yo.`,
+          checklist: [
+            "Cada ficha tiene la referencia APA desde Zotero.",
+            "Las citas textuales fueron verificadas con el PDF, con página.",
+            "La paráfrasis, la cita y el comentario están separados.",
+            "El comentario propio y el uso posible son tuyos.",
+          ],
+        },
+        {
+          kind: "repaso",
+          title: "Repaso rápido",
+          minutes: 4,
+          cards: [
+            { front: "¿Cuáles son las tres voces de una ficha?", back: "Lo que dice el autor (paráfrasis), cómo lo dice (cita textual) y lo que pensás vos (comentario)." },
+            { front: "¿Qué campos podés pedir en borrador a la IA?", back: "Tema, tesis, argumentos y conceptos, siempre revisados." },
+            { front: "¿Por qué verificar las citas textuales?", back: "Porque los modelos pueden alterar frases y presentarlas como textuales." },
+            { front: "¿Dónde conviene guardar las fichas?", back: "Como notas en Zotero, junto al PDF y sus anotaciones." },
+            { front: "¿Un resumen generado reemplaza la lectura?", back: "No: puede omitir matices o atribuir ideas que el autor discute." },
+          ],
+        },
+      ],
+      quiz: [
+        {
+          prompt: "¿Qué campo de la ficha no se delega en la IA?",
+          options: ["Tema", "Conceptos", "Comentario propio", "Argumentos"],
+          correct: 2,
+          explanation: "El comentario es tu lectura.",
+        },
+        {
+          prompt: "La IA te da una cita textual con página. ¿Qué hacés?",
+          options: ["La copiás", "La verificás palabra por palabra en el PDF", "La parafraseás", "La borrás"],
+          correct: 1,
+          explanation: "Los modelos pueden alterar las frases.",
+        },
+        {
+          prompt: "¿Para qué separar paráfrasis, cita y comentario?",
+          options: ["Por estética", "Para evitar el plagio involuntario y usar la ficha con confianza", "Porque lo exige Zotero", "Para que sea más larga"],
+          correct: 1,
+          explanation: "Saber de quién es cada idea es la base de la escritura académica.",
+        },
+        {
+          prompt: "¿Qué instrucción reduce el riesgo de datos inventados en el borrador?",
+          options: ["«Hacelo creativo»", "«Si un dato no está en el texto, escribí no consta»", "«Agregá contexto de internet»", "«Completá todo sí o sí»"],
+          correct: 1,
+          explanation: "Da a la herramienta una salida honesta cuando falta información.",
+        },
+        {
+          prompt: "¿Qué ventaja tiene guardar la ficha como nota en Zotero?",
+          options: ["Ninguna", "Queda junto a la referencia, el PDF y las anotaciones", "Se publica sola", "Se traduce"],
+          correct: 1,
+          explanation: "Todo el material de la fuente queda en un solo lugar.",
+        },
+      ],
+    },
+
+    // ───────────────────────── MÓDULO 3 ─────────────────────────
+    {
+      title: "Apuntes y material didáctico",
+      goal: "Convertir fichas y lecturas en un apunte propio, claro y bien citado, con actividades de estudio integradas.",
+      steps: [
+        {
+          kind: "lectura",
+          title: "Del texto académico al apunte de clase",
+          minutes: 12,
+          body: `Un **apunte** es un texto escrito para tus estudiantes que organiza los contenidos de una unidad con tu voz: selecciona, ordena, explica y conecta con la bibliografía. No reemplaza las lecturas: las **acompaña** y las hace accesibles.
+
+## Estructura de un buen apunte
+
+1. **Propósito**: qué van a poder hacer al terminar de leerlo.
+2. **Mapa**: un esquema o índice breve de lo que viene.
+3. **Desarrollo**: secciones cortas, cada una con un concepto, un ejemplo y la referencia a la bibliografía.
+4. **Recuadros**: definiciones, ejemplos, errores frecuentes.
+5. **Actividades de estudio**: preguntas para responder sin mirar, ejercicios de aplicación.
+6. **Bibliografía**: en APA, generada desde Zotero.
+
+## Escribir para aprender
+
+Algunos principios con respaldo en la investigación:
+
+- **Ejemplos resueltos**: para quien se inicia en un tema, ver un problema resuelto paso a paso es más eficaz que resolver solo desde el comienzo.
+- **Ejemplos concretos** de conceptos abstractos, preferentemente situados en la realidad de tus estudiantes.
+- **Preguntas de práctica de recuperación** al final de cada sección: Dunlosky y colegas (2013) ubicaron la autoevaluación entre las técnicas de estudio más útiles.
+- **Señalización**: títulos que digan la idea, negritas con criterio, un esquema al inicio.
+
+:::ejemplo Un título que dice la idea
+**En lugar de**: «Evaluación formativa».
+**Mejor**: «La evaluación formativa sirve para ajustar la enseñanza mientras hay tiempo».
+:::
+
+## La IA como coautora supervisada
+
+La IA ayuda mucho en el apunte, si vos conservás la dirección:
+
+- Proponer una **estructura** a partir de tus fichas.
+- Generar **ejemplos** y **analogías** que después elegís y ajustás.
+- **Adaptar el nivel** de un párrafo («explicalo para primer año, sin perder precisión»).
+- Escribir **preguntas de práctica** y sus respuestas, que verificás.
+- Revisar **claridad y extensión** de cada sección.
+
+:::atencion Citas y autoría
+Cada idea tomada de un autor lleva su cita, aunque la paráfrasis la haya redactado la IA. Si usaste IA para elaborar el apunte, decilo en una nota al inicio o al final, siguiendo las orientaciones de APA y de tu institución. Y revisá que el texto no reproduzca fragmentos extensos de obras protegidas.
+:::
+
+## Formatos complementarios
+
+El mismo contenido puede convertirse en una presentación, una guía de estudio, una infografía o un resumen en audio. Conviene producir primero el **apunte** (el texto completo y citado) y derivar los otros formatos desde ahí.`,
+        },
+        {
+          kind: "esquema",
+          title: "Anatomía de un apunte",
+          minutes: 3,
+          intro: "De lo general a la práctica.",
+          diagram: {
+            type: "capas",
+            layers: [
+              { title: "Propósito y mapa", text: "Qué van a poder hacer y cómo se organiza el texto." },
+              { title: "Secciones breves", text: "Concepto, ejemplo y referencia a la bibliografía." },
+              { title: "Recuadros", text: "Definiciones, ejemplos resueltos y errores frecuentes." },
+              { title: "Práctica", text: "Preguntas de recuperación y ejercicios de aplicación." },
+              { title: "Bibliografía", text: "APA 7 desde Zotero, con declaración de uso de IA." },
+            ],
+          },
+        },
+        {
+          kind: "video",
+          title: "Microclase: de tres fichas a un apunte",
+          minutes: 7,
+          script: [
+            "Mostrar las tres fichas del módulo 2.",
+            "Pedir a la IA una estructura de apunte a partir de las fichas.",
+            "Redactar una sección y pedir un ejemplo situado.",
+            "Agregar preguntas de práctica al final de la sección.",
+            "Insertar las citas y la bibliografía desde Zotero y la nota de uso de IA.",
+          ],
+        },
+        {
+          kind: "recursos",
+          title: "Para profundizar",
+          minutes: 5,
+          intro: "Evidencia sobre técnicas de estudio para diseñar actividades.",
+          items: [
+            {
+              title: "Improving students' learning with effective learning techniques (Dunlosky y colegas, 2013)",
+              url: "https://doi.org/10.1177/1529100612453266",
+              source: "Psychological Science in the Public Interest",
+              kind: "investigación",
+              note: "Qué técnicas de estudio funcionan mejor y cómo incluirlas en un material.",
+              lang: "en",
+            },
+            {
+              title: "Guía para el uso de IA generativa en educación e investigación",
+              url: "https://unesdoc.unesco.org/ark:/48223/pf0000389227",
+              source: "UNESCO",
+              kind: "guía",
+              note: "Orientaciones sobre autoría, transparencia y uso responsable.",
+            },
+          ],
+        },
+        {
+          kind: "practica",
+          title: "Tu apunte de una unidad",
+          minutes: 40,
+          intro: "Tercera pieza del entregable: un apunte de 4 a 8 páginas, citado y con actividades.",
+          steps: [
+            "Usá la consigna de abajo con tus tres fichas para obtener una estructura.",
+            "Ajustá la estructura y redactá cada sección con tu voz.",
+            "Pedí ejemplos y elegí los que mejor se ajusten a tus estudiantes.",
+            "Agregá preguntas de práctica al final de cada sección y verificá las respuestas.",
+            "Insertá citas y bibliografía desde Zotero y la nota de uso de IA.",
+          ],
+          prompt: `Te paso tres fichas de lectura de la unidad [nombre] de [materia], para estudiantes de [nivel]: [pegar fichas].
+Proponé la estructura de un apunte de 4 a 8 páginas: propósito, mapa inicial, secciones (título que diga la idea, concepto central, ejemplo sugerido, autor a citar) y 2 preguntas de práctica por sección.
+No redactes el apunte completo: solo la estructura, para que yo lo escriba.
+Usá solo las ideas de las fichas y señalá qué autor sostiene cada una.`,
+          checklist: [
+            "El apunte tiene propósito, mapa, secciones y práctica.",
+            "Cada idea de un autor está citada.",
+            "Los títulos dicen la idea.",
+            "Hay preguntas de recuperación con respuestas verificadas.",
+            "La bibliografía está en APA y hay una nota sobre el uso de IA.",
+          ],
+        },
+        {
+          kind: "repaso",
+          title: "Repaso rápido",
+          minutes: 4,
+          cards: [
+            { front: "¿Qué hace un apunte respecto de la bibliografía?", back: "La acompaña y la hace accesible; no la reemplaza." },
+            { front: "¿Qué tiene cada sección del apunte?", back: "Un concepto, un ejemplo y la referencia a la bibliografía." },
+            { front: "¿Por qué incluir preguntas al final de cada sección?", back: "Porque la práctica de recuperación es una de las técnicas de estudio más útiles." },
+            { front: "¿Qué es un título que dice la idea?", back: "Uno que enuncia el mensaje («La evaluación formativa sirve para ajustar…») y no solo el tema." },
+            { front: "Si la IA redactó una paráfrasis, ¿hay que citar al autor?", back: "Sí: la idea sigue siendo del autor." },
+          ],
+        },
+      ],
+      quiz: [
+        {
+          prompt: "¿Cuál es la relación entre apunte y bibliografía?",
+          options: ["El apunte reemplaza la bibliografía", "El apunte acompaña y hace accesible la bibliografía", "No tienen relación", "La bibliografía es opcional"],
+          correct: 1,
+          explanation: "El apunte orienta la lectura, no la sustituye.",
+        },
+        {
+          prompt: "¿Qué recurso ayuda más a quien se inicia en un tema?",
+          options: ["Problemas sin ejemplo", "Ejemplos resueltos paso a paso", "Textos más largos", "Más bibliografía"],
+          correct: 1,
+          explanation: "Los ejemplos resueltos reducen la carga inicial.",
+        },
+        {
+          prompt: "¿Qué pedido a la IA conserva tu autoría del apunte?",
+          options: ["«Escribí el apunte completo»", "«Proponé una estructura a partir de mis fichas»", "«Copiá el capítulo»", "«Inventá ejemplos y autores»"],
+          correct: 1,
+          explanation: "Vos redactás; la IA ayuda a organizar.",
+        },
+        {
+          prompt: "Usaste IA para elaborar el apunte. ¿Qué corresponde?",
+          options: ["Ocultarlo", "Declararlo en una nota, según APA y tu institución", "Poner a la IA como autora", "Nada"],
+          correct: 1,
+          explanation: "La transparencia es parte de la integridad académica.",
+        },
+        {
+          prompt: "¿Qué formato conviene producir primero?",
+          options: ["La presentación", "El apunte completo y citado", "La infografía", "El audio"],
+          correct: 1,
+          explanation: "Los demás formatos se derivan del apunte.",
+        },
+      ],
+    },
+
+    // ───────────────────────── MÓDULO 4 ─────────────────────────
+    {
+      title: "Revisión y verificación de fuentes",
+      goal: "Aplicar un protocolo de verificación a referencias, citas y datos, y declarar el uso de IA de forma correcta.",
+      steps: [
+        {
+          kind: "lectura",
+          title: "Ninguna referencia sin verificar",
+          minutes: 12,
+          body: `Antes de compartir un apunte, una presentación o una publicación, conviene aplicar una **revisión final** con un protocolo fijo. Los errores más frecuentes cuando se trabaja con IA son referencias inexistentes, citas alteradas, datos sin fuente y atribuciones equivocadas.
+
+## Protocolo de verificación en cuatro pasos
+
+1. **Existencia**: cada referencia existe. Buscala por título exacto en Google Académico o por DOI en Crossref.
+2. **Metadatos**: autor, año, título, revista, volumen y páginas coinciden con la fuente.
+3. **Contenido**: la fuente dice lo que le atribuís. Abrí el texto y buscá el pasaje.
+4. **Cita textual**: las palabras y la página coinciden exactamente.
+
+:::idea Señales de una referencia inventada
+Título que suena demasiado justo para tu tema, DOI que no resuelve o lleva a otro artículo, revista real con un volumen que no corresponde al año, autores reales combinados en un artículo que no escribieron juntos.
+:::
+
+## Herramientas que ayudan
+
+| Herramienta | Uso |
+|---|---|
+| Crossref | Buscar por título o DOI y comparar metadatos |
+| Google Académico | Confirmar existencia y encontrar versiones |
+| Semantic Scholar | Ver resumen y referencias del artículo |
+| Complementos de Zotero | Recuperar o validar DOI en toda una colección |
+| Herramientas de citas contextualizadas | Ver si un artículo fue apoyado o discutido por publicaciones posteriores |
+
+## Declarar el uso de IA
+
+Las normas **APA 7** distinguen dos situaciones:
+
+- **Citar** una herramienta de IA cuando reproducís o parafraseás su respuesta: se cita al desarrollador como autor, con el nombre y la versión del modelo, y se describe en el texto la consigna utilizada.
+- **Declarar** el uso de IA en la elaboración del trabajo (por ejemplo, para organizar, revisar o traducir), en una nota o sección de métodos, según lo que pida la institución o la revista.
+
+En 2025, APA actualizó sus orientaciones para reflejar el uso de herramientas de IA en la búsqueda y la escritura. Revisá la guía vigente antes de cerrar un trabajo.
+
+:::atencion La IA no es autora
+Las herramientas de IA no pueden figurar como autoras: no pueden asumir responsabilidad por el contenido. La responsabilidad por cada afirmación y cada referencia es de quien firma.
+:::
+
+## Lista final antes de compartir
+
+- Todas las referencias pasaron el protocolo.
+- Todas las citas textuales tienen página y fueron comparadas con la fuente.
+- Los datos numéricos tienen fuente.
+- El uso de IA está declarado.
+- La bibliografía y las citas en el texto coinciden (sin referencias huérfanas).`,
+        },
+        {
+          kind: "esquema",
+          title: "Protocolo de verificación",
+          minutes: 3,
+          intro: "Cuatro pasos para cada referencia.",
+          diagram: {
+            type: "proceso",
+            steps: [
+              { title: "Existencia", text: "La referencia existe: título exacto o DOI." },
+              { title: "Metadatos", text: "Autor, año, título y revista coinciden." },
+              { title: "Contenido", text: "La fuente dice lo que le atribuís." },
+              { title: "Cita textual", text: "Palabras y página exactas." },
+            ],
+          },
+        },
+        {
+          kind: "video",
+          title: "Microclase: cazar una referencia inventada",
+          minutes: 6,
+          script: [
+            "Mostrar una bibliografía con una referencia inventada por un chat de IA.",
+            "Buscarla por título en Google Académico y por DOI en Crossref.",
+            "Detectar las señales: DOI que lleva a otro artículo, volumen que no corresponde.",
+            "Reemplazarla por una fuente real y verificada.",
+            "Redactar la declaración de uso de IA según APA.",
+          ],
+        },
+        {
+          kind: "recursos",
+          title: "Para profundizar",
+          minutes: 5,
+          intro: "Herramientas de verificación y normas de citación.",
+          items: [
+            {
+              title: "Búsqueda de metadatos en Crossref",
+              url: "https://search.crossref.org",
+              source: "Crossref",
+              kind: "documentación",
+              note: "Buscá por título o DOI para verificar una referencia.",
+              lang: "en",
+            },
+            {
+              title: "Cómo citar la IA generativa en estilo APA",
+              url: "https://apastyle.apa.org/blog/cite-generative-ai-references",
+              source: "APA Style",
+              kind: "guía",
+              note: "Orientaciones actualizadas para citar y declarar el uso de IA.",
+              lang: "en",
+            },
+            {
+              title: "Fabrication and errors in the bibliographic citations generated by ChatGPT (Walters y Wilder, 2023)",
+              url: "https://doi.org/10.1038/s41598-023-41032-5",
+              source: "Scientific Reports",
+              kind: "investigación",
+              note: "Tipos de errores frecuentes en referencias generadas.",
+              lang: "en",
+            },
+          ],
+        },
+        {
+          kind: "practica",
+          title: "Auditoría de tu apunte",
+          minutes: 25,
+          intro: "Cuarta pieza del entregable: el apunte del módulo 3 auditado, con su registro de verificación.",
+          steps: [
+            "Hacé una tabla con todas las referencias del apunte y los cuatro pasos del protocolo como columnas.",
+            "Verificá cada referencia y marcá el resultado.",
+            "Usá la consigna de abajo para una segunda revisión de coherencia entre citas y bibliografía.",
+            "Corregí lo que haga falta y redactá la declaración de uso de IA.",
+          ],
+          prompt: `Te paso un apunte con sus citas en el texto y su bibliografía: [pegar].
+Revisá solo la coherencia formal:
+1. Citas en el texto que no tienen entrada en la bibliografía.
+2. Entradas de la bibliografía que no se citan en el texto.
+3. Diferencias de año o autor entre la cita y la entrada.
+4. Citas textuales sin número de página.
+No corrijas ni completes referencias por tu cuenta: solo señalá los problemas para que yo los verifique.`,
+          checklist: [
+            "Todas las referencias pasaron los cuatro pasos.",
+            "No hay referencias huérfanas.",
+            "Todas las citas textuales tienen página.",
+            "La declaración de uso de IA sigue APA y las reglas de tu institución.",
+          ],
+        },
+        {
+          kind: "repaso",
+          title: "Repaso rápido",
+          minutes: 4,
+          cards: [
+            { front: "¿Cuáles son los cuatro pasos del protocolo?", back: "Existencia, metadatos, contenido y cita textual." },
+            { front: "Nombrá dos señales de una referencia inventada.", back: "DOI que no resuelve o lleva a otro artículo; volumen que no corresponde al año (también: autores reales combinados)." },
+            { front: "¿Cuándo se cita una herramienta de IA en APA?", back: "Cuando reproducís o parafraseás su respuesta: el desarrollador figura como autor." },
+            { front: "¿Puede una IA figurar como autora?", back: "No: no puede asumir responsabilidad por el contenido." },
+            { front: "¿Qué es una referencia huérfana?", back: "Una entrada de la bibliografía que no se cita en el texto, o una cita sin entrada." },
+          ],
+        },
+      ],
+      quiz: [
+        {
+          prompt: "El DOI de una referencia lleva a otro artículo. ¿Qué indica?",
+          options: ["Nada", "Una posible referencia inventada o con errores", "Que el artículo es muy citado", "Que es de acceso abierto"],
+          correct: 1,
+          explanation: "Es una señal típica de referencia fabricada o mal registrada.",
+        },
+        {
+          prompt: "¿Qué paso del protocolo comprueba que la fuente dice lo que le atribuís?",
+          options: ["Existencia", "Metadatos", "Contenido", "Cita textual"],
+          correct: 2,
+          explanation: "Hay que abrir el texto y encontrar el pasaje.",
+        },
+        {
+          prompt: "¿Quién figura como autor al citar una respuesta de una herramienta de IA en APA?",
+          options: ["Vos", "El desarrollador de la herramienta", "Nadie", "La universidad"],
+          correct: 1,
+          explanation: "El desarrollador figura como autor, con el nombre del modelo.",
+        },
+        {
+          prompt: "Le pedís a la IA que revise tu bibliografía. ¿Qué instrucción es la más segura?",
+          options: ["«Completá las referencias que falten»", "«Señalá problemas sin corregir ni completar por tu cuenta»", "«Agregá más fuentes»", "«Reescribí la bibliografía»"],
+          correct: 1,
+          explanation: "Evita que introduzca referencias o datos inventados.",
+        },
+        {
+          prompt: "¿Quién es responsable de las referencias de un apunte elaborado con IA?",
+          options: ["La herramienta", "Quien firma el apunte", "La editorial", "Nadie"],
+          correct: 1,
+          explanation: "La responsabilidad es siempre de la persona autora.",
+        },
+      ],
+    },
+  ],
+  deliverable: {
+    title: "Apunte de una unidad con bibliografía verificada",
+    description: "Un apunte propio para tus estudiantes, respaldado por una biblioteca ordenada y un registro de verificación.",
+    steps: [
+      "Colección de Zotero con al menos 10 referencias verificadas (módulo 1).",
+      "Tres fichas de lectura completas (módulo 2).",
+      "Apunte de 4 a 8 páginas con actividades de estudio (módulo 3).",
+      "Tabla de verificación de referencias y declaración de uso de IA (módulo 4).",
+    ],
+    criteria: [
+      "Todas las referencias existen y sus metadatos son correctos.",
+      "Las citas textuales tienen página y coinciden con la fuente.",
+      "El apunte tiene voz propia, propósito, ejemplos y práctica.",
+      "La bibliografía está en APA 7 y no hay referencias huérfanas.",
+      "El uso de IA está declarado.",
+    ],
+  },
+  final: [
+    {
+      prompt: "¿Cuál es la regla central del curso?",
+      options: ["Usar siempre IA", "Ninguna referencia se usa sin verificar", "Citar solo en inglés", "Evitar Zotero"],
+      correct: 1,
+      explanation: "La verificación atraviesa todos los módulos.",
+    },
+    {
+      prompt: "Según Walters y Wilder (2023), ¿qué proporción de citas de GPT-3.5 era inventada?",
+      options: ["Alrededor del 5%", "Alrededor del 18%", "Alrededor del 55%", "Ninguna"],
+      correct: 2,
+      explanation: "El 55% en GPT-3.5 y el 18% en GPT-4.",
+    },
+    {
+      prompt: "¿Para qué es más útil la IA en la búsqueda bibliográfica?",
+      options: ["Para obtener referencias listas", "Para ampliar palabras de búsqueda y estrategias", "Para reemplazar la biblioteca", "Para leer por vos"],
+      correct: 1,
+      explanation: "Las referencias se buscan en fuentes académicas.",
+    },
+    {
+      prompt: "¿Qué permite el conector de Zotero?",
+      options: ["Escribir el trabajo", "Guardar referencias con metadatos y PDF con un clic", "Traducir artículos", "Calificar"],
+      correct: 1,
+      explanation: "Es la puerta de entrada a la biblioteca.",
+    },
+    {
+      prompt: "En una ficha de lectura, ¿qué campo es siempre propio?",
+      options: ["Tema", "Comentario personal", "Conceptos", "Argumentos"],
+      correct: 1,
+      explanation: "Es tu interpretación del texto.",
+    },
+    {
+      prompt: "¿Qué hacés con una cita textual que te dio la IA?",
+      options: ["La usás tal cual", "La comparás palabra por palabra con el PDF y anotás la página", "La resumís", "La traducís"],
+      correct: 1,
+      explanation: "Las citas pueden estar alteradas.",
+    },
+    {
+      prompt: "¿Qué técnica conviene incluir al final de cada sección de un apunte?",
+      options: ["Más texto", "Preguntas de práctica de recuperación", "Imágenes decorativas", "Un resumen idéntico"],
+      correct: 1,
+      explanation: "La autoevaluación es de lo más efectivo para estudiar.",
+    },
+    {
+      prompt: "¿Cuál es el orden del protocolo de verificación?",
+      options: ["Contenido, existencia, cita, metadatos", "Existencia, metadatos, contenido, cita textual", "Cita, contenido, metadatos, existencia", "No tiene orden"],
+      correct: 1,
+      explanation: "Primero que exista, después que coincida y que diga lo que se le atribuye.",
+    },
+    {
+      prompt: "¿Puede una herramienta de IA figurar como autora de un apunte?",
+      options: ["Sí, siempre", "No: no puede asumir responsabilidad por el contenido", "Solo si escribió la mitad", "Solo en inglés"],
+      correct: 1,
+      explanation: "La autoría implica responsabilidad.",
+    },
+    {
+      prompt: "¿Qué es una referencia huérfana?",
+      options: ["Una referencia sin autor", "Una entrada de la bibliografía que no se cita en el texto, o una cita sin entrada", "Una referencia antigua", "Una referencia en otro idioma"],
+      correct: 1,
+      explanation: "Citas y bibliografía tienen que coincidir.",
+    },
+  ],
+};
+
+export default curso;

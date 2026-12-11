@@ -1,0 +1,788 @@
+import type { CourseContent } from "./types";
+
+const curso: CourseContent = {
+  slug: "evaluacion-seguimiento-ia",
+  welcome:
+    "Evaluar bien es una de las tareas que más tiempo consume y una de las que más impacto tiene en el aprendizaje. En este curso vas a usar la IA para diseñar evaluación formativa, consignas sumativas basadas en casos, rúbricas y un sistema simple de seguimiento del avance, sin delegar el juicio docente y cuidando los datos de tus estudiantes.",
+  outcomes: [
+    "Diseñar momentos de evaluación formativa con devolución útil y a tiempo.",
+    "Elaborar consignas sumativas basadas en casos, difíciles de resolver solo con IA.",
+    "Construir y calibrar rúbricas analíticas alineadas con los objetivos.",
+    "Organizar el seguimiento del avance para detectar a tiempo a quien necesita ayuda.",
+    "Usar la IA con criterios éticos y de protección de datos personales.",
+  ],
+  modules: [
+    // ───────────────────────── MÓDULO 1 ─────────────────────────
+    {
+      title: "Evaluación formativa",
+      goal: "Planificar momentos de evaluación formativa con devoluciones que orienten el próximo paso del estudiante.",
+      steps: [
+        {
+          kind: "lectura",
+          title: "Evaluar para aprender",
+          minutes: 12,
+          body: `La **evaluación formativa** es la que se usa para ajustar la enseñanza y el aprendizaje mientras todavía hay tiempo: no para poner una nota, sino para saber dónde está cada estudiante y qué necesita para avanzar.
+
+:::dato Qué dice la investigación
+Black y Wiliam (1998) revisaron unos 250 estudios y concluyeron que fortalecer la evaluación formativa produce mejoras significativas en el aprendizaje. Un metaanálisis más reciente sobre la **devolución** (Wisniewski, Zierer y Hattie, 2020; 435 estudios) encontró un efecto medio de d = 0,48, mayor cuando la devolución da información sobre la tarea y el proceso, y no solo elogios o notas.
+:::
+
+## Las tres preguntas de la devolución
+
+Una devolución útil responde tres preguntas (Hattie y Timperley, 2007):
+
+1. **¿Hacia dónde voy?** El objetivo y los criterios de logro.
+2. **¿Cómo voy?** Qué hay en el trabajo respecto de esos criterios.
+3. **¿Qué sigue?** Una acción concreta para mejorar.
+
+La tercera es la que más se olvida y la que más ayuda. «Buen trabajo» o «Revisar» no dicen qué hacer.
+
+## Momentos formativos que caben en una clase
+
+| Técnica | Cómo funciona | Qué te muestra |
+|---|---|---|
+| Pregunta bisagra | Una pregunta de opción múltiple en un punto crítico de la clase | Si se puede avanzar o hay que volver |
+| Ticket de salida | 2 o 3 preguntas breves al cierre | Qué se entendió y qué no |
+| Borrador con devolución | Entrega parcial antes de la final | El proceso, no solo el producto |
+| Autoevaluación con criterios | El estudiante usa la rúbrica sobre su trabajo | Su comprensión de lo que se espera |
+| Evaluación entre pares | Devolución guiada a un compañero | Criterios en acción |
+
+## Dónde ayuda la IA
+
+- **Diseñar preguntas bisagra** cuyas opciones incorrectas correspondan a errores frecuentes: cada respuesta te dice qué error hay.
+- **Preparar bancos de tickets de salida** por unidad.
+- **Redactar borradores de devolución** a partir de tus anotaciones sobre un trabajo, siguiendo las tres preguntas. Vos revisás y firmás.
+- **Agrupar errores frecuentes** de un conjunto de respuestas anónimas para planificar la clase siguiente.
+
+:::atencion Lo que no se delega
+La IA puede redactar, pero el juicio sobre el trabajo es tuyo. Y nunca subas a una herramienta trabajos con nombre, documento u otros datos personales de estudiantes: anonimizá siempre (por ejemplo, reemplazá el nombre por «Estudiante 7»). La Ley 25.326 protege los datos personales en Argentina, y tu institución puede tener reglas propias.
+:::
+
+## Devolución a tiempo
+
+Una devolución sirve si llega **antes** de la próxima tarea. Por eso conviene planificar los momentos formativos en el cronograma, con fechas, igual que los exámenes.`,
+        },
+        {
+          kind: "esquema",
+          title: "Las tres preguntas de la devolución",
+          minutes: 3,
+          intro: "Toda devolución útil recorre estos tres pasos.",
+          diagram: {
+            type: "proceso",
+            steps: [
+              { title: "¿Hacia dónde voy?", text: "El objetivo y los criterios de logro, explícitos desde el inicio." },
+              { title: "¿Cómo voy?", text: "Qué muestra el trabajo respecto de cada criterio." },
+              { title: "¿Qué sigue?", text: "Una acción concreta y posible para mejorar." },
+            ],
+          },
+          caption: "Basado en Hattie y Timperley (2007).",
+        },
+        {
+          kind: "video",
+          title: "Microclase: una pregunta bisagra y su devolución",
+          minutes: 6,
+          script: [
+            "Elegir un punto crítico de una clase real.",
+            "Pedir a la IA una pregunta bisagra con opciones que reflejen errores frecuentes.",
+            "Mostrar qué indica cada opción y qué hacer en cada caso.",
+            "Redactar una devolución con las tres preguntas a partir de notas propias.",
+            "Recordar la anonimización de cualquier trabajo que se use.",
+          ],
+        },
+        {
+          kind: "recursos",
+          title: "Para profundizar",
+          minutes: 5,
+          intro: "La investigación de base sobre evaluación formativa y devolución.",
+          items: [
+            {
+              title: "Assessment and Classroom Learning (Black y Wiliam, 1998)",
+              url: "https://doi.org/10.1080/0969595980050102",
+              source: "Assessment in Education",
+              kind: "investigación",
+              note: "La revisión que instaló la evaluación formativa en la agenda educativa.",
+              lang: "en",
+            },
+            {
+              title: "The Power of Feedback Revisited (Wisniewski, Zierer y Hattie, 2020)",
+              url: "https://doi.org/10.3389/fpsyg.2019.03087",
+              source: "Frontiers in Psychology",
+              kind: "investigación",
+              note: "Metaanálisis de 435 estudios sobre el efecto de la devolución. Acceso abierto.",
+              lang: "en",
+            },
+            {
+              title: "The Power of Feedback (Hattie y Timperley, 2007)",
+              url: "https://doi.org/10.3102/003465430298487",
+              source: "Review of Educational Research",
+              kind: "investigación",
+              note: "El modelo de las tres preguntas de la devolución.",
+              lang: "en",
+            },
+          ],
+        },
+        {
+          kind: "practica",
+          title: "Tu plan formativo de una unidad",
+          minutes: 25,
+          intro: "Primera pieza del entregable: tres momentos formativos planificados para una unidad.",
+          steps: [
+            "Elegí una unidad y marcá dos puntos críticos donde suelen aparecer errores.",
+            "Usá la consigna de abajo para generar una pregunta bisagra por punto crítico.",
+            "Revisá que cada opción incorrecta corresponda a un error real que ves en tus estudiantes.",
+            "Agregá un ticket de salida para el cierre de la unidad.",
+            "Ubicá los tres momentos en el cronograma, con fecha.",
+          ],
+          prompt: `Soy docente de [materia] en [nivel]. En la unidad [nombre], mis estudiantes suelen confundir [error frecuente 1] y [error frecuente 2].
+Diseñá una pregunta bisagra de opción múltiple sobre [concepto], con 4 opciones:
+- una correcta,
+- tres incorrectas que correspondan a errores frecuentes (indicá cuál).
+Para cada opción, decime qué significa que un estudiante la elija y qué haría yo en clase en ese caso.`,
+          checklist: [
+            "Cada pregunta bisagra se responde en menos de un minuto.",
+            "Las opciones incorrectas reflejan errores reales.",
+            "Sabés qué hacer según la respuesta mayoritaria.",
+            "Los tres momentos tienen fecha en el cronograma.",
+          ],
+        },
+        {
+          kind: "repaso",
+          title: "Repaso rápido",
+          minutes: 4,
+          cards: [
+            { front: "¿Para qué sirve la evaluación formativa?", back: "Para ajustar la enseñanza y el aprendizaje mientras todavía hay tiempo." },
+            { front: "¿Cuáles son las tres preguntas de la devolución?", back: "¿Hacia dónde voy? ¿Cómo voy? ¿Qué sigue?" },
+            { front: "¿Qué efecto encontró el metaanálisis de Wisniewski y colegas (2020)?", back: "Un efecto medio de d = 0,48, mayor cuando la devolución informa sobre la tarea y el proceso." },
+            { front: "¿Qué es una pregunta bisagra?", back: "Una pregunta en un punto crítico de la clase cuyas opciones revelan errores frecuentes." },
+            { front: "¿Qué hacés antes de usar un trabajo de un estudiante con IA?", back: "Lo anonimizás: sin nombre ni datos personales." },
+          ],
+        },
+      ],
+      quiz: [
+        {
+          prompt: "¿Cuál es el propósito central de la evaluación formativa?",
+          options: ["Calificar", "Ajustar la enseñanza y el aprendizaje a tiempo", "Ordenar a los estudiantes", "Cumplir con el reglamento"],
+          correct: 1,
+          explanation: "La formativa orienta el próximo paso; la sumativa certifica.",
+        },
+        {
+          prompt: "¿Qué devolución es más útil?",
+          options: ["«Muy bien»", "«Revisar»", "«El análisis describe el caso pero no usa los conceptos de la unidad: retomá el concepto X en el párrafo 2»", "«7/10»"],
+          correct: 2,
+          explanation: "Dice cómo va respecto del criterio y qué hacer a continuación.",
+        },
+        {
+          prompt: "En una pregunta bisagra, ¿cómo deben ser las opciones incorrectas?",
+          options: ["Absurdas", "Errores frecuentes de los estudiantes", "Más largas que la correcta", "Iguales entre sí"],
+          correct: 1,
+          explanation: "Así cada respuesta te muestra qué error hay que trabajar.",
+        },
+        {
+          prompt: "Querés que la IA agrupe errores frecuentes de 40 respuestas. ¿Qué hacés primero?",
+          options: ["Subir las respuestas con nombre y apellido", "Anonimizar las respuestas", "Pedir permiso a la IA", "Nada"],
+          correct: 1,
+          explanation: "Los datos personales de estudiantes no se cargan en herramientas de IA.",
+        },
+        {
+          prompt: "¿Cuándo sirve una devolución?",
+          options: ["Al final del cuatrimestre", "Cuando llega antes de la próxima tarea", "Solo en el examen final", "Cuando es larga"],
+          correct: 1,
+          explanation: "Tiene que llegar a tiempo para poder usarse.",
+        },
+      ],
+    },
+
+    // ───────────────────────── MÓDULO 2 ─────────────────────────
+    {
+      title: "Consignas sumativas basadas en casos",
+      goal: "Diseñar evaluaciones sumativas situadas, basadas en casos, que muestren comprensión y que sean difíciles de resolver solo con IA.",
+      steps: [
+        {
+          kind: "lectura",
+          title: "Casos que piden pensar",
+          minutes: 12,
+          body: `La evaluación **sumativa** certifica lo aprendido al final de una unidad o materia. Con herramientas de IA al alcance de todos, una consigna que pide «explicar» o «resumir» se resuelve en segundos. La respuesta no es prohibir: es **rediseñar** la evaluación para que muestre lo que solo el estudiante puede mostrar.
+
+## Por qué casos
+
+Un **caso** presenta una situación concreta, con datos, actores y restricciones, y pide tomar decisiones fundamentadas. Exige aplicar conceptos, no repetirlos. Los casos funcionan especialmente bien cuando están **situados**: usan datos de la cursada, de la región, de la institución o de una experiencia compartida en clase.
+
+:::idea Cinco rasgos de un buen caso
+1. Tiene **datos** concretos (y algún dato irrelevante, como en la vida real).
+2. Tiene una **tensión**: no hay una única respuesta obvia.
+3. Pide una **decisión** y su fundamento.
+4. Usa conceptos de la unidad, sin nombrarlos en la consigna.
+5. Está **situado** en algo que ocurrió en la cursada.
+:::
+
+## Del caso a la consigna
+
+| Componente | Ejemplo |
+|---|---|
+| Situación | Una escuela de tu ciudad tiene un 30% de abandono en primer año. Tenés los datos de asistencia de marzo a junio. |
+| Rol | Sos parte del equipo de orientación. |
+| Tarea | Proponé dos intervenciones y justificá cuál priorizarías. |
+| Restricción | Contás con un presupuesto limitado y dos horas semanales de un profesional. |
+| Evidencia del proceso | Entregá también tus notas de análisis de los datos. |
+| Criterios | Uso de los conceptos de la unidad, coherencia con los datos, factibilidad. |
+
+## La IA como diseñadora de casos
+
+La IA es muy buena para **generar variantes**: el mismo caso con datos distintos para cada grupo, versiones con mayor o menor complejidad, o un caso con un dato engañoso que hay que detectar. También puede ayudarte a anticipar **respuestas débiles típicas** y a revisar si la consigna es ambigua.
+
+:::atencion Probalo vos primero
+Antes de usar un caso, pedile a una IA que lo resuelva. Si la respuesta obtiene una buena nota con tu rúbrica, la consigna necesita más situación, más proceso o una instancia oral.
+:::
+
+## Evidencias de proceso
+
+Para que la evaluación muestre el aprendizaje del estudiante, sumá **evidencias de proceso**: borradores con fecha, notas de análisis, una breve defensa oral de la decisión, o una reflexión sobre qué cambió entre el borrador y la entrega. Y aclará en la consigna **qué uso de IA está permitido y cómo declararlo**.`,
+        },
+        {
+          kind: "esquema",
+          title: "Consigna fácil de delegar o consigna situada",
+          minutes: 3,
+          intro: "Qué cambia cuando la evaluación se rediseña.",
+          diagram: {
+            type: "comparacion",
+            left: {
+              title: "Fácil de delegar",
+              items: ["«Explicá el concepto X»", "Sin datos ni contexto", "Solo cuenta el producto final", "Una respuesta correcta", "Sin reglas sobre el uso de IA"],
+            },
+            right: {
+              title: "Situada y con proceso",
+              items: ["«Decidí qué harías en este caso»", "Datos reales de la cursada o la región", "Borradores y defensa breve", "Varias decisiones posibles, fundamentadas", "Uso de IA permitido y declarado"],
+            },
+          },
+        },
+        {
+          kind: "video",
+          title: "Microclase: someter un caso a la prueba de la IA",
+          minutes: 6,
+          script: [
+            "Presentar una consigna tradicional y resolverla con IA en segundos.",
+            "Reescribirla como caso situado con datos de la cursada.",
+            "Volver a resolverla con IA y aplicar la rúbrica a la respuesta.",
+            "Agregar una evidencia de proceso y la regla de declaración de uso de IA.",
+          ],
+        },
+        {
+          kind: "recursos",
+          title: "Para profundizar",
+          minutes: 5,
+          intro: "Orientaciones internacionales sobre IA generativa en educación.",
+          items: [
+            {
+              title: "Guía para el uso de IA generativa en educación e investigación",
+              url: "https://unesdoc.unesco.org/ark:/48223/pf0000389227",
+              source: "UNESCO",
+              kind: "guía",
+              note: "Recomendaciones para instituciones y docentes, incluida la revisión de la evaluación.",
+            },
+            {
+              title: "Cómo citar la IA generativa en estilo APA",
+              url: "https://apastyle.apa.org/blog/cite-generative-ai-references",
+              source: "APA Style",
+              kind: "guía",
+              note: "Útil para pedir que los estudiantes declaren el uso de IA de forma consistente.",
+              lang: "en",
+            },
+          ],
+        },
+        {
+          kind: "practica",
+          title: "Tu caso evaluativo",
+          minutes: 25,
+          intro: "Segunda pieza del entregable: un caso sumativo situado, probado con IA.",
+          steps: [
+            "Elegí los conceptos de una unidad que querés evaluar.",
+            "Usá la consigna de abajo para generar un primer caso y dos variantes.",
+            "Situá el caso con datos o situaciones de tu cursada.",
+            "Pedile a la IA que lo resuelva y evaluá esa respuesta con tus criterios.",
+            "Si la respuesta aprueba fácilmente, agregá proceso, datos o una defensa oral.",
+          ],
+          prompt: `Soy docente de [materia] en [nivel]. Quiero evaluar si mis estudiantes pueden aplicar [conceptos] de la unidad [nombre].
+Diseñá un caso evaluativo con: situación con datos concretos (incluí un dato irrelevante), rol del estudiante, tarea que pida una decisión fundamentada, una restricción realista y la evidencia de proceso que debe entregar.
+No nombres los conceptos en la consigna.
+Después, generá dos variantes del caso con datos distintos y la misma dificultad.`,
+          checklist: [
+            "El caso pide una decisión, no una definición.",
+            "Tiene datos situados en tu cursada o tu región.",
+            "Incluye al menos una evidencia de proceso.",
+            "Aclara qué uso de IA está permitido y cómo declararlo.",
+            "Una respuesta generada solo con IA no alcanza para aprobar.",
+          ],
+        },
+        {
+          kind: "repaso",
+          title: "Repaso rápido",
+          minutes: 4,
+          cards: [
+            { front: "¿Qué diferencia a un caso de una pregunta de definición?", back: "Presenta una situación con datos y pide una decisión fundamentada." },
+            { front: "Nombrá tres rasgos de un buen caso.", back: "Datos concretos, una tensión, una decisión fundamentada (también: conceptos sin nombrarlos y situado)." },
+            { front: "¿Qué es una evidencia de proceso?", back: "Borradores, notas de análisis, defensa oral o reflexión que muestran cómo se llegó al producto." },
+            { front: "¿Qué hacés antes de usar un caso?", back: "Pedirle a una IA que lo resuelva y aplicar tu rúbrica a esa respuesta." },
+            { front: "¿Para qué sirve la IA al diseñar casos?", back: "Para generar variantes, anticipar respuestas débiles y revisar ambigüedades." },
+          ],
+        },
+      ],
+      quiz: [
+        {
+          prompt: "¿Cuál es la consigna más difícil de resolver solo con IA?",
+          options: ["Definí abandono escolar", "Resumí el capítulo 3", "Con los datos de asistencia de nuestra escuela, decidí qué intervención priorizarías y defendela en clase", "Enumerá tres autores"],
+          correct: 2,
+          explanation: "Situada, con decisión y defensa oral.",
+        },
+        {
+          prompt: "¿Por qué incluir un dato irrelevante en el caso?",
+          options: ["Para confundir sin motivo", "Porque en situaciones reales hay que seleccionar qué información importa", "Para alargarlo", "No conviene incluirlo"],
+          correct: 1,
+          explanation: "Seleccionar la información pertinente es parte de la competencia.",
+        },
+        {
+          prompt: "Una IA resuelve tu caso y la respuesta aprueba con tu rúbrica. ¿Qué hacés?",
+          options: ["Lo usás igual", "Agregás situación, proceso o una instancia oral", "Prohibís la IA", "Bajás la exigencia"],
+          correct: 1,
+          explanation: "Rediseñar es más efectivo que prohibir.",
+        },
+        {
+          prompt: "¿Qué debe aclarar la consigna sobre la IA?",
+          options: ["Nada", "Qué uso está permitido y cómo declararlo", "Que está prohibida siempre", "Qué herramienta comprar"],
+          correct: 1,
+          explanation: "La transparencia evita malentendidos y permite evaluar con justicia.",
+        },
+        {
+          prompt: "¿Qué tarea de diseño hace muy bien la IA?",
+          options: ["Decidir la nota final", "Generar variantes del mismo caso con distintos datos", "Conocer a tus estudiantes", "Firmar el acta"],
+          correct: 1,
+          explanation: "Las variantes cuestan mucho a mano y la IA las produce rápido.",
+        },
+      ],
+    },
+
+    // ───────────────────────── MÓDULO 3 ─────────────────────────
+    {
+      title: "Matrices de rúbricas",
+      goal: "Construir rúbricas analíticas alineadas con los objetivos, calibrarlas con ejemplos y usarlas para evaluar y autoevaluar.",
+      steps: [
+        {
+          kind: "lectura",
+          title: "Rúbricas que orientan y evalúan",
+          minutes: 12,
+          body: `Una **rúbrica** es una matriz que cruza **criterios** (qué se evalúa) con **niveles de logro** (qué tan bien), y describe en cada celda cómo se ve ese nivel. Bien construida, sirve para tres cosas a la vez: evaluar con más consistencia, dar devolución y que los estudiantes sepan qué se espera **antes** de empezar.
+
+:::dato Qué dice la investigación
+Jonsson y Svingby (2007) revisaron 75 estudios y concluyeron que las rúbricas mejoran la confiabilidad de la evaluación, sobre todo si son analíticas, específicas de la tarea y acompañadas de ejemplos. Panadero y Jonsson (2013) mostraron que su uso formativo favorece la autorregulación cuando los estudiantes las usan para revisar su propio trabajo.
+:::
+
+## Analítica u holística
+
+| | Analítica | Holística |
+|---|---|---|
+| Qué es | Un puntaje por criterio | Un juicio global |
+| Ventaja | Devolución detallada | Rapidez |
+| Cuándo | Trabajos complejos y formativos | Muchas entregas breves |
+
+## Cómo construir una rúbrica analítica
+
+1. **Partí del objetivo**: qué aprendizaje tiene que mostrar el trabajo.
+2. **Elegí 3 a 5 criterios** distintos entre sí, sin superposiciones (por ejemplo, no «argumentación» y «calidad de los argumentos»).
+3. **Definí 3 o 4 niveles** con nombres descriptivos: inicial, en desarrollo, logrado, destacado.
+4. **Escribí descriptores observables**: qué se ve en el trabajo. Evitá adjetivos vagos («adecuado», «bueno», «pobre»).
+5. **Calibrá**: aplicá la rúbrica a 3 trabajos reales (anonimizados) o de ejemplo. Si dudás entre dos niveles, el descriptor necesita precisión.
+
+:::ejemplo Descriptor vago y descriptor observable
+**Vago**: «Usa adecuadamente la bibliografía».
+**Observable**: «Relaciona al menos dos autores de la unidad con datos del caso y señala una diferencia entre ellos».
+:::
+
+## Dónde ayuda la IA
+
+- Proponer un primer borrador de la matriz a partir de tu objetivo y tu consigna.
+- **Detectar descriptores vagos** y proponer versiones observables.
+- Verificar que los niveles **progresen** de forma coherente (que cada nivel incluya más que el anterior en calidad, no solo en cantidad).
+- Generar **ejemplos de trabajos** de distintos niveles para calibrar o para mostrar a los estudiantes.
+- Redactar una **versión para estudiantes** en lenguaje claro, en forma de lista de autoevaluación.
+
+:::atencion Corrección automática
+Usar la IA para **calificar** trabajos reales exige mucho cuidado: puede ser inconsistente, puede tener sesgos y los datos de estudiantes no deben salir de los sistemas institucionales. En este curso la usamos para **diseñar y calibrar** la rúbrica; la evaluación sigue siendo docente.
+:::`,
+        },
+        {
+          kind: "esquema",
+          title: "Anatomía de una rúbrica analítica",
+          minutes: 3,
+          intro: "De lo general a lo observable.",
+          diagram: {
+            type: "capas",
+            layers: [
+              { title: "Objetivo", text: "Qué aprendizaje tiene que mostrar el trabajo." },
+              { title: "Criterios", text: "De 3 a 5 dimensiones distintas, sin superposición." },
+              { title: "Niveles", text: "De 3 a 4 niveles con nombres descriptivos." },
+              { title: "Descriptores", text: "Lo que se ve en el trabajo, sin adjetivos vagos." },
+              { title: "Calibración", text: "Prueba con trabajos reales o de ejemplo y ajuste." },
+            ],
+          },
+        },
+        {
+          kind: "video",
+          title: "Microclase: de la rúbrica vaga a la rúbrica observable",
+          minutes: 6,
+          script: [
+            "Mostrar una rúbrica con descriptores vagos.",
+            "Pedir a la IA que detecte los adjetivos vagos y proponga descriptores observables.",
+            "Aplicar la rúbrica nueva a dos trabajos de ejemplo.",
+            "Ajustar un descriptor donde hubo duda.",
+            "Generar la versión para estudiantes como lista de autoevaluación.",
+          ],
+        },
+        {
+          kind: "recursos",
+          title: "Para profundizar",
+          minutes: 5,
+          intro: "Investigación sobre el uso de rúbricas.",
+          items: [
+            {
+              title: "The use of scoring rubrics: Reliability, validity and educational consequences (Jonsson y Svingby, 2007)",
+              url: "https://doi.org/10.1016/j.edurev.2007.05.002",
+              source: "Educational Research Review",
+              kind: "investigación",
+              note: "Revisión de 75 estudios sobre confiabilidad y validez de las rúbricas.",
+              lang: "en",
+            },
+            {
+              title: "The use of scoring rubrics for formative assessment purposes revisited (Panadero y Jonsson, 2013)",
+              url: "https://doi.org/10.1016/j.edurev.2013.01.002",
+              source: "Educational Research Review",
+              kind: "investigación",
+              note: "Cómo las rúbricas apoyan la autorregulación del estudiante.",
+              lang: "en",
+            },
+          ],
+        },
+        {
+          kind: "practica",
+          title: "La rúbrica de tu caso",
+          minutes: 25,
+          intro: "Tercera pieza del entregable: la rúbrica analítica del caso del módulo 2, calibrada.",
+          steps: [
+            "Usá la consigna de abajo con el caso que diseñaste en el módulo 2.",
+            "Revisá que los criterios no se superpongan y que los niveles progresen.",
+            "Pedile a la IA dos respuestas de ejemplo (una floja y una muy buena) y aplicá la rúbrica.",
+            "Ajustá los descriptores donde dudaste.",
+            "Generá la versión para estudiantes como lista de autoevaluación.",
+          ],
+          prompt: `Te paso un caso evaluativo y su objetivo: [pegar].
+Construí una rúbrica analítica con 4 criterios y 4 niveles (inicial, en desarrollo, logrado, destacado), en formato tabla.
+Reglas: los criterios no se superponen; cada descriptor describe algo observable en el trabajo; evitá adjetivos como «adecuado», «bueno» o «correcto»; cada nivel muestra más calidad que el anterior, no solo más cantidad.
+Al final, señalá el descriptor que te parezca más difícil de aplicar y por qué.`,
+          checklist: [
+            "Los criterios se desprenden del objetivo.",
+            "No hay adjetivos vagos en los descriptores.",
+            "La rúbrica se probó con al menos dos ejemplos.",
+            "Hay una versión en lenguaje claro para estudiantes.",
+          ],
+        },
+        {
+          kind: "repaso",
+          title: "Repaso rápido",
+          minutes: 4,
+          cards: [
+            { front: "¿Qué cruza una rúbrica?", back: "Criterios (qué se evalúa) con niveles de logro (qué tan bien)." },
+            { front: "¿Cuándo conviene una rúbrica analítica?", back: "En trabajos complejos y formativos, porque da devolución por criterio." },
+            { front: "¿Qué es un descriptor observable?", back: "Uno que describe lo que se ve en el trabajo, sin adjetivos vagos." },
+            { front: "¿Qué es calibrar una rúbrica?", back: "Aplicarla a trabajos reales o de ejemplo y ajustar donde hay dudas." },
+            { front: "¿Qué mostró Panadero y Jonsson (2013)?", back: "Que el uso formativo de rúbricas favorece la autorregulación." },
+          ],
+        },
+      ],
+      quiz: [
+        {
+          prompt: "¿Cuál es un descriptor observable?",
+          options: ["«Buena argumentación»", "«Argumenta adecuadamente»", "«Sostiene su decisión con al menos dos datos del caso y un concepto de la unidad»", "«Excelente trabajo»"],
+          correct: 2,
+          explanation: "Describe algo que se puede verificar en el trabajo.",
+        },
+        {
+          prompt: "Tenés los criterios «argumentación» y «calidad de los argumentos». ¿Cuál es el problema?",
+          options: ["Ninguno", "Se superponen", "Son demasiado específicos", "Faltan niveles"],
+          correct: 1,
+          explanation: "Los criterios tienen que ser distintos entre sí.",
+        },
+        {
+          prompt: "Al calibrar, dudás entre dos niveles para un trabajo. ¿Qué indica?",
+          options: ["Que el trabajo está mal", "Que el descriptor necesita más precisión", "Que hay que sacar el criterio", "Nada"],
+          correct: 1,
+          explanation: "La duda señala un descriptor ambiguo.",
+        },
+        {
+          prompt: "¿Qué uso de la IA es más apropiado en este módulo?",
+          options: ["Calificar trabajos reales con nombre", "Diseñar y calibrar la rúbrica con ejemplos", "Reemplazar la devolución docente", "Publicar las notas"],
+          correct: 1,
+          explanation: "Diseño y calibración, con la evaluación en manos docentes.",
+        },
+        {
+          prompt: "¿Para qué sirve la versión para estudiantes de la rúbrica?",
+          options: ["Para que sepan qué se espera y se autoevalúen", "Para reemplazar la consigna", "Para no corregir", "Para ocultar los criterios"],
+          correct: 0,
+          explanation: "Favorece la autorregulación antes de la entrega.",
+        },
+      ],
+    },
+
+    // ───────────────────────── MÓDULO 4 ─────────────────────────
+    {
+      title: "Seguimiento del avance",
+      goal: "Organizar un registro de seguimiento simple, con señales de alerta temprana e intervenciones definidas de antemano.",
+      steps: [
+        {
+          kind: "lectura",
+          title: "Ver a tiempo quién necesita ayuda",
+          minutes: 12,
+          body: `El **seguimiento del avance** consiste en registrar de forma sistemática cómo avanza cada estudiante, para intervenir antes de que sea tarde. En los primeros años de una carrera, unas pocas semanas sin asistir o sin entregar pueden anticipar un abandono temprano.
+
+## Indicadores simples, registrados siempre
+
+No hace falta un sistema complejo. Un registro útil tiene pocas columnas que se completan siempre:
+
+| Indicador | Qué registrar | Señal de alerta |
+|---|---|---|
+| Asistencia | Presente, ausente o conexión al aula virtual | Dos ausencias seguidas |
+| Entregas | Entregó, entregó tarde, no entregó | Una entrega sin presentar |
+| Momentos formativos | Resultado de tickets y preguntas bisagra | Dos resultados bajos seguidos |
+| Participación | Participó en foro o clase | Sin participación en dos semanas |
+
+:::idea Definí la alerta antes de ver los datos
+Decidí de antemano qué combinación de señales dispara una acción (por ejemplo: dos ausencias **o** una entrega faltante). Así evitás sesgos y no dependés de la memoria.
+:::
+
+## Del dato a la acción
+
+Una alerta solo sirve si tiene una **intervención** asociada:
+
+1. **Contacto personal**: un mensaje breve, cálido y concreto («Vimos que no entregaste el trabajo 2. ¿Necesitás ayuda o más tiempo?»).
+2. **Tutoría o espacio de consulta**: una instancia para retomar.
+3. **Derivación**: al equipo de orientación o bienestar estudiantil si el problema excede la materia.
+
+Registrá también **qué hiciste** y qué pasó después: es la base para saber qué funciona.
+
+## Dónde ayuda la IA
+
+- Diseñar la **estructura** de la planilla y las fórmulas que marcan alertas automáticamente.
+- Redactar **mensajes de contacto** en distintos tonos para que los adaptes.
+- Resumir tendencias de un grupo a partir de datos **agregados y anónimos** («el 30% no entregó el trabajo 2»).
+
+:::atencion Datos personales
+El registro de seguimiento contiene datos personales y debe quedar en los sistemas que tu institución habilita (por ejemplo, la planilla institucional). No lo subas a herramientas de IA. Si necesitás ayuda con fórmulas, usá una planilla de ejemplo con datos inventados. La Ley 25.326 regula el tratamiento de datos personales en Argentina.
+:::
+
+## Cuidado con las etiquetas
+
+Una alerta indica que **algo** está pasando, no **quién es** un estudiante. Evitá rótulos como «estudiante en riesgo» en comunicaciones o reuniones: hablá de situaciones («tiene dos entregas pendientes») y no de personas.
+
+Para quien quiera ir más allá, el curso **Indicadores Académicos y Tableros de Control con Power BI** muestra cómo llevar estos datos a un tablero institucional.`,
+        },
+        {
+          kind: "esquema",
+          title: "Ciclo de seguimiento",
+          minutes: 3,
+          intro: "Un ciclo semanal breve, sostenido durante toda la cursada.",
+          diagram: {
+            type: "ciclo",
+            center: "Seguimiento semanal",
+            steps: [
+              { title: "Registrar", text: "Asistencia, entregas y resultados formativos." },
+              { title: "Detectar", text: "Alertas según reglas definidas de antemano." },
+              { title: "Intervenir", text: "Contacto, tutoría o derivación." },
+              { title: "Revisar", text: "Qué pasó después y qué ajustar." },
+            ],
+          },
+        },
+        {
+          kind: "video",
+          title: "Microclase: una planilla de seguimiento que avisa sola",
+          minutes: 6,
+          script: [
+            "Mostrar una planilla de ejemplo con datos inventados.",
+            "Pedir a la IA la fórmula que marca una alerta con dos ausencias seguidas o una entrega faltante.",
+            "Aplicar formato condicional para ver las alertas de un vistazo.",
+            "Redactar un mensaje de contacto con la IA y adaptarlo.",
+            "Recordar que los datos reales no salen de la planilla institucional.",
+          ],
+        },
+        {
+          kind: "recursos",
+          title: "Para profundizar",
+          minutes: 5,
+          intro: "Marco de referencia sobre retención y protección de datos.",
+          items: [
+            {
+              title: "Dropout from higher education (Tinto, 1975)",
+              url: "https://doi.org/10.3102/00346543045001089",
+              source: "Review of Educational Research",
+              kind: "investigación",
+              note: "Modelo clásico sobre integración académica y social y permanencia en los estudios.",
+              lang: "en",
+            },
+            {
+              title: "Ley 25.326 de Protección de los Datos Personales",
+              url: "https://servicios.infoleg.gob.ar/infolegInternet/anexos/60000-64999/64790/texact.htm",
+              source: "InfoLEG, Ministerio de Justicia",
+              kind: "documentación",
+              note: "Texto actualizado de la ley que regula el tratamiento de datos personales en Argentina.",
+            },
+          ],
+        },
+        {
+          kind: "practica",
+          title: "Tu sistema de seguimiento",
+          minutes: 25,
+          intro: "Cuarta pieza del entregable: un registro de seguimiento con alertas e intervenciones definidas.",
+          steps: [
+            "Definí 3 o 4 indicadores y la regla que dispara una alerta.",
+            "Armá una planilla de ejemplo con 10 estudiantes ficticios.",
+            "Usá la consigna de abajo para obtener las fórmulas de alerta y aplicalas.",
+            "Escribí la intervención asociada a cada alerta y un mensaje modelo de contacto.",
+          ],
+          prompt: `Estoy armando una planilla de seguimiento en [Google Sheets o Excel] con estas columnas: Estudiante (código), Asistencia semana 1 a 8 (P o A), Trabajo 1, Trabajo 2 (Entregado, Tarde o No).
+Escribí una fórmula para una columna «Alerta» que muestre SÍ cuando haya dos ausencias seguidas en cualquier momento o algún trabajo «No».
+Explicá la fórmula paso a paso y cómo aplicar formato condicional para resaltar las filas con alerta.
+Uso datos ficticios: no te voy a pasar datos reales.`,
+          checklist: [
+            "La regla de alerta está escrita antes de ver los datos.",
+            "La planilla marca las alertas sola.",
+            "Cada alerta tiene una intervención asociada.",
+            "El mensaje de contacto es breve, cálido y concreto.",
+            "Los datos reales quedan en los sistemas institucionales.",
+          ],
+        },
+        {
+          kind: "repaso",
+          title: "Repaso rápido",
+          minutes: 4,
+          cards: [
+            { front: "¿Para qué sirve el seguimiento del avance?", back: "Para detectar a tiempo a quien necesita ayuda e intervenir antes del abandono." },
+            { front: "¿Por qué definir la alerta antes de mirar los datos?", back: "Para evitar sesgos y no depender de la memoria." },
+            { front: "Nombrá tres tipos de intervención.", back: "Contacto personal, tutoría o espacio de consulta, derivación." },
+            { front: "¿Dónde deben quedar los datos reales de seguimiento?", back: "En los sistemas habilitados por la institución, no en herramientas de IA." },
+            { front: "¿Por qué evitar el rótulo «estudiante en riesgo»?", back: "Porque la alerta describe una situación, no a una persona." },
+          ],
+        },
+      ],
+      quiz: [
+        {
+          prompt: "¿Qué regla de alerta está bien definida?",
+          options: ["«Cuando parezca desmotivado»", "«Dos ausencias seguidas o una entrega faltante»", "«Si no me cae bien»", "«Al final del cuatrimestre»"],
+          correct: 1,
+          explanation: "Es observable y se define antes de ver los datos.",
+        },
+        {
+          prompt: "Detectás una alerta. ¿Qué es lo más efectivo?",
+          options: ["Esperar al parcial", "Un contacto personal breve, cálido y concreto", "Anunciarlo en clase", "Bajar la nota"],
+          correct: 1,
+          explanation: "Una intervención temprana y personal ayuda a retomar.",
+        },
+        {
+          prompt: "Necesitás ayuda con las fórmulas de la planilla. ¿Qué le pasás a la IA?",
+          options: ["La planilla real con nombres", "Una planilla de ejemplo con datos ficticios", "Los documentos de identidad", "Las notas de todos"],
+          correct: 1,
+          explanation: "Las fórmulas se diseñan igual con datos inventados.",
+        },
+        {
+          prompt: "¿Por qué registrar qué intervención hiciste y qué pasó?",
+          options: ["Por burocracia", "Para saber qué funciona y mejorar", "Para sancionar", "No hace falta"],
+          correct: 1,
+          explanation: "El registro de intervenciones permite aprender del propio sistema.",
+        },
+        {
+          prompt: "¿Qué frase es más adecuada en una reunión de equipo?",
+          options: ["«Es un estudiante en riesgo»", "«Tiene dos entregas pendientes desde abril»", "«No va a terminar»", "«Es un caso perdido»"],
+          correct: 1,
+          explanation: "Describe la situación, no etiqueta a la persona.",
+        },
+      ],
+    },
+  ],
+  deliverable: {
+    title: "Plan de evaluación y seguimiento de una unidad",
+    description: "Un plan completo para evaluar y acompañar una unidad de tu materia, listo para aplicar.",
+    steps: [
+      "Tres momentos formativos con fecha (pregunta bisagra y ticket de salida) (módulo 1).",
+      "Un caso evaluativo situado, con evidencia de proceso y regla de uso de IA (módulo 2).",
+      "La rúbrica analítica calibrada y su versión para estudiantes (módulo 3).",
+      "La planilla de seguimiento con alertas e intervenciones (módulo 4).",
+      "Un párrafo sobre cómo se conectan las cuatro piezas en la cursada.",
+    ],
+    criteria: [
+      "Los momentos formativos tienen devolución a tiempo.",
+      "El caso pide decisiones fundamentadas y no se resuelve solo con IA.",
+      "La rúbrica tiene descriptores observables y fue calibrada.",
+      "El seguimiento tiene reglas de alerta e intervenciones definidas.",
+      "No se usaron datos personales reales de estudiantes con herramientas de IA.",
+    ],
+  },
+  final: [
+    {
+      prompt: "¿Qué diferencia a la evaluación formativa de la sumativa?",
+      options: ["La formativa no tiene criterios", "La formativa orienta mientras hay tiempo; la sumativa certifica al final", "La sumativa es siempre oral", "No hay diferencia"],
+      correct: 1,
+      explanation: "Distinto propósito y distinto momento.",
+    },
+    {
+      prompt: "¿Qué pregunta de la devolución más se olvida?",
+      options: ["¿Hacia dónde voy?", "¿Cómo voy?", "¿Qué sigue?", "¿Qué nota tengo?"],
+      correct: 2,
+      explanation: "La acción concreta para mejorar es la parte más útil y más olvidada.",
+    },
+    {
+      prompt: "Según Wisniewski y colegas (2020), ¿qué devolución tiene más efecto?",
+      options: ["Solo elogios", "Solo la nota", "Información sobre la tarea y el proceso", "Ninguna"],
+      correct: 2,
+      explanation: "La devolución informativa es la más efectiva.",
+    },
+    {
+      prompt: "¿Qué rasgo hace a un caso evaluativo más robusto frente a la IA?",
+      options: ["Que sea corto", "Que use datos situados de la cursada y pida evidencias de proceso", "Que pida definiciones", "Que no tenga criterios"],
+      correct: 1,
+      explanation: "La situación y el proceso muestran el aprendizaje propio.",
+    },
+    {
+      prompt: "¿Cómo verificás si una consigna se puede delegar en la IA?",
+      options: ["Preguntándole a un colega", "Haciendo que una IA la resuelva y aplicando la rúbrica", "No se puede verificar", "Leyéndola en voz alta"],
+      correct: 1,
+      explanation: "Probarla es la forma más directa de saberlo.",
+    },
+    {
+      prompt: "¿Cuántos criterios suele tener una rúbrica analítica manejable?",
+      options: ["1", "De 3 a 5", "De 10 a 15", "Más de 20"],
+      correct: 1,
+      explanation: "Suficientes para dar devolución, sin superposiciones.",
+    },
+    {
+      prompt: "¿Qué palabra conviene evitar en un descriptor de rúbrica?",
+      options: ["«Relaciona»", "«Adecuado»", "«Identifica»", "«Compara»"],
+      correct: 1,
+      explanation: "«Adecuado» es vago: no dice qué se ve en el trabajo.",
+    },
+    {
+      prompt: "¿Para qué uso de la IA es más apropiada en relación con las rúbricas?",
+      options: ["Calificar trabajos reales con nombre", "Diseñar, detectar descriptores vagos y generar ejemplos para calibrar", "Decidir la aprobación", "Comunicar notas"],
+      correct: 1,
+      explanation: "Diseño y calibración, con el juicio en manos docentes.",
+    },
+    {
+      prompt: "¿Qué hace útil a una alerta de seguimiento?",
+      options: ["Que sea secreta", "Que tenga una intervención asociada", "Que llegue a fin de año", "Que tenga muchos colores"],
+      correct: 1,
+      explanation: "Sin intervención, la alerta no cambia nada.",
+    },
+    {
+      prompt: "¿Qué ley regula el tratamiento de datos personales en Argentina?",
+      options: ["Ley 26.206", "Ley 24.521", "Ley 25.326", "Ley 27.275"],
+      correct: 2,
+      explanation: "La Ley 25.326 de Protección de los Datos Personales.",
+    },
+  ],
+};
+
+export default curso;

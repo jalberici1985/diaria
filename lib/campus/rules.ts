@@ -1,0 +1,62 @@
+// Reglas de avance del campus. Funciones puras: se prueban con vitest.
+import type { CourseContent, Step, StepKind } from "@/content/campus/types";
+
+export const MODULE_PASS = 4 / 5; // tarjetas de evaluación
+export const FINAL_PASS = 0.7; // evaluación final
+
+export const stepKey = (module: number, kind: StepKind | "evaluacion") => `m${module}.${kind}`;
+export const FINAL_KEY = "final.evaluacion";
+export const DELIVERABLE_KEY = "final.entregable";
+
+/** Pasos que ve el estudiante: un video sin dirección cargada solo lo ve el administrador. */
+export function visibleSteps(steps: Step[], isAdmin: boolean) {
+  return steps.filter((s) => s.kind !== "video" || s.url || isAdmin);
+}
+
+/** Todas las claves que cuentan para el porcentaje de avance. */
+export function allKeys(c: CourseContent, isAdmin = false) {
+  const keys: string[] = [];
+  c.modules.forEach((m, i) => {
+    for (const s of visibleSteps(m.steps, isAdmin)) keys.push(stepKey(i + 1, s.kind));
+    keys.push(stepKey(i + 1, "evaluacion"));
+  });
+  keys.push(DELIVERABLE_KEY, FINAL_KEY);
+  return keys;
+}
+
+export function percent(c: CourseContent, done: Set<string>, isAdmin = false) {
+  const keys = allKeys(c, isAdmin);
+  return Math.round((keys.filter((k) => done.has(k)).length / keys.length) * 100);
+}
+
+/** El módulo n (desde 1) se habilita cuando se aprobó la evaluación del anterior. */
+export function moduleUnlocked(n: number, done: Set<string>, isAdmin = false) {
+  return isAdmin || n === 1 || done.has(stepKey(n - 1, "evaluacion"));
+}
+
+export function finalUnlocked(c: CourseContent, done: Set<string>, isAdmin = false) {
+  return isAdmin || c.modules.every((_, i) => done.has(stepKey(i + 1, "evaluacion")));
+}
+
+export function canCertify(done: Set<string>) {
+  return done.has(FINAL_KEY) && done.has(DELIVERABLE_KEY);
+}
+
+/** Corrige respuestas: devuelve aciertos y, por pregunta, si fue correcta. */
+export function grade(questions: { correct: number }[], answers: number[]) {
+  const results = questions.map((q, i) => answers[i] === q.correct);
+  const score = results.filter(Boolean).length;
+  return { score, total: questions.length, results };
+}
+
+export const passed = (score: number, total: number, threshold: number) => total > 0 && score / total >= threshold - 1e-9;
+
+export const STEP_LABEL: Record<StepKind | "evaluacion", string> = {
+  lectura: "Lectura",
+  esquema: "Esquema visual",
+  video: "Microclase en video",
+  recursos: "Recursos seleccionados",
+  practica: "Práctica guiada",
+  repaso: "Tarjetas de repaso",
+  evaluacion: "Tarjetas de evaluación",
+};

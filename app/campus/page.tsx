@@ -1,81 +1,83 @@
+import Image from "next/image";
 import Link from "next/link";
+import CampusBar from "@/components/campus/CampusBar";
+import ProgressBar from "@/components/campus/ProgressBar";
 import CourseTitle from "@/components/CourseTitle";
-import { adminEnabled, isAdmin } from "@/lib/auth/admin";
-import { getAllCourses } from "@/lib/catalog";
+import { campusEnabled, getSessionUser } from "@/lib/auth/session";
+import { doneByCourse, myCourses } from "@/lib/campus/data";
+import { percent } from "@/lib/campus/rules";
+import { getContent } from "@/content/campus";
+import { EMAIL } from "@/lib/site";
 import LoginForm from "./LoginForm";
-import { salir } from "./actions";
 
 export const metadata = { title: "Campus", robots: { index: false } };
 export const dynamic = "force-dynamic";
 
-// Fase 2: cuentas de estudiantes, mis cursos, módulos con PDF, entregables y certificados.
 export default async function Campus() {
-  if (await isAdmin()) return <AdminView />;
-
-  return (
-    <section className="px-4 py-12">
-      <div className="mx-auto max-w-md space-y-4 rounded-2xl border border-line bg-white p-6 text-center">
-        <span className="block text-xs font-semibold text-brand">Campus Virtual DIARIA</span>
-        <h1 className="text-2xl font-bold text-navy">Ingreso al campus</h1>
-        <p className="text-sm leading-relaxed text-slate-600">
-          El campus se habilita con la apertura de inscripciones. Al confirmarse el pago vas a recibir un correo para crear tu
-          contraseña y acceder a los módulos de tus cursos.
-        </p>
-        {adminEnabled() && <LoginForm />}
-        <Link href="/trayectos" className="inline-block text-sm font-semibold text-brand underline">
-          Ver trayectos
-        </Link>
-      </div>
-    </section>
-  );
-}
-
-async function AdminView() {
-  const courses = await getAllCourses();
-  return (
-    <section className="px-4 py-10">
-      <div className="mx-auto max-w-4xl space-y-6">
-        <div className="flex items-center justify-between gap-3 rounded-2xl border border-line bg-white p-4">
-          <div>
-            <span className="block text-xs font-semibold text-brand">Administrador · todos los cursos desbloqueados</span>
-            <h1 className="text-lg font-bold text-navy">Campus Virtual DIARIA</h1>
-          </div>
-          <form action={salir}>
-            <button className="text-sm font-semibold text-slate-500 underline">Salir</button>
-          </form>
+  const user = await getSessionUser();
+  if (!user) {
+    return (
+      <section className="px-4 py-12">
+        <div className="mx-auto max-w-md space-y-4 rounded-2xl border border-line bg-white p-6 text-center">
+          <span className="block text-xs font-semibold text-brand">Campus Virtual DIARIA</span>
+          <h1 className="text-2xl font-bold text-navy">Ingreso al campus</h1>
+          {campusEnabled() ? (
+            <>
+              <LoginForm />
+              <p className="text-xs text-slate-500">
+                ¿Es tu primera vez? Usá el enlace de activación que te enviamos al inscribirte. ¿Olvidaste la contraseña? Escribinos a {EMAIL}.
+              </p>
+            </>
+          ) : (
+            <p className="text-sm text-slate-600">El campus se habilita con la apertura de inscripciones.</p>
+          )}
+          <Link href="/trayectos" className="inline-block text-sm font-semibold text-brand underline">Ver trayectos</Link>
         </div>
-        {courses.map((c) => (
-          <article key={c.id} className="space-y-3 rounded-2xl border border-line bg-white p-5">
-            {c.hidden && (
-              <span className="inline-block rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-800">
-                Oculto en el sitio público
-              </span>
-            )}
-            <CourseTitle as="h2">{c.title}</CourseTitle>
-            <p className="text-xs text-slate-500">
-              {c.duration} · {c.modality}
+      </section>
+    );
+  }
+
+  const list = await myCourses(user);
+  const done = await doneByCourse(user.id, list.map((c) => c.id));
+  const admin = user.role === "admin";
+  return (
+    <>
+      <CampusBar user={user} />
+      <section className="px-4 py-8">
+        <div className="mx-auto max-w-6xl space-y-6">
+          <div>
+            <span className="text-xs font-semibold text-brand">Campus Virtual DIARIA</span>
+            <h1 className="text-2xl font-bold text-navy">{admin ? "Todos los cursos" : `Hola, ${user.name.split(" ")[0]}`}</h1>
+            <p className="text-sm text-slate-600">
+              {admin ? "Como administrador, ves todos los cursos desbloqueados, también los ocultos en el sitio." : "Estos son tus cursos. Tu avance se guarda automáticamente."}
             </p>
-            <ol className="space-y-3">
-              {c.modules.map((m, i) => (
-                <li key={m.id} className="rounded-xl bg-surf p-3">
-                  <p className="text-sm font-bold text-navy">
-                    Módulo {i + 1}: {m.title}
-                  </p>
-                  <p className="text-sm text-slate-600">{m.summary}</p>
-                  {m.body ? (
-                    <p className="mt-2 whitespace-pre-line text-sm text-slate-700">{m.body}</p>
-                  ) : (
-                    <p className="mt-2 text-xs italic text-slate-400">Contenido del módulo pendiente de carga.</p>
+          </div>
+          {!list.length && <p className="rounded-2xl border border-line bg-white p-6 text-sm text-slate-600">Todavía no tenés cursos asignados.</p>}
+          <div className="grid gap-5 md:grid-cols-2">
+            {list.map((c) => {
+              const content = getContent(c.slug);
+              const pct = content ? percent(content, done.get(c.id) ?? new Set(), admin) : 0;
+              return (
+                <Link key={c.id} href={`/campus/${c.slug}`} className="group overflow-hidden rounded-2xl border border-line bg-white transition hover:shadow-md">
+                  {c.banner && (
+                    <div className="relative aspect-[16/7]">
+                      <Image src={c.banner} alt="" fill sizes="(min-width:768px) 560px, 100vw" className="object-cover" />
+                    </div>
                   )}
-                </li>
-              ))}
-            </ol>
-            <p className="rounded-xl bg-mint p-3 text-sm text-navy">
-              <b>Entregable:</b> {c.deliverable}
-            </p>
-          </article>
-        ))}
-      </div>
-    </section>
+                  <div className="space-y-3 p-4">
+                    <CourseTitle>{c.title}</CourseTitle>
+                    {c.hidden && <span className="inline-block rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-800">Oculto en el sitio público</span>}
+                    <ProgressBar value={pct} />
+                    <span className="inline-block text-sm font-bold text-brand group-hover:underline">
+                      {pct === 0 ? "Empezar" : pct === 100 ? "Ver certificado" : "Continuar"} →
+                    </span>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+    </>
   );
 }

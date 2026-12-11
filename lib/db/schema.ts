@@ -1,8 +1,8 @@
-import { boolean, integer, pgTable, serial, text, timestamp, numeric } from "drizzle-orm/pg-core";
+import { boolean, integer, jsonb, pgTable, serial, text, timestamp, numeric, uniqueIndex, index } from "drizzle-orm/pg-core";
 
 // Fase 1: catálogo, códigos promocionales y configuración.
 // RLS activado sin políticas: en Supabase bloquea el acceso público por la API; el sitio se conecta como dueño de las tablas.
-// Usuarios, pedidos, pagos, inscripciones, entregables y certificados se agregan en las fases 2 y 3.
+// Pedidos y pagos se agregan en la fase 3.
 
 export const courses = pgTable("courses", {
   id: serial("id").primaryKey(),
@@ -46,5 +46,87 @@ export const promoCodes = pgTable("promo_codes", {
   active: boolean("active").notNull().default(true),
 }).enableRLS();
 
+// ---------- Campus (fase 2) ----------
+
+/** Estudiantes y administradores. El administrador se crea al ingresar con las credenciales de entorno. */
+export const users = pgTable("users", {
+  id: serial("id").primaryKey(),
+  /** Correo en minúsculas (para el administrador: su usuario de entorno) */
+  email: text("email").notNull().unique(),
+  name: text("name").notNull(),
+  /** scrypt "sal:hash"; vacío hasta que activa la cuenta */
+  passwordHash: text("password_hash"),
+  role: text("role", { enum: ["student", "admin"] }).notNull().default("student"),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+}).enableRLS();
+
+/** Enlaces de un solo uso para crear o renovar la contraseña. Se guarda solo el hash del código. */
+export const accessTokens = pgTable("access_tokens", {
+  tokenHash: text("token_hash").primaryKey(),
+  userId: integer("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+  usedAt: timestamp("used_at", { withTimezone: true }),
+}).enableRLS();
+
+export const enrollments = pgTable(
+  "enrollments",
+  {
+    id: serial("id").primaryKey(),
+    userId: integer("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+    courseId: integer("course_id").notNull().references(() => courses.id, { onDelete: "cascade" }),
+    /** Origen de la inscripción: alta manual del administrador o pago confirmado */
+    source: text("source", { enum: ["admin", "pago"] }).notNull().default("admin"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [uniqueIndex("enrollments_user_course").on(t.userId, t.courseId)],
+).enableRLS();
+
+/** Cada paso completado de un curso (por ejemplo "m1.lectura" o "m2.evaluacion"). */
+export const progress = pgTable(
+  "progress",
+  {
+    userId: integer("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+    courseId: integer("course_id").notNull().references(() => courses.id, { onDelete: "cascade" }),
+    stepKey: text("step_key").notNull(),
+    completedAt: timestamp("completed_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [uniqueIndex("progress_user_course_step").on(t.userId, t.courseId, t.stepKey)],
+).enableRLS();
+
+export const quizAttempts = pgTable(
+  "quiz_attempts",
+  {
+    id: serial("id").primaryKey(),
+    userId: integer("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+    courseId: integer("course_id").notNull().references(() => courses.id, { onDelete: "cascade" }),
+    quizKey: text("quiz_key").notNull(),
+    score: integer("score").notNull(),
+    total: integer("total").notNull(),
+    passed: boolean("passed").notNull(),
+    answers: jsonb("answers").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("quiz_attempts_user_course").on(t.userId, t.courseId)],
+).enableRLS();
+
+export const certificates = pgTable(
+  "certificates",
+  {
+    id: serial("id").primaryKey(),
+    /** Código público de verificación */
+    code: text("code").notNull().unique(),
+    userId: integer("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+    courseId: integer("course_id").notNull().references(() => courses.id, { onDelete: "restrict" }),
+    /** Nombre tal como figura en el certificado */
+    fullName: text("full_name").notNull(),
+    /** Porcentaje obtenido en la evaluación final */
+    finalScore: integer("final_score").notNull(),
+    issuedAt: timestamp("issued_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [uniqueIndex("certificates_user_course").on(t.userId, t.courseId)],
+).enableRLS();
+
+export type User = typeof users.$inferSelect;
+export type Certificate = typeof certificates.$inferSelect;
 export type Course = typeof courses.$inferSelect;
 export type CourseModule = typeof courseModules.$inferSelect;

@@ -1,0 +1,69 @@
+import { describe, expect, it } from "vitest";
+import { allContent } from "./index";
+import { SEED_COURSES as courses } from "../courses";
+import { parse } from "../../lib/campus/markdown";
+
+// Vocabulario que la identidad de DIARIA no usa (ver CLAUDE.md).
+const PROHIBIDAS = /\b(clave|claves|cátedra|catedra|desgranamiento|microcredencial\w*|pedag[oó]gic\w*)\b/i;
+const BOXES = new Set(["idea", "atencion", "ejemplo", "dato", "prompt"]);
+
+describe("contenido del campus", () => {
+  const all = allContent();
+
+  it("hay contenido para cada curso del catálogo", () => {
+    expect(all.map((c) => c.slug).sort()).toEqual(courses.map((c) => c.slug).sort());
+  });
+
+  for (const c of all) {
+    describe(c.slug, () => {
+      it("no usa vocabulario prohibido", () => {
+        const hits = JSON.stringify(c).match(new RegExp(PROHIBIDAS, "gi"));
+        expect(hits).toBeNull();
+      });
+
+      it("tiene 4 módulos con todos los tipos de paso", () => {
+        expect(c.modules).toHaveLength(4);
+        for (const m of c.modules) {
+          const kinds = m.steps.map((s) => s.kind);
+          expect(new Set(kinds).size).toBe(kinds.length);
+          for (const k of ["lectura", "esquema", "video", "recursos", "practica", "repaso"]) expect(kinds).toContain(k);
+        }
+      });
+
+      it("evaluaciones de 5 preguntas por módulo y 10 en la final, con respuestas válidas", () => {
+        const check = (qs: typeof c.final, n: number) => {
+          expect(qs).toHaveLength(n);
+          for (const q of qs) {
+            expect(q.options.length).toBeGreaterThanOrEqual(3);
+            expect(q.correct).toBeGreaterThanOrEqual(0);
+            expect(q.correct).toBeLessThan(q.options.length);
+            expect(new Set(q.options).size).toBe(q.options.length);
+            expect(q.explanation.length).toBeGreaterThan(10);
+          }
+        };
+        c.modules.forEach((m) => check(m.quiz, 5));
+        check(c.final, 10);
+      });
+
+      it("recursos con direcciones https y recuadros conocidos", () => {
+        for (const m of c.modules) {
+          for (const s of m.steps) {
+            if (s.kind === "recursos") for (const r of s.items) expect(r.url).toMatch(/^https:\/\//);
+            if (s.kind === "lectura") {
+              for (const b of parse(s.body)) if (b.t === "box") expect(BOXES).toContain(b.kind);
+            }
+          }
+        }
+      });
+    });
+  }
+});
+
+describe("orden de las opciones", () => {
+  it("la respuesta correcta queda repartida entre las posiciones", () => {
+    const pos = allContent().flatMap((c) => [...c.modules.flatMap((m) => m.quiz), ...c.final]).map((q) => q.correct);
+    const counts = [0, 1, 2, 3].map((p) => pos.filter((x) => x === p).length);
+    // 150 preguntas: ninguna posición debería concentrar más del 40 %
+    for (const n of counts) expect(n / pos.length).toBeLessThan(0.4);
+  });
+});

@@ -1,0 +1,79 @@
+// Estructura del contenido de cursada. El texto de lectura usa un markdown reducido (ver components/campus/Markdown.tsx).
+
+export type Question = {
+  prompt: string;
+  options: string[];
+  /** Índice de la opción correcta. Nunca se envía al navegador antes de corregir. */
+  correct: number;
+  /** Se muestra después de responder */
+  explanation: string;
+};
+
+/** Esquemas visuales propios, dibujados por el sitio con los colores de la marca. */
+export type Diagram =
+  | { type: "proceso"; steps: { title: string; text: string }[] }
+  | { type: "ciclo"; center: string; steps: { title: string; text: string }[] }
+  | { type: "comparacion"; left: { title: string; items: string[] }; right: { title: string; items: string[] } }
+  | { type: "matriz"; xLabel: string; yLabel: string; cells: [Cell, Cell, Cell, Cell] }
+  | { type: "capas"; layers: { title: string; text: string }[] };
+type Cell = { title: string; text: string };
+
+export type Resource = {
+  title: string;
+  url: string;
+  /** Quién lo publica (Anthropic, Google, Microsoft, APA, etc.) */
+  source: string;
+  kind: "guía" | "artículo" | "curso" | "documentación" | "investigación" | "plantilla";
+  note: string;
+  /** en inglés: se indica para que nadie se sorprenda */
+  lang?: "en";
+};
+
+export type Step =
+  | { kind: "lectura"; title: string; minutes: number; body: string }
+  | { kind: "esquema"; title: string; minutes: number; intro: string; diagram: Diagram; caption?: string }
+  | {
+      kind: "video";
+      title: string;
+      minutes: number;
+      /** Dirección del video (YouTube o Vimeo). Sin video cargado, el paso solo lo ve el administrador, con el guion. */
+      url?: string;
+      /** Guion sugerido para grabar la microclase */
+      script: string[];
+    }
+  | { kind: "recursos"; title: string; minutes: number; intro: string; items: Resource[] }
+  | {
+      kind: "practica";
+      title: string;
+      minutes: number;
+      intro: string;
+      /** Consigna lista para copiar en la herramienta */
+      prompt?: string;
+      steps: string[];
+      /** Lista de control para revisar el resultado */
+      checklist: string[];
+    }
+  | { kind: "repaso"; title: string; minutes: number; cards: { front: string; back: string }[] };
+
+export type StepKind = Step["kind"];
+
+export type Module = {
+  title: string;
+  /** Qué va a poder hacer al terminar el módulo */
+  goal: string;
+  steps: Step[];
+  /** Tarjetas de evaluación (5 preguntas; se aprueba con 4) */
+  quiz: Question[];
+};
+
+export type CourseContent = {
+  slug: string;
+  /** Presentación del curso dentro del campus */
+  welcome: string;
+  /** Lo que el estudiante va a poder hacer al terminar */
+  outcomes: string[];
+  modules: Module[];
+  deliverable: { title: string; description: string; steps: string[]; criteria: string[] };
+  /** Evaluación final (10 preguntas; se aprueba con 7) */
+  final: Question[];
+};

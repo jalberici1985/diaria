@@ -1,0 +1,52 @@
+import { describe, expect, it } from "vitest";
+import type { CourseContent } from "@/content/campus/types";
+import { allKeys, canCertify, finalUnlocked, grade, moduleUnlocked, passed, percent, visibleSteps, MODULE_PASS, FINAL_PASS } from "./rules";
+
+const q = { prompt: "p", options: ["a", "b"], correct: 1, explanation: "" };
+const course: CourseContent = {
+  slug: "x",
+  welcome: "",
+  outcomes: [],
+  modules: [1, 2].map(() => ({
+    title: "m",
+    goal: "",
+    steps: [
+      { kind: "lectura", title: "", minutes: 5, body: "" },
+      { kind: "video", title: "", minutes: 3, script: [] },
+    ],
+    quiz: [q],
+  })),
+  deliverable: { title: "", description: "", steps: [], criteria: [] },
+  final: [q],
+};
+
+describe("reglas del campus", () => {
+  it("el video sin cargar no cuenta para el estudiante", () => {
+    expect(visibleSteps(course.modules[0].steps, false)).toHaveLength(1);
+    expect(visibleSteps(course.modules[0].steps, true)).toHaveLength(2);
+    expect(allKeys(course)).toEqual(["m1.lectura", "m1.evaluacion", "m2.lectura", "m2.evaluacion", "final.entregable", "final.evaluacion"]);
+  });
+  it("porcentaje de avance", () => {
+    expect(percent(course, new Set())).toBe(0);
+    expect(percent(course, new Set(["m1.lectura", "m1.evaluacion", "m2.lectura"]))).toBe(50);
+  });
+  it("cada módulo se habilita al aprobar el anterior; el administrador ve todo", () => {
+    expect(moduleUnlocked(1, new Set())).toBe(true);
+    expect(moduleUnlocked(2, new Set(["m1.lectura"]))).toBe(false);
+    expect(moduleUnlocked(2, new Set(["m1.evaluacion"]))).toBe(true);
+    expect(moduleUnlocked(2, new Set(), true)).toBe(true);
+    expect(finalUnlocked(course, new Set(["m1.evaluacion"]))).toBe(false);
+    expect(finalUnlocked(course, new Set(["m1.evaluacion", "m2.evaluacion"]))).toBe(true);
+  });
+  it("certificado: evaluación final y entregable", () => {
+    expect(canCertify(new Set(["final.evaluacion"]))).toBe(false);
+    expect(canCertify(new Set(["final.evaluacion", "final.entregable"]))).toBe(true);
+  });
+  it("corrección y umbrales", () => {
+    expect(grade([q, q, q], [1, 0, 1])).toEqual({ score: 2, total: 3, results: [true, false, true] });
+    expect(passed(4, 5, MODULE_PASS)).toBe(true);
+    expect(passed(3, 5, MODULE_PASS)).toBe(false);
+    expect(passed(7, 10, FINAL_PASS)).toBe(true);
+    expect(passed(6, 10, FINAL_PASS)).toBe(false);
+  });
+});

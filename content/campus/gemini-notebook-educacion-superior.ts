@@ -1,0 +1,795 @@
+import type { CourseContent } from "./types";
+
+const curso: CourseContent = {
+  slug: "gemini-notebook-educacion-superior",
+  welcome:
+    "Gemini Notebook (la herramienta de Google que hasta 2026 se llamaba NotebookLM) trabaja sobre las fuentes que vos le das: tu programa, tu bibliografía, tus reglamentos. En este curso vas a armar el cuaderno de una unidad de tu materia, aprender a hacerle preguntas que crucen documentos con citas verificables, y producir una guía de estudio y un resumen en audio para tus estudiantes.",
+  outcomes: [
+    "Seleccionar y organizar las fuentes de una unidad en un cuaderno bien curado.",
+    "Hacer consultas que crucen varios documentos y verificar cada cita.",
+    "Diseñar guías de estudio, tarjetas y cuestionarios orientados a la práctica de recuperación.",
+    "Producir y revisar un resumen en audio de una unidad, pensado para tus estudiantes.",
+  ],
+  modules: [
+    // ───────────────────────── MÓDULO 1 ─────────────────────────
+    {
+      title: "Curaduría de fuentes propias",
+      goal: "Armar el cuaderno de una unidad con fuentes seleccionadas, nombradas y descriptas, listo para trabajar con citas confiables.",
+      steps: [
+        {
+          kind: "lectura",
+          title: "El cuaderno vale lo que valen sus fuentes",
+          minutes: 12,
+          body: `Gemini Notebook es un cuaderno de investigación con IA: cargás documentos (PDF, documentos y presentaciones de Google, páginas web, videos de YouTube, textos pegados) y la herramienta responde **a partir de esas fuentes**, con citas numeradas que te llevan al fragmento original. A esto se lo llama trabajar con **material cerrado**: la IA no responde "de memoria", sino sobre lo que vos elegiste.
+
+Por eso el primer trabajo no es técnico, sino de **curaduría**: decidir qué entra y qué no.
+
+:::idea Principio de curaduría
+Un cuaderno chico y bien elegido responde mejor que uno grande y desordenado. Cada fuente tiene que tener un motivo para estar.
+:::
+
+## Un cuaderno por unidad
+
+Conviene armar **un cuaderno por unidad temática** (no uno para toda la materia). Así las respuestas se concentran en lo relevante y es más fácil revisar las citas. Un cuaderno típico de una unidad puede tener:
+
+| Tipo de fuente | Para qué sirve | Ejemplo |
+|---|---|---|
+| Programa de la materia | Encuadre: objetivos, contenidos, evaluación | Programa 2026, unidad 3 |
+| Bibliografía obligatoria | Núcleo conceptual | Capítulos y artículos de la unidad |
+| Material propio | Tu mirada y tus ejemplos | Presentaciones, apuntes de clase |
+| Normativa o reglamentos | Reglas de juego | Reglamento de cursada, régimen de evaluación |
+| Fuente de contraste | Otra perspectiva | Un artículo con una postura distinta |
+
+## Criterios para elegir
+
+- **Pertinencia**: ¿responde a los objetivos de la unidad?
+- **Autoridad**: ¿quién lo escribió y dónde se publicó?
+- **Actualidad**: ¿sigue vigente para tu disciplina?
+- **Legibilidad para la herramienta**: un PDF escaneado como imagen o con mala calidad puede leerse mal. Si podés, usá versiones con texto seleccionable.
+- **Diversidad**: incluí al menos una fuente con otra mirada, para que las síntesis no sean de un solo autor.
+
+## Nombrar y describir
+
+Los nombres de archivo importan: "Documento1.pdf" no le dice nada a nadie. Usá un formato fijo, por ejemplo **Autor (año) – Título breve**. Y sumá una **nota de guía** al cuaderno: un texto breve donde explicás qué es cada fuente, por qué está y cómo se relaciona con los objetivos. Esa nota ayuda a la herramienta y a cualquier colega que use el cuaderno.
+
+:::atencion Derechos y datos personales
+Cargá material que tengas derecho a usar con tus estudiantes. No subas planillas con datos personales (nombres, documentos, notas) de estudiantes: un cuaderno de estudio no los necesita. Revisá también las condiciones de uso de tu institución.
+:::
+
+## Lo que cambió en 2026
+
+Durante 2026, NotebookLM pasó a llamarse **Gemini Notebook** y se integró más con Gemini. Según distintas reseñas, sumó mejoras en tarjetas de estudio, cuestionarios y resúmenes en video, y cambió el modelo de base. Los nombres de menús y los límites de fuentes varían según el plan y la versión, así que en este curso nos concentramos en **criterios** que sirven más allá de dónde esté cada botón.`,
+        },
+        {
+          kind: "esquema",
+          title: "De la carpeta desordenada al cuaderno curado",
+          minutes: 3,
+          intro: "Cuatro pasos antes de hacer la primera pregunta.",
+          diagram: {
+            type: "proceso",
+            steps: [
+              { title: "Seleccionar", text: "Elegí 5 a 12 fuentes pertinentes para la unidad, con al menos una de contraste." },
+              { title: "Preparar", text: "Versiones con texto legible, sin datos personales." },
+              { title: "Nombrar", text: "Autor (año) – Título breve, siempre igual." },
+              { title: "Describir", text: "Una nota de guía: qué es cada fuente y para qué está." },
+            ],
+          },
+        },
+        {
+          kind: "video",
+          title: "Microclase: armar el cuaderno de una unidad",
+          minutes: 6,
+          script: [
+            "Mostrar una carpeta real con archivos mal nombrados.",
+            "Aplicar los criterios: qué entra, qué queda afuera y por qué.",
+            "Crear el cuaderno, cargar las fuentes y renombrarlas.",
+            "Escribir la nota de guía en pantalla.",
+            "Primera pregunta de prueba y revisión de las citas.",
+          ],
+        },
+        {
+          kind: "recursos",
+          title: "Para profundizar",
+          minutes: 5,
+          intro: "Documentación oficial y guías de uso.",
+          items: [
+            {
+              title: "Información sobre NotebookLM (centro de ayuda)",
+              url: "https://support.google.com/notebooklm/answer/16164461",
+              source: "Google",
+              kind: "documentación",
+              note: "Qué tipos de fuentes acepta y qué formatos puede generar a partir de ellas.",
+            },
+            {
+              title: "8 consejos de expertos para empezar con NotebookLM",
+              url: "https://blog.google/technology/ai/notebooklm-beginner-tips/",
+              source: "Google",
+              kind: "guía",
+              note: "Recomendaciones del equipo del producto para organizar cuadernos y fuentes.",
+              lang: "en",
+            },
+          ],
+        },
+        {
+          kind: "practica",
+          title: "Tu cuaderno de una unidad",
+          minutes: 25,
+          intro: "Primera pieza del entregable: el cuaderno curado de una unidad de tu materia.",
+          steps: [
+            "Elegí una unidad y juntá sus fuentes en una carpeta. Descartá lo que no responde a los objetivos.",
+            "Renombrá cada archivo con el formato Autor (año) – Título breve.",
+            "Creá el cuaderno en Gemini Notebook y cargá las fuentes.",
+            "Agregá una nota de guía con la consigna de abajo como punto de partida y corregila.",
+            "Hacé una pregunta de control: «¿Qué fuentes tratan el concepto X?» y revisá las citas.",
+          ],
+          prompt: `A partir de las fuentes de este cuaderno, redactá una nota de guía para la unidad [nombre] de la materia [nombre].
+Para cada fuente indicá: autor y año, tipo de documento, idea central en una oración y con qué objetivo de la unidad se relaciona.
+Al final, señalá si hay algún objetivo de la unidad que ninguna fuente cubra bien.
+Usá solo la información de las fuentes y citá cada afirmación.`,
+          checklist: [
+            "El cuaderno tiene entre 5 y 12 fuentes, todas pertinentes.",
+            "Los nombres siguen el mismo formato.",
+            "Hay al menos una fuente con otra perspectiva.",
+            "No hay datos personales de estudiantes.",
+            "La nota de guía fue revisada y corregida por vos.",
+          ],
+        },
+        {
+          kind: "repaso",
+          title: "Repaso rápido",
+          minutes: 4,
+          cards: [
+            { front: "¿Qué significa trabajar con «material cerrado»?", back: "Que la herramienta responde a partir de las fuentes que vos cargaste, con citas al fragmento original." },
+            { front: "¿Por qué conviene un cuaderno por unidad y no uno por materia?", back: "Porque las respuestas se concentran en lo relevante y las citas son más fáciles de revisar." },
+            { front: "Nombrá tres criterios de selección de fuentes.", back: "Pertinencia, autoridad, actualidad (también legibilidad y diversidad)." },
+            { front: "¿Qué es la nota de guía?", back: "Un texto breve que explica qué es cada fuente, por qué está y con qué objetivo se relaciona." },
+            { front: "¿Qué nombre tiene NotebookLM desde 2026?", back: "Gemini Notebook." },
+          ],
+        },
+      ],
+      quiz: [
+        {
+          prompt: "¿Qué diferencia principal tiene Gemini Notebook frente a un chat general?",
+          options: ["Responde más rápido", "Responde a partir de las fuentes que cargaste, con citas", "No necesita internet", "Solo funciona en inglés"],
+          correct: 1,
+          explanation: "Trabaja con material cerrado y cita el fragmento de origen.",
+        },
+        {
+          prompt: "¿Cuál es el nombre de archivo más útil?",
+          options: ["scan_0034.pdf", "Final final v2.pdf", "Tinto (1975) – Dropout from higher education.pdf", "Lectura.pdf"],
+          correct: 2,
+          explanation: "El formato Autor (año) – Título permite identificar cada fuente en las citas.",
+        },
+        {
+          prompt: "Tenés un PDF escaneado de baja calidad. ¿Qué riesgo hay?",
+          options: ["Ninguno", "Que la herramienta lo lea mal y las citas no sean confiables", "Que se borre", "Que ocupe menos lugar"],
+          correct: 1,
+          explanation: "Si el texto no es legible, la herramienta puede interpretarlo mal.",
+        },
+        {
+          prompt: "¿Por qué incluir una fuente de contraste?",
+          options: ["Para llenar el cuaderno", "Para que las síntesis no reflejen una sola mirada", "Porque es obligatorio", "Para confundir a los estudiantes"],
+          correct: 1,
+          explanation: "La diversidad de perspectivas mejora la calidad de las síntesis.",
+        },
+        {
+          prompt: "¿Qué no deberías cargar en un cuaderno de estudio?",
+          options: ["El programa", "Capítulos de la bibliografía", "Una planilla con nombres y notas de estudiantes", "Tus presentaciones"],
+          correct: 2,
+          explanation: "Los datos personales de estudiantes no tienen que estar en un cuaderno de estudio.",
+        },
+      ],
+    },
+
+    // ───────────────────────── MÓDULO 2 ─────────────────────────
+    {
+      title: "Síntesis cruzada de documentos",
+      goal: "Formular preguntas que comparen y relacionen varias fuentes, y verificar cada cita antes de usar la respuesta.",
+      steps: [
+        {
+          kind: "lectura",
+          title: "Preguntar entre documentos y verificar",
+          minutes: 12,
+          body: `La potencia de un cuaderno aparece cuando le pedís que **relacione** fuentes: comparar autores, encontrar acuerdos y tensiones, rastrear un concepto a lo largo de la bibliografía o contrastar lo que dice el reglamento con lo que dice el programa. A eso lo llamamos **síntesis cruzada**.
+
+## Cinco tipos de preguntas que cruzan fuentes
+
+| Tipo | Ejemplo |
+|---|---|
+| Comparar | ¿En qué coinciden y en qué difieren Tinto y Bean sobre la retención estudiantil? |
+| Rastrear | ¿Cómo se define «evaluación formativa» en cada una de las fuentes? |
+| Contrastar | ¿El programa y el reglamento dicen lo mismo sobre la condición de regularidad? |
+| Detectar huecos | ¿Qué objetivo de la unidad no está cubierto por la bibliografía? |
+| Aplicar | Con los conceptos de las fuentes, ¿cómo analizarías este caso? [pegar caso] |
+
+:::idea La forma de la pregunta
+Pedí explícitamente que **cite cada afirmación** y que **diga cuando algo no está en las fuentes**. Si la pregunta es amplia, pedí la respuesta en tabla: obliga a separar autor por autor.
+:::
+
+## Las citas no son garantía: son una invitación a verificar
+
+Cada afirmación de la respuesta trae un número que te lleva al fragmento original. Eso no significa que la afirmación sea correcta: la herramienta puede **resumir mal**, sacar una frase de contexto o atribuirle a un autor algo que el autor cita para criticarlo. Por eso, para todo lo que vaya a usarse con estudiantes, aplicá una **rutina de verificación**:
+
+1. Abrí la cita y leé el párrafo completo, no solo la frase resaltada.
+2. Comprobá que el autor **sostiene** la idea (y no que la menciona para discutirla).
+3. Revisá que la síntesis no **mezcle** ideas de dos fuentes como si fueran de una.
+4. Si algo no tiene cita, tratalo como opinión de la herramienta, no como información de las fuentes.
+
+:::atencion Frases que conviene revisar dos veces
+«Todos los autores coinciden en...», «Es ampliamente aceptado que...», «Siempre...». Las generalizaciones suelen ser donde la síntesis se aleja de lo que dicen realmente las fuentes.
+:::
+
+## Del chat a la nota
+
+Cuando una respuesta te sirve, guardala como **nota** dentro del cuaderno. Las notas guardadas pueden volver a usarse como fuente, y te permiten construir de a poco una síntesis de la unidad verificada por vos. Marcá en cada nota si ya la verificaste.
+
+## Uso con estudiantes
+
+Una actividad muy formativa es darles a tus estudiantes una respuesta del cuaderno **con un error plantado** y pedirles que lo encuentren con las citas. Entrena exactamente la habilidad que más necesitan con estas herramientas: leer críticamente y volver a la fuente.`,
+        },
+        {
+          kind: "esquema",
+          title: "Rutina de verificación de citas",
+          minutes: 3,
+          intro: "Cuatro preguntas para cada afirmación que vayas a usar.",
+          diagram: {
+            type: "ciclo",
+            center: "Verificar antes de usar",
+            steps: [
+              { title: "Abrir", text: "Ir a la cita y leer el párrafo completo." },
+              { title: "Sostener", text: "¿El autor sostiene la idea o la critica?" },
+              { title: "Separar", text: "¿Mezcla ideas de dos fuentes?" },
+              { title: "Marcar", text: "Guardar como nota verificada o corregir." },
+            ],
+          },
+        },
+        {
+          kind: "video",
+          title: "Microclase: una síntesis con un error escondido",
+          minutes: 6,
+          script: [
+            "Hacer una pregunta comparativa entre dos autores, pidiendo tabla y citas.",
+            "Recorrer las citas una por una en pantalla.",
+            "Encontrar una afirmación que mezcla dos fuentes o saca una frase de contexto.",
+            "Corregirla y guardar la nota verificada.",
+            "Proponer la actividad del error plantado para estudiantes.",
+          ],
+        },
+        {
+          kind: "recursos",
+          title: "Para profundizar",
+          minutes: 5,
+          intro: "Fuentes oficiales y una lectura sobre retención útil para practicar comparaciones.",
+          items: [
+            {
+              title: "6 formas de usar NotebookLM para dominar cualquier tema",
+              url: "https://blog.google/technology/google-labs/notebooklm-student-features/",
+              source: "Google",
+              kind: "guía",
+              note: "Funciones de estudio, incluida la guía de aprendizaje que responde con preguntas abiertas.",
+              lang: "en",
+            },
+            {
+              title: "Dropout from higher education (Tinto, 1975)",
+              url: "https://doi.org/10.3102/00346543045001089",
+              source: "Review of Educational Research",
+              kind: "investigación",
+              note: "Texto clásico sobre retención: útil como fuente para practicar preguntas comparativas.",
+              lang: "en",
+            },
+          ],
+        },
+        {
+          kind: "practica",
+          title: "Tres preguntas cruzadas, verificadas",
+          minutes: 25,
+          intro: "Segunda pieza del entregable: tres notas verificadas que cruzan fuentes de tu unidad.",
+          steps: [
+            "En el cuaderno de tu unidad, hacé una pregunta de comparación usando la consigna de abajo.",
+            "Hacé una pregunta de rastreo de un concepto y una de detección de huecos.",
+            "Aplicá la rutina de verificación a cada respuesta y corregí lo necesario.",
+            "Guardá las tres respuestas como notas y marcá en el título «verificada».",
+          ],
+          prompt: `Compará lo que dicen [autor A] y [autor B] sobre [concepto].
+Respondé en una tabla con estas columnas: Aspecto | Autor A | Autor B | Coinciden o difieren.
+Citá cada afirmación. Si alguna de las fuentes no trata un aspecto, escribí «no lo trata» en lugar de completar.
+Al final, señalá una tensión entre ambos que podría servir para un debate en clase.`,
+          checklist: [
+            "Cada afirmación de la tabla tiene cita.",
+            "Leíste el párrafo completo de cada cita.",
+            "Corregiste al menos una imprecisión (si no hubo ninguna, revisá de nuevo las generalizaciones).",
+            "Las tres notas quedaron guardadas y marcadas como verificadas.",
+          ],
+        },
+        {
+          kind: "repaso",
+          title: "Repaso rápido",
+          minutes: 4,
+          cards: [
+            { front: "¿Qué es una síntesis cruzada?", back: "Una respuesta que relaciona varias fuentes: compara, rastrea, contrasta o detecta huecos." },
+            { front: "¿Una respuesta con citas es siempre correcta?", back: "No. La cita permite verificar, pero la síntesis puede resumir mal o sacar frases de contexto." },
+            { front: "¿Cuáles son los cuatro pasos de la rutina de verificación?", back: "Abrir la cita y leer el párrafo, ver si el autor sostiene la idea, revisar que no mezcle fuentes, marcar o corregir." },
+            { front: "¿Qué frases conviene revisar dos veces?", back: "Generalizaciones como «todos los autores coinciden» o «es ampliamente aceptado»." },
+            { front: "¿Qué es la actividad del error plantado?", back: "Dar a los estudiantes una respuesta con un error a propósito para que lo encuentren usando las citas." },
+          ],
+        },
+      ],
+      quiz: [
+        {
+          prompt: "¿Qué pregunta es de «detección de huecos»?",
+          options: ["¿Qué dice Tinto?", "¿Qué objetivo de la unidad no cubre ninguna fuente?", "Resumí el programa", "¿Quién escribió el capítulo 2?"],
+          correct: 1,
+          explanation: "Busca lo que falta en el cuaderno respecto de los objetivos.",
+        },
+        {
+          prompt: "La respuesta dice que un autor defiende una idea, pero en el párrafo citado la menciona para criticarla. ¿Qué paso de la rutina lo detecta?",
+          options: ["Abrir", "Sostener", "Separar", "Marcar"],
+          correct: 1,
+          explanation: "Verificar si el autor sostiene o discute la idea.",
+        },
+        {
+          prompt: "¿Por qué pedir la respuesta en tabla para comparar autores?",
+          options: ["Porque es más linda", "Porque obliga a separar lo que dice cada autor", "Porque es más corta", "Porque no tiene citas"],
+          correct: 1,
+          explanation: "La tabla evita mezclar ideas de distintas fuentes.",
+        },
+        {
+          prompt: "Una afirmación de la respuesta no tiene cita. ¿Cómo la tratás?",
+          options: ["Como información de las fuentes", "Como opinión de la herramienta, que hay que verificar o descartar", "La copiás igual", "La citás a nombre de Google"],
+          correct: 1,
+          explanation: "Sin cita no hay respaldo en las fuentes.",
+        },
+        {
+          prompt: "¿Qué ventaja tiene guardar respuestas como notas?",
+          options: ["Ninguna", "Construir una síntesis verificada que se puede reutilizar", "Ocultarlas", "Borrarlas más rápido"],
+          correct: 1,
+          explanation: "Las notas verificadas se acumulan y pueden volver a usarse.",
+        },
+      ],
+    },
+
+    // ───────────────────────── MÓDULO 3 ─────────────────────────
+    {
+      title: "Guías de estudio",
+      goal: "Diseñar con el cuaderno una guía de lectura con preguntas orientadoras, tarjetas y un cuestionario de práctica, revisados con tu criterio.",
+      steps: [
+        {
+          kind: "lectura",
+          title: "Guías que hacen practicar, no solo leer",
+          minutes: 12,
+          body: `Gemini Notebook puede generar, a partir de tus fuentes, varios formatos de estudio: guías de estudio, documentos de síntesis, preguntas frecuentes, líneas de tiempo, mapas mentales, **tarjetas** y **cuestionarios**. La tentación es generar todo y compartirlo. La propuesta de este módulo es otra: elegir **qué formato sirve para qué** y revisarlo antes de que llegue a tus estudiantes.
+
+## Qué dice la investigación sobre estudiar
+
+:::dato Técnicas con más respaldo
+En una revisión muy citada, Dunlosky y colegas (2013) analizaron diez técnicas de estudio. Las de mayor utilidad fueron la **práctica de recuperación** (autoevaluarse, intentar recordar) y la **práctica distribuida** (repasar en varias sesiones separadas). El subrayado y la relectura, las más usadas por estudiantes, tuvieron baja utilidad.
+:::
+
+Esto cambia cómo conviene diseñar una guía: menos resúmenes para leer y más **preguntas para responder**.
+
+## Qué formato elegir
+
+| Formato | Sirve para | Cuidado con |
+|---|---|---|
+| Guía de lectura con preguntas | Orientar la lectura antes y durante | Preguntas que se responden copiando una frase |
+| Tarjetas | Práctica de recuperación de conceptos | Tarjetas con definiciones de memoria sin aplicación |
+| Cuestionario | Autoevaluación con devolución | Opciones incorrectas absurdas, fáciles de descartar |
+| Mapa mental | Ver relaciones entre conceptos | Mapas enormes que nadie lee |
+| Línea de tiempo | Procesos históricos o normativos | Fechas sin verificar |
+| Preguntas frecuentes | Dudas típicas de la unidad | Respuestas demasiado largas |
+
+## Preguntas orientadoras
+
+Una buena guía de lectura combina tres tipos de preguntas:
+
+1. **Antes de leer**: activan lo que el estudiante ya sabe. «¿Qué creés que significa retención estudiantil? ¿Conocés a alguien que haya dejado una carrera?»
+2. **Durante la lectura**: orientan la atención. «¿Qué dos factores destaca el autor? Anotá la página.»
+3. **Después de leer**: piden relacionar y aplicar. «¿Cuál de los factores te parece más presente en tu institución? Justificá con el texto.»
+
+## El rol docente: revisar y ajustar
+
+Antes de compartir cualquier formato generado:
+
+- Verificá las respuestas de las tarjetas y del cuestionario con las fuentes.
+- Revisá que las preguntas no se respondan copiando una frase textual.
+- Mejorá las **opciones incorrectas** del cuestionario: tienen que ser errores frecuentes y verosímiles, no opciones absurdas.
+- Ajustá la cantidad: mejor 10 tarjetas buenas que 60 genéricas.
+
+:::ejemplo Para tus estudiantes
+Proponé un esquema de práctica distribuida: tarjetas el día de la clase, el cuestionario a los 3 días y las preguntas de después de leer antes de la clase siguiente.
+:::
+
+## La guía de aprendizaje
+
+Según la versión, el cuaderno también ofrece un modo de **guía de aprendizaje** que, en lugar de dar respuestas, hace preguntas abiertas y acompaña paso a paso. Es una buena opción para que tus estudiantes estudien con el cuaderno sin que la herramienta piense por ellos.`,
+        },
+        {
+          kind: "esquema",
+          title: "Qué formato para qué propósito",
+          minutes: 3,
+          intro: "Elegí según lo que el estudiante tiene que hacer, no según lo que la herramienta puede generar.",
+          diagram: {
+            type: "matriz",
+            xLabel: "Más práctica activa",
+            yLabel: "Más relación entre ideas",
+            cells: [
+              { title: "Mapa mental", text: "Ver cómo se conectan los conceptos." },
+              { title: "Preguntas de aplicación", text: "Relacionar y aplicar: el formato más potente." },
+              { title: "Resumen o síntesis", text: "Útil para repasar, poco efectivo como única estrategia." },
+              { title: "Tarjetas y cuestionarios", text: "Práctica de recuperación de conceptos centrales." },
+            ],
+          },
+          caption: "Arriba a la derecha: las actividades que más aprendizaje generan.",
+        },
+        {
+          kind: "video",
+          title: "Microclase: de las tarjetas genéricas a la buena práctica",
+          minutes: 6,
+          script: [
+            "Generar tarjetas y un cuestionario desde el cuaderno de una unidad.",
+            "Marcar en pantalla las tarjetas que solo piden repetir definiciones.",
+            "Reescribir dos tarjetas para que pidan aplicar.",
+            "Mejorar las opciones incorrectas de una pregunta del cuestionario.",
+            "Mostrar el esquema de práctica distribuida para los estudiantes.",
+          ],
+        },
+        {
+          kind: "recursos",
+          title: "Para profundizar",
+          minutes: 5,
+          intro: "La evidencia sobre técnicas de estudio y la documentación de la herramienta.",
+          items: [
+            {
+              title: "Improving students' learning with effective learning techniques (Dunlosky y colegas, 2013)",
+              url: "https://doi.org/10.1177/1529100612453266",
+              source: "Psychological Science in the Public Interest",
+              kind: "investigación",
+              note: "Revisión de diez técnicas de estudio: recuperación y práctica distribuida, las de mayor utilidad.",
+              lang: "en",
+            },
+            {
+              title: "Retrieval Practice",
+              url: "https://www.retrievalpractice.org",
+              source: "Pooja K. Agarwal",
+              kind: "guía",
+              note: "Guías prácticas y estrategias de práctica de recuperación para el aula.",
+              lang: "en",
+            },
+            {
+              title: "Información sobre NotebookLM",
+              url: "https://support.google.com/notebooklm/answer/16164461",
+              source: "Google",
+              kind: "documentación",
+              note: "Formatos que se pueden generar desde las fuentes: guías, mapas, tarjetas y más.",
+            },
+          ],
+        },
+        {
+          kind: "practica",
+          title: "La guía de lectura de tu unidad",
+          minutes: 25,
+          intro: "Tercera pieza del entregable: una guía de lectura con preguntas orientadoras, diez tarjetas y un cuestionario corto.",
+          steps: [
+            "Usá la consigna de abajo para generar el borrador de la guía de lectura.",
+            "Revisá que las preguntas no se respondan copiando una frase; reescribí las que fallen.",
+            "Generá tarjetas y quedate con las 10 mejores; reescribí al menos dos para que pidan aplicar.",
+            "Generá un cuestionario de 5 preguntas y mejorá las opciones incorrectas.",
+            "Armá un documento con la guía, las tarjetas, el cuestionario y el esquema de práctica distribuida.",
+          ],
+          prompt: `Con las fuentes de este cuaderno, prepará una guía de lectura para estudiantes de [nivel] sobre la unidad [nombre].
+Incluí tres secciones:
+1. Antes de leer: 2 preguntas que activen lo que ya saben.
+2. Durante la lectura: 1 pregunta por fuente obligatoria, indicando dónde buscar.
+3. Después de leer: 3 preguntas que pidan relacionar fuentes o aplicar a un caso.
+Ninguna pregunta tiene que poder responderse copiando una frase textual. Citá la fuente de cada pregunta.`,
+          checklist: [
+            "La guía tiene preguntas de antes, durante y después de leer.",
+            "Las preguntas de después piden relacionar o aplicar.",
+            "Las 10 tarjetas fueron verificadas con las fuentes.",
+            "Las opciones incorrectas del cuestionario son errores verosímiles.",
+            "Incluiste un esquema de repaso distribuido en varios días.",
+          ],
+        },
+        {
+          kind: "repaso",
+          title: "Repaso rápido",
+          minutes: 4,
+          cards: [
+            { front: "¿Qué dos técnicas de estudio tienen más respaldo según Dunlosky (2013)?", back: "La práctica de recuperación y la práctica distribuida." },
+            { front: "¿Qué tres momentos tiene una buena guía de lectura?", back: "Antes, durante y después de leer." },
+            { front: "¿Cómo tienen que ser las opciones incorrectas de un cuestionario?", back: "Errores frecuentes y verosímiles, no opciones absurdas." },
+            { front: "¿Qué es la guía de aprendizaje del cuaderno?", back: "Un modo que acompaña con preguntas abiertas en lugar de dar respuestas." },
+            { front: "¿Qué conviene más: 60 tarjetas generadas o 10 revisadas?", back: "10 revisadas: verificadas, pertinentes y que pidan aplicar." },
+          ],
+        },
+      ],
+      quiz: [
+        {
+          prompt: "Según la evidencia, ¿cuál es la técnica de estudio menos útil de estas?",
+          options: ["Práctica de recuperación", "Práctica distribuida", "Releer y subrayar", "Autoevaluarse con preguntas"],
+          correct: 2,
+          explanation: "Releer y subrayar tuvieron baja utilidad en la revisión de Dunlosky y colegas.",
+        },
+        {
+          prompt: "¿Qué pregunta corresponde a «después de leer»?",
+          options: ["¿Qué sabés del tema?", "¿Qué dos factores destaca el autor en la página 4?", "¿Cuál de los factores ves más en tu institución? Justificá con el texto.", "¿Cuántas páginas tiene el texto?"],
+          correct: 2,
+          explanation: "Pide relacionar y aplicar lo leído.",
+        },
+        {
+          prompt: "¿Qué formato sirve mejor para ver relaciones entre conceptos?",
+          options: ["Línea de tiempo", "Mapa mental", "Preguntas frecuentes", "Tarjeta de definición"],
+          correct: 1,
+          explanation: "El mapa mental muestra cómo se conectan las ideas.",
+        },
+        {
+          prompt: "Un cuestionario generado tiene una opción incorrecta absurda. ¿Qué hacés?",
+          options: ["La dejás porque facilita aprobar", "La reemplazás por un error frecuente y verosímil", "Eliminás la pregunta", "Agregás más opciones absurdas"],
+          correct: 1,
+          explanation: "Las opciones incorrectas verosímiles hacen que la pregunta mida comprensión.",
+        },
+        {
+          prompt: "¿Qué es la práctica distribuida?",
+          options: ["Estudiar todo la noche anterior", "Repasar en varias sesiones separadas en el tiempo", "Dividir el texto entre compañeros", "Leer en voz alta"],
+          correct: 1,
+          explanation: "Espaciar las sesiones de repaso mejora la retención.",
+        },
+      ],
+    },
+
+    // ───────────────────────── MÓDULO 4 ─────────────────────────
+    {
+      title: "Resúmenes en audio",
+      goal: "Producir, personalizar y revisar un resumen en audio de una unidad, y decidir cómo integrarlo en la cursada.",
+      steps: [
+        {
+          kind: "lectura",
+          title: "El resumen en audio como puerta de entrada",
+          minutes: 12,
+          body: `El **resumen en audio** (Audio Overview) es una de las funciones más conocidas de la herramienta: a partir de tus fuentes, genera una conversación entre dos voces que presentan y discuten los temas centrales. Puede generarse en castellano y, según la versión, en distintos formatos (por ejemplo, un análisis en profundidad, un resumen breve, una crítica o un debate) y con instrucciones de personalización.
+
+## Para qué sirve (y para qué no)
+
+| Sirve para | No sirve para |
+|---|---|
+| Anticipar de qué trata la unidad | Reemplazar la lectura de la bibliografía |
+| Repasar después de la clase | Estudiar detalles, fechas o fórmulas |
+| Estudiantes que procesan mejor lo oral | Presentarlo como palabra del equipo docente |
+
+Funciona muy bien como **puerta de entrada**: escucharlo en el colectivo antes de leer ayuda a anticipar de qué trata la unidad. También sirve para **repasar** y para estudiantes que procesan mejor la información oral. No reemplaza la lectura: es una síntesis hecha por una herramienta, con sus simplificaciones.
+
+## Personalizar antes de generar
+
+La diferencia entre un audio genérico y uno útil está en las instrucciones. Podés indicar:
+
+- **Audiencia**: «para estudiantes de primer año que todavía no leyeron el texto».
+- **Foco**: «concentrate en los tres factores de retención y en el debate entre los dos autores».
+- **Tono**: «claro, con ejemplos de la vida universitaria en Argentina».
+- **Qué evitar**: «no agregues información que no esté en las fuentes».
+- **Cierre**: «terminá con dos preguntas para pensar antes de la clase».
+
+## Escuchar con oído docente
+
+Antes de compartirlo, **escuchalo entero**. Anotá:
+
+1. ¿Hay afirmaciones que no están en las fuentes o que las simplifican de más?
+2. ¿Pronuncia bien los nombres de autores y términos técnicos?
+3. ¿Se entiende para el nivel de tus estudiantes?
+4. ¿La duración es razonable? Entre 6 y 12 minutos suele ser suficiente para una unidad.
+
+Si algo falla, ajustá las instrucciones y volvé a generar. Siempre acompañalo de un texto breve que diga **qué es** (un resumen generado con IA a partir de la bibliografía), **para qué usarlo** y **qué no reemplaza**.
+
+:::dato Qué dice la investigación
+Los principios de aprendizaje multimedia de Mayer recomiendan **segmentar** (partes breves), **señalizar** (anticipar la estructura) y evitar información accesoria. Un audio corto, con estructura anunciada y foco en lo central, respeta estos principios mejor que uno largo y general.
+:::
+
+## Más allá del audio
+
+Según el plan, la herramienta también puede generar **resúmenes en video** con imágenes y diagramas a partir de las fuentes. Valen los mismos criterios: personalizar, revisar completo y presentar como lo que es.
+
+## Integrarlo en la cursada
+
+Tres usos que funcionan:
+
+- **Antes de la clase**: el audio como anticipación, con dos preguntas para traer respondidas.
+- **Después de la clase**: el audio como repaso, junto con las tarjetas del módulo anterior.
+- **Como objeto de análisis**: pedir a los estudiantes que encuentren una simplificación o un error del audio comparándolo con el texto.`,
+        },
+        {
+          kind: "esquema",
+          title: "Del cuaderno al audio que vale la pena compartir",
+          minutes: 3,
+          intro: "Cuatro pasos para que el audio sume y no confunda.",
+          diagram: {
+            type: "proceso",
+            steps: [
+              { title: "Personalizar", text: "Audiencia, foco, tono, límites y cierre con preguntas." },
+              { title: "Generar", text: "En castellano, con el formato adecuado a la unidad." },
+              { title: "Escuchar entero", text: "Precisión, pronunciación, nivel y duración." },
+              { title: "Presentar", text: "Qué es, para qué usarlo y qué no reemplaza." },
+            ],
+          },
+        },
+        {
+          kind: "video",
+          title: "Microclase: personalizar y revisar un resumen en audio",
+          minutes: 6,
+          script: [
+            "Mostrar las instrucciones de personalización antes de generar.",
+            "Reproducir un fragmento del audio generado.",
+            "Detectar una simplificación y compararla con el texto fuente.",
+            "Ajustar las instrucciones y regenerar.",
+            "Mostrar el texto de presentación para estudiantes.",
+          ],
+        },
+        {
+          kind: "recursos",
+          title: "Para profundizar",
+          minutes: 5,
+          intro: "Documentación oficial del resumen en audio y principios de diseño multimedia.",
+          items: [
+            {
+              title: "Generar un resumen en audio (centro de ayuda)",
+              url: "https://support.google.com/notebooklm/answer/16212820",
+              source: "Google",
+              kind: "documentación",
+              note: "Cómo generar, personalizar, cambiar la velocidad y compartir el resumen en audio.",
+            },
+          ],
+        },
+        {
+          kind: "practica",
+          title: "El resumen en audio de tu unidad",
+          minutes: 25,
+          intro: "Cuarta pieza del entregable: un resumen en audio personalizado, revisado y presentado.",
+          steps: [
+            "En el cuaderno de tu unidad, abrí la opción de resumen en audio y elegí personalizar.",
+            "Pegá las instrucciones de abajo, completando los corchetes.",
+            "Escuchalo entero y completá la lista de control.",
+            "Si hubo problemas, ajustá las instrucciones y regeneralo.",
+            "Escribí el texto de presentación para tus estudiantes (qué es, para qué usarlo, qué no reemplaza).",
+          ],
+          prompt: `Audiencia: estudiantes de [nivel] que todavía no leyeron la bibliografía de la unidad [nombre].
+Foco: [conceptos centrales] y la diferencia entre [autor A] y [autor B].
+Tono: claro y cercano, con ejemplos de la vida universitaria en Argentina.
+Límites: no agregues información que no esté en las fuentes; si algo es una interpretación, decilo.
+Duración: breve, alrededor de 8 minutos.
+Cierre: terminá con dos preguntas para pensar antes de la próxima clase.`,
+          checklist: [
+            "No encontraste afirmaciones ajenas a las fuentes (o las corregiste regenerando).",
+            "Los nombres de autores y términos se entienden.",
+            "La duración es adecuada para una unidad.",
+            "Termina con preguntas que conectan con la clase.",
+            "Tiene un texto de presentación honesto para los estudiantes.",
+          ],
+        },
+        {
+          kind: "repaso",
+          title: "Repaso rápido",
+          minutes: 4,
+          cards: [
+            { front: "¿Para qué sirve mejor un resumen en audio?", back: "Como puerta de entrada antes de leer y como repaso. No reemplaza la lectura." },
+            { front: "Nombrá tres aspectos que podés personalizar.", back: "Audiencia, foco y tono (también límites y cierre)." },
+            { front: "¿Qué revisás al escuchar el audio?", back: "Precisión respecto de las fuentes, pronunciación, nivel y duración." },
+            { front: "¿Qué recomiendan los principios de Mayer?", back: "Segmentar, señalizar la estructura y evitar información accesoria." },
+            { front: "¿Qué tiene que decir el texto de presentación?", back: "Qué es (un resumen generado con IA), para qué usarlo y qué no reemplaza." },
+          ],
+        },
+      ],
+      quiz: [
+        {
+          prompt: "¿Cuál es el mejor uso de un resumen en audio de la unidad?",
+          options: ["Reemplazar la bibliografía", "Anticipar la lectura y repasar", "Tomar el parcial", "Evitar la clase"],
+          correct: 1,
+          explanation: "Funciona como puerta de entrada y repaso, no como sustituto.",
+        },
+        {
+          prompt: "¿Qué instrucción de personalización ayuda a evitar información inventada?",
+          options: ["«Hacelo divertido»", "«No agregues información que no esté en las fuentes»", "«Que dure una hora»", "«Usá voces graves»"],
+          correct: 1,
+          explanation: "Los límites explícitos orientan a la herramienta a quedarse en las fuentes.",
+        },
+        {
+          prompt: "Antes de compartir el audio, ¿qué es imprescindible?",
+          options: ["Escucharlo entero", "Escuchar solo el comienzo", "Subirlo a redes", "Cambiarle el nombre"],
+          correct: 0,
+          explanation: "Solo escuchándolo entero podés detectar simplificaciones o errores.",
+        },
+        {
+          prompt: "Según los principios de Mayer, ¿qué audio es preferible?",
+          options: ["Largo y con muchos temas", "Breve, con estructura anunciada y foco en lo central", "Sin estructura para que sea natural", "Con música de fondo fuerte"],
+          correct: 1,
+          explanation: "Segmentar, señalizar y evitar lo accesorio mejora el aprendizaje.",
+        },
+        {
+          prompt: "¿Qué actividad usa el audio como objeto de análisis?",
+          options: ["Escucharlo dos veces", "Pedir que encuentren una simplificación comparándolo con el texto", "Transcribirlo", "Escucharlo en velocidad doble"],
+          correct: 1,
+          explanation: "Comparar con la fuente desarrolla lectura crítica.",
+        },
+      ],
+    },
+  ],
+  deliverable: {
+    title: "Cuaderno curado y guía de lectura con resumen en audio",
+    description: "El material de estudio completo de una unidad de tu materia, listo para compartir con tus estudiantes.",
+    steps: [
+      "Cuaderno de la unidad con fuentes nombradas y nota de guía (módulo 1).",
+      "Tres notas de síntesis cruzada verificadas (módulo 2).",
+      "Guía de lectura con preguntas de antes, durante y después, diez tarjetas y un cuestionario (módulo 3).",
+      "Resumen en audio personalizado, revisado y con su texto de presentación (módulo 4).",
+      "Un párrafo final sobre cómo vas a integrar estos materiales en la cursada.",
+    ],
+    criteria: [
+      "Todas las fuentes son pertinentes y ninguna tiene datos personales.",
+      "Lo que vas a compartir con estudiantes fue verificado con las fuentes.",
+      "La guía hace practicar (recuperación) y no solo leer.",
+      "El audio está presentado honestamente como resumen generado con IA.",
+      "Se entiende cómo se usa cada material y en qué momento de la cursada.",
+    ],
+  },
+  final: [
+    {
+      prompt: "¿Qué distingue a Gemini Notebook de un chat general?",
+      options: ["Usa más colores", "Responde sobre las fuentes cargadas y cita el fragmento", "Solo genera audios", "No permite preguntas"],
+      correct: 1,
+      explanation: "El material cerrado y las citas son su rasgo central.",
+    },
+    {
+      prompt: "¿Cuál es la mejor organización?",
+      options: ["Un cuaderno para todas las materias", "Un cuaderno por unidad temática", "Un cuaderno por archivo", "No usar cuadernos"],
+      correct: 1,
+      explanation: "Un cuaderno por unidad concentra las respuestas y facilita verificar.",
+    },
+    {
+      prompt: "¿Qué hace la nota de guía?",
+      options: ["Reemplaza la bibliografía", "Explica qué es cada fuente y para qué está", "Califica a los estudiantes", "Traduce los textos"],
+      correct: 1,
+      explanation: "Orienta a la herramienta y a cualquier colega que use el cuaderno.",
+    },
+    {
+      prompt: "Una respuesta tiene citas. ¿Qué hacés antes de usarla con estudiantes?",
+      options: ["Nada, las citas la garantizan", "Abrís cada cita, leés el párrafo completo y comprobás que el autor sostiene la idea", "La copiás textual", "Le pedís que la repita"],
+      correct: 1,
+      explanation: "Las citas permiten verificar, pero no garantizan una síntesis correcta.",
+    },
+    {
+      prompt: "«¿El programa y el reglamento dicen lo mismo sobre la regularidad?» es una pregunta de:",
+      options: ["Rastreo", "Contraste", "Aplicación", "Resumen"],
+      correct: 1,
+      explanation: "Contrasta lo que dicen dos fuentes sobre un mismo tema.",
+    },
+    {
+      prompt: "¿Qué técnica de estudio tiene más respaldo según la investigación?",
+      options: ["Releer", "Subrayar", "Práctica de recuperación", "Copiar resúmenes"],
+      correct: 2,
+      explanation: "Intentar recordar y autoevaluarse es de lo más efectivo.",
+    },
+    {
+      prompt: "¿Qué cambio mejora una tarjeta que solo pide una definición?",
+      options: ["Hacerla más larga", "Pedir que se aplique el concepto a un caso", "Agregar colores", "Quitarle la respuesta"],
+      correct: 1,
+      explanation: "Aplicar exige comprensión, no solo memoria.",
+    },
+    {
+      prompt: "¿Qué debe incluir el texto que acompaña un resumen en audio?",
+      options: ["Solo el título", "Qué es, para qué usarlo y qué no reemplaza", "La nota del examen", "Los datos de los estudiantes"],
+      correct: 1,
+      explanation: "Transparenta la naturaleza del recurso y su uso adecuado.",
+    },
+    {
+      prompt: "¿Qué duración suele ser adecuada para el audio de una unidad?",
+      options: ["Menos de 1 minuto", "Entre 6 y 12 minutos", "Más de 1 hora", "No importa"],
+      correct: 1,
+      explanation: "Breve y segmentado, según los principios multimedia.",
+    },
+    {
+      prompt: "¿Cuál es una actividad que desarrolla lectura crítica con el cuaderno?",
+      options: ["Pedir que copien la respuesta", "Darles una respuesta con un error plantado para que lo encuentren con las citas", "Prohibir el cuaderno", "Leer solo los resúmenes"],
+      correct: 1,
+      explanation: "Obliga a volver a la fuente y leer críticamente.",
+    },
+  ],
+};
+
+export default curso;

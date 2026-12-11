@@ -23,9 +23,13 @@ function safeEqual(a: string, b: string) {
 
 const sign = (data: string, secret: string) => createHmac("sha256", secret).update(data).digest("base64url");
 
-/** Token de sesión firmado: rol y vencimiento, sin datos sensibles. */
-export function createToken(role: "admin", secret: string, ttlSeconds: number, now = Date.now()) {
-  const data = Buffer.from(JSON.stringify({ role, exp: Math.floor(now / 1000) + ttlSeconds })).toString("base64url");
+export type Role = "student" | "admin";
+export type SessionPayload = { uid: number; role: Role; exp: number };
+
+/** Token de sesión firmado: usuario, rol y vencimiento, sin datos sensibles. */
+export function createToken(user: { uid: number; role: Role }, secret: string, ttlSeconds: number, now = Date.now()) {
+  const payload: SessionPayload = { uid: user.uid, role: user.role, exp: Math.floor(now / 1000) + ttlSeconds };
+  const data = Buffer.from(JSON.stringify(payload)).toString("base64url");
   return `${data}.${sign(data, secret)}`;
 }
 
@@ -34,7 +38,8 @@ export function readToken(token: string | undefined, secret: string, now = Date.
   const [data, sig] = token.split(".");
   if (!data || !sig || !safeEqual(sig, sign(data, secret))) return null;
   try {
-    const p = JSON.parse(Buffer.from(data, "base64url").toString()) as { role: string; exp: number };
+    const p = JSON.parse(Buffer.from(data, "base64url").toString()) as SessionPayload;
+    if (typeof p.uid !== "number" || (p.role !== "student" && p.role !== "admin")) return null;
     return p.exp > Math.floor(now / 1000) ? p : null;
   } catch {
     return null;
@@ -42,3 +47,18 @@ export function readToken(token: string | undefined, secret: string, now = Date.
 }
 
 export { safeEqual };
+
+/** Código aleatorio para enlaces de activación (se envía) y su hash (se guarda). */
+export function newAccessToken() {
+  const token = randomBytes(24).toString("base64url");
+  return { token, hash: hashToken(token) };
+}
+export const hashToken = (token: string) => createHmac("sha256", "diaria-acceso").update(token).digest("hex");
+
+/** Código de certificado legible: DIA-XXXX-XXXX (sin letras ambiguas). */
+export function certificateCode() {
+  const abc = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  const b = randomBytes(8);
+  const chars = Array.from(b, (x) => abc[x % abc.length]).join("");
+  return `DIA-${chars.slice(0, 4)}-${chars.slice(4)}`;
+}

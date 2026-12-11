@@ -1,0 +1,794 @@
+import type { CourseContent } from "./types";
+
+const curso: CourseContent = {
+  slug: "indicadores-power-bi",
+  welcome:
+    "Las instituciones educativas tienen muchos datos y pocos tableros que ayuden a decidir. En este curso vas a definir indicadores académicos con sentido, ordenar planillas con Power Query, construir tarjetas y gráficos con DAX y armar el prototipo de un tablero de seguimiento. No hace falta experiencia previa en Power BI: empezamos desde cero y usamos la IA como asistente para fórmulas y diseño.",
+  outcomes: [
+    "Definir indicadores académicos con fórmula, fuente, frecuencia y responsable.",
+    "Limpiar y combinar planillas institucionales con Power Query, sin tocar los originales.",
+    "Crear medidas DAX para tarjetas y gráficos de retención, aprobación y asistencia.",
+    "Diseñar un tablero claro, que responda preguntas concretas de gestión.",
+    "Trabajar con datos de estudiantes respetando la Ley 25.326.",
+  ],
+  modules: [
+    // ───────────────────────── MÓDULO 1 ─────────────────────────
+    {
+      title: "Indicadores de gestión educativa",
+      goal: "Definir un conjunto breve de indicadores académicos, cada uno con su ficha técnica, a partir de preguntas reales de gestión.",
+      steps: [
+        {
+          kind: "lectura",
+          title: "Primero la pregunta, después el gráfico",
+          minutes: 12,
+          body: `Un **indicador** es un dato que resume algo importante y se sigue en el tiempo para tomar decisiones. El error más común al armar tableros es empezar por los datos disponibles («tenemos esta planilla, hagamos gráficos») en lugar de empezar por las **preguntas** que la institución necesita responder.
+
+:::idea De la pregunta al indicador
+«¿Estamos perdiendo estudiantes en primer año?» → **Tasa de retención de primer a segundo año**.
+«¿Qué materias traban el avance?» → **Tasa de aprobación por materia**.
+«¿Detectamos a tiempo el abandono?» → **Porcentaje de estudiantes con alerta de asistencia en las primeras 6 semanas**.
+:::
+
+## Indicadores académicos frecuentes
+
+| Indicador | Fórmula | Pregunta que responde |
+|---|---|---|
+| Retención por cohorte | Estudiantes de la cohorte que se reinscriben al año siguiente ÷ estudiantes iniciales de la cohorte | ¿Cuántos siguen? |
+| Abandono temprano | Estudiantes sin actividad académica en el primer año ÷ ingresantes | ¿Cuántos dejan al principio? |
+| Aprobación por materia | Aprobados ÷ inscriptos que rindieron (o ÷ inscriptos, aclarándolo) | ¿Dónde se traba el avance? |
+| Asistencia media | Asistencias ÷ clases dictadas | ¿Cómo es la participación? |
+| Avance en la carrera | Materias aprobadas ÷ materias esperadas para el año | ¿Van al ritmo del plan? |
+| Graduación en término | Graduados en la duración teórica ÷ cohorte inicial | ¿Cuántos terminan a tiempo? |
+
+## La cohorte como unidad
+
+Para retención y graduación, la unidad de análisis es la **cohorte**: el grupo que ingresó el mismo año. Comparar cohortes muestra si las intervenciones funcionan. El modelo de Tinto (1975) explica la permanencia por la **integración académica y social** del estudiante: por eso, además de notas, conviene mirar asistencia y participación.
+
+## La ficha técnica
+
+Cada indicador necesita una **ficha técnica** acordada por el equipo, para que todos lo calculen igual:
+
+- **Nombre y definición** en una oración.
+- **Fórmula** exacta (numerador y denominador).
+- **Fuente** de los datos (sistema de gestión, planilla, aula virtual).
+- **Frecuencia** de actualización.
+- **Responsable** de la carga.
+- **Meta o referencia** para interpretarlo.
+
+:::atencion El denominador importa
+La aprobación «sobre inscriptos» y «sobre los que rindieron» pueden diferir mucho. Si el tablero no lo aclara, dos personas leerán cosas distintas en el mismo número.
+:::
+
+## Menos es más
+
+Un tablero de gestión con **5 a 7 indicadores** bien definidos sirve más que uno con 30. Cada indicador tiene que tener alguien que lo mire y una decisión posible asociada.`,
+        },
+        {
+          kind: "esquema",
+          title: "De la pregunta a la decisión",
+          minutes: 3,
+          intro: "Un indicador vale si cierra este recorrido.",
+          diagram: {
+            type: "proceso",
+            steps: [
+              { title: "Pregunta", text: "Qué necesita saber la gestión." },
+              { title: "Indicador", text: "Fórmula exacta, con numerador y denominador." },
+              { title: "Fuente", text: "De dónde salen los datos y quién los carga." },
+              { title: "Decisión", text: "Qué se hace si el indicador sube o baja." },
+            ],
+          },
+        },
+        {
+          kind: "video",
+          title: "Microclase: cinco indicadores para un instituto",
+          minutes: 6,
+          script: [
+            "Partir de tres preguntas reales de un equipo de gestión.",
+            "Traducir cada pregunta en un indicador con fórmula.",
+            "Mostrar cómo cambia la aprobación según el denominador.",
+            "Completar una ficha técnica con ayuda de la IA.",
+          ],
+        },
+        {
+          kind: "recursos",
+          title: "Para profundizar",
+          minutes: 5,
+          intro: "Un clásico sobre retención y la ruta oficial de aprendizaje de Power BI.",
+          items: [
+            {
+              title: "Dropout from higher education (Tinto, 1975)",
+              url: "https://doi.org/10.3102/00346543045001089",
+              source: "Review of Educational Research",
+              kind: "investigación",
+              note: "El modelo de integración académica y social para entender la permanencia.",
+              lang: "en",
+            },
+            {
+              title: "Get started with Power BI (ruta de aprendizaje)",
+              url: "https://learn.microsoft.com/en-us/training/paths/get-started-power-bi/",
+              source: "Microsoft Learn",
+              kind: "curso",
+              note: "Ruta gratuita y oficial para conocer Power BI Desktop y el servicio. Se puede ver en castellano cambiando el idioma de la página.",
+              lang: "en",
+            },
+          ],
+        },
+        {
+          kind: "practica",
+          title: "Las fichas técnicas de tus indicadores",
+          minutes: 25,
+          intro: "Primera pieza del entregable: cinco indicadores con su ficha técnica.",
+          steps: [
+            "Escribí tres preguntas de gestión de tu institución o tu carrera.",
+            "Usá la consigna de abajo para proponer indicadores y fichas técnicas.",
+            "Revisá cada fórmula: ¿el denominador es claro? ¿tenés esa fuente de datos?",
+            "Quedate con 5 indicadores y completá responsable y frecuencia reales.",
+          ],
+          prompt: `Trabajo en la gestión de [tipo de institución]. Estas son nuestras preguntas:
+1. [pregunta]
+2. [pregunta]
+3. [pregunta]
+Proponé hasta 7 indicadores que las respondan. Para cada uno, armá una ficha técnica en tabla: nombre, definición en una oración, fórmula con numerador y denominador, fuente probable de los datos, frecuencia sugerida y qué decisión podría tomarse si empeora.
+Señalá los indicadores cuyo denominador puede interpretarse de más de una manera.`,
+          checklist: [
+            "Cada indicador responde una pregunta concreta.",
+            "Las fórmulas tienen numerador y denominador explícitos.",
+            "La fuente de datos existe en tu institución.",
+            "Hay un responsable y una frecuencia por indicador.",
+            "No son más de 7.",
+          ],
+        },
+        {
+          kind: "repaso",
+          title: "Repaso rápido",
+          minutes: 4,
+          cards: [
+            { front: "¿Por dónde conviene empezar un tablero?", back: "Por las preguntas de gestión, no por los datos disponibles." },
+            { front: "¿Qué es una cohorte?", back: "El grupo de estudiantes que ingresó el mismo año; es la unidad para retención y graduación." },
+            { front: "Nombrá cinco elementos de la ficha técnica.", back: "Definición, fórmula, fuente, frecuencia, responsable (y meta o referencia)." },
+            { front: "¿Por qué importa el denominador de la tasa de aprobación?", back: "Porque «sobre inscriptos» y «sobre los que rindieron» dan números muy distintos." },
+            { front: "¿Cuántos indicadores conviene tener en un tablero de gestión?", back: "Entre 5 y 7 bien definidos." },
+          ],
+        },
+      ],
+      quiz: [
+        {
+          prompt: "¿Cuál es el mejor punto de partida para un tablero?",
+          options: ["La planilla más grande", "Las preguntas que necesita responder la gestión", "Los gráficos más vistosos", "Lo que hizo otra institución"],
+          correct: 1,
+          explanation: "Las preguntas guían qué indicadores construir.",
+        },
+        {
+          prompt: "¿Cómo se calcula la retención por cohorte?",
+          options: ["Aprobados ÷ inscriptos", "Estudiantes de la cohorte que se reinscriben ÷ estudiantes iniciales de la cohorte", "Asistencias ÷ clases", "Graduados ÷ docentes"],
+          correct: 1,
+          explanation: "Se sigue a un mismo grupo en el tiempo.",
+        },
+        {
+          prompt: "Dos informes muestran aprobación del 45% y del 70% para la misma materia. ¿Qué es lo más probable?",
+          options: ["Uno está mal cargado", "Usan denominadores distintos", "Es un error de Power BI", "Hubo dos exámenes"],
+          correct: 1,
+          explanation: "Sobre inscriptos o sobre quienes rindieron: hay que aclararlo en la ficha.",
+        },
+        {
+          prompt: "¿Qué no puede faltar en una ficha técnica?",
+          options: ["El color del gráfico", "La fórmula exacta", "Un logo", "Una foto"],
+          correct: 1,
+          explanation: "Sin fórmula acordada, cada uno calcula distinto.",
+        },
+        {
+          prompt: "Según Tinto, ¿qué explica la permanencia?",
+          options: ["Solo las notas", "La integración académica y social", "El precio de la cuota", "La distancia"],
+          correct: 1,
+          explanation: "Por eso conviene mirar también asistencia y participación.",
+        },
+      ],
+    },
+
+    // ───────────────────────── MÓDULO 2 ─────────────────────────
+    {
+      title: "Ordenamiento de planillas",
+      goal: "Importar, limpiar y combinar planillas institucionales con Power Query, con pasos que se repiten solos en cada actualización.",
+      steps: [
+        {
+          kind: "lectura",
+          title: "Datos ordenados, tableros confiables",
+          minutes: 12,
+          body: `La mayor parte del trabajo de un tablero no está en los gráficos, sino en **ordenar los datos**. Las planillas institucionales suelen tener celdas combinadas, encabezados en varias filas, totales mezclados con datos, nombres escritos de distintas maneras y una hoja por mes.
+
+**Power Query** es la herramienta de Power BI (también presente en Excel) para importar y transformar datos. Su gran ventaja: cada transformación queda registrada como un **paso aplicado**. Cuando llega la planilla del mes siguiente, actualizás y todos los pasos se repiten solos. Y nunca modifica el archivo original.
+
+## La forma correcta: datos «ordenados»
+
+Para analizar, los datos tienen que tener forma de **tabla ordenada**:
+
+- Una fila por observación (por ejemplo, un estudiante en una materia).
+- Una columna por variable (cohorte, materia, nota, asistencia).
+- Un valor por celda.
+- Sin totales, subtotales ni filas vacías.
+
+:::ejemplo Antes y después
+**Antes**: una hoja por materia, con los nombres de los estudiantes en filas y una columna por fecha de clase con P o A.
+**Después**: una sola tabla con las columnas Estudiante, Materia, Fecha y Asistencia. A esta operación se la llama **anular dinamización** de columnas.
+:::
+
+## Transformaciones frecuentes en Power Query
+
+| Problema | Transformación |
+|---|---|
+| Encabezados en la segunda fila | Quitar filas superiores y usar la primera fila como encabezado |
+| Columnas de fechas una al lado de otra | Anular dinamización de columnas |
+| Una hoja o archivo por mes | Anexar consultas o combinar archivos de una carpeta |
+| «Matemática I» y «Matematica 1» | Reemplazar valores o una tabla de equivalencias |
+| Números guardados como texto | Cambiar tipo de dato |
+| Datos de dos sistemas | Combinar consultas por un identificador común |
+
+## Un modelo simple
+
+Conviene separar los datos en **tablas de hechos** (lo que pasa: inscripciones, notas, asistencias) y **tablas de dimensiones** (quién, qué y cuándo: estudiantes, materias, calendario), relacionadas por identificadores. Esto se llama **modelo en estrella** y hace que las medidas DAX del próximo módulo sean simples.
+
+:::atencion Datos personales desde el primer paso
+Quitá en Power Query las columnas que el tablero no necesita: documento, domicilio, teléfono, correo. Reemplazá el nombre por un **código** de estudiante. Un tablero de gestión trabaja con datos agregados; los datos personales completos quedan en el sistema de origen. La Ley 25.326 exige que los datos se usen para la finalidad para la que fueron recolectados y con medidas de seguridad.
+:::
+
+## Dónde ayuda la IA
+
+Copilot en Power BI y otros asistentes pueden explicarte un error, sugerir transformaciones o escribir código M (el lenguaje detrás de Power Query) a partir de una descripción. Funciona bien si describís **la estructura** de la planilla (nombres de columnas y una fila de ejemplo con datos inventados), sin pegar datos reales.`,
+        },
+        {
+          kind: "esquema",
+          title: "El modelo en estrella",
+          minutes: 3,
+          intro: "Una tabla de hechos en el centro, rodeada de dimensiones.",
+          diagram: {
+            type: "ciclo",
+            center: "Hechos: inscripciones y notas",
+            steps: [
+              { title: "Estudiantes", text: "Código, cohorte, carrera (sin datos personales innecesarios)." },
+              { title: "Materias", text: "Código, nombre normalizado, año del plan." },
+              { title: "Calendario", text: "Fecha, mes, cuatrimestre, año lectivo." },
+              { title: "Asistencias", text: "Otra tabla de hechos que comparte dimensiones." },
+            ],
+          },
+          caption: "Cada dimensión se relaciona con los hechos por un identificador.",
+        },
+        {
+          kind: "video",
+          title: "Microclase: de la planilla desordenada a la tabla ordenada",
+          minutes: 6,
+          script: [
+            "Mostrar una planilla de asistencia típica, con datos ficticios.",
+            "Importarla en Power Query y quitar filas de encabezado sobrantes.",
+            "Anular la dinamización de las columnas de fechas.",
+            "Normalizar nombres de materias con reemplazar valores.",
+            "Quitar columnas con datos personales y actualizar con un archivo nuevo.",
+          ],
+        },
+        {
+          kind: "recursos",
+          title: "Para profundizar",
+          minutes: 5,
+          intro: "Documentación oficial de Power Query.",
+          items: [
+            {
+              title: "Documentación de Power Query",
+              url: "https://learn.microsoft.com/en-us/power-query/",
+              source: "Microsoft Learn",
+              kind: "documentación",
+              note: "Guías de cada transformación, con ejemplos. Disponible en castellano cambiando el idioma.",
+              lang: "en",
+            },
+            {
+              title: "Documentación de Power BI",
+              url: "https://learn.microsoft.com/en-us/power-bi/",
+              source: "Microsoft Learn",
+              kind: "documentación",
+              note: "Guías oficiales de modelado, relaciones entre tablas y modelo en estrella.",
+              lang: "en",
+            },
+          ],
+        },
+        {
+          kind: "practica",
+          title: "Tu modelo de datos",
+          minutes: 30,
+          intro: "Segunda pieza del entregable: un modelo de datos ordenado, con datos ficticios o anonimizados.",
+          steps: [
+            "Instalá Power BI Desktop (gratuito para Windows) o usá Power Query en Excel.",
+            "Prepará una planilla de ejemplo con 30 estudiantes ficticios, 3 materias y 2 cohortes.",
+            "Importala y aplicá al menos tres transformaciones de la tabla de la lectura.",
+            "Separá una tabla de estudiantes y una de materias, y relacionalas con la tabla de hechos.",
+            "Si te trabás, describí la estructura a la IA con la consigna de abajo.",
+          ],
+          prompt: `Tengo una planilla con esta estructura (datos ficticios):
+Fila 1: título «Asistencia 1er cuatrimestre». Fila 2: vacía. Fila 3: encabezados Código | Materia | 04/03 | 11/03 | 18/03 ...
+Cada celda de fecha tiene P o A.
+Quiero en Power Query una tabla con las columnas Código, Materia, Fecha (tipo fecha) y Presente (verdadero o falso).
+Explicame los pasos en la interfaz de Power Query, uno por uno, y al final el código M equivalente.`,
+          checklist: [
+            "La tabla final tiene una fila por observación.",
+            "No hay columnas con datos personales innecesarios.",
+            "Los nombres de materias están normalizados.",
+            "Al actualizar con un archivo nuevo, los pasos se repiten sin errores.",
+            "Las tablas están relacionadas en la vista de modelo.",
+          ],
+        },
+        {
+          kind: "repaso",
+          title: "Repaso rápido",
+          minutes: 4,
+          cards: [
+            { front: "¿Qué ventaja tiene Power Query frente a ordenar a mano?", back: "Cada paso queda registrado y se repite solo al actualizar, sin tocar el original." },
+            { front: "¿Qué es una tabla ordenada?", back: "Una fila por observación, una columna por variable, un valor por celda." },
+            { front: "¿Qué hace «anular dinamización de columnas»?", back: "Convierte columnas como fechas en filas, con una columna de atributo y otra de valor." },
+            { front: "¿Qué es un modelo en estrella?", back: "Una tabla de hechos relacionada con tablas de dimensiones." },
+            { front: "¿Qué datos personales conviene quitar en Power Query?", back: "Los que el tablero no necesita: documento, domicilio, teléfono, correo; el nombre se reemplaza por un código." },
+          ],
+        },
+      ],
+      quiz: [
+        {
+          prompt: "Recibís cada mes una planilla con el mismo formato. ¿Qué te ahorra Power Query?",
+          options: ["Nada", "Repetir a mano la limpieza: los pasos se aplican solos al actualizar", "Hacer gráficos", "Tener que guardar el archivo"],
+          correct: 1,
+          explanation: "Los pasos aplicados se repiten en cada actualización.",
+        },
+        {
+          prompt: "Tenés una columna por cada fecha de clase. ¿Qué transformación usás?",
+          options: ["Dinamizar", "Anular dinamización de columnas", "Combinar consultas", "Cambiar tipo"],
+          correct: 1,
+          explanation: "Lleva las fechas a filas para analizarlas.",
+        },
+        {
+          prompt: "¿Qué tabla es de dimensiones?",
+          options: ["Inscripciones", "Notas de exámenes", "Materias", "Asistencias"],
+          correct: 2,
+          explanation: "Las materias describen el «qué»; los hechos registran lo que pasa.",
+        },
+        {
+          prompt: "¿Qué le pasás a la IA para que te ayude con Power Query?",
+          options: ["La planilla real completa", "La estructura y una fila de ejemplo con datos inventados", "La contraseña del sistema", "Nada"],
+          correct: 1,
+          explanation: "La estructura alcanza y protege los datos.",
+        },
+        {
+          prompt: "¿Qué hacer con la columna de documento de identidad en un tablero de gestión?",
+          options: ["Mostrarla en la portada", "Quitarla en Power Query y usar un código", "Usarla como título", "Duplicarla"],
+          correct: 1,
+          explanation: "Minimizar datos personales es parte del diseño.",
+        },
+      ],
+    },
+
+    // ───────────────────────── MÓDULO 3 ─────────────────────────
+    {
+      title: "Tarjetas y gráficos",
+      goal: "Crear medidas DAX para los indicadores y elegir la visualización adecuada para cada pregunta.",
+      steps: [
+        {
+          kind: "lectura",
+          title: "Medidas que responden y gráficos que se entienden",
+          minutes: 14,
+          body: `En Power BI, los indicadores se calculan con **medidas** escritas en **DAX** (Data Analysis Expressions), un lenguaje de fórmulas parecido al de Excel. La diferencia central: una medida se recalcula según el **contexto** (los filtros que aplica el usuario). La misma medida «Tasa de aprobación» muestra el total, el valor de una materia o el de una cohorte según lo que se elija.
+
+## Medidas básicas para indicadores académicos
+
+:::prompt Fórmulas DAX para copiar
+Inscriptos = DISTINCTCOUNT(Hechos[CodigoEstudiante])
+Aprobados = CALCULATE([Inscriptos], Hechos[Condicion] = "Aprobado")
+Tasa de aprobación = DIVIDE([Aprobados], [Inscriptos])
+Asistencia media = AVERAGE(Asistencias[Presente])
+:::
+
+Tres funciones para empezar:
+
+- **DIVIDE** divide y evita errores cuando el denominador es cero.
+- **CALCULATE** cambia el contexto: «contá los inscriptos, pero solo los aprobados».
+- **DISTINCTCOUNT** cuenta valores únicos (un estudiante inscripto en dos comisiones cuenta una vez).
+
+:::atencion Medida o columna calculada
+Las tasas y los porcentajes van como **medidas**, no como columnas calculadas. Una columna calculada guarda un valor por fila y no se ajusta bien a los filtros.
+:::
+
+## Qué gráfico para qué pregunta
+
+| Pregunta | Visualización | Evitar |
+|---|---|---|
+| ¿Cuánto es hoy? | Tarjeta con el número y la referencia | Velocímetros decorativos |
+| ¿Cómo evolucionó? | Líneas por período o cohorte | Barras apiladas con muchos colores |
+| ¿Cuál es mayor? | Barras horizontales ordenadas | Gráficos circulares con muchas porciones |
+| ¿Cómo se compone? | Barras apiladas al 100% (pocas categorías) | Gráficos en 3D |
+| ¿Quién necesita atención? | Tabla con formato condicional | Mapas sin sentido geográfico |
+
+## Principios de diseño
+
+- **Un mensaje por gráfico**, con un título que lo diga: «La aprobación de Matemática I bajó 12 puntos» en lugar de «Aprobación por materia».
+- **Colores con significado**: un color neutro para todo y uno de acento para lo que importa.
+- **Contexto en cada número**: comparalo con el año anterior, la meta o el promedio.
+- **Orden**: barras de mayor a menor, salvo que el orden sea temporal.
+
+## Dónde ayuda la IA
+
+Copilot en Power BI (según la licencia) y otros asistentes pueden **escribir y explicar medidas DAX** a partir de una descripción en castellano, y sugerir visualizaciones. Es una gran ayuda para aprender, pero **verificá siempre el resultado** con un cálculo manual sobre un subconjunto pequeño: una medida que «funciona» puede calcular otra cosa.`,
+        },
+        {
+          kind: "esquema",
+          title: "Elegir la visualización",
+          minutes: 3,
+          intro: "La pregunta define el gráfico.",
+          diagram: {
+            type: "matriz",
+            xLabel: "Comparar categorías",
+            yLabel: "Ver el tiempo",
+            cells: [
+              { title: "Líneas", text: "Evolución de un indicador por período o cohorte." },
+              { title: "Líneas por grupo", text: "Pocas series comparadas en el tiempo." },
+              { title: "Tarjeta", text: "Un valor actual con su referencia." },
+              { title: "Barras ordenadas", text: "Comparar materias, carreras o sedes." },
+            ],
+          },
+        },
+        {
+          kind: "video",
+          title: "Microclase: la tasa de aprobación, de la fórmula al gráfico",
+          minutes: 7,
+          script: [
+            "Crear las medidas Inscriptos, Aprobados y Tasa de aprobación.",
+            "Verificar el resultado con un cálculo manual para una materia.",
+            "Mostrar cómo cambia la medida al filtrar por cohorte.",
+            "Armar una tarjeta y un gráfico de barras ordenado.",
+            "Reescribir el título del gráfico para que diga el mensaje.",
+          ],
+        },
+        {
+          kind: "recursos",
+          title: "Para profundizar",
+          minutes: 5,
+          intro: "Referencias oficiales de DAX y ruta de aprendizaje.",
+          items: [
+            {
+              title: "Referencia de DAX",
+              url: "https://learn.microsoft.com/en-us/dax/",
+              source: "Microsoft Learn",
+              kind: "documentación",
+              note: "Todas las funciones con sintaxis y ejemplos. Disponible en castellano cambiando el idioma.",
+              lang: "en",
+            },
+            {
+              title: "Get started with Power BI (ruta de aprendizaje)",
+              url: "https://learn.microsoft.com/en-us/training/paths/get-started-power-bi/",
+              source: "Microsoft Learn",
+              kind: "curso",
+              note: "Incluye la creación de visualizaciones e informes.",
+              lang: "en",
+            },
+          ],
+        },
+        {
+          kind: "practica",
+          title: "Tus medidas y visualizaciones",
+          minutes: 30,
+          intro: "Tercera pieza del entregable: las medidas de tus indicadores y una visualización por pregunta.",
+          steps: [
+            "Sobre el modelo del módulo 2, creá las medidas de al menos tres de tus indicadores.",
+            "Verificá cada medida con un cálculo manual sobre una materia o cohorte.",
+            "Elegí la visualización de cada indicador según la tabla de la lectura.",
+            "Escribí títulos que digan el mensaje.",
+            "Si una medida no te sale, usá la consigna de abajo.",
+          ],
+          prompt: `Tengo en Power BI una tabla Hechos con las columnas CodigoEstudiante, CodigoMateria, Cohorte y Condicion (Aprobado, Desaprobado, Ausente, Libre).
+Necesito estas medidas DAX:
+1. Inscriptos (estudiantes únicos).
+2. Tasa de aprobación sobre inscriptos.
+3. Tasa de aprobación sobre los que rindieron (sin Ausente ni Libre).
+Escribí cada medida, explicá qué hace cada función y decime cómo verificar el resultado a mano.`,
+          checklist: [
+            "Las tasas son medidas, no columnas calculadas.",
+            "Usás DIVIDE para las divisiones.",
+            "Verificaste cada medida con un cálculo manual.",
+            "Cada gráfico responde una pregunta y su título lo dice.",
+          ],
+        },
+        {
+          kind: "repaso",
+          title: "Repaso rápido",
+          minutes: 4,
+          cards: [
+            { front: "¿Qué es una medida en Power BI?", back: "Un cálculo en DAX que se recalcula según los filtros del contexto." },
+            { front: "¿Para qué sirve CALCULATE?", back: "Para cambiar el contexto de un cálculo, por ejemplo, filtrar solo aprobados." },
+            { front: "¿Por qué usar DIVIDE en lugar de «/»?", back: "Porque evita errores cuando el denominador es cero." },
+            { front: "¿Qué gráfico usar para la evolución en el tiempo?", back: "Líneas por período o cohorte." },
+            { front: "¿Qué tiene que decir el título de un gráfico?", back: "El mensaje principal, no solo qué se mide." },
+          ],
+        },
+      ],
+      quiz: [
+        {
+          prompt: "¿Dónde conviene calcular una tasa de aprobación?",
+          options: ["En una columna calculada", "En una medida", "A mano en Excel", "En el título del gráfico"],
+          correct: 1,
+          explanation: "Las medidas se ajustan a los filtros del usuario.",
+        },
+        {
+          prompt: "Un estudiante está inscripto en dos comisiones de la misma materia. ¿Qué función lo cuenta una sola vez?",
+          options: ["COUNT", "SUM", "DISTINCTCOUNT", "AVERAGE"],
+          correct: 2,
+          explanation: "Cuenta valores únicos.",
+        },
+        {
+          prompt: "Querés comparar la aprobación de 12 materias. ¿Qué visualización elegís?",
+          options: ["Gráfico circular", "Barras horizontales ordenadas", "Velocímetro", "Mapa"],
+          correct: 1,
+          explanation: "Las barras ordenadas permiten comparar muchas categorías.",
+        },
+        {
+          prompt: "¿Qué título es mejor?",
+          options: ["«Gráfico 1»", "«Aprobación por materia»", "«La aprobación de Matemática I bajó 12 puntos respecto de 2025»", "«Datos»"],
+          correct: 2,
+          explanation: "Dice el mensaje que el gráfico muestra.",
+        },
+        {
+          prompt: "La IA te escribe una medida DAX que no da error. ¿Qué hacés?",
+          options: ["La publicás", "La verificás con un cálculo manual sobre un subconjunto", "La borrás", "Le cambiás el nombre"],
+          correct: 1,
+          explanation: "Que funcione no garantiza que calcule lo correcto.",
+        },
+      ],
+    },
+
+    // ───────────────────────── MÓDULO 4 ─────────────────────────
+    {
+      title: "Prototipo de tablero",
+      goal: "Diseñar y construir el prototipo de un tablero de seguimiento académico, probarlo con usuarios y planificar su publicación segura.",
+      steps: [
+        {
+          kind: "lectura",
+          title: "Un tablero para decidir",
+          minutes: 12,
+          body: `Un **tablero de control** reúne los indicadores en una o pocas páginas, organizadas para que una persona entienda la situación en segundos y pueda profundizar si lo necesita.
+
+## Estructura de una página
+
+La vista recorre la pantalla en forma de **Z**: de arriba a la izquierda hacia abajo a la derecha. Aprovechalo:
+
+1. **Arriba**: título, período y filtros principales (cohorte, carrera, cuatrimestre).
+2. **Primera fila**: 3 a 5 tarjetas con los indicadores centrales y su comparación.
+3. **Centro**: la evolución en el tiempo y la comparación por materia o carrera.
+4. **Abajo**: el detalle accionable, por ejemplo una tabla de materias o comisiones con alerta.
+
+:::idea Una página, una audiencia
+El equipo directivo necesita una vista general; la coordinación de carrera, el detalle por materia; el equipo de orientación, las alertas por cohorte. Mejor varias páginas simples que una sobrecargada.
+:::
+
+## Interacción
+
+- **Segmentaciones** (filtros) para cohorte, carrera y período.
+- **Obtención de detalles**: hacer clic en una materia y ver sus comisiones.
+- **Información sobre herramientas**: el detalle aparece al pasar el cursor.
+
+## Probar con usuarios
+
+Antes de publicar, mostralo a dos o tres personas que lo van a usar y pediles que respondan **tres preguntas** solo con el tablero (por ejemplo: «¿Qué materia de primer año tiene la aprobación más baja?»). Mirá dónde dudan: ahí hay que ajustar.
+
+## Publicar con seguridad
+
+:::atencion Datos de estudiantes
+- Publicá en el área de trabajo institucional, nunca con la opción **Publicar en la Web**, que deja el informe accesible para cualquier persona con el enlace.
+- Compartí solo con quienes lo necesitan, con sus cuentas institucionales.
+- Si distintas personas deben ver distintos datos (por ejemplo, cada coordinación su carrera), usá **seguridad de nivel de fila**.
+- Mostrá datos agregados. Si un grupo es muy pequeño, un porcentaje puede identificar a una persona.
+:::
+
+## La IA como asistente de diseño
+
+Podés describirle a una IA tu audiencia y tus indicadores y pedirle una propuesta de estructura de página, revisar la claridad de los títulos o generar un texto breve que explique cada indicador para quienes lo consultan. Algunas versiones de Power BI incluyen Copilot, que puede sugerir páginas de informe a partir del modelo. En todos los casos, la estructura final la decide quien conoce las preguntas de la institución.
+
+## Plantillas como punto de partida
+
+Existen plantillas de tableros de retención para educación superior que muestran cómo otras instituciones organizan cohortes y tasas. Sirven como inspiración, pero cada institución tiene que adaptar las definiciones a sus propias fichas técnicas.`,
+        },
+        {
+          kind: "esquema",
+          title: "La página en Z",
+          minutes: 3,
+          intro: "Cuatro franjas, de lo general a lo accionable.",
+          diagram: {
+            type: "capas",
+            layers: [
+              { title: "Encabezado", text: "Título, período y filtros principales." },
+              { title: "Tarjetas", text: "3 a 5 indicadores centrales con su comparación." },
+              { title: "Tendencias", text: "Evolución en el tiempo y comparación por grupo." },
+              { title: "Detalle accionable", text: "Tabla de materias o comisiones con alerta." },
+            ],
+          },
+        },
+        {
+          kind: "video",
+          title: "Microclase: armar la página principal del tablero",
+          minutes: 7,
+          script: [
+            "Ubicar encabezado, filtros y tarjetas en la parte superior.",
+            "Agregar la evolución por cohorte y las barras por materia.",
+            "Sumar la tabla de detalle con formato condicional.",
+            "Configurar una segmentación por carrera y probar la interacción.",
+            "Mostrar dónde configurar el acceso y por qué no usar Publicar en la Web.",
+          ],
+        },
+        {
+          kind: "recursos",
+          title: "Para profundizar",
+          minutes: 5,
+          intro: "Formación oficial y documentación de seguridad.",
+          items: [
+            {
+              title: "Publicar en la Web desde Power BI: riesgos y alcance",
+              url: "https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-publish-to-web",
+              source: "Microsoft Learn",
+              kind: "documentación",
+              note: "Explica por qué esta opción hace público el informe y no debe usarse con datos confidenciales.",
+              lang: "en",
+            },
+            {
+              title: "Ley 25.326 de Protección de los Datos Personales",
+              url: "https://servicios.infoleg.gob.ar/infolegInternet/anexos/60000-64999/64790/texact.htm",
+              source: "InfoLEG, Ministerio de Justicia",
+              kind: "documentación",
+              note: "Principios de finalidad, seguridad y confidencialidad que aplican a los tableros con datos de estudiantes.",
+            },
+          ],
+        },
+        {
+          kind: "practica",
+          title: "Tu prototipo de tablero",
+          minutes: 35,
+          intro: "Cuarta pieza del entregable: el prototipo de una página de tablero, probado con un usuario.",
+          steps: [
+            "Definí la audiencia de la página y las tres preguntas que tiene que responder.",
+            "Usá la consigna de abajo para obtener una propuesta de estructura.",
+            "Armá la página en Power BI con tus medidas del módulo 3.",
+            "Pedile a una persona que responda las tres preguntas solo con el tablero y anotá dónde duda.",
+            "Ajustá y sacá una captura de pantalla de la versión final.",
+          ],
+          prompt: `Estoy diseñando una página de tablero en Power BI para [audiencia] de [institución].
+Tiene que responder estas preguntas: [pregunta 1], [pregunta 2], [pregunta 3].
+Tengo estas medidas: [lista de medidas].
+Proponé la estructura de la página en Z: qué va en el encabezado, qué tarjetas, qué gráficos (con tipo y ejes) y qué tabla de detalle.
+Para cada gráfico, sugerí un título que diga el mensaje.`,
+          checklist: [
+            "La página tiene una audiencia definida.",
+            "Responde las tres preguntas en menos de un minuto.",
+            "Cada número tiene contexto (comparación o meta).",
+            "Una persona usuaria la probó y se hicieron ajustes.",
+            "El plan de publicación no usa Publicar en la Web y limita el acceso.",
+          ],
+        },
+        {
+          kind: "repaso",
+          title: "Repaso rápido",
+          minutes: 4,
+          cards: [
+            { front: "¿Cómo se recorre visualmente una página de tablero?", back: "En forma de Z: de arriba a la izquierda hacia abajo a la derecha." },
+            { front: "¿Qué va en la primera fila?", back: "3 a 5 tarjetas con los indicadores centrales y su comparación." },
+            { front: "¿Cómo se prueba un tablero antes de publicarlo?", back: "Pidiendo a usuarios reales que respondan preguntas solo con el tablero y observando dónde dudan." },
+            { front: "¿Por qué no usar «Publicar en la Web» con datos de estudiantes?", back: "Porque deja el informe accesible para cualquiera con el enlace." },
+            { front: "¿Para qué sirve la seguridad de nivel de fila?", back: "Para que cada persona vea solo los datos que le corresponden." },
+          ],
+        },
+      ],
+      quiz: [
+        {
+          prompt: "¿Qué va en la parte inferior de la página?",
+          options: ["El logo", "El detalle accionable, como una tabla con alertas", "Los filtros principales", "Las tarjetas"],
+          correct: 1,
+          explanation: "Lo general arriba, lo accionable abajo.",
+        },
+        {
+          prompt: "El equipo directivo y la coordinación de carrera necesitan cosas distintas. ¿Qué hacés?",
+          options: ["Una página con todo", "Páginas distintas, una por audiencia", "Dos tableros sin relación", "Nada"],
+          correct: 1,
+          explanation: "Una página, una audiencia.",
+        },
+        {
+          prompt: "¿Cuál es la forma segura de compartir un tablero con datos de estudiantes?",
+          options: ["Publicar en la Web", "Área de trabajo institucional con acceso por cuenta", "Enviar el archivo por mensajería", "Subirlo a redes"],
+          correct: 1,
+          explanation: "Acceso limitado a quienes lo necesitan.",
+        },
+        {
+          prompt: "Una comisión tiene 3 estudiantes. ¿Qué riesgo tiene mostrar su porcentaje de aprobación?",
+          options: ["Ninguno", "Que se pueda identificar a personas", "Que el gráfico sea feo", "Que no cargue"],
+          correct: 1,
+          explanation: "En grupos chicos, los agregados pueden revelar datos individuales.",
+        },
+        {
+          prompt: "¿Cómo detectás problemas de diseño antes de publicar?",
+          options: ["Preguntándole a la IA si está bien", "Probándolo con usuarios que respondan preguntas concretas", "Agregando más gráficos", "Cambiando los colores"],
+          correct: 1,
+          explanation: "Las dudas reales muestran qué ajustar.",
+        },
+      ],
+    },
+  ],
+  deliverable: {
+    title: "Prototipo de tablero de seguimiento académico",
+    description: "Un tablero de seguimiento con indicadores definidos, datos ordenados y una página probada con usuarios.",
+    steps: [
+      "Fichas técnicas de 5 indicadores (módulo 1).",
+      "Modelo de datos ordenado con Power Query, con datos ficticios o anonimizados (módulo 2).",
+      "Medidas DAX verificadas y una visualización por pregunta (módulo 3).",
+      "Página del tablero probada con un usuario, con captura final (módulo 4).",
+      "Plan breve de publicación: quién accede, cómo y con qué datos.",
+    ],
+    criteria: [
+      "Los indicadores responden preguntas reales de gestión.",
+      "Las fórmulas son explícitas y fueron verificadas.",
+      "El tablero se entiende en menos de un minuto.",
+      "Los datos personales fueron minimizados desde Power Query.",
+      "El plan de publicación limita el acceso y no usa Publicar en la Web.",
+    ],
+  },
+  final: [
+    {
+      prompt: "¿Por dónde se empieza a diseñar un tablero de gestión?",
+      options: ["Por los gráficos", "Por las preguntas que necesita responder la institución", "Por los colores", "Por la licencia"],
+      correct: 1,
+      explanation: "Las preguntas definen los indicadores.",
+    },
+    {
+      prompt: "¿Qué unidad de análisis se usa para medir la retención?",
+      options: ["La materia", "La cohorte", "El docente", "El aula"],
+      correct: 1,
+      explanation: "Se sigue al grupo que ingresó el mismo año.",
+    },
+    {
+      prompt: "¿Qué elemento de la ficha técnica evita que dos áreas calculen distinto el mismo indicador?",
+      options: ["El color", "La fórmula con numerador y denominador", "El nombre del archivo", "El responsable"],
+      correct: 1,
+      explanation: "La fórmula exacta es la base del acuerdo.",
+    },
+    {
+      prompt: "¿Qué característica de Power Query permite actualizar sin repetir trabajo?",
+      options: ["Los pasos aplicados", "Los gráficos", "Las medidas", "Los temas de color"],
+      correct: 0,
+      explanation: "Los pasos se repiten solos en cada actualización.",
+    },
+    {
+      prompt: "¿Cuál es la forma de una tabla ordenada?",
+      options: ["Una hoja por mes", "Una fila por observación y una columna por variable", "Totales al final de cada bloque", "Celdas combinadas"],
+      correct: 1,
+      explanation: "Es la forma que permite analizar.",
+    },
+    {
+      prompt: "¿Qué función DAX evita errores al dividir por cero?",
+      options: ["SUM", "DIVIDE", "COUNT", "FILTER"],
+      correct: 1,
+      explanation: "DIVIDE devuelve un valor alternativo si el denominador es cero.",
+    },
+    {
+      prompt: "¿Qué visualización evitarías para comparar 12 materias?",
+      options: ["Barras horizontales ordenadas", "Gráfico circular", "Tabla con formato condicional", "Barras verticales ordenadas"],
+      correct: 1,
+      explanation: "Con muchas porciones, el gráfico circular no se lee.",
+    },
+    {
+      prompt: "¿Dónde se ubican las tarjetas con los indicadores centrales?",
+      options: ["Al final de la página", "En la primera fila, arriba", "En una página aparte", "Ocultas"],
+      correct: 1,
+      explanation: "Arriba, donde empieza la lectura en Z.",
+    },
+    {
+      prompt: "¿Qué opción no se usa con datos de estudiantes?",
+      options: ["Compartir con cuentas institucionales", "Seguridad de nivel de fila", "Publicar en la Web", "Área de trabajo institucional"],
+      correct: 2,
+      explanation: "Publicar en la Web expone el informe a cualquiera.",
+    },
+    {
+      prompt: "Una medida generada por IA no da error. ¿Qué falta?",
+      options: ["Nada", "Verificarla con un cálculo manual", "Cambiarle el formato", "Publicarla"],
+      correct: 1,
+      explanation: "Sin verificar, podría calcular otra cosa.",
+    },
+  ],
+};
+
+export default curso;

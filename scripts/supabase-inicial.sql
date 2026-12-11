@@ -1,5 +1,5 @@
 -- DIARIA: carga inicial para Supabase (SQL Editor → New query → pegar todo → Run).
--- Crea las tablas, activa la protección RLS y carga los 5 cursos con sus módulos.
+-- Crea las tablas (sitio y campus), activa la protección RLS y carga los 5 cursos con sus módulos.
 -- Correr una sola vez, en un proyecto nuevo. Generado desde drizzle/ y content/courses.ts.
 BEGIN;
 CREATE TABLE "course_modules" (
@@ -44,11 +44,88 @@ ALTER TABLE "course_modules" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE "courses" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE "promo_codes" ENABLE ROW LEVEL SECURITY;;
 
+-- Campus: usuarios, inscripciones, avance, evaluaciones y certificados
+CREATE TABLE "access_tokens" (
+	"token_hash" text PRIMARY KEY NOT NULL,
+	"user_id" integer NOT NULL,
+	"expires_at" timestamp with time zone NOT NULL,
+	"used_at" timestamp with time zone
+);
+
+ALTER TABLE "access_tokens" ENABLE ROW LEVEL SECURITY;
+CREATE TABLE "certificates" (
+	"id" serial PRIMARY KEY NOT NULL,
+	"code" text NOT NULL,
+	"user_id" integer NOT NULL,
+	"course_id" integer NOT NULL,
+	"full_name" text NOT NULL,
+	"final_score" integer NOT NULL,
+	"issued_at" timestamp with time zone DEFAULT now() NOT NULL,
+	CONSTRAINT "certificates_code_unique" UNIQUE("code")
+);
+
+ALTER TABLE "certificates" ENABLE ROW LEVEL SECURITY;
+CREATE TABLE "enrollments" (
+	"id" serial PRIMARY KEY NOT NULL,
+	"user_id" integer NOT NULL,
+	"course_id" integer NOT NULL,
+	"source" text DEFAULT 'admin' NOT NULL,
+	"created_at" timestamp with time zone DEFAULT now() NOT NULL
+);
+
+ALTER TABLE "enrollments" ENABLE ROW LEVEL SECURITY;
+CREATE TABLE "progress" (
+	"user_id" integer NOT NULL,
+	"course_id" integer NOT NULL,
+	"step_key" text NOT NULL,
+	"completed_at" timestamp with time zone DEFAULT now() NOT NULL
+);
+
+ALTER TABLE "progress" ENABLE ROW LEVEL SECURITY;
+CREATE TABLE "quiz_attempts" (
+	"id" serial PRIMARY KEY NOT NULL,
+	"user_id" integer NOT NULL,
+	"course_id" integer NOT NULL,
+	"quiz_key" text NOT NULL,
+	"score" integer NOT NULL,
+	"total" integer NOT NULL,
+	"passed" boolean NOT NULL,
+	"answers" jsonb NOT NULL,
+	"created_at" timestamp with time zone DEFAULT now() NOT NULL
+);
+
+ALTER TABLE "quiz_attempts" ENABLE ROW LEVEL SECURITY;
+CREATE TABLE "users" (
+	"id" serial PRIMARY KEY NOT NULL,
+	"email" text NOT NULL,
+	"name" text NOT NULL,
+	"password_hash" text,
+	"role" text DEFAULT 'student' NOT NULL,
+	"created_at" timestamp with time zone DEFAULT now() NOT NULL,
+	CONSTRAINT "users_email_unique" UNIQUE("email")
+);
+
+ALTER TABLE "users" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "access_tokens" ADD CONSTRAINT "access_tokens_user_id_users_id_fk" FOREIGN KEY ("user_id") REFERENCES "public"."users"("id") ON DELETE cascade ON UPDATE no action;
+ALTER TABLE "certificates" ADD CONSTRAINT "certificates_user_id_users_id_fk" FOREIGN KEY ("user_id") REFERENCES "public"."users"("id") ON DELETE cascade ON UPDATE no action;
+ALTER TABLE "certificates" ADD CONSTRAINT "certificates_course_id_courses_id_fk" FOREIGN KEY ("course_id") REFERENCES "public"."courses"("id") ON DELETE restrict ON UPDATE no action;
+ALTER TABLE "enrollments" ADD CONSTRAINT "enrollments_user_id_users_id_fk" FOREIGN KEY ("user_id") REFERENCES "public"."users"("id") ON DELETE cascade ON UPDATE no action;
+ALTER TABLE "enrollments" ADD CONSTRAINT "enrollments_course_id_courses_id_fk" FOREIGN KEY ("course_id") REFERENCES "public"."courses"("id") ON DELETE cascade ON UPDATE no action;
+ALTER TABLE "progress" ADD CONSTRAINT "progress_user_id_users_id_fk" FOREIGN KEY ("user_id") REFERENCES "public"."users"("id") ON DELETE cascade ON UPDATE no action;
+ALTER TABLE "progress" ADD CONSTRAINT "progress_course_id_courses_id_fk" FOREIGN KEY ("course_id") REFERENCES "public"."courses"("id") ON DELETE cascade ON UPDATE no action;
+ALTER TABLE "quiz_attempts" ADD CONSTRAINT "quiz_attempts_user_id_users_id_fk" FOREIGN KEY ("user_id") REFERENCES "public"."users"("id") ON DELETE cascade ON UPDATE no action;
+ALTER TABLE "quiz_attempts" ADD CONSTRAINT "quiz_attempts_course_id_courses_id_fk" FOREIGN KEY ("course_id") REFERENCES "public"."courses"("id") ON DELETE cascade ON UPDATE no action;
+CREATE UNIQUE INDEX "certificates_user_course" ON "certificates" USING btree ("user_id","course_id");
+CREATE UNIQUE INDEX "enrollments_user_course" ON "enrollments" USING btree ("user_id","course_id");
+CREATE UNIQUE INDEX "progress_user_course_step" ON "progress" USING btree ("user_id","course_id","step_key");
+CREATE INDEX "quiz_attempts_user_course" ON "quiz_attempts" USING btree ("user_id","course_id");
+
 -- Registro de migraciones aplicadas (para que drizzle-kit no las repita)
 CREATE SCHEMA IF NOT EXISTS drizzle;
 CREATE TABLE IF NOT EXISTS drizzle.__drizzle_migrations (id SERIAL PRIMARY KEY, hash text NOT NULL, created_at bigint);
 INSERT INTO drizzle.__drizzle_migrations (hash, created_at) VALUES ('94a2ba9a6084d1b2a252db9f88d875dcff1cef1bca97b44315f2648a1d2d4bdd', 1796866709020);
 INSERT INTO drizzle.__drizzle_migrations (hash, created_at) VALUES ('0cbd9a6e9c19e0f6edc1e5be5137f7685fe5c2c742ba326d9be80cceb893d917', 1796955881206);
+INSERT INTO drizzle.__drizzle_migrations (hash, created_at) VALUES ('dc7208174f270f1f057da550afb067394f7234418149159e9c830e59ab3dfef4', 1796957790331);
 
 -- Datos
 

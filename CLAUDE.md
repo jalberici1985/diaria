@@ -41,16 +41,19 @@ Imagen superior, título, duración y modalidad, propósito, 4 contenidos, entre
 
 ## Campus
 Propio, dentro del mismo sitio (no Moodle): páginas internas. Roles: estudiante y administrador.
-- Administrador: ingresa en `/campus` y ve todos los cursos (también los ocultos) sin comprarlos. Usuario y contraseña solo en variables de entorno (`ADMIN_USER`, `ADMIN_PASSWORD_HASH`, `SESSION_SECRET`); la contraseña se guarda cifrada con scrypt (`npm run admin:clave`). Código en `lib/auth/`.
-- Módulos con texto y archivos PDF.
-- Entregable: revisión automática; el certificado se emite al subirlo.
+- Administrador: ingresa en `/campus` y ve todos los cursos (también los ocultos) sin comprarlos ni aprobar módulos. Usuario y contraseña solo en variables de entorno (`ADMIN_USER`, `ADMIN_PASSWORD_HASH`, `SESSION_SECRET`); la contraseña se guarda cifrada con scrypt (`npm run admin:clave`). Código en `lib/auth/`.
+- Estudiantes: el administrador los da de alta en `/campus/admin` (nombre, correo, cursos) y obtiene un enlace de activación (vence en 14 días, sirve una vez) para que creen su contraseña. Mientras no esté el envío por correo, el enlace se manda a mano.
+- Contenido de cursada en `content/campus/<slug>.ts` (tipos en `types.ts`). Cada curso: 4 módulos con lectura, esquema, microclase en video, recursos, práctica guiada, tarjetas de repaso y tarjetas de evaluación (5 preguntas, se aprueba con 4 y se habilita el módulo siguiente). Cierre: entregable (autodeclarado con lista de control) + evaluación final (10 preguntas, se aprueba con 7) → certificado PDF descargable con código de verificación (`/certificados/<código>`).
+- Videos: cada microclase tiene su guion; los estudiantes no ven el paso hasta que se carga la dirección de YouTube o Vimeo en el campo `url`.
+- Las respuestas correctas nunca llegan al navegador; las opciones se reordenan solas (`content/campus/index.ts`). `npm test` revisa vocabulario prohibido, cantidad de preguntas y respuestas válidas.
+- Reglas de avance en `lib/campus/rules.ts`; certificado en `lib/campus/certificate-pdf.ts`.
 
 ## Pendiente (en orden)
 1. ~~Pasar el prototipo a un proyecto con servidor y base de datos.~~ Hecho: sitio público, catálogo en base de datos y carrito con cálculo en el servidor. Falta conectar Supabase y Vercel.
-2. Campus propio: usuarios, contraseña, cursos comprados, módulos, entregables y certificados.
-3. Integrar Mercado Pago con confirmación por webhook; inscripción automática al pagar.
+2. ~~Campus propio: usuarios, contraseña, cursos comprados, módulos, entregables y certificados.~~ Hecho. Falta grabar las microclases (guiones listos).
+3. Integrar Mercado Pago con confirmación por webhook; inscripción automática al pagar (links de pago y descuento).
 4. Panel de administración real (cursos, ocultar o mostrar, precios, alumnos). Ya hecho: acceso de administrador al campus con credenciales en variables de entorno; se quitó el acceso de prueba del prototipo.
-5. Correos transaccionales, facturación, términos y condiciones, privacidad y botón de arrepentimiento.
+5. Envío del acceso al campus por correo (Resend), correos transaccionales, facturación, términos y condiciones, privacidad y botón de arrepentimiento.
 6. ~~Incorporar los 6 banners y el logo definitivo.~~ Hecho. Banners retocados (sin rostros, pantallas en castellano, logos de Claude, Gemini Notebook y Power BI). La portada es la imagen completa, con rostros, y es la única excepción. Todo se regenera con `python3 scripts/retoque/build.py`. Pendiente: revisión final en celular.
 7. Antes de lanzar: verificar la marca DIARIA en el INPI (clase 41).
 
