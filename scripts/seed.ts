@@ -5,12 +5,9 @@ import postgres from "postgres";
 import * as schema from "../lib/db/schema";
 import { ACCREDITATION, DEFAULTS, SEED_COURSES } from "../content/courses";
 
-const url = process.env.DATABASE_URL;
-if (!url) throw new Error("Falta DATABASE_URL");
-const client = postgres(url, { max: 1 });
-const db = drizzle(client, { schema });
+type Db = ReturnType<typeof drizzle<typeof schema>>;
 
-async function main() {
+export async function cargarCursos(db: Db) {
   for (const [i, c] of SEED_COURSES.entries()) {
     const values = {
       slug: c.slug,
@@ -46,4 +43,10 @@ async function main() {
   console.log(`Cargados ${SEED_COURSES.length} cursos.`);
 }
 
-main().finally(() => client.end());
+// Ejecutado directamente (npm run db:seed).
+if (process.argv[1]?.endsWith("seed.ts")) {
+  const url = process.env.DATABASE_URL;
+  if (!url) throw new Error("Falta DATABASE_URL");
+  const client = postgres(url, { max: 1, prepare: false });
+  cargarCursos(drizzle(client, { schema })).finally(() => client.end());
+}
