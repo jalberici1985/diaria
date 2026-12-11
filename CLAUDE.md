@@ -29,7 +29,7 @@ Imagen superior, título, duración y modalidad, propósito, 4 contenidos, entre
 2. Gemini Notebook en Educación Superior (ex NotebookLM)
 3. Evaluación y Seguimiento del Estudiante con IA
 4. Indicadores Académicos y Tableros de Control con Power BI
-5. Redacción Académica y Elaboración de Apuntes Asistida por IA
+5. Elaboración de Apuntes y Gestión Bibliográfica con IA
 
 ## Comercio
 - $25.000 ARS por curso; desde el exterior, precio fijo US$ 25 por curso (no se convierte con tipo de cambio).

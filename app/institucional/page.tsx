@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 export const metadata = { title: "Institucional" };
 
 export default function Institucional() {
@@ -20,10 +22,14 @@ export default function Institucional() {
 
         <div className="grid items-start gap-6 rounded-2xl border border-line bg-white p-6 md:grid-cols-12">
           <div className="flex justify-center md:col-span-4">
-            <div className="flex aspect-square w-full max-w-[205px] flex-col items-center justify-center gap-1.5 rounded-2xl border border-line bg-surf">
-              <div className="flex h-14 w-14 items-center justify-center rounded-full bg-navy text-lg font-bold text-white">JA</div>
-              <p className="text-xs text-slate-500">Fotografía personal</p>
-            </div>
+            <Image
+              src="/equipo/javier-alberici.jpg"
+              alt="Prof. Mg. Javier Alberici"
+              width={800}
+              height={800}
+              sizes="240px"
+              className="aspect-square w-full max-w-[240px] rounded-2xl border border-line object-cover"
+            />
           </div>
           <div className="space-y-3 md:col-span-8">
             <div>
