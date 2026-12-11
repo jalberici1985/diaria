@@ -10,10 +10,9 @@ export default function Contacto() {
       <div className="mx-auto max-w-3xl space-y-4 rounded-2xl border border-line bg-white p-6">
         <div>
           <span className="block text-xs font-semibold text-brand">Contacto</span>
-          <h1 className="text-2xl font-bold text-navy sm:text-3xl">Consultas académicas e institucionales</h1>
+          <h1 className="text-2xl font-bold text-navy sm:text-3xl">Escribinos</h1>
           <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
-            Para consultas sobre los contenidos, inscripciones o propuestas de capacitación para equipos docentes, escribinos por
-            correo electrónico o a través de Instagram.
+            Consultas sobre cursos, inscripciones o capacitaciones para equipos docentes, por correo o por Instagram.
           </p>
         </div>
         <div className="flex flex-col justify-between gap-3 rounded-2xl border border-line bg-surf p-4 sm:flex-row sm:items-center">
