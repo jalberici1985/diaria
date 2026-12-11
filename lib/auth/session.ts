@@ -1,4 +1,5 @@
 import "server-only";
+import { createHash } from "node:crypto";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { eq } from "drizzle-orm";
@@ -13,13 +14,25 @@ function secret() {
   return s && s.length >= 32 ? s : null;
 }
 
+/**
+ * Contraseña de administrador: ADMIN_PASSWORD_HASH (cifrada con npm run admin:clave) o,
+ * si no está, ADMIN_PASSWORD (cargada tal cual en Vercel, que la guarda cifrada; mínimo 12 caracteres).
+ */
 function adminConfig() {
   const user = process.env.ADMIN_USER;
   const hash = process.env.ADMIN_PASSWORD_HASH;
-  return user && hash && secret() ? { user, hash } : null;
+  const plain = process.env.ADMIN_PASSWORD;
+  if (!user || !secret()) return null;
+  if (hash) return { user, check: (pw: string) => checkPassword(pw, hash) };
+  if (plain && plain.length >= 12) {
+    // se comparan resúmenes de igual largo para no revelar nada por el tiempo de respuesta
+    const digest = (x: string) => createHash("sha256").update(x).digest("hex");
+    return { user, check: (pw: string) => safeEqual(digest(pw), digest(plain)) };
+  }
+  return null;
 }
 
-/** El ingreso al campus requiere SESSION_SECRET; el de administrador, además, sus dos variables. */
+/** El ingreso al campus requiere SESSION_SECRET (mínimo 32 caracteres); el de administrador, además, usuario y contraseña. */
 export const campusEnabled = () => secret() !== null;
 export const adminEnabled = () => adminConfig() !== null;
 
@@ -74,7 +87,7 @@ export async function login(identifier: string, password: string): Promise<boole
   const admin = adminConfig();
 
   if (admin && safeEqual(id, admin.user.toLowerCase())) {
-    if (!checkPassword(password, admin.hash)) return false;
+    if (!admin.check(password)) return false;
     // el administrador tiene un registro propio para guardar su avance al recorrer los cursos
     const [row] = await db
       .insert(schema.users)
