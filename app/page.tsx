@@ -15,11 +15,12 @@ export default function Inicio() {
             Formación docente continua
           </span>
           <h1 className="max-w-4xl font-display text-3xl font-semibold leading-tight sm:text-[2.6rem]">
-            Herramientas digitales, evaluación e IA en la práctica docente
+            Inteligencia artificial, tecnología e innovación en la práctica docente
           </h1>
           <p className="max-w-2xl text-sm leading-relaxed text-emerald-50/90 sm:text-base">
-            Cursos cortos dirigidos a docentes de distintos niveles educativos y equipos de gestión académica. Cada propuesta
-            termina con un recurso, tablero o instrumento listo para aplicar en tus clases.
+            Cursos cortos para docentes de distintos niveles educativos y equipos de gestión académica que quieren incorporar la
+            inteligencia artificial y las herramientas digitales con criterio propio. Cada propuesta termina con un recurso, tablero o
+            instrumento listo para aplicar en tus clases.
           </p>
         </div>
       </section>
