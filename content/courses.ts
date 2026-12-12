@@ -38,18 +38,18 @@ export const SEED_COURSES: SeedCourse[] = [
     title: "Claude para Docencia e Investigación",
     banner: "/banners/claude-docencia-investigacion.jpg",
     purpose:
-      "Lo mejor de Claude para la tarea docente: proyectos por materia, secuencias didácticas, materiales interactivos y rúbricas automáticas con artefactos, y asistentes de tutoría, siempre bajo criterio docente.",
+      "Un curso centrado en la tarea docente: proyectos por materia, secuencias didácticas, materiales interactivos y rúbricas automáticas con artefactos, y asistentes de tutoría, siempre bajo criterio docente. Como complemento, el mismo método aplicado a la lectura de bibliografía para investigar.",
     deliverable: "Kit de planificación de una unidad: secuencia, material interactivo, rúbrica automática y asistente de tutoría probado.",
     rationale:
-      "Las conversaciones aisladas con asistentes de IA producen resultados dispersos. Este curso organiza el trabajo en torno a la planificación, la evaluación y la tutoría de una asignatura concreta.",
-    audience: "Docentes de distintos niveles, investigadores y equipos de gestión académica.",
+      "Las conversaciones aisladas con asistentes de IA producen resultados dispersos. Este curso organiza el trabajo en torno a la planificación, la evaluación y la tutoría de una asignatura concreta; la investigación aparece como una aplicación más de ese método, no como eje del curso.",
+    audience: "Docentes de distintos niveles que quieran usar Claude en la planificación, los materiales, la evaluación y la tutoría de sus materias. También es útil para docentes que investigan.",
     objective:
       "Diseñar una unidad con Claude, crear materiales interactivos y una rúbrica automática con artefactos, y configurar un asistente de tutoría acotado al programa de la materia.",
     modules: [
       ["Diseño de secuencias didácticas", "Objetivos, actividades y tiempos de una unidad."],
       ["Materiales interactivos con artefactos", "Cuestionarios con devolución, simuladores de caso y exploradores de conceptos."],
       ["Rúbricas automáticas con artefactos", "Corrector docente y autoevaluación para estudiantes a partir de una rúbrica."],
-      ["Asistentes de tutoría estructurada", "Instrucciones, fuentes y límites del asistente."],
+      ["Asistentes de tutoría estructurada", "Instrucciones, fuentes y límites del asistente, y el mismo criterio para leer bibliografía al investigar."],
     ],
   },
   {
