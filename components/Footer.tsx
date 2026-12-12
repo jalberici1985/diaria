@@ -13,7 +13,7 @@ export default function Footer() {
             <p className="text-xs text-slate-400">Formación docente continua en tecnología educativa, evaluación y gestión académica.</p>
           </div>
           <nav className="flex flex-wrap gap-4 text-xs font-semibold">
-            {NAV.map((n) => (
+            {NAV.filter((n) => n.href !== "/contacto").map((n) => (
               <Link key={n.href} href={n.href} className="hover:text-white">
                 {n.label}
               </Link>
@@ -24,7 +24,11 @@ export default function Footer() {
             <Link href="/arrepentimiento" className="rounded-full border border-white/60 px-3 py-0.5 text-white hover:bg-white hover:text-navy">
               Botón de arrepentimiento
             </Link>
-            <a href={`mailto:${EMAIL}`} className="hover:text-white">
+            <a href={`mailto:${EMAIL}`} className="inline-flex items-center gap-1.5 hover:text-white">
+              <svg aria-hidden="true" viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2">
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path d="m3 7 9 6 9-6" />
+              </svg>
               {EMAIL}
             </a>
             <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:text-white">
@@ -33,7 +37,7 @@ export default function Footer() {
                 <circle cx="12" cy="12" r="4" />
                 <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
               </svg>
-              @{INSTAGRAM}
+              {INSTAGRAM}
             </a>
           </nav>
         </div>
