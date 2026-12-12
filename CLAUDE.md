@@ -61,12 +61,11 @@ Propio, dentro del mismo sitio (no Moodle): páginas internas. Roles: estudiante
 - Las respuestas correctas nunca llegan al navegador; las opciones se reordenan solas (`content/campus/index.ts`). `npm test` revisa vocabulario prohibido, cantidad de preguntas y respuestas válidas.
 - Reglas de avance en `lib/campus/rules.ts`; certificado en `lib/campus/certificate-pdf.ts`.
 
-## Próximo paso (retomar acá)
-Conectar el dominio a Vercel SIN cortar el correo de Google Workspace:
-1. En Vercel ya están agregados `diariacapacitacion.com.ar` (redirige 308 a www) y `www.diariacapacitacion.com.ar` (Production); falta que NIC delegue.
-2. Pedir captura de las delegaciones actuales en nic.ar (Mis dominios) para saber dónde están hoy los registros DNS de Google (verificación TXT, MX, SPF, DKIM `google._domainkey`). No cambiar nada todavía.
-3. Copiar esos registros en Vercel DNS (MX `smtp.google.com` prioridad 1; TXT `v=spf1 include:_spf.google.com ~all`; verificación de Google y DKIM tal como estén).
-4. Recién después, en nic.ar delegar a `ns1.vercel-dns.com` y `ns2.vercel-dns.com` (quitar las anteriores). Esperar propagación y verificar correo y sitio.
+## Dominio y correo (hecho, diciembre 2026)
+- nic.ar delega en `ns1.vercel-dns.com` y `ns2.vercel-dns.com`; los registros DNS se administran en Vercel (Domains → diariacapacitacion.com.ar → DNS Records).
+- Google Workspace verificado (TXT `google-site-verification`), Gmail activo (MX `smtp.google.com`, prioridad 1), DKIM (TXT `google._domainkey`) y SPF (TXT `v=spf1 include:_spf.google.com ~all`).
+- Pendiente: DMARC (TXT `_dmarc`: `v=DMARC1; p=none; rua=mailto:contacto@diariacapacitacion.com.ar`) y, cuando el sitio responda en www, actualizar `NEXT_PUBLIC_SITE_URL` en Vercel a https://www.diariacapacitacion.com.ar.
+- El certificado y el registro de certificados ya usan la dirección definitiva (`PUBLIC_URL` en `lib/site.ts`).
 
 ## Pendiente (en orden)
 1. ~~Pasar el prototipo a un proyecto con servidor y base de datos.~~ Hecho: sitio público, catálogo en base de datos y carrito con cálculo en el servidor. Supabase y Vercel conectados; falta el dominio.
