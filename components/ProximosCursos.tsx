@@ -1,0 +1,38 @@
+import { PROXIMOS } from "@/content/proximos";
+import CourseTitle from "./CourseTitle";
+
+/** Cursos en preparación, con el cartel "Próximamente". */
+export default function ProximosCursos() {
+  return (
+    <section aria-labelledby="proximos" className="space-y-4">
+      <div>
+        <span className="block text-xs font-semibold text-brand">Nuevos cursos en preparación</span>
+        <h2 id="proximos" className="text-xl font-bold text-navy sm:text-2xl">
+          Próximamente
+        </h2>
+        <p className="mt-1 max-w-2xl text-sm text-slate-600">
+          Estos cursos se suman a la oferta en breve. Mantienen la misma modalidad: cursada asincrónica, entregable aplicado y
+          certificado con código de verificación.
+        </p>
+      </div>
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {PROXIMOS.map((c) => (
+          <article key={c.title} className="flex flex-col gap-3 rounded-2xl border border-dashed border-brand/40 bg-white p-5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="rounded-full bg-mint px-2.5 py-0.5 text-[0.7rem] font-semibold text-brand">{c.category}</span>
+              <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-[0.7rem] font-bold uppercase tracking-wide text-amber-900">
+                Próximamente
+              </span>
+            </div>
+            <CourseTitle>{c.title}</CourseTitle>
+            <p className="text-sm leading-relaxed text-slate-600">{c.summary}</p>
+            <div className="mt-auto rounded-xl bg-surf px-3 py-2.5">
+              <span className="text-xs font-bold text-navy">Entregable</span>
+              <p className="text-sm leading-snug text-slate-700">{c.deliverable}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}

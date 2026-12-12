@@ -2,6 +2,7 @@ import Image from "next/image";
 import Catalog from "@/components/Catalog";
 import Logo from "@/components/Logo";
 import Faq from "@/components/Faq";
+import ProximosCursos from "@/components/ProximosCursos";
 import VerificarForm from "@/components/VerificarForm";
 
 export const dynamic = "force-dynamic";
@@ -40,6 +41,10 @@ export default function Inicio() {
         <h2 className="mb-4 text-xl font-bold text-navy sm:text-2xl">Cursos disponibles</h2>
         <Catalog />
       </section>
+
+      <div className="mx-auto max-w-6xl px-4 pb-8">
+        <ProximosCursos />
+      </div>
 
       <section className="border-t border-line bg-white px-4 py-7">
         <div className="mx-auto grid max-w-3xl grid-cols-2 gap-4">
