@@ -1,5 +1,6 @@
 import sys; import os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from comun import *
+from comun import _offset_quad
 U=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../assets/banners-originales/')
 im=Image.open(U+'f322d0f0-image.jpg').convert('RGB')
 G=(49,122,92); GL=(226,240,233); TX=(30,35,33); MU=(110,118,114)
@@ -87,7 +88,10 @@ poly=[(OX+45,OY+78),(OX+342,OY+52),(OX+280,OY+650),(OX+100,OY+660)]
 xs=[p[0] for p in poly]; ys=[p[1] for p in poly]
 bx=(min(xs),min(ys),max(xs),max(ys))
 inpaint_poly=im.copy(); inpaint(inpaint_poly,bx,200); inpaint(inpaint_poly,bx,200)
-m=Image.new('L',im.size,0); ImageDraw.Draw(m).polygon(poly,fill=255); m=m.filter(ImageFilter.GaussianBlur(2))
+# la tablet (pantalla + marco + canto, unos 30 px) queda fuera: la hoja no puede difuminar su borde
+TABLET=_offset_quad([(1206.3,372.4),(1760.1,448.4),(1656.0,1229.0),(1099.9,1158.7)],31)
+m=Image.new('L',im.size,0); dm=ImageDraw.Draw(m); dm.polygon(poly,fill=255); dm.polygon(TABLET,fill=0)
+m=m.filter(ImageFilter.GaussianBlur(2))
 im.paste(inpaint_poly,(0,0),m)
 th=math.radians(4.8); px,py=OX+52,OY+58
 def to_img(x,y):  # coordenadas "derechas" de la hoja -> imagen
@@ -114,7 +118,7 @@ for t,sub,chk in items:
         txt(60,y+26,sub,fi,(36,40,46,255)); y+=72
     else: y+=48
 lay=lay.filter(ImageFilter.GaussianBlur(0.35))
-clip=Image.new('L',im.size,0); ImageDraw.Draw(clip).polygon(poly,fill=255)
+clip=Image.new('L',im.size,0); dc=ImageDraw.Draw(clip); dc.polygon(poly,fill=255); dc.polygon(TABLET,fill=0)
 lay.putalpha(Image.fromarray(np.minimum(np.asarray(lay.getchannel('A')),np.asarray(clip))))
 im=Image.alpha_composite(im.convert('RGBA'),lay).convert('RGB')
 im.save(sys.argv[1],quality=90)
