@@ -156,7 +156,7 @@ Señalá los indicadores cuyo denominador puede interpretarse de más de una man
           minutes: 4,
           cards: [
             { front: "¿Por dónde conviene empezar un tablero?", back: "Por las preguntas de gestión, no por los datos disponibles." },
-            { front: "¿Qué es una cohorte?", back: "El grupo de estudiantes que ingresó el mismo año; es la unidad para retención y graduación." },
+            { front: "¿Qué es una cohorte?", back: "El grupo de estudiantes que ingresó el mismo año. Es la unidad para retención y graduación." },
             { front: "Nombrá cinco elementos de la ficha técnica.", back: "Definición, fórmula, fuente, frecuencia, responsable (y meta o referencia)." },
             { front: "¿Por qué importa el denominador de la tasa de aprobación?", back: "Porque «sobre inscriptos» y «sobre los que rindieron» dan números muy distintos." },
             { front: "¿Cuántos indicadores conviene tener en un tablero de gestión?", back: "Entre 5 y 7 bien definidos." },
@@ -244,7 +244,7 @@ Para analizar, los datos tienen que tener forma de **tabla ordenada**:
 Conviene separar los datos en **tablas de hechos** (lo que pasa: inscripciones, notas, asistencias) y **tablas de dimensiones** (quién, qué y cuándo: estudiantes, materias, calendario), relacionadas por identificadores. Esto se llama **modelo en estrella** y hace que las medidas DAX del próximo módulo sean simples.
 
 :::atencion Datos personales desde el primer paso
-Quitá en Power Query las columnas que el tablero no necesita: documento, domicilio, teléfono, correo. Reemplazá el nombre por un **código** de estudiante. Un tablero de gestión trabaja con datos agregados; los datos personales completos quedan en el sistema de origen. La Ley 25.326 exige que los datos se usen para la finalidad para la que fueron recolectados y con medidas de seguridad.
+Quitá en Power Query las columnas que el tablero no necesita: documento, domicilio, teléfono, correo. Reemplazá el nombre por un **código** de estudiante. Un tablero de gestión trabaja con datos agregados. Los datos personales completos quedan en el sistema de origen. La Ley 25.326 exige que los datos se usen para la finalidad para la que fueron recolectados y con medidas de seguridad.
 :::
 
 ## Dónde ayuda la IA
@@ -365,14 +365,14 @@ Copilot en Power BI y otros asistentes pueden explicarte un error, sugerir trans
             "Abrí Power BI Desktop o Power Query en Excel (las dos opciones sirven para esta práctica).",
             "Si no tenés una base propia, descargá la planilla de ejemplo de DIARIA (en «Para profundizar»): trae 30 estudiantes ficticios, 3 materias y 2 cohortes. Si preferís, armá una con la misma estructura.",
             "Importala y aplicá al menos tres transformaciones de la tabla de la lectura.",
-            "Separá una tabla de estudiantes y una de materias, y relacionalas con la tabla de hechos.",
+            "Separá una tabla de estudiantes y otra de materias. Después relacionalas con la tabla de hechos.",
             "Si te trabás, describí la estructura a la IA con la consigna de abajo.",
           ],
           prompt: `Tengo una planilla con esta estructura (datos ficticios):
 Fila 1: título «Asistencia 1er cuatrimestre». Fila 2: vacía. Fila 3: encabezados Código | Materia | 04/03 | 11/03 | 18/03 ...
 Cada celda de fecha tiene P o A.
 Quiero en Power Query una tabla con las columnas Código, Materia, Fecha (tipo fecha) y Presente (verdadero o falso).
-Explicame los pasos en la interfaz de Power Query, uno por uno, y al final el código M equivalente.`,
+Explicame los pasos en la interfaz de Power Query, uno por uno. Al final, agregá el código M equivalente.`,
           checklist: [
             "La tabla final tiene una fila por observación.",
             "No hay columnas con datos personales innecesarios.",
@@ -395,7 +395,7 @@ Explicame los pasos en la interfaz de Power Query, uno por uno, y al final el c�
             { front: "¿Qué es una tabla ordenada?", back: "Una fila por observación, una columna por variable, un valor por celda." },
             { front: "¿Qué hace «anular dinamización de columnas»?", back: "Convierte columnas como fechas en filas, con una columna de atributo y otra de valor." },
             { front: "¿Qué es un modelo en estrella?", back: "Una tabla de hechos relacionada con tablas de dimensiones." },
-            { front: "¿Qué datos personales conviene quitar en Power Query?", back: "Los que el tablero no necesita: documento, domicilio, teléfono, correo; el nombre se reemplaza por un código." },
+            { front: "¿Qué datos personales conviene quitar en Power Query?", back: "Los que el tablero no necesita: documento, domicilio, teléfono y correo. El nombre se reemplaza por un código." },
           ],
         },
       ],
@@ -421,7 +421,7 @@ Explicame los pasos en la interfaz de Power Query, uno por uno, y al final el c�
           prompt: "¿Qué tabla es de dimensiones?",
           options: ["Inscripciones", "Notas", "Materias", "Asistencias"],
           correct: 2,
-          explanation: "Las materias describen el «qué»; los hechos registran lo que pasa.",
+          explanation: "Las materias describen el «qué» y los hechos registran lo que pasa.",
         },
         {
           prompt: "¿Qué le pasás a la IA para que te ayude con Power Query?",
@@ -464,7 +464,7 @@ Tres funciones para empezar:
 - **CALCULATE** cambia el contexto: «contá los inscriptos, pero solo los aprobados».
 - **DISTINCTCOUNT** cuenta valores únicos (un estudiante inscripto en dos comisiones cuenta una vez).
 
-Leé estas tasas **por materia** (en una tabla o un gráfico con la materia como categoría): en el total general, «Aprobados» cuenta a quienes aprobaron al menos una materia, que es otra pregunta. Y ojo con **AVERAGE** sobre una columna de verdadero o falso: DAX ignora esos valores y devuelve vacío; por eso la asistencia se calcula contando filas.
+Leé estas tasas **por materia** (en una tabla o un gráfico con la materia como categoría): en el total general, «Aprobados» cuenta a quienes aprobaron al menos una materia, que es otra pregunta. Y ojo con **AVERAGE** sobre una columna de verdadero o falso: DAX ignora esos valores y devuelve vacío. Por eso la asistencia se calcula contando filas.
 
 :::atencion Medida o columna calculada
 Las tasas y los porcentajes van como **medidas**, no como columnas calculadas. Una columna calculada guarda un valor por fila y no se ajusta bien a los filtros.
@@ -489,7 +489,7 @@ Las tasas y los porcentajes van como **medidas**, no como columnas calculadas. U
 
 ## Dónde ayuda la IA
 
-Copilot en Power BI (según la licencia) y otros asistentes pueden **escribir y explicar medidas DAX** a partir de una descripción en castellano, y sugerir visualizaciones. Es una gran ayuda para aprender, pero **verificá siempre el resultado** con un cálculo manual sobre un subconjunto pequeño: una medida que «funciona» puede calcular otra cosa.`,
+Copilot en Power BI (según la licencia) y otros asistentes pueden **escribir y explicar medidas DAX** a partir de una descripción en castellano y sugerir visualizaciones. Es una gran ayuda para aprender, pero **verificá siempre el resultado** con un cálculo manual sobre un subconjunto pequeño: una medida que «funciona» puede calcular otra cosa.`,
         },
         {
           kind: "esquema",
@@ -519,7 +519,7 @@ Copilot en Power BI (según la licencia) y otros asistentes pueden **escribir y 
               "Verificar cada medida con un cálculo manual sobre una materia.",
               "Cómo responde la medida cuando se filtra por cohorte o por carrera.",
               "Elegir la visualización según la pregunta: comparar, ver evolución o ver composición.",
-              "Títulos que dicen el mensaje, y la IA como ayuda para escribir y explicar fórmulas."
+              "Títulos que dicen el mensaje. La IA como ayuda para escribir y explicar fórmulas."
             ]
         },
         {
@@ -648,7 +648,7 @@ La vista recorre la pantalla en forma de **Z**: de arriba a la izquierda hacia a
 4. **Abajo**: el detalle accionable, por ejemplo una tabla de materias o comisiones con alerta.
 
 :::idea Una página, una audiencia
-El equipo directivo necesita una vista general; la coordinación de carrera, el detalle por materia; el equipo de orientación, las alertas por cohorte. Mejor varias páginas simples que una sobrecargada.
+El equipo directivo necesita una vista general. La coordinación de carrera, el detalle por materia. El equipo de orientación, las alertas por cohorte. Mejor varias páginas simples que una sobrecargada.
 :::
 
 ## Interacción

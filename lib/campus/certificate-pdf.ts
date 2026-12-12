@@ -126,7 +126,7 @@ export async function certificatePdf(c: CertData) {
   page.drawRectangle({ x: 110, y: boxTop - boxH, width: W - 220, height: boxH, color: TITULO });
   tLines.forEach((l, i) => center(l, boxTop - 27 - i * 22, serifB, tSize, rgb(1, 1, 1)));
 
-  const detail = `con una carga horaria de ${c.duration}, modalidad ${c.modality.toLowerCase()}, y evaluación final aprobada con ${c.finalScore}%.`;
+  const detail = `con una carga horaria de ${c.duration} en modalidad ${c.modality.toLowerCase()} y evaluación final aprobada con ${c.finalScore}%.`;
   wrap(sans, safe(sans, detail), 11, W - 240).forEach((l, i) => center(l, boxTop - boxH - 26 - i * 15, sans, 11, GREY));
 
   // firma (imagen del trazo) y puesto

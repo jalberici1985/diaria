@@ -14,7 +14,7 @@ export default function Arrepentimiento() {
         <div className="space-y-2 text-sm leading-relaxed text-slate-700">
           <p>
             La compra puede revocarse dentro de los <strong>10 días corridos</strong> desde la contratación, sin costo y sin explicar el motivo
-            (Ley de Defensa del Consumidor N° 24.240, art. 34, y Código Civil y Comercial, art. 1110).
+            (art. 34 de la Ley de Defensa del Consumidor N° 24.240 y art. 1110 del Código Civil y Comercial).
           </p>
           <p>
             Al enviar el formulario se muestra en pantalla un <strong>código de identificación</strong> de la solicitud. Después se

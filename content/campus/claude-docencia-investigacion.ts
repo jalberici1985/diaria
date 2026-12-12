@@ -3,7 +3,7 @@ import type { CourseContent } from "./types";
 const curso: CourseContent = {
   slug: "claude-docencia-investigacion",
   welcome:
-    "En este curso vas a usar Claude como un colaborador de trabajo docente y a conocer lo mejor de la herramienta: proyectos por materia, artefactos interactivos y asistentes de tutoría. Diseñás una unidad completa, creás un material interactivo para tus estudiantes, convertís una rúbrica en una herramienta que calcula y orienta, y configurás un tutor. En cada módulo enviás una pieza real de tu materia; al final, las cuatro forman tu kit de planificación.",
+    "En este curso vas a usar Claude como un colaborador de trabajo docente y a conocer lo mejor de la herramienta: proyectos por materia, artefactos interactivos y asistentes de tutoría. Diseñás una unidad completa, creás un material interactivo para tus estudiantes, convertís una rúbrica en una herramienta que calcula y orienta y configurás un tutor. En cada módulo enviás una pieza real de tu materia. Al final, las cuatro forman tu kit de planificación.",
   outcomes: [
     "Escribir pedidos a Claude con contexto, tarea, insumos, formato y criterios.",
     "Diseñar una secuencia didáctica con diseño inverso: objetivos, evidencias y actividades.",
@@ -27,13 +27,13 @@ const curso: CourseContent = {
 
 Anthropic, junto con los profesores Rick Dakan y Joseph Feller, difunde un marco de "fluidez con IA" que ordena bien el trabajo docente con estas herramientas. Son cuatro competencias:
 
-- **Delegación**: decidir qué parte de la tarea conviene hacer con IA y cuál no. Redactar diez variantes de un caso, sí; decidir qué se evalúa en tu materia, no.
+- **Delegación**: decidir qué parte de la tarea conviene hacer con IA y cuál no. Redactar diez variantes de un caso, sí. Decidir qué se evalúa en tu materia, no.
 - **Descripción**: explicar con claridad lo que necesitás: contexto, propósito, formato y criterios.
 - **Discernimiento**: evaluar lo que devuelve la herramienta con ojo experto. ¿Es correcto? ¿Es adecuado para tus estudiantes? ¿Falta algo?
 - **Diligencia**: hacerte responsable del resultado: revisar, citar, cuidar datos personales y transparentar el uso.
 
 :::idea Regla de oro
-Claude propone; vos decidís. Todo lo que llegue a tus estudiantes pasa antes por tu revisión.
+Claude propone y vos decidís. Todo lo que llegue a tus estudiantes pasa antes por tu revisión.
 :::
 
 ## Anatomía de un buen pedido
@@ -47,20 +47,20 @@ La diferencia entre una respuesta genérica y una útil casi siempre está en el
 | Insumos | Documentos que adjuntás | Programa de la materia y bibliografía de la unidad 3 |
 | Formato | Cómo querés la respuesta | Tabla con objetivo, actividad, tiempo y evidencia |
 | Criterios | Qué tiene que cumplir | Que cada clase termine con una producción breve evaluable |
-| Límites | Qué no tiene que hacer | No inventar bibliografía; usar solo la adjunta |
+| Límites | Qué no tiene que hacer | No inventar bibliografía y usar solo la adjunta |
 
 ## Proyectos: un espacio por materia
 
-En Claude podés crear **Proyectos**: espacios con instrucciones y archivos que se mantienen entre conversaciones. Conviene armar un proyecto por materia, con el programa, la bibliografía y una instrucción general ("Sos asistente de diseño de la materia X; respondé en castellano rioplatense; usá solo la bibliografía adjunta"). Así no repetís el contexto cada vez. Las funciones disponibles pueden variar según el plan y la versión.
+En Claude podés crear **Proyectos**: espacios con instrucciones y archivos que se mantienen entre conversaciones. Conviene armar un proyecto por materia, con el programa, la bibliografía y una instrucción general ("Sos asistente de diseño de la materia X. Respondé en castellano rioplatense y usá solo la bibliografía adjunta"). Así no repetís el contexto cada vez. Las funciones disponibles pueden variar según el plan y la versión.
 
 ## Diseño inverso: empezar por el final
 
-La forma más sólida de planificar una unidad es el **diseño inverso** (Wiggins y McTighe): primero definís qué tienen que poder hacer tus estudiantes, después qué evidencia te va a mostrar que lo lograron, y recién al final elegís las actividades. Claude es muy bueno en el tercer paso si vos resolviste bien los dos primeros.
+La forma más sólida de planificar una unidad es el **diseño inverso** (Wiggins y McTighe): primero definís qué tienen que poder hacer tus estudiantes, después qué evidencia te va a mostrar que lo lograron y recién al final elegís las actividades. Claude es muy bueno en el tercer paso si vos resolviste bien los dos primeros.
 
 A eso sumale los **principios de Merrill** para que cada clase active saberes previos, muestre ejemplos, haga practicar y pida aplicar lo aprendido a un problema real.
 
 :::atencion Cuidado con la bibliografía
-Si le pedís lecturas sin adjuntar fuentes, Claude puede proponer títulos que no existen o con datos incorrectos. Pedile siempre que trabaje con los materiales que le das, y verificá cada referencia.
+Si le pedís lecturas sin adjuntar fuentes, Claude puede proponer títulos que no existen o con datos incorrectos. Pedile siempre que trabaje con los materiales que le das. Después verificá cada referencia.
 :::
 
 ## Cómo iterar
@@ -155,11 +155,11 @@ Rara vez el primer resultado es el final. Funciona mejor una conversación en tr
           ],
           prompt: `Contexto: doy [materia] en [nivel/año], con [cantidad] estudiantes, modalidad [presencial/virtual/mixta].
 Tarea: proponé una secuencia de [cantidad] clases para la unidad [nombre], usando solo los documentos adjuntos.
-Objetivos de la unidad (los definí yo): [objetivo 1]; [objetivo 2].
+Objetivos de la unidad (los definí yo): [objetivo 1] y [objetivo 2].
 Evidencia final que voy a pedir: [producción].
 Formato: tabla con columnas Clase | Objetivo | Actividad de inicio | Actividad central | Cierre con producción breve | Tiempo | Lectura de referencia.
 Criterios: cada clase tiene que activar saberes previos, mostrar un ejemplo, hacer practicar y terminar con una producción breve evaluable.
-Límites: no inventes bibliografía ni datos; si falta información, preguntame antes de suponer.`,
+Límites: no inventes bibliografía ni datos. Si falta información, preguntame antes de suponer.`,
           checklist: [
             "Cada clase tiene un objetivo que se conecta con los objetivos de la unidad.",
             "Cada clase termina con una producción que podés mirar o corregir.",
@@ -180,7 +180,7 @@ Límites: no inventes bibliografía ni datos; si falta información, preguntame 
           cards: [
             { front: "¿Cuáles son las 4D de la fluidez con IA?", back: "Delegación, Descripción, Discernimiento y Diligencia." },
             { front: "¿Cuáles son las seis partes de un buen pedido?", back: "Contexto, tarea, insumos, formato, criterios y límites." },
-            { front: "En el diseño inverso, ¿qué se define primero?", back: "Los objetivos: qué tienen que poder hacer los estudiantes. Después, las evidencias; recién al final, las actividades." },
+            { front: "En el diseño inverso, ¿qué se define primero?", back: "Los objetivos: qué tienen que poder hacer los estudiantes. Después, las evidencias. Recién al final, las actividades." },
             { front: "¿Para qué sirve un Proyecto en Claude?", back: "Para guardar instrucciones y documentos de una materia y no repetir el contexto en cada conversación." },
             { front: "¿Qué hacés si Claude propone una lectura que no está en tu bibliografía?", back: "La verificás. Puede no existir o tener datos incorrectos. Pedile que use solo las fuentes adjuntas." },
           ],
@@ -240,7 +240,7 @@ No hace falta saber programar. Describís en castellano qué querés que haga el
 
 ## Por qué vale la pena
 
-Los materiales interactivos permiten algo que un texto no ofrece: que el estudiante **haga** algo y reciba una **devolución inmediata**. Eso conecta con dos hallazgos sólidos de la investigación: la **práctica de recuperación** (intentar responder antes de volver a leer) es una de las técnicas de estudio con más respaldo (Dunlosky y colegas, 2013), y la devolución ayuda más cuanto más información útil contiene (Wisniewski, Zierer y Hattie, 2020).
+Los materiales interactivos permiten algo que un texto no ofrece: que el estudiante **haga** algo y reciba una **devolución inmediata**. Eso conecta con dos hallazgos sólidos de la investigación: la **práctica de recuperación** (intentar responder antes de volver a leer) es una de las técnicas de estudio con más respaldo (Dunlosky y colegas, 2013). Además, la devolución ayuda más cuanto más información útil contiene (Wisniewski, Zierer y Hattie, 2020).
 
 ## Qué podés construir
 
@@ -260,7 +260,7 @@ El pedido sigue la misma lógica de las seis partes del módulo 1, con tres preg
 3. **Condiciones**: en castellano, que se lea bien en celular, con buen contraste, sin pedir ni guardar datos personales.
 
 :::ejemplo Un pedido completo
-«Con la lectura adjunta de la unidad 3, creá un simulador de caso para estudiantes de 2.º año del profesorado. El estudiante es una docente que recibe a un alumno con muchas inasistencias. En cada paso elige entre tres acciones; cada elección muestra una consecuencia y una explicación con un concepto de la lectura. Tres decisiones en total, con un cierre que resuma lo aprendido. En castellano, que funcione en el celular y que no pida ningún dato personal.»
+«Con la lectura adjunta de la unidad 3, creá un simulador de caso para estudiantes de 2.º año del profesorado. El estudiante es una docente que recibe a un alumno con muchas inasistencias. En cada paso elige entre tres acciones. Cada elección muestra una consecuencia y una explicación con un concepto de la lectura. Tres decisiones en total, con un cierre que resuma lo aprendido. En castellano, que funcione en el celular y que no pida ningún dato personal.»
 :::
 
 ## Probar antes de compartir
@@ -304,7 +304,7 @@ Un artefacto es tan bueno como la consigna que lo sostiene. Si querés profundiz
             "Cuatro materiales posibles: cuestionario con devolución, simulador de caso, explorador de conceptos y tarjetas.",
             "Cómo pedirlo: propósito, contenido, interacción, devolución y condiciones.",
             "La prueba como estudiante: equivocarse a propósito y revisar cada explicación.",
-            "Cierre: el docente diseña y revisa; Claude construye.",
+            "Cierre: el docente diseña y revisa mientras Claude construye.",
           ],
         },
         {
@@ -370,7 +370,7 @@ Un artefacto es tan bueno como la consigna que lo sostiene. Si querés profundiz
 Tipo de material: [cuestionario con devolución / simulador de caso / explorador de conceptos / tarjetas de estudio].
 Propósito: que al usarlo el estudiante pueda [qué tiene que poder hacer].
 Interacción: [qué hace el estudiante en cada pantalla].
-Devolución: después de cada acción, una explicación breve que remita a un concepto o un autor de los materiales; nunca solo «correcto» o «incorrecto».
+Devolución: después de cada acción, una explicación breve que remita a un concepto o un autor de los materiales, nunca solo «correcto» o «incorrecto».
 Condiciones: en castellano, que se lea bien en el celular, con buen contraste, sin pedir ni guardar datos personales y aclarando al inicio que es un material generado con IA y revisado por el equipo docente.
 Si algo del contenido no está en los materiales, no lo inventes: avisame.`,
           checklist: [
@@ -409,7 +409,7 @@ Si algo del contenido no está en los materiales, no lo inventes: avisame.`,
           prompt: "¿Qué distingue a un artefacto de una respuesta común en el chat?",
           options: ["Que siempre es más extenso y se descarga como documento de texto", "Que se arma en un panel aparte y puede ser una pequeña aplicación", "Que solo sirve para quienes saben programar y escriben el código", "Que queda fijo: una vez creado, ya no se puede modificar ni ajustar"],
           correct: 1,
-          explanation: "Un artefacto es un contenido que se ve, se usa y se ajusta aparte de la conversación; puede ser interactivo sin que sepas programar.",
+          explanation: "Un artefacto es un contenido que se ve, se usa y se ajusta aparte de la conversación. Puede ser interactivo sin que sepas programar.",
         },
         {
           prompt: "Pedís un cuestionario interactivo. ¿Qué tipo de devolución conviene pedir?",
@@ -447,7 +447,7 @@ Si algo del contenido no está en los materiales, no lo inventes: avisame.`,
           kind: "lectura",
           title: "Una rúbrica que calcula, explica y orienta",
           minutes: 12,
-          body: `Una **rúbrica analítica** separa una producción en **criterios** (qué se valora), describe cada **nivel de logro** con **descriptores observables** y asigna un **peso** a cada criterio. Bien hecha, hace la corrección más justa y la devolución más específica, y potencia el aprendizaje cuando se comparte **antes** de la tarea y se usa para la autoevaluación (Panadero y Jonsson, 2013).
+          body: `Una **rúbrica analítica** separa una producción en **criterios** (qué se valora), describe cada **nivel de logro** con **descriptores observables** y asigna un **peso** a cada criterio. Bien hecha, hace la corrección más justa y la devolución más específica. Además, potencia el aprendizaje cuando se comparte **antes** de la tarea y se usa para la autoevaluación (Panadero y Jonsson, 2013).
 
 En este módulo vas a dar un paso más: convertir tu rúbrica en una **herramienta interactiva** con los artefactos que conociste en el módulo 2.
 
@@ -478,7 +478,7 @@ Niveles: Destacado = 4, Logrado = 3, En proceso = 2, Inicial = 1. Pesos: argumen
 
 ## Verificar el cálculo
 
-Antes de usar el corrector con trabajos reales, probalo con **dos casos que calcules a mano**: uno con todos los criterios en el mismo nivel y otro mezclado. Si el resultado no coincide, pedí que te muestre la fórmula que usa y corregila. La herramienta propone; la nota la firmás vos.
+Antes de usar el corrector con trabajos reales, probalo con **dos casos que calcules a mano**: uno con todos los criterios en el mismo nivel y otro mezclado. Si el resultado no coincide, pedí que te muestre la fórmula que usa y corregila. La herramienta propone, pero la nota la firmás vos.
 
 :::atencion Datos de estudiantes
 El corrector no necesita nombres. Trabajá con códigos o números de entrega y no pegues producciones reales con datos que identifiquen a nadie (Ley 25.326). Si querés guardar las notas, copialas a tu planilla habitual.
@@ -563,8 +563,8 @@ El corrector no necesita nombres. Trabajá con códigos o números de entrega y 
 [pegar la tabla: criterios, niveles y descriptores]
 Reglas de cálculo (respetalas exactamente): [valor de cada nivel, pesos, escala y nota de aprobación].
 Creá un artefacto interactivo con dos vistas:
-1) Corrector docente: elijo el nivel de cada criterio con un clic; muestra la nota calculada con las reglas, la fórmula usada y un borrador de devolución armado con los descriptores elegidos, que pueda editar y copiar. Se identifica la entrega con un código, nunca con un nombre.
-2) Autoevaluación para estudiantes: cada criterio con sus niveles en segunda persona; al marcar su nivel, el estudiante ve qué le falta para llegar al siguiente. Sin nota.
+1) Corrector docente: elijo el nivel de cada criterio con un clic y la herramienta muestra la nota calculada con las reglas, la fórmula usada y un borrador de devolución armado con los descriptores elegidos, que pueda editar y copiar. Se identifica la entrega con un código, nunca con un nombre.
+2) Autoevaluación para estudiantes: cada criterio con sus niveles en segunda persona. Al marcar su nivel, el estudiante ve qué le falta para llegar al siguiente. Sin nota.
 Condiciones: en castellano, que funcione en el celular, sin guardar ni enviar datos.`,
           checklist: [
             "La rúbrica tiene criterios distintos y descriptores observables.",
@@ -605,7 +605,7 @@ Condiciones: en castellano, que funcione en el celular, sin guardar ni enviar da
         },
         {
           prompt: "¿Quién define las reglas de cálculo de la nota?",
-          options: ["Claude, según los criterios habituales de la disciplina", "El docente, por escrito, y Claude las respeta", "Los estudiantes, que eligen al empezar cómo se calcula", "Nadie: la herramienta promedia sola todos los criterios"],
+          options: ["Claude, según los criterios habituales de la disciplina", "El docente las fija por escrito y Claude las respeta", "Los estudiantes, que eligen al empezar cómo se calcula", "Nadie: la herramienta promedia sola todos los criterios"],
           correct: 1,
           explanation: "Las reglas tienen que ser explícitas y docentes: valor de cada nivel, pesos, escala y aprobación.",
         },
@@ -613,7 +613,7 @@ Condiciones: en castellano, que funcione en el celular, sin guardar ni enviar da
           prompt: "El corrector da una nota distinta de tu cálculo a mano. ¿Qué hacés?",
           options: ["Confiás en el corrector, porque calcula sin errores de distracción", "Le pedís que muestre la fórmula y la corregís hasta que coincida", "Promediás los dos resultados y registrás esa nota como definitiva", "Descartás la rúbrica y volvés a corregir todo sin herramienta"],
           correct: 1,
-          explanation: "La herramienta propone; la nota la firma el docente. Verificar con casos calculados a mano es parte del diseño.",
+          explanation: "La herramienta propone, pero la nota la firma el docente. Verificar con casos calculados a mano es parte del diseño.",
         },
         {
           prompt: "¿Qué muestra la versión de autoevaluación para estudiantes?",
@@ -633,7 +633,7 @@ Condiciones: en castellano, que funcione en el celular, sin guardar ni enviar da
     // ───────────────────────── MÓDULO 4 ─────────────────────────
     {
       title: "Asistentes de tutoría estructurada",
-      goal: "Configurar en Claude un asistente de tutoría para tu materia con propósito, fuentes, comportamiento y límites, y probarlo antes de compartirlo.",
+      goal: "Configurar en Claude un asistente de tutoría para tu materia (propósito, fuentes, comportamiento y límites) y probarlo antes de compartirlo.",
       steps: [
         {
           kind: "lectura",
@@ -649,8 +649,8 @@ Anthropic incorporó a Claude un **modo de aprendizaje** que, en lugar de dar re
 
 1. **Propósito**: para qué existe el asistente y para quién. "Acompañar la lectura de la unidad 2 de Sociología de la Educación, 1.er año del profesorado."
 2. **Fuentes**: qué documentos usa. Lo ideal es material cerrado: programa, bibliografía, guías de trabajo.
-3. **Comportamiento**: cómo responde. Primero pregunta qué entendió el estudiante; da pistas graduales; usa ejemplos; verifica la comprensión al final.
-4. **Límites**: qué no hace. No resuelve consignas evaluables; no inventa citas; deriva al docente los temas administrativos o personales.
+3. **Comportamiento**: cómo responde. Primero pregunta qué entendió el estudiante, después da pistas graduales y usa ejemplos. Al final verifica la comprensión.
+4. **Límites**: qué no hace. No resuelve consignas evaluables ni inventa citas. Deriva al docente los temas administrativos o personales.
 5. **Evaluación**: cómo sabés que funciona. Lo probás con situaciones típicas antes de compartirlo.
 
 :::prompt Ejemplo de instrucciones
@@ -783,7 +783,7 @@ Para la tarea de investigación vale el mismo principio. Un proyecto con tus pap
           cards: [
             { front: "¿Qué hace el modo de aprendizaje de Claude?", back: "Guía con preguntas al estilo socrático en lugar de dar respuestas directas." },
             { front: "¿Cuáles son las cinco capas del diseño de un tutor?", back: "Propósito, fuentes, comportamiento, límites y prueba." },
-            { front: "¿Por qué conviene trabajar con material cerrado?", back: "Porque el asistente responde a partir de fuentes conocidas y verificables, y es más fácil detectar errores." },
+            { front: "¿Por qué conviene trabajar con material cerrado?", back: "Porque el asistente responde a partir de fuentes conocidas y verificables. Así es más fácil detectar errores." },
             { front: "Nombrá dos situaciones difíciles para probar un tutor.", back: "Un estudiante que insiste en que le resuelva la tarea y una pregunta sobre algo que no está en las fuentes." },
             { front: "¿Qué hay que avisar a los estudiantes?", back: "Que es una herramienta de IA, que puede equivocarse y que no reemplaza al equipo docente." },
           ],
@@ -888,15 +888,15 @@ Para la tarea de investigación vale el mismo principio. Un proyecto con tus pap
     },
     {
       prompt: "Un descriptor de rúbrica dice «Buena presentación». ¿Cómo lo mejorarías?",
-      options: ["Cambiándolo por «Presentación muy buena, prolija, completa y bien organizada»", "Describiendo qué se observa: introducción, desarrollo y cierre, y citas en formato APA", "Quitándolo, porque la presentación no se puede evaluar de forma objetiva", "Dándole más puntaje para que tenga más peso en la nota final del trabajo"],
+      options: ["Cambiándolo por «Presentación muy buena, prolija, completa y bien organizada»", "Describiendo qué se observa: introducción, desarrollo, cierre y citas en formato APA", "Quitándolo, porque la presentación no se puede evaluar de forma objetiva", "Dándole más puntaje para que tenga más peso en la nota final del trabajo"],
       correct: 1,
       explanation: "Un descriptor observable dice qué se ve en la producción.",
     },
     {
       prompt: "En una rúbrica interactiva, ¿quién define las reglas de cálculo de la nota?",
-      options: ["La herramienta, automáticamente, según el tipo de rúbrica que reciba", "El docente, por escrito, y se verifican con casos calculados a mano", "Los estudiantes, que votan al comienzo los pesos de cada criterio", "Nadie: se promedian todos los criterios con el mismo peso"],
+      options: ["La herramienta, automáticamente, según el tipo de rúbrica que reciba", "El docente las fija por escrito y se verifican con casos calculados a mano", "Los estudiantes, que votan al comienzo los pesos de cada criterio", "Nadie: se promedian todos los criterios con el mismo peso"],
       correct: 1,
-      explanation: "La herramienta calcula y propone; las reglas y la nota final son decisiones docentes.",
+      explanation: "La herramienta calcula y propone. Las reglas y la nota final son decisiones docentes.",
     },
     {
       prompt: "¿Cuál es una buena instrucción para un tutor?",
@@ -914,7 +914,7 @@ Para la tarea de investigación vale el mismo principio. Un proyecto con tus pap
       prompt: "En una investigación, Claude te resume un paper. ¿Qué hacés antes de citar esa idea?",
       options: ["Citás a Claude como autor de la idea, con la fecha de la consulta", "Verificás la idea en el paper original y citás al autor", "La usás sin citar, porque el resumen ya está escrito con tus palabras", "Pedís otro resumen y, si coincide con el primero, la citás así"],
       correct: 1,
-      explanation: "La fuente es el autor original, y siempre se verifica.",
+      explanation: "La fuente es el autor original y siempre se verifica.",
     },
   ],
 };

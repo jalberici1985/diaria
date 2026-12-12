@@ -24,7 +24,7 @@ const curso: CourseContent = {
           body: `La **evaluación formativa** es la que se usa para ajustar la enseñanza y el aprendizaje mientras todavía hay tiempo: no para poner una nota, sino para saber dónde está cada estudiante y qué necesita para avanzar.
 
 :::dato Qué dice la investigación
-Black y Wiliam (1998) revisaron unos 250 estudios y concluyeron que fortalecer la evaluación formativa produce mejoras significativas en el aprendizaje. Un metaanálisis más reciente sobre la **devolución** (Wisniewski, Zierer y Hattie, 2020; 435 estudios) encontró un efecto medio de d = 0,48, mayor cuando la devolución da información sobre la tarea y el proceso, y no solo elogios o notas.
+Black y Wiliam (1998) revisaron unos 250 estudios y concluyeron que fortalecer la evaluación formativa produce mejoras significativas en el aprendizaje. Un metaanálisis más reciente sobre la **devolución** (Wisniewski, Zierer y Hattie, 2020; 435 estudios) encontró un efecto medio de d = 0,48, mayor cuando la devolución da información sobre la tarea y el proceso, no solo elogios o notas.
 :::
 
 ## Las tres preguntas de la devolución
@@ -55,7 +55,7 @@ La tercera es la que más se olvida y la que más ayuda. «Buen trabajo» o «Re
 - **Agrupar errores frecuentes** de un conjunto de respuestas anónimas para planificar la clase siguiente.
 
 :::atencion Lo que no se delega
-La IA puede redactar, pero el juicio sobre el trabajo es tuyo. Y nunca subas a una herramienta trabajos con nombre, documento u otros datos personales de estudiantes: anonimizá siempre (por ejemplo, reemplazá el nombre por «Estudiante 7»). La Ley 25.326 protege los datos personales en Argentina, y tu institución puede tener reglas propias.
+La IA puede redactar, pero el juicio sobre el trabajo es tuyo. Y nunca subas a una herramienta trabajos con nombre, documento u otros datos personales de estudiantes: anonimizá siempre (por ejemplo, reemplazá el nombre por «Estudiante 7»). La Ley 25.326 protege los datos personales en Argentina. Además, tu institución puede tener reglas propias.
 :::
 
 ## Devolución a tiempo
@@ -175,11 +175,11 @@ Para cada opción, decime qué significa que un estudiante la elija y qué harí
           prompt: "¿Cuál es el propósito central de la evaluación formativa?",
           options: ["Calificar con más frecuencia para tener más notas", "Ajustar la enseñanza y el aprendizaje a tiempo", "Ordenar a los estudiantes según su rendimiento", "Cumplir con el reglamento de evaluación vigente"],
           correct: 1,
-          explanation: "La formativa orienta el próximo paso; la sumativa certifica.",
+          explanation: "La formativa orienta el próximo paso y la sumativa certifica.",
         },
         {
           prompt: "¿Qué devolución es más útil?",
-          options: ["«Muy bien, se nota el esfuerzo; seguí trabajando así en las próximas entregas»", "«Revisar la redacción y la ortografía antes de volver a entregar»", "«Describís el caso sin usar los conceptos de la unidad: retomá X en el párrafo 2»", "«7/10: está aprobado, pero podría haber sido un trabajo más completo»"],
+          options: ["«Muy bien, se nota el esfuerzo. Seguí trabajando así en las próximas entregas»", "«Revisar la redacción y la ortografía antes de volver a entregar»", "«Describís el caso sin usar los conceptos de la unidad: retomá X en el párrafo 2»", "«7/10: está aprobado, pero podría haber sido un trabajo más completo»"],
           correct: 2,
           explanation: "Dice cómo va respecto del criterio y qué hacer a continuación.",
         },
@@ -217,7 +217,7 @@ Para cada opción, decime qué significa que un estudiante la elija y qué harí
 
 ## Por qué casos
 
-Un **caso** presenta una situación concreta, con datos, actores y restricciones, y pide tomar decisiones fundamentadas. Exige aplicar conceptos, no repetirlos. Los casos funcionan especialmente bien cuando están **situados**: usan datos de la cursada, de la región, de la institución o de una experiencia compartida en clase.
+Un **caso** presenta una situación concreta, con datos, actores y restricciones. Pide tomar decisiones fundamentadas. Exige aplicar conceptos, no repetirlos. Los casos funcionan especialmente bien cuando están **situados**: usan datos de la cursada, de la región, de la institución o de una experiencia compartida en clase.
 
 :::idea Cinco rasgos de un buen caso
 1. Tiene **datos** concretos (y algún dato irrelevante, como en la vida real).
@@ -436,7 +436,7 @@ Después, generá dos variantes del caso con datos distintos y la misma dificult
           kind: "lectura",
           title: "Rúbricas que orientan y evalúan",
           minutes: 12,
-          body: `Una **rúbrica** es una matriz que cruza **criterios** (qué se evalúa) con **niveles de logro** (qué tan bien), y describe en cada celda cómo se ve ese nivel. Bien construida, sirve para tres cosas a la vez: evaluar con más consistencia, dar devolución y que los estudiantes sepan qué se espera **antes** de empezar.
+          body: `Una **rúbrica** es una matriz que cruza **criterios** (qué se evalúa) con **niveles de logro** (qué tan bien) y describe en cada celda cómo se ve ese nivel. Bien construida, sirve para tres cosas a la vez: evaluar con más consistencia, dar devolución y que los estudiantes sepan qué se espera **antes** de empezar.
 
 :::dato Qué dice la investigación
 Jonsson y Svingby (2007) revisaron 75 estudios y concluyeron que las rúbricas mejoran la confiabilidad de la evaluación, sobre todo si son analíticas, específicas de la tarea y acompañadas de ejemplos. Panadero y Jonsson (2013) mostraron que su uso formativo favorece la autorregulación cuando los estudiantes las usan para revisar su propio trabajo.
@@ -472,7 +472,7 @@ Jonsson y Svingby (2007) revisaron 75 estudios y concluyeron que las rúbricas m
 - Redactar una **versión para estudiantes** en lenguaje claro, en forma de lista de autoevaluación.
 
 :::atencion Corrección automática
-Usar la IA para **calificar** trabajos reales exige mucho cuidado: puede ser inconsistente, puede tener sesgos y los datos de estudiantes no deben salir de los sistemas institucionales. En este curso la usamos para **diseñar y calibrar** la rúbrica; la evaluación sigue siendo docente.
+Usar la IA para **calificar** trabajos reales exige mucho cuidado: puede ser inconsistente, puede tener sesgos y los datos de estudiantes no deben salir de los sistemas institucionales. En este curso la usamos para **diseñar y calibrar** la rúbrica. La evaluación sigue siendo docente.
 :::
 
 :::idea Para seguir aprendiendo
@@ -506,7 +506,7 @@ Una vez que tu rúbrica está calibrada, se puede convertir en una herramienta i
               "Del adjetivo vago al descriptor observable, con dos ejemplos.",
               "Calibrar: aplicar la rúbrica a dos ejemplos de distinta calidad y ajustar donde hubo duda.",
               "La versión para estudiantes como lista de autoevaluación, compartida antes de la tarea.",
-              "Cierre: la IA ayuda a diseñar y calibrar; la evaluación sigue siendo docente."
+              "Cierre: la IA ayuda a diseñar y calibrar, pero la evaluación sigue siendo docente."
             ]
         },
         {
@@ -547,7 +547,7 @@ Una vez que tu rúbrica está calibrada, se puede convertir en una herramienta i
           ],
           prompt: `Te paso un caso evaluativo y su objetivo: [pegar].
 Construí una rúbrica analítica con 4 criterios y 4 niveles (inicial, en desarrollo, logrado, destacado), en formato tabla.
-Reglas: los criterios no se superponen; cada descriptor describe algo observable en el trabajo; evitá adjetivos como «adecuado», «bueno» o «correcto»; cada nivel muestra más calidad que el anterior, no solo más cantidad.
+Reglas: los criterios no se superponen. Cada descriptor describe algo observable en el trabajo. Evitá adjetivos como «adecuado», «bueno» o «correcto». Cada nivel muestra más calidad que el anterior, no solo más cantidad.
 Al final, señalá el descriptor que te parezca más difícil de aplicar y por qué.`,
           checklist: [
             "Los criterios se desprenden del objetivo.",
@@ -864,7 +864,7 @@ Uso datos ficticios: no te voy a pasar datos reales.`,
   final: [
     {
       prompt: "¿Qué diferencia a la evaluación formativa de la sumativa?",
-      options: ["La formativa no tiene criterios y la sumativa usa siempre una rúbrica", "La formativa orienta a tiempo; la sumativa certifica al final", "La sumativa es siempre oral y la formativa siempre escrita", "No hay diferencia: son dos nombres para la misma práctica"],
+      options: ["La formativa no tiene criterios y la sumativa usa siempre una rúbrica", "La formativa orienta a tiempo y la sumativa certifica al final", "La sumativa es siempre oral y la formativa siempre escrita", "No hay diferencia: son dos nombres para la misma práctica"],
       correct: 1,
       explanation: "Distinto propósito y distinto momento.",
     },

@@ -3,7 +3,7 @@ import type { CourseContent } from "./types";
 const curso: CourseContent = {
   slug: "gemini-notebook-educacion-superior",
   welcome:
-    "Gemini Notebook (la herramienta de Google que hasta julio de 2026 se llamaba NotebookLM) trabaja sobre las fuentes que vos le das: tu programa, tu bibliografía, tus reglamentos. En este curso vas a armar el cuaderno de una unidad de tu materia, aprender a hacerle preguntas que crucen documentos con citas verificables, y producir una guía de estudio y un resumen en audio para tus estudiantes.",
+    "Gemini Notebook (la herramienta de Google que hasta julio de 2026 se llamaba NotebookLM) trabaja sobre las fuentes que vos le das: tu programa, tu bibliografía, tus reglamentos. En este curso vas a armar el cuaderno de una unidad de tu materia, aprender a hacerle preguntas que crucen documentos con citas verificables y producir una guía de estudio y un resumen en audio para tus estudiantes.",
   outcomes: [
     "Seleccionar y organizar las fuentes de una unidad en un cuaderno bien curado.",
     "Hacer consultas que crucen varios documentos y verificar cada cita.",
@@ -58,7 +58,7 @@ Cargá material que tengas derecho a usar con tus estudiantes. No subas planilla
 
 ## Lo que cambió en 2026
 
-En julio de 2026, NotebookLM pasó a llamarse **Gemini Notebook**. Según Google, es el mismo producto: los cuadernos y los enlaces anteriores siguen funcionando, y ahora también se puede llegar a ellos desde la app de Gemini y la Búsqueda, además de ejecutar código para analizar datos. Si encontrás material o tutoriales que dicen «NotebookLM», hablan de esta misma herramienta. Los nombres de menús y los límites de fuentes varían según el plan y la versión, así que en este curso nos concentramos en **criterios** que sirven más allá de dónde esté cada botón.`,
+En julio de 2026, NotebookLM pasó a llamarse **Gemini Notebook**. Según Google, es el mismo producto: los cuadernos y los enlaces anteriores siguen funcionando. Ahora también se puede llegar a ellos desde la app de Gemini y la Búsqueda, además de ejecutar código para analizar datos. Si encontrás material o tutoriales que dicen «NotebookLM», hablan de esta misma herramienta. Los nombres de menús y los límites de fuentes varían según el plan y la versión, así que en este curso nos concentramos en **criterios** que sirven más allá de dónde esté cada botón.`,
         },
         {
           kind: "esquema",
@@ -81,9 +81,9 @@ En julio de 2026, NotebookLM pasó a llamarse **Gemini Notebook**. Según Google
             title: "Video: armar el cuaderno de una unidad",
             minutes: 6,
             script: [
-              "Apertura: un cuaderno responde tan bien como las fuentes que le das; la idea de material cerrado.",
+              "Apertura: un cuaderno responde tan bien como las fuentes que le das: la idea de material cerrado.",
               "Criterios de curaduría: qué fuentes entran, cuáles quedan afuera y por qué.",
-              "Nombrar cada fuente con autor, año y título breve, y describirla en una línea.",
+              "Nombrar cada fuente con autor, año y título breve. Describirla en una línea.",
               "La nota de guía: qué trabaja la unidad y qué preguntas orientan el estudio.",
               "La primera pregunta de control y cómo revisar que las citas lleven al párrafo correcto.",
               "Cierre: derechos sobre el material y nada de datos personales de estudiantes."
@@ -195,7 +195,7 @@ Usá solo la información de las fuentes y citá cada afirmación.`,
     // ───────────────────────── MÓDULO 2 ─────────────────────────
     {
       title: "Síntesis cruzada de documentos",
-      goal: "Formular preguntas que comparen y relacionen varias fuentes, y verificar cada cita antes de usar la respuesta.",
+      goal: "Formular preguntas que comparen y relacionen varias fuentes y verificar cada cita antes de usar la respuesta.",
       steps: [
         {
           kind: "lectura",
@@ -232,7 +232,7 @@ Cada afirmación de la respuesta trae un número que te lleva al fragmento origi
 
 ## Del chat a la nota
 
-Cuando una respuesta te sirve, guardala como **nota** dentro del cuaderno. Las notas guardadas pueden volver a usarse como fuente, y te permiten construir de a poco una síntesis de la unidad verificada por vos. Marcá en cada nota si ya la verificaste.
+Cuando una respuesta te sirve, guardala como **nota** dentro del cuaderno. Las notas guardadas pueden volver a usarse como fuente. También te permiten construir de a poco una síntesis de la unidad verificada por vos. Marcá en cada nota si ya la verificaste.
 
 ## Uso con estudiantes
 
@@ -269,7 +269,7 @@ Si querés llevar estas síntesis a fichas de lectura y a un apunte propio citad
               "Por qué una respuesta con citas no es automáticamente correcta.",
               "La rutina de verificación en cuatro pasos, contada con un ejemplo de dos autores.",
               "Las frases que merecen doble revisión: «todos los autores coinciden», «es ampliamente aceptado».",
-              "Del chat a la nota verificada, y la actividad del error plantado para estudiantes."
+              "Del chat a la nota verificada. La actividad del error plantado para estudiantes."
             ]
         },
         {
@@ -474,7 +474,7 @@ Proponé un esquema de práctica distribuida: tarjetas el día de la clase, el c
 Según la versión, el cuaderno también ofrece un modo de **guía de aprendizaje** que, en lugar de dar respuestas, hace preguntas abiertas y acompaña paso a paso. Es una buena opción para que tus estudiantes estudien con el cuaderno sin que la herramienta piense por ellos.
 
 :::idea Para seguir aprendiendo
-Una guía de estudio acompaña a un texto; no lo reemplaza. Si lo que necesitás es escribir tu propio apunte de la materia, con tu voz y bibliografía verificada, el curso **Elaboración de Apuntes y Gestión Bibliográfica con IA** se dedica a eso.
+Una guía de estudio acompaña a un texto, no lo reemplaza. Si lo que necesitás es escribir tu propio apunte de la materia, con tu voz y bibliografía verificada, el curso **Elaboración de Apuntes y Gestión Bibliográfica con IA** se dedica a eso.
 :::`,
         },
         {
@@ -547,8 +547,8 @@ Una guía de estudio acompaña a un texto; no lo reemplaza. Si lo que necesitás
           intro: "Tercera pieza del entregable: una guía de lectura con preguntas orientadoras, diez tarjetas y un cuestionario corto.",
           steps: [
             "Usá la consigna de abajo para generar el borrador de la guía de lectura.",
-            "Revisá que las preguntas no se respondan copiando una frase; reescribí las que fallen.",
-            "Generá tarjetas y quedate con las 10 mejores; reescribí al menos dos para que pidan aplicar.",
+            "Revisá que las preguntas no se respondan copiando una frase. Reescribí las que fallen.",
+            "Generá tarjetas y quedate con las 10 mejores. Reescribí al menos dos para que pidan aplicar.",
             "Generá un cuestionario de 5 preguntas y mejorá las opciones incorrectas.",
             "Armá un documento con la guía, las tarjetas, el cuestionario y el esquema de práctica distribuida.",
           ],
@@ -625,7 +625,7 @@ Ninguna pregunta tiene que poder responderse copiando una frase textual. Citá l
     // ───────────────────────── MÓDULO 4 ─────────────────────────
     {
       title: "Resúmenes en audio",
-      goal: "Producir, personalizar y revisar un resumen en audio de una unidad, y decidir cómo integrarlo en la cursada.",
+      goal: "Producir, personalizar y revisar un resumen en audio de una unidad y decidir cómo integrarlo en la cursada.",
       steps: [
         {
           kind: "lectura",
@@ -782,7 +782,7 @@ Tres usos que funcionan:
           prompt: `Audiencia: estudiantes de [nivel] que todavía no leyeron la bibliografía de la unidad [nombre].
 Foco: [conceptos centrales] y la diferencia entre [autor A] y [autor B].
 Tono: claro y cercano, con ejemplos de la vida universitaria en Argentina.
-Límites: no agregues información que no esté en las fuentes; si algo es una interpretación, decilo.
+Límites: no agregues información que no esté en las fuentes. Si algo es una interpretación, decilo.
 Duración: breve, alrededor de 8 minutos.
 Cierre: terminá con dos preguntas para pensar antes de la próxima clase.`,
           checklist: [

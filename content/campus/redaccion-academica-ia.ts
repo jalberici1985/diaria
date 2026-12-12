@@ -24,7 +24,7 @@ const curso: CourseContent = {
           body: `Una buena bibliografía empieza por una buena **búsqueda** y se sostiene con una buena **organización**. La IA puede ayudar en ambas, pero tiene un límite importante: los chats generales pueden **inventar referencias** que parecen reales.
 
 :::dato Qué dice la investigación
-Walters y Wilder (2023) analizaron 636 citas generadas por ChatGPT para trabajos académicos: el 55% de las citas de GPT-3.5 y el 18% de las de GPT-4 eran inventadas, y muchas de las reales tenían errores. Los modelos mejoraron desde entonces, pero la regla sigue vigente: **toda referencia se verifica en una fuente académica**.
+Walters y Wilder (2023) analizaron 636 citas generadas por ChatGPT para trabajos académicos: el 55% de las citas de GPT-3.5 y el 18% de las de GPT-4 eran inventadas. Además, muchas de las reales tenían errores. Los modelos mejoraron desde entonces, pero la regla sigue vigente: **toda referencia se verifica en una fuente académica**.
 :::
 
 ## Dónde buscar
@@ -41,8 +41,8 @@ Walters y Wilder (2023) analizaron 636 citas generadas por ChatGPT para trabajos
 
 1. Escribí tu **pregunta** en una oración.
 2. Extraé los **conceptos** centrales y sus sinónimos (también en inglés).
-3. Combinalos: comillas para frases exactas («evaluación formativa»), OR para sinónimos, y filtros por año.
-4. Leé títulos y resúmenes; seguí las **referencias** de los artículos más útiles y las publicaciones que **los citan**.
+3. Combinalos: comillas para frases exactas («evaluación formativa»), OR para sinónimos y filtros por año.
+4. Leé títulos y resúmenes. Seguí las **referencias** de los artículos más útiles y las publicaciones que **los citan**.
 
 :::idea La IA para buscar, no para inventar
 Usá la IA para **ampliar palabras de búsqueda**, traducir conceptos o sugerir autores para rastrear. Después buscá cada sugerencia en una fuente académica. Las herramientas que buscan en bases reales y enlazan cada fuente son más seguras que un chat general, pero igual conviene abrir cada enlace.
@@ -50,10 +50,10 @@ Usá la IA para **ampliar palabras de búsqueda**, traducir conceptos o sugerir 
 
 ## Zotero: tu biblioteca
 
-**Zotero** es un gestor bibliográfico gratuito y de código abierto. Desde 2026 publica versiones nuevas cada pocas semanas (en enero salió Zotero 8, con un diálogo de citas renovado); todo lo de este curso funciona en las versiones recientes. Con su conector para el navegador, guardás una referencia con un clic desde Google Académico, una revista o un catálogo, con sus metadatos y, si está disponible, el PDF. Después:
+**Zotero** es un gestor bibliográfico gratuito y de código abierto. Desde 2026 publica versiones nuevas cada pocas semanas (en enero salió Zotero 8, con un diálogo de citas renovado). Todo lo de este curso funciona en las versiones recientes. Con su conector para el navegador, guardás una referencia con un clic desde Google Académico, una revista o un catálogo, con sus metadatos y, si está disponible, el PDF. Después:
 
 - Organizás en **colecciones** (por proyecto, materia o unidad) y **etiquetas** (por tema o estado de lectura).
-- Leés y **subrayás** los PDF dentro de Zotero; las anotaciones quedan guardadas.
+- Leés y **subrayás** los PDF dentro de Zotero y las anotaciones quedan guardadas.
 - Insertás **citas y bibliografía** en Word, LibreOffice o Google Docs en el estilo que elijas (APA 7, por ejemplo).
 - Sumás **complementos** para tareas como verificar DOI o ver cómo citan otros artículos a una fuente.
 
@@ -148,7 +148,7 @@ Zotero guarda lo que encuentra en la página. Revisá autor, año, título y DOI
             "Escribí la pregunta de búsqueda de una unidad de tu materia.",
             "Usá la consigna de abajo para ampliar las palabras de búsqueda.",
             "Buscá en al menos dos fuentes y guardá 10 referencias en una colección.",
-            "Verificá autor, año, título y DOI de cada una, y etiquetalas por tema.",
+            "Verificá autor, año, título y DOI de cada una. Después etiquetalas por tema.",
           ],
           prompt: `Estoy buscando bibliografía académica para esta pregunta: [pregunta].
 Proponé:
@@ -174,7 +174,7 @@ No inventes referencias ni títulos de artículos: solo términos y estrategias 
           minutes: 4,
           cards: [
             { front: "¿Qué encontraron Walters y Wilder (2023)?", back: "Que un 55% (GPT-3.5) y un 18% (GPT-4) de las citas generadas eran inventadas." },
-            { front: "¿Para qué conviene usar la IA en la búsqueda?", back: "Para ampliar palabras de búsqueda, traducir conceptos y sugerir qué rastrear; no para obtener referencias." },
+            { front: "¿Para qué conviene usar la IA en la búsqueda?", back: "Para ampliar palabras de búsqueda, traducir conceptos y sugerir qué rastrear, no para obtener referencias." },
             { front: "¿Para qué sirve Crossref?", back: "Para verificar metadatos y DOI de un artículo." },
             { front: "¿Qué hace el conector de Zotero?", back: "Guarda la referencia con sus metadatos (y el PDF si está disponible) con un clic." },
             { front: "¿Qué revisás de cada referencia guardada?", back: "Autor, año, título y DOI." },
@@ -254,7 +254,7 @@ Con el texto cargado en una herramienta que trabaje sobre tus documentos (por ej
 Pero hay campos que **no se delegan**:
 
 - **Citas textuales**: verificalas con el PDF, palabra por palabra y con la página. Los modelos pueden alterar una frase y presentarla como textual.
-- **Comentario propio**: es tu lectura; si lo escribe la IA, deja de ser tuyo.
+- **Comentario propio**: es tu lectura. Si lo escribe la IA, deja de ser tuyo.
 - **Uso posible**: depende de tu materia y tus estudiantes.
 
 :::atencion Leer sigue siendo necesario
@@ -263,7 +263,7 @@ Un resumen generado no reemplaza la lectura: puede omitir matices, aplanar debat
 
 ## Fichas en Zotero
 
-Podés guardar la ficha como **nota** dentro de la referencia en Zotero. Así queda junto al PDF y sus subrayados, y aparece cuando buscás por autor, tema o etiqueta. Las anotaciones hechas en el lector de Zotero pueden convertirse en una nota, con el número de página incluido.
+Podés guardar la ficha como **nota** dentro de la referencia en Zotero. Así queda junto al PDF y sus subrayados. Además, aparece cuando buscás por autor, tema o etiqueta. Las anotaciones hechas en el lector de Zotero pueden convertirse en una nota, con el número de página incluido.
 
 :::idea Para seguir aprendiendo
 Acá fichamos texto por texto. Si querés trabajar con varias fuentes a la vez, hacer preguntas que las comparen y verificar cada cita en un mismo cuaderno, ese es el centro del curso **Gemini Notebook en Educación Superior**.
@@ -273,7 +273,7 @@ Acá fichamos texto por texto. Si querés trabajar con varias fuentes a la vez, 
           kind: "esquema",
           title: "Qué se delega y qué no",
           minutes: 3,
-          intro: "La IA acelera los campos descriptivos; los campos interpretativos son tuyos.",
+          intro: "La IA acelera los campos descriptivos. Los campos interpretativos son tuyos.",
           diagram: {
             type: "comparacion",
             left: {
@@ -374,13 +374,13 @@ Acá fichamos texto por texto. Si querés trabajar con varias fuentes a la vez, 
           steps: [
             "Elegí tres textos centrales de la colección del módulo 1.",
             "Cargá el primero en una herramienta que trabaje sobre documentos y usá la consigna de abajo.",
-            "Leé el texto y corregí el borrador; verificá cada cita textual con el PDF.",
+            "Leé el texto y corregí el borrador. Verificá cada cita textual con el PDF.",
             "Escribí el comentario propio y el uso posible.",
             "Repetí con los otros dos textos y guardá las fichas como notas en Zotero.",
           ],
           prompt: `Con el documento cargado, prepará el borrador de una ficha de lectura con estos campos:
 Tema y pregunta del texto | Tesis en una oración | Argumentos principales (3 a 5) | Conceptos centrales con su definición según el texto | 3 citas textuales con número de página.
-Reglas: usá solo el documento; separá con claridad paráfrasis y cita textual; si un dato no está en el texto, escribí «no consta».
+Reglas: usá solo el documento y separá con claridad paráfrasis y cita textual. Si un dato no está en el texto, escribí «no consta».
 No escribas comentario personal ni valoración: esa parte la hago yo.`,
           checklist: [
             "Cada ficha tiene la referencia APA desde Zotero.",
@@ -527,8 +527,8 @@ Guías de estudio, tarjetas y resúmenes en audio generados a partir de tus fuen
               "Partes de un buen apunte: propósito, estructura, desarrollo con voz propia, ejemplos y actividades.",
               "Pedirle a la IA una estructura a partir de tus fichas y ajustarla con tu criterio.",
               "Ejemplos situados y preguntas de práctica al final de cada sección.",
-              "Citas y bibliografía desde Zotero, y la nota de uso de IA.",
-              "Cierre: primero el apunte completo; después, los otros formatos."
+              "Citas y bibliografía desde Zotero. La nota de uso de IA.",
+              "Cierre: primero el apunte completo y después los otros formatos."
             ]
         },
         {
@@ -588,7 +588,7 @@ Usá solo las ideas de las fichas y señalá qué autor sostiene cada una.`,
           title: "Repaso rápido",
           minutes: 4,
           cards: [
-            { front: "¿Qué hace un apunte respecto de la bibliografía?", back: "La acompaña y la hace accesible; no la reemplaza." },
+            { front: "¿Qué hace un apunte respecto de la bibliografía?", back: "La acompaña y la hace accesible, pero no la reemplaza." },
             { front: "¿Qué tiene cada sección del apunte?", back: "Un concepto, un ejemplo y la referencia a la bibliografía." },
             { front: "¿Por qué incluir preguntas al final de cada sección?", back: "Porque la práctica de recuperación es una de las técnicas de estudio más útiles." },
             { front: "¿Qué es un título que dice la idea?", back: "Uno que enuncia el mensaje («La evaluación formativa sirve para ajustar…») y no solo el tema." },
@@ -617,7 +617,7 @@ Usá solo las ideas de las fichas y señalá qué autor sostiene cada una.`,
           prompt: "¿Qué pedido a la IA conserva tu autoría del apunte?",
           options: ["«Escribí el apunte completo y después lo reviso»", "«Proponé una estructura a partir de mis fichas»", "«Reescribí el capítulo con otras palabras»", "«Agregá ejemplos y autores que conozcas»"],
           correct: 1,
-          explanation: "Vos redactás; la IA ayuda a organizar.",
+          explanation: "Vos redactás y la IA ayuda a organizar.",
         },
         {
           prompt: "Usaste IA para elaborar el apunte. ¿Qué corresponde?",
@@ -637,7 +637,7 @@ Usá solo las ideas de las fichas y señalá qué autor sostiene cada una.`,
     // ───────────────────────── MÓDULO 4 ─────────────────────────
     {
       title: "Revisión y verificación de fuentes",
-      goal: "Aplicar un protocolo de verificación a referencias, citas y datos, y declarar el uso de IA de forma correcta.",
+      goal: "Verificar referencias, citas y datos con un protocolo y declarar el uso de IA de forma correcta.",
       steps: [
         {
           kind: "lectura",
@@ -670,10 +670,10 @@ Título que suena demasiado justo para tu tema, DOI que no resuelve o lleva a ot
 
 Las normas **APA 7** distinguen dos situaciones:
 
-- **Citar** una herramienta de IA cuando reproducís o parafraseás su respuesta: se cita al desarrollador como autor, con el nombre y la versión del modelo, y se describe en el texto la consigna utilizada.
+- **Citar** una herramienta de IA cuando reproducís o parafraseás su respuesta: se cita al desarrollador como autor, con el nombre y la versión del modelo. En el texto se describe la consigna utilizada.
 - **Declarar** el uso de IA en la elaboración del trabajo (por ejemplo, para organizar, revisar o traducir), en una nota o sección de métodos, según lo que pida la institución o la revista.
 
-En septiembre de 2025, APA actualizó sus orientaciones (McAdoo, Denneny y Lee, 2025): el autor de la referencia es la empresa que desarrolla la herramienta, y si solo usaste la IA para revisar tu propia escritura puede alcanzar con una referencia general a la herramienta en lugar de citar cada conversación. Revisá la guía vigente antes de cerrar un trabajo.
+En septiembre de 2025, APA actualizó sus orientaciones (McAdoo, Denneny y Lee, 2025): el autor de la referencia es la empresa que desarrolla la herramienta. Si solo usaste la IA para revisar tu propia escritura puede alcanzar con una referencia general a la herramienta en lugar de citar cada conversación. Revisá la guía vigente antes de cerrar un trabajo.
 
 :::atencion La IA no es autora
 Las herramientas de IA no pueden figurar como autoras: no pueden asumir responsabilidad por el contenido. La responsabilidad por cada afirmación y cada referencia es de quien firma.
@@ -712,7 +712,7 @@ Las herramientas de IA no pueden figurar como autoras: no pueden asumir responsa
               "El protocolo en cuatro pasos: existencia, metadatos, contenido y cita textual.",
               "Las señales de alarma: un DOI que no resuelve o lleva a otro artículo, un volumen que no corresponde al año.",
               "Herramientas que ayudan a verificar: buscadores académicos y bases de DOI.",
-              "Cómo declarar el uso de IA según APA, y por qué una IA no puede ser autora.",
+              "Cómo declarar el uso de IA según APA y por qué una IA no puede ser autora.",
               "Cierre: la lista final antes de compartir el apunte."
             ]
         },
@@ -828,7 +828,7 @@ No corrijas ni completes referencias por tu cuenta: solo señalá los problemas 
           minutes: 4,
           cards: [
             { front: "¿Cuáles son los cuatro pasos del protocolo?", back: "Existencia, metadatos, contenido y cita textual." },
-            { front: "Nombrá dos señales de una referencia inventada.", back: "DOI que no resuelve o lleva a otro artículo; volumen que no corresponde al año (también: autores reales combinados)." },
+            { front: "Nombrá dos señales de una referencia inventada.", back: "DOI que no resuelve o lleva a otro artículo. Volumen que no corresponde al año (también: autores reales combinados)." },
             { front: "¿Cuándo se cita una herramienta de IA en APA?", back: "Cuando reproducís o parafraseás su respuesta: el desarrollador figura como autor." },
             { front: "¿Puede una IA figurar como autora?", back: "No: no puede asumir responsabilidad por el contenido." },
             { front: "¿Qué es una referencia huérfana?", back: "Una entrada de la bibliografía que no se cita en el texto, o una cita sin entrada." },

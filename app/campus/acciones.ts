@@ -95,7 +95,7 @@ export type EntregaResult = { ok: true; sent: boolean } | { ok: false; error: st
  */
 export async function guardarEntrega(slug: string, module: number, body: string, submit: boolean): Promise<EntregaResult> {
   const { u, course, content, done, admin } = await load(slug);
-  if (admin) return { ok: false, error: "Como administrador ves la consigna; las entregas las hacen los estudiantes." };
+  if (admin) return { ok: false, error: "Como administrador ves la consigna. Las entregas las hacen los estudiantes." };
   if (done.has(DELIVERABLE_KEY)) return { ok: false, error: "Ya enviaste el entregable final: tus entregas quedaron cerradas." };
   const text = String(body ?? "").replace(/\r\n/g, "\n").trim();
   let max: number;
