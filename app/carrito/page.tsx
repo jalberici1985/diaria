@@ -103,11 +103,11 @@ export default function Carrito() {
               Finalizar compra
             </button>
             <p className="text-xs leading-relaxed text-slate-600">
-              Al registrarse, usted acepta los{" "}
+              Al finalizar la compra se aceptan los{" "}
               <Link href="/terminos" className="font-semibold text-brand underline">Términos y Condiciones</Link>.
             </p>
             <p className="text-xs leading-relaxed text-slate-600">
-              Si necesita una factura, por favor envíe un mail dentro de las 24 horas de realizado el pago a {EMAIL}.
+              Para solicitar factura, escribir a {EMAIL} dentro de las 24 horas de realizado el pago.
             </p>
           </>
         )}

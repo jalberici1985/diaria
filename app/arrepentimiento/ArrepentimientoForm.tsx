@@ -8,12 +8,12 @@ export default function ArrepentimientoForm({ email }: { email: string }) {
   if (res?.ok)
     return (
       <div className="space-y-3 rounded-2xl border border-brand/30 bg-mint p-5">
-        <p className="font-bold text-navy">Recibimos tu solicitud de arrepentimiento.</p>
-        <p className="text-sm text-slate-700">Tu código de identificación es:</p>
+        <p className="font-bold text-navy">Solicitud de arrepentimiento recibida.</p>
+        <p className="text-sm text-slate-700">Código de identificación:</p>
         <p className="font-mono text-2xl font-bold tracking-wider text-brand">{res.code}</p>
         <p className="text-sm text-slate-700">
-          Guardalo: sirve para hacer el seguimiento. Te vamos a escribir al correo que indicaste para confirmar la baja y la devolución del dinero
-          por el mismo medio de pago. Ante cualquier consulta, escribinos a {email} indicando el código.
+          Conviene guardarlo: sirve para hacer el seguimiento. La confirmación de la baja y de la devolución del dinero por el mismo medio de pago
+          llega al correo indicado. Para cualquier consulta, escribir a {email} con el código.
         </p>
       </div>
     );
@@ -30,7 +30,7 @@ export default function ArrepentimientoForm({ email }: { email: string }) {
         </label>
       </div>
       <label className="block space-y-1">
-        <span className="text-xs font-semibold text-slate-600">Curso o cursos que querés cancelar *</span>
+        <span className="text-xs font-semibold text-slate-600">Curso o cursos a cancelar *</span>
         <input name="cursos" required maxLength={500} className={field} />
       </label>
       <div className="grid gap-3 sm:grid-cols-2">
@@ -39,7 +39,7 @@ export default function ArrepentimientoForm({ email }: { email: string }) {
           <input name="fecha" type="date" className={field} />
         </label>
         <label className="block space-y-1">
-          <span className="text-xs font-semibold text-slate-600">Número de operación o comprobante (si lo tenés)</span>
+          <span className="text-xs font-semibold text-slate-600">Número de operación o comprobante (opcional)</span>
           <input name="operacion" maxLength={80} className={field} />
         </label>
       </div>
@@ -51,7 +51,7 @@ export default function ArrepentimientoForm({ email }: { email: string }) {
       <button disabled={pending} className="rounded-full bg-brand px-5 py-2.5 text-sm font-bold text-white hover:bg-navy disabled:opacity-60">
         {pending ? "Enviando…" : "Enviar solicitud de arrepentimiento"}
       </button>
-      <p className="text-xs text-slate-500">No hace falta tener cuenta ni iniciar sesión. No tenés que explicar el motivo.</p>
+      <p className="text-xs text-slate-500">No hace falta tener cuenta ni iniciar sesión, ni explicar el motivo.</p>
     </form>
   );
 }

@@ -14,16 +14,16 @@ const SECCIONES: { t: string; p: React.ReactNode[] }[] = [
   {
     t: "2. Qué datos recogemos",
     p: [
-      "Al inscribirte: nombre, apellido, correo electrónico y cursos adquiridos. Los datos de pago los procesa el proveedor de pagos; DIARIA no guarda números de tarjeta.",
+      "En la inscripción: nombre, apellido, correo electrónico y cursos adquiridos. Los datos de pago los procesa el proveedor de pagos; DIARIA no guarda números de tarjeta.",
       "Durante la cursada: avance en los módulos, respuestas a las tarjetas de evaluación, entregas y resultado de la evaluación final.",
       "Al emitir un certificado: nombre tal como figura en el certificado, curso, fecha de emisión, calificación final y código de verificación.",
-      "Si usás el botón de arrepentimiento o pedís una contraseña nueva: los datos que completes en ese formulario.",
+      "Al usar el botón de arrepentimiento o pedir una contraseña nueva: los datos que se completan en ese formulario.",
     ],
   },
   {
     t: "3. Para qué los usamos",
     p: [
-      "Para gestionar la inscripción y el acceso al campus, registrar el avance, corregir entregas, emitir y verificar certificados, atender consultas y solicitudes, y cumplir obligaciones legales y contables. No vendemos ni cedemos tus datos con fines comerciales y no los usamos para publicidad de terceros.",
+      "Para gestionar la inscripción y el acceso al campus, registrar el avance, corregir entregas, emitir y verificar certificados, atender consultas y solicitudes, y cumplir obligaciones legales y contables. No vendemos ni cedemos los datos con fines comerciales y no los usamos para publicidad de terceros.",
       "Completar los datos de inscripción es necesario para cursar y obtener el certificado: sin ellos no podemos darte acceso al campus.",
     ],
   },
@@ -43,13 +43,13 @@ const SECCIONES: { t: string; p: React.ReactNode[] }[] = [
   {
     t: "6. Cookies y almacenamiento en el navegador",
     p: [
-      "Usamos una única cookie técnica para mantener tu sesión en el campus, y el almacenamiento del navegador para recordar el carrito. No usamos cookies de publicidad ni de seguimiento de terceros.",
+      "Usamos una única cookie técnica para mantener la sesión en el campus, y el almacenamiento del navegador para recordar el carrito. No usamos cookies de publicidad ni de seguimiento de terceros.",
     ],
   },
   {
     t: "7. Tus derechos",
     p: [
-      `Podés pedir el acceso a tus datos, su rectificación, actualización o supresión escribiendo a ${EMAIL}. El acceso es gratuito a intervalos no inferiores a seis meses, salvo que acredites un interés legítimo (Ley N° 25.326, art. 14). Respondemos los pedidos de acceso dentro de los 10 días corridos y los de rectificación o supresión dentro de los 5 días hábiles.`,
+      `El acceso a los datos personales, su rectificación, actualización o supresión se pueden pedir escribiendo a ${EMAIL}. El acceso es gratuito a intervalos no inferiores a seis meses, salvo que se acredite un interés legítimo (Ley N° 25.326, art. 14). Respondemos los pedidos de acceso dentro de los 10 días corridos y los de rectificación o supresión dentro de los 5 días hábiles.`,
       "La supresión no procede cuando los datos deban conservarse por una obligación legal o para la verificación de un certificado ya emitido.",
       "LA AGENCIA DE ACCESO A LA INFORMACIÓN PÚBLICA, en su carácter de Órgano de Control de la Ley N° 25.326, tiene la atribución de atender las denuncias y reclamos que interpongan quienes resulten afectados en sus derechos por incumplimiento de las normas vigentes en materia de protección de datos personales.",
     ],

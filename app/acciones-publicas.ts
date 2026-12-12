@@ -29,9 +29,9 @@ export async function solicitarArrepentimiento(_prev: ArrepentimientoResult, for
   const name = texto(form, "nombre", 120);
   const email = texto(form, "correo", 160).toLowerCase();
   const courses = texto(form, "cursos", 500);
-  if (!name || !email || !courses) return { ok: false, error: "Completá nombre, correo y cursos comprados." };
-  if (!correoValido(email)) return { ok: false, error: "Revisá el correo electrónico." };
-  if (await limitado("arrepentimiento")) return { ok: false, error: "Recibimos varias solicitudes desde esta conexión. Probá más tarde o escribinos por correo." };
+  if (!name || !email || !courses) return { ok: false, error: "Faltan el nombre, el correo o los cursos comprados." };
+  if (!correoValido(email)) return { ok: false, error: "El correo electrónico no es válido." };
+  if (await limitado("arrepentimiento")) return { ok: false, error: "Se recibieron varias solicitudes desde esta conexión. Intentar más tarde o escribir por correo." };
   const code = readableCode("ARR");
   await db.insert(schema.revocations).values({
     code,
@@ -47,7 +47,7 @@ export async function solicitarArrepentimiento(_prev: ArrepentimientoResult, for
 
 export async function pedirAcceso(_prev: string | null, form: FormData): Promise<string | null> {
   const email = texto(form, "correo", 160).toLowerCase();
-  if (!correoValido(email)) return "Revisá el correo electrónico.";
+  if (!correoValido(email)) return "El correo electrónico no es válido.";
   const respuesta =
     "Listo. Si el correo está registrado en el campus, te enviaremos un enlace para crear una contraseña nueva. Revisá también la carpeta de correo no deseado.";
   if (await limitado("acceso")) return respuesta;
