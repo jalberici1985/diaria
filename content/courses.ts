@@ -59,7 +59,7 @@ export const SEED_COURSES: SeedCourse[] = [
     banner: "/banners/gemini-notebook-educacion-superior.jpg",
     purpose:
       "Curaduría de fuentes propias (bibliografía, reglamentos, programas), síntesis cruzada de documentos y resúmenes en audio a partir de material cerrado de la materia.",
-    deliverable: "Cuaderno de estudio curado y guía de lectura con audio resumen de una unidad temática.",
+    deliverable: "Cuaderno de estudio curado y guía de lectura con resumen en audio de una unidad temática.",
     rationale:
       "Gemini Notebook (ex NotebookLM) limita sus respuestas a las fuentes cargadas por el docente, lo que facilita el control de citas y la producción de material de estudio.",
     audience: "Docentes de nivel superior, coordinadores académicos y equipos de tutoría.",

@@ -391,7 +391,7 @@ Después, generá dos variantes del caso con datos distintos y la misma dificult
       ],
       bibliografia: [
         "Miao, F., & Holmes, W. (2024). *Guía para el uso de IA generativa en educación e investigación*. UNESCO. [https://unesdoc.unesco.org/ark:/48223/pf0000389227](https://unesdoc.unesco.org/ark:/48223/pf0000389227)",
-        "McAdoo, T., Denneny, A., & Lee, C. (2025, 9 de septiembre). *Citing generative AI in APA Style: Part 1—Reference formats*. APA Style Blog. [https://apastyle.apa.org/blog/cite-generative-ai-references](https://apastyle.apa.org/blog/cite-generative-ai-references)"
+        "McAdoo, T., Denneny, S., & Lee, C. (2025, 9 de septiembre). *Citing generative AI in APA Style: Part 1—Reference formats*. APA Style Blog. [https://apastyle.apa.org/blog/cite-generative-ai-references](https://apastyle.apa.org/blog/cite-generative-ai-references)"
       ],
       quiz: [
         {
@@ -402,7 +402,7 @@ Después, generá dos variantes del caso con datos distintos y la misma dificult
         },
         {
           prompt: "¿Por qué incluir un dato irrelevante en el caso?",
-          options: ["Para confundir sin motivo", "Porque en situaciones reales hay que seleccionar qué información importa", "Para alargarlo", "No conviene incluirlo"],
+          options: ["Para que la IA no pueda resolverlo", "Porque en situaciones reales hay que seleccionar qué información importa", "Para que el caso parezca más largo y difícil", "No conviene incluirlo"],
           correct: 1,
           explanation: "Seleccionar la información pertinente es parte de la competencia.",
         },
@@ -808,7 +808,7 @@ Uso datos ficticios: no te voy a pasar datos reales.`,
       quiz: [
         {
           prompt: "¿Qué regla de alerta está bien definida?",
-          options: ["«Cuando parezca desmotivado»", "«Dos ausencias seguidas o una entrega faltante»", "«Si no me cae bien»", "«Al final del cuatrimestre»"],
+          options: ["«Cuando parezca desmotivado»", "«Dos ausencias seguidas o una entrega faltante»", "«Cuando el equipo lo considere necesario»", "«Al final del cuatrimestre»"],
           correct: 1,
           explanation: "Es observable y se define antes de ver los datos.",
         },
@@ -912,7 +912,7 @@ Uso datos ficticios: no te voy a pasar datos reales.`,
     },
     {
       prompt: "¿Qué hace útil a una alerta de seguimiento?",
-      options: ["Que sea secreta", "Que tenga una intervención asociada", "Que llegue a fin de año", "Que tenga muchos colores"],
+      options: ["Que se calcule automáticamente", "Que tenga una intervención asociada", "Que llegue a fin de año", "Que la vea todo el curso"],
       correct: 1,
       explanation: "Sin intervención, la alerta no cambia nada.",
     },

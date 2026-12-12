@@ -187,14 +187,14 @@ Límites: no inventes bibliografía ni datos; si falta información, preguntame 
         },
       ],
       bibliografia: [
-        "Anthropic. (2025). *AI Fluency: Framework & Foundations* [Curso en línea]. [https://www.anthropic.com/ai-fluency](https://www.anthropic.com/ai-fluency)",
+        "Dakan, R., Feller, J., & Anthropic. (2025). *AI Fluency: Framework & Foundations* [Curso en línea]. Anthropic. [https://www.anthropic.com/ai-fluency](https://www.anthropic.com/ai-fluency)",
         "Merrill, M. D. (2002). First principles of instruction. *Educational Technology Research and Development, 50*(3), 43–59. [https://doi.org/10.1007/BF02505024](https://doi.org/10.1007/BF02505024)",
         "Wiggins, G., & McTighe, J. (2005). *Understanding by design* (2.ª ed.). ASCD.",
       ],
       quiz: [
         {
           prompt: "Un docente le pide a Claude «una clase sobre fotosíntesis». ¿Qué le falta principalmente al pedido?",
-          options: ["Nada: es breve y claro", "Contexto, formato y criterios", "Pedir la respuesta en inglés", "Agregar «por favor»"],
+          options: ["Nada: es breve y claro", "Contexto, formato y criterios", "Pedirle que actúe como experto en biología", "Pedir una respuesta más larga"],
           correct: 1,
           explanation: "Sin nivel, propósito, formato ni criterios, la respuesta va a ser genérica. Las seis partes de un buen pedido orientan el resultado.",
         },
@@ -427,7 +427,7 @@ Si algo del contenido no está en los materiales, no lo inventes: avisame.`,
           prompt: "¿Qué condición conviene incluir siempre en el pedido de un material para estudiantes?",
           options: ["Que pida nombre y DNI para registrar el uso", "Que no pida ni guarde datos personales", "Que tenga muchos colores", "Que esté en inglés"],
           correct: 1,
-          explanation: "Los materiales no deben recolectar datos personales (Ley 25.326); además conviene pedir castellano, buena lectura en celular y contraste.",
+          explanation: "Un material de estudio no necesita datos personales: no pedirlos es lo más simple y lo más seguro (Ley 25.326). Además conviene pedir castellano, buena lectura en celular y contraste.",
         },
         {
           prompt: "¿Por qué la práctica de recuperación justifica usar cuestionarios interactivos?",
@@ -599,7 +599,7 @@ Condiciones: en castellano, que funcione en el celular, sin guardar ni enviar da
       quiz: [
         {
           prompt: "¿Qué conviene revisar antes de convertir una rúbrica en herramienta interactiva?",
-          options: ["Los colores de la tabla", "Que tenga criterios distintos, descriptores observables y pesos coherentes", "Que tenga al menos 8 criterios", "Que la haya escrito la IA"],
+          options: ["Que use una escala de 1 a 10", "Que tenga criterios distintos, descriptores observables y pesos coherentes", "Que tenga al menos 8 criterios", "Que todos los criterios pesen lo mismo"],
           correct: 1,
           explanation: "Ninguna herramienta arregla una rúbrica floja: automatizarla sin revisarla solo multiplica sus errores.",
         },
@@ -643,7 +643,7 @@ Condiciones: en castellano, que funcione en el celular, sin guardar ni enviar da
 
 ## El modo de aprendizaje
 
-Anthropic incorporó a Claude un **modo de aprendizaje** que, en lugar de dar respuestas directas, guía con preguntas al estilo socrático: "¿qué evidencia apoya tu conclusión?", "¿qué pasaría si...?". Se puede activar en los proyectos, según la versión y el plan. Aunque no lo tengas disponible, podés lograr un comportamiento parecido con buenas instrucciones.
+Anthropic incorporó a Claude un **modo de aprendizaje** que, en lugar de dar respuestas directas, guía con preguntas al estilo socrático: "¿qué evidencia apoya tu conclusión?", "¿qué pasaría si...?". Nació en 2025 para las universidades con Claude for Education y después se habilitó para todos como un estilo de respuesta que cada persona elige. Como depende de que el estudiante lo active, para un tutor de tu materia conviene no confiar solo en él: escribí ese comportamiento en las instrucciones del proyecto.
 
 ## Las cinco capas del diseño
 
@@ -882,13 +882,13 @@ Para la tarea de investigación vale el mismo principio. Un proyecto con tus pap
     },
     {
       prompt: "Antes de compartir un simulador de caso con tus estudiantes, ¿qué hacés?",
-      options: ["Nada, si Claude lo generó está bien", "Lo recorrés como estudiante, te equivocás a propósito y verificás cada explicación", "Le cambiás los colores", "Lo publicás y esperás comentarios"],
+      options: ["Nada, si Claude lo generó está bien", "Lo recorrés como estudiante, te equivocás a propósito y verificás cada explicación", "Le pedís a Claude que confirme que no tiene errores", "Lo publicás y esperás comentarios"],
       correct: 1,
       explanation: "La prueba como estudiante detecta errores conceptuales y explicaciones confusas.",
     },
     {
       prompt: "Un descriptor de rúbrica dice «Buena presentación». ¿Cómo lo mejorarías?",
-      options: ["Agregando «muy»", "Describiendo qué se observa: estructura con introducción, desarrollo y cierre, y citas en formato APA", "Quitándolo", "Dándole más puntaje"],
+      options: ["Cambiándolo por «Muy buena presentación»", "Describiendo qué se observa: estructura con introducción, desarrollo y cierre, y citas en formato APA", "Quitándolo", "Dándole más puntaje"],
       correct: 1,
       explanation: "Un descriptor observable dice qué se ve en la producción.",
     },
@@ -906,7 +906,7 @@ Para la tarea de investigación vale el mismo principio. Un proyecto con tus pap
     },
     {
       prompt: "¿Qué hacés con los trabajos reales de estudiantes antes de usarlos con IA?",
-      options: ["Los subís tal cual", "Los anonimizás", "Les cambiás la nota", "Los imprimís"],
+      options: ["Los subís tal cual", "Los anonimizás", "Les quitás solo el apellido", "Los pasás a PDF"],
       correct: 1,
       explanation: "Proteger los datos personales es parte de la diligencia.",
     },

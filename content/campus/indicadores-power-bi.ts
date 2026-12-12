@@ -188,7 +188,7 @@ Señalá los indicadores cuyo denominador puede interpretarse de más de una man
         },
         {
           prompt: "¿Qué no puede faltar en una ficha técnica?",
-          options: ["El color del gráfico", "La fórmula exacta", "Un logo", "Una foto"],
+          options: ["El tipo de gráfico", "La fórmula exacta", "El nombre del archivo de origen", "La fecha de creación del tablero"],
           correct: 1,
           explanation: "Sin fórmula acordada, cada uno calcula distinto.",
         },
@@ -448,7 +448,7 @@ Explicame los pasos en la interfaz de Power Query, uno por uno, y al final el c�
 Inscriptos = DISTINCTCOUNT(Hechos[CodigoEstudiante])
 Aprobados = CALCULATE([Inscriptos], Hechos[Condicion] = "Aprobado")
 Tasa de aprobación = DIVIDE([Aprobados], [Inscriptos])
-Asistencia media = AVERAGE(Asistencias[Presente])
+Asistencia media = DIVIDE(CALCULATE(COUNTROWS(Asistencias), Asistencias[Presente] = TRUE()), COUNTROWS(Asistencias))
 :::
 
 Tres funciones para empezar:
@@ -456,6 +456,8 @@ Tres funciones para empezar:
 - **DIVIDE** divide y evita errores cuando el denominador es cero.
 - **CALCULATE** cambia el contexto: «contá los inscriptos, pero solo los aprobados».
 - **DISTINCTCOUNT** cuenta valores únicos (un estudiante inscripto en dos comisiones cuenta una vez).
+
+Leé estas tasas **por materia** (en una tabla o un gráfico con la materia como categoría): en el total general, «Aprobados» cuenta a quienes aprobaron al menos una materia, que es otra pregunta. Y ojo con **AVERAGE** sobre una columna de verdadero o falso: DAX ignora esos valores y devuelve vacío; por eso la asistencia se calcula contando filas.
 
 :::atencion Medida o columna calculada
 Las tasas y los porcentajes van como **medidas**, no como columnas calculadas. Una columna calculada guarda un valor por fila y no se ajusta bien a los filtros.
@@ -645,7 +647,7 @@ El equipo directivo necesita una vista general; la coordinación de carrera, el 
 ## Interacción
 
 - **Segmentaciones** (filtros) para cohorte, carrera y período.
-- **Obtención de detalles**: hacer clic en una materia y ver sus comisiones.
+- **Detalle a demanda**: hacer clic en una materia y ver sus comisiones, o pasar a una página de detalle.
 - **Información sobre herramientas**: el detalle aparece al pasar el cursor.
 
 ## Probar con usuarios
@@ -692,7 +694,7 @@ Existen plantillas de tableros de retención para educación superior que muestr
             script: [
               "Apertura: un tablero sirve si alguien responde sus preguntas sin ayuda.",
               "La estructura de una página: lectura en Z, tarjetas arriba, evolución y comparación en el medio, detalle abajo.",
-              "Interacción con criterio: filtros y obtención de detalles.",
+              "Interacción con criterio: filtros y detalle a demanda.",
               "Probar con usuarios reales: tres preguntas y observar dónde dudan.",
               "Publicar con seguridad: acceso limitado, seguridad de nivel de fila y por qué no publicar en la web con datos de estudiantes.",
               "La IA como asistente de diseño y las plantillas como punto de partida."
@@ -831,7 +833,7 @@ Para cada gráfico, sugerí un título que diga el mensaje.`,
         },
         {
           prompt: "Una comisión tiene 3 estudiantes. ¿Qué riesgo tiene mostrar su porcentaje de aprobación?",
-          options: ["Ninguno", "Que se pueda identificar a personas", "Que el gráfico sea feo", "Que no cargue"],
+          options: ["Ninguno", "Que se pueda identificar a personas", "Que el porcentaje sea poco preciso", "Que Power BI no calcule grupos tan chicos"],
           correct: 1,
           explanation: "En grupos chicos, los agregados pueden revelar datos individuales.",
         },

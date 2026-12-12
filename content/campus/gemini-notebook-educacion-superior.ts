@@ -3,7 +3,7 @@ import type { CourseContent } from "./types";
 const curso: CourseContent = {
   slug: "gemini-notebook-educacion-superior",
   welcome:
-    "Gemini Notebook (la herramienta de Google que hasta 2026 se llamaba NotebookLM) trabaja sobre las fuentes que vos le das: tu programa, tu bibliografía, tus reglamentos. En este curso vas a armar el cuaderno de una unidad de tu materia, aprender a hacerle preguntas que crucen documentos con citas verificables, y producir una guía de estudio y un resumen en audio para tus estudiantes.",
+    "Gemini Notebook (la herramienta de Google que hasta julio de 2026 se llamaba NotebookLM) trabaja sobre las fuentes que vos le das: tu programa, tu bibliografía, tus reglamentos. En este curso vas a armar el cuaderno de una unidad de tu materia, aprender a hacerle preguntas que crucen documentos con citas verificables, y producir una guía de estudio y un resumen en audio para tus estudiantes.",
   outcomes: [
     "Seleccionar y organizar las fuentes de una unidad en un cuaderno bien curado.",
     "Hacer consultas que crucen varios documentos y verificar cada cita.",
@@ -20,7 +20,7 @@ const curso: CourseContent = {
           kind: "lectura",
           title: "El cuaderno vale lo que valen sus fuentes",
           minutes: 12,
-          body: `Gemini Notebook es un cuaderno de investigación con IA: cargás documentos (PDF, documentos y presentaciones de Google, páginas web, videos de YouTube, textos pegados) y la herramienta responde **a partir de esas fuentes**, con citas numeradas que te llevan al fragmento original. A esto se lo llama trabajar con **material cerrado**: la IA no responde "de memoria", sino sobre lo que vos elegiste.
+          body: `Gemini Notebook es un cuaderno de investigación con IA: cargás documentos (PDF, documentos y presentaciones de Google, páginas web, videos de YouTube, archivos de audio, textos pegados) y la herramienta responde **a partir de esas fuentes**, con citas numeradas que te llevan al fragmento original. A esto se lo llama trabajar con **material cerrado**: la IA no responde "de memoria", sino sobre lo que vos elegiste.
 
 Por eso el primer trabajo no es técnico, sino de **curaduría**: decidir qué entra y qué no.
 
@@ -58,7 +58,7 @@ Cargá material que tengas derecho a usar con tus estudiantes. No subas planilla
 
 ## Lo que cambió en 2026
 
-Durante 2026, NotebookLM pasó a llamarse **Gemini Notebook** y se integró más con Gemini. Según distintas reseñas, sumó mejoras en tarjetas de estudio, cuestionarios y resúmenes en video, y cambió el modelo de base. Los nombres de menús y los límites de fuentes varían según el plan y la versión, así que en este curso nos concentramos en **criterios** que sirven más allá de dónde esté cada botón.`,
+En julio de 2026, NotebookLM pasó a llamarse **Gemini Notebook**. Según Google, es el mismo producto: los cuadernos y los enlaces anteriores siguen funcionando, y ahora también se puede llegar a ellos desde la app de Gemini y la Búsqueda, además de ejecutar código para analizar datos. Si encontrás material o tutoriales que dicen «NotebookLM», hablan de esta misma herramienta. Los nombres de menús y los límites de fuentes varían según el plan y la versión, así que en este curso nos concentramos en **criterios** que sirven más allá de dónde esté cada botón.`,
         },
         {
           kind: "esquema",
@@ -179,7 +179,7 @@ Usá solo la información de las fuentes y citá cada afirmación.`,
         },
         {
           prompt: "¿Por qué incluir una fuente de contraste?",
-          options: ["Para llenar el cuaderno", "Para que las síntesis no reflejen una sola mirada", "Porque es obligatorio", "Para confundir a los estudiantes"],
+          options: ["Para que el cuaderno tenga más material", "Para que las síntesis no reflejen una sola mirada", "Porque la herramienta necesita al menos dos autores", "Para que las respuestas sean más cortas"],
           correct: 1,
           explanation: "La diversidad de perspectivas mejora la calidad de las síntesis.",
         },
@@ -265,7 +265,7 @@ Si querés llevar estas síntesis a fichas de lectura y a un apunte propio citad
             minutes: 8,
             script: [
               "Apertura: qué es una síntesis cruzada y por qué es lo más valioso de trabajar con un cuaderno.",
-              "Cinco tipos de preguntas que cruzan fuentes: comparar, rastrear un concepto, contrastar, ordenar y detectar huecos.",
+              "Cinco tipos de preguntas que cruzan fuentes: comparar, rastrear un concepto, contrastar, detectar huecos y aplicar a un caso.",
               "Por qué una respuesta con citas no es automáticamente correcta.",
               "La rutina de verificación en cuatro pasos, contada con un ejemplo de dos autores.",
               "Las frases que merecen doble revisión: «todos los autores coinciden», «es ampliamente aceptado».",
@@ -399,7 +399,7 @@ Al final, señalá una tensión entre ambos que podría servir para un debate en
         },
         {
           prompt: "¿Por qué pedir la respuesta en tabla para comparar autores?",
-          options: ["Porque es más linda", "Porque obliga a separar lo que dice cada autor", "Porque es más corta", "Porque no tiene citas"],
+          options: ["Porque la herramienta solo cita dentro de tablas", "Porque obliga a separar lo que dice cada autor", "Porque así la respuesta es más corta", "Porque las tablas no se pueden inventar"],
           correct: 1,
           explanation: "La tabla evita mezclar ideas de distintas fuentes.",
         },
@@ -874,7 +874,7 @@ Cierre: terminá con dos preguntas para pensar antes de la próxima clase.`,
   final: [
     {
       prompt: "¿Qué distingue a Gemini Notebook de un chat general?",
-      options: ["Usa más colores", "Responde sobre las fuentes cargadas y cita el fragmento", "Solo genera audios", "No permite preguntas"],
+      options: ["Busca en más sitios de internet", "Responde sobre las fuentes cargadas y cita el fragmento", "Solo genera audios", "Nunca se equivoca porque usa tus documentos"],
       correct: 1,
       explanation: "El material cerrado y las citas son su rasgo central.",
     },
