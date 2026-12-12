@@ -19,7 +19,11 @@ export default function Footer() {
               </Link>
             ))}
             <Link href="/terminos" className="hover:text-white">Términos y Condiciones</Link>
+            <Link href="/privacidad" className="hover:text-white">Privacidad</Link>
             <Link href="/certificados" className="hover:text-white">Verificar certificado</Link>
+            <Link href="/arrepentimiento" className="rounded-full border border-white/60 px-3 py-0.5 text-white hover:bg-white hover:text-navy">
+              Botón de arrepentimiento
+            </Link>
             <a href={`mailto:${EMAIL}`} className="hover:text-white">
               {EMAIL}
             </a>

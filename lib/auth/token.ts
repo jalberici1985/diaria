@@ -55,10 +55,13 @@ export function newAccessToken() {
 }
 export const hashToken = (token: string) => createHmac("sha256", "diaria-acceso").update(token).digest("hex");
 
-/** Código de certificado legible: DIA-XXXX-XXXX (sin letras ambiguas). */
-export function certificateCode() {
+/** Código legible PREFIJO-XXXX-XXXX (sin letras ambiguas). */
+export function readableCode(prefix: string) {
   const abc = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   const b = randomBytes(8);
   const chars = Array.from(b, (x) => abc[x % abc.length]).join("");
-  return `DIA-${chars.slice(0, 4)}-${chars.slice(4)}`;
+  return `${prefix}-${chars.slice(0, 4)}-${chars.slice(4)}`;
 }
+
+/** Código de certificado: DIA-XXXX-XXXX. */
+export const certificateCode = () => readableCode("DIA");

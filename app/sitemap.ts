@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const courses = await getVisibleCourses();
   return [
-    ...["", "/cursos", "/institucional", "/contacto", "/terminos"].map((p) => ({ url: `${SITE_URL}${p}` })),
+    ...["", "/cursos", "/institucional", "/contacto", "/terminos", "/privacidad", "/arrepentimiento"].map((p) => ({ url: `${SITE_URL}${p}` })),
     ...courses.map((c) => ({ url: `${SITE_URL}/cursos/${c.slug}`, lastModified: c.updatedAt })),
   ];
 }

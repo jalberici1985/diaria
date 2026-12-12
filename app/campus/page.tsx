@@ -7,7 +7,6 @@ import { campusEnabled, getSessionUser } from "@/lib/auth/session";
 import { allMedia, doneByCourse, myCourses } from "@/lib/campus/data";
 import { percent } from "@/lib/campus/rules";
 import { getContent } from "@/content/campus";
-import { EMAIL } from "@/lib/site";
 import LoginForm from "./LoginForm";
 
 export const metadata = { title: "Campus", robots: { index: false } };
@@ -25,7 +24,7 @@ export default async function Campus() {
             <>
               <LoginForm />
               <p className="text-xs text-slate-500">
-                ¿Es tu primera vez? Usá el enlace de activación que te enviamos al inscribirte. ¿Olvidaste la contraseña? Escribinos a {EMAIL}.
+                ¿Es tu primera vez? Usá el enlace de activación que te enviamos al inscribirte.
               </p>
             </>
           ) : (

@@ -28,7 +28,7 @@ const SECCIONES: { t: string; p: string[] }[] = [
   {
     t: "4. Derecho de arrepentimiento",
     p: [
-      `Conforme a la Ley de Defensa del Consumidor N° 24.240, puede revocar la compra dentro de los 10 días corridos desde la contratación, sin costo ni necesidad de justificar el motivo, escribiendo a ${EMAIL}.`,
+      `Conforme a la Ley de Defensa del Consumidor N° 24.240, puede revocar la compra dentro de los 10 días corridos desde la contratación, sin costo ni necesidad de justificar el motivo, usando el "Botón de arrepentimiento" que figura al pie de todas las páginas del sitio (no requiere cuenta) o escribiendo a ${EMAIL}. Al enviar la solicitud recibe un código de identificación, y el importe se devuelve por el mismo medio de pago.`,
     ],
   },
   {
@@ -48,7 +48,7 @@ const SECCIONES: { t: string; p: string[] }[] = [
   {
     t: "7. Datos personales",
     p: [
-      "Los datos se usan solo para gestionar la inscripción, la cursada y la emisión de certificados, conforme a la Ley de Protección de los Datos Personales N° 25.326. Puede pedir el acceso, la rectificación o la supresión de sus datos por correo.",
+      "Los datos se usan solo para gestionar la inscripción, la cursada y la emisión de certificados, conforme a la Ley de Protección de los Datos Personales N° 25.326. Puede pedir el acceso, la rectificación o la supresión de sus datos por correo. El detalle está en la Política de privacidad, disponible al pie de todas las páginas.",
     ],
   },
   {

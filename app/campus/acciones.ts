@@ -225,5 +225,25 @@ export async function generarEnlace(userId: number): Promise<string> {
   await requireAdmin();
   const [u] = await db.select().from(schema.users).where(eq(schema.users.id, userId));
   if (!u || u.role !== "student") throw new Error("Estudiante no encontrado");
-  return newLink(userId);
+  const link = await newLink(userId);
+  // un enlace nuevo resuelve los pedidos de contraseña pendientes de ese estudiante
+  await db
+    .update(schema.accessRequests)
+    .set({ resolvedAt: new Date() })
+    .where(and(eq(schema.accessRequests.email, u.email), isNull(schema.accessRequests.resolvedAt)));
+  return link;
+}
+
+// ---------- Solicitudes (administración) ----------
+
+export async function resolverArrepentimiento(id: number) {
+  await requireAdmin();
+  await db.update(schema.revocations).set({ resolvedAt: new Date() }).where(eq(schema.revocations.id, id));
+  revalidatePath("/campus/admin/solicitudes");
+}
+
+export async function resolverPedidoAcceso(id: number) {
+  await requireAdmin();
+  await db.update(schema.accessRequests).set({ resolvedAt: new Date() }).where(eq(schema.accessRequests.id, id));
+  revalidatePath("/campus/admin/solicitudes");
 }

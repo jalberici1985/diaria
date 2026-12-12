@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useActionState, useState } from "react";
 import { ingresar } from "./acciones";
 
@@ -21,6 +22,9 @@ export default function LoginForm() {
       <button disabled={pending} className="w-full rounded-full bg-brand px-5 py-2.5 text-sm font-bold text-white hover:bg-navy disabled:opacity-60">
         {pending ? "Ingresando…" : "Ingresar"}
       </button>
+      <p className="text-center">
+        <Link href="/campus/recuperar" className="text-xs font-semibold text-brand underline">¿Olvidaste tu contraseña?</Link>
+      </p>
     </form>
   );
 }

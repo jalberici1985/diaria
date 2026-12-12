@@ -55,6 +55,9 @@ Propio, dentro del mismo sitio (no Moodle): páginas internas. Roles: estudiante
 - Guía descargable por curso (`/campus/<slug>/guia`, PDF de `lib/campus/guia-pdf.ts`): recursos generales (`content/campus/recursos-generales.ts`), herramienta, consigna, lista de control, recursos y bibliografía de cada módulo.
 - Correo de bienvenida: `lib/email/bienvenida.ts` (asunto, texto y HTML, con enlace de activación, sin contraseña). Por ahora el administrador lo copia al dar de alta; con Resend se enviará solo.
 - Términos y Condiciones en `/terminos`; preguntas frecuentes en la portada (`components/Faq.tsx`). Revisar los términos con un abogado antes de lanzar.
+- Legales: `/privacidad` (Ley 25.326, con la leyenda de la AAIP) y `/arrepentimiento` (Res. SCI 424/2020: enlace visible en el pie de todas las páginas, sin cuenta; al enviar se muestra un código ARR-XXXX-XXXX; tabla `revocations`).
+- Recuperar contraseña: `/campus/recuperar` registra el pedido (tabla `access_requests`, solo correos de estudiantes; misma respuesta siempre). El administrador lo ve en `/campus/admin/solicitudes` y genera el enlace (al generarlo, el pedido queda resuelto). Con Resend se enviará solo.
+- Registro para el administrador: `/campus/admin/certificados` (búsqueda y planilla CSV para Excel) y planilla de estudiantes en `/campus/admin/estudiantes/planilla`. Formularios públicos en `app/acciones-publicas.ts`; consultas en `lib/campus/admin-data.ts`.
 - Las respuestas correctas nunca llegan al navegador; las opciones se reordenan solas (`content/campus/index.ts`). `npm test` revisa vocabulario prohibido, cantidad de preguntas y respuestas válidas.
 - Reglas de avance en `lib/campus/rules.ts`; certificado en `lib/campus/certificate-pdf.ts`.
 
@@ -70,7 +73,7 @@ Conectar el dominio a Vercel SIN cortar el correo de Google Workspace:
 2. ~~Campus propio: usuarios, contraseña, cursos comprados, módulos, entregables y certificados.~~ Hecho (entregas por módulo, guía PDF, certificado con firma y QR).
 3. Integrar Mercado Pago con confirmación por webhook; inscripción automática al pagar (links de pago y descuento).
 4. Panel de administración real (cursos, ocultar o mostrar, precios, alumnos). Ya hecho: acceso de administrador al campus con credenciales en variables de entorno; se quitó el acceso de prueba del prototipo.
-5. Envío del acceso al campus por correo (Resend; plantilla lista), correos transaccionales, facturación, privacidad y botón de arrepentimiento. Términos y condiciones: hecho (revisión legal pendiente).
+5. Envío del acceso al campus por correo (Resend; plantilla lista), correos transaccionales y facturación. Hecho: términos y condiciones, privacidad y botón de arrepentimiento (revisión legal pendiente; completar titular y CUIT en privacidad).
 8. Grabar en NotebookLM los 2 videos y 2 podcasts de cada curso y pegar los enlaces en el campus.
 6. ~~Incorporar los 6 banners y el logo definitivo.~~ Hecho. Banners retocados (sin rostros, pantallas en castellano, logos de Claude, Gemini Notebook y Power BI). La portada es la imagen completa, con rostros, y es la única excepción. Todo se regenera con `python3 scripts/retoque/build.py` (pantallas de Claude y Gemini realineadas al marco). El logo de la portada va sin recuadro blanco. Pendiente: revisión final en celular.
 7. Antes de lanzar: verificar la marca DIARIA en el INPI (clase 41).

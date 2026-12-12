@@ -154,6 +154,32 @@ export const moduleMedia = pgTable(
   (t) => [uniqueIndex("module_media_course_module").on(t.courseSlug, t.module)],
 ).enableRLS();
 
+/** Solicitudes del botón de arrepentimiento (Ley 24.240, art. 34; Res. SCI 424/2020). No requieren cuenta. */
+export const revocations = pgTable("revocations", {
+  id: serial("id").primaryKey(),
+  /** Código de identificación que se entrega al consumidor: ARR-XXXX-XXXX */
+  code: text("code").notNull().unique(),
+  name: text("name").notNull(),
+  email: text("email").notNull(),
+  /** Cursos comprados, tal como los indica la persona */
+  courses: text("courses").notNull(),
+  purchaseDate: text("purchase_date"),
+  /** Número de operación o comprobante, si lo tiene */
+  reference: text("reference"),
+  comment: text("comment"),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  /** Fecha en que el administrador la dio por resuelta */
+  resolvedAt: timestamp("resolved_at", { withTimezone: true }),
+}).enableRLS();
+
+/** Pedidos de contraseña nueva hechos desde "¿Olvidaste tu contraseña?". El administrador genera el enlace. */
+export const accessRequests = pgTable("access_requests", {
+  id: serial("id").primaryKey(),
+  email: text("email").notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  resolvedAt: timestamp("resolved_at", { withTimezone: true }),
+}).enableRLS();
+
 export type User = typeof users.$inferSelect;
 export type Certificate = typeof certificates.$inferSelect;
 export type Course = typeof courses.$inferSelect;

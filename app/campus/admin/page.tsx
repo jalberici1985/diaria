@@ -5,6 +5,8 @@ import { requireAdmin } from "@/lib/auth/session";
 import { getContent } from "@/content/campus";
 import { percent } from "@/lib/campus/rules";
 import { allMedia } from "@/lib/campus/data";
+import { pendingCounts } from "@/lib/campus/admin-data";
+import Link from "next/link";
 import AltaForm from "./AltaForm";
 import NuevoEnlace from "./NuevoEnlace";
 
@@ -20,6 +22,7 @@ export default async function Admin() {
   const certs = await db.select().from(schema.certificates);
   const media = await allMedia();
   const byId = new Map(courses.map((c) => [c.id, c]));
+  const pend = await pendingCounts();
 
   return (
     <>
@@ -33,9 +36,23 @@ export default async function Admin() {
               lo enviás vos por correo (el panel te da el correo de bienvenida listo para copiar). Cuando se conecten los pagos y los correos, esto será automático.
             </p>
           </div>
+          {(pend.revocations > 0 || pend.access > 0) && (
+            <Link href="/campus/admin/solicitudes" className="block rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm font-semibold text-amber-900">
+              Tenés solicitudes pendientes: {pend.revocations} de arrepentimiento y {pend.access} de contraseña nueva. Ver solicitudes →
+            </Link>
+          )}
           <div className="rounded-2xl border border-line bg-white p-5">
             <h2 className="mb-3 font-bold text-navy">Nueva inscripción</h2>
             <AltaForm courses={courses.map((c) => ({ id: c.id, title: c.title }))} />
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="font-bold text-navy">Base de estudiantes ({students.length})</h2>
+            <div className="flex flex-wrap gap-2">
+              {/* descarga de archivo: enlace común, no navegación interna */}
+              {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+              <a href="/campus/admin/estudiantes/planilla" className="rounded-full border border-brand px-4 py-2 text-sm font-semibold text-brand hover:bg-mint">Descargar estudiantes (Excel)</a>
+              <Link href="/campus/admin/certificados" className="rounded-full border border-brand px-4 py-2 text-sm font-semibold text-brand hover:bg-mint">Registro de certificados</Link>
+            </div>
           </div>
           <div className="overflow-hidden rounded-2xl border border-line bg-white">
             <table className="w-full text-left text-sm">
@@ -46,7 +63,7 @@ export default async function Admin() {
                 {!students.length && <tr><td colSpan={3} className="px-4 py-4 text-slate-500">Todavía no hay estudiantes.</td></tr>}
                 {students.map((s) => (
                   <tr key={s.id} className="border-t border-line align-top">
-                    <td className="px-4 py-3"><p className="font-semibold text-navy">{s.name}</p><p className="text-xs text-slate-500">{s.email}</p></td>
+                    <td className="px-4 py-3"><p className="font-semibold text-navy">{s.name}</p><p className="text-xs text-slate-500">{s.email}</p><p className="text-xs text-slate-400">Alta: {s.createdAt.toLocaleDateString("es-AR", { timeZone: "America/Argentina/Buenos_Aires" })}</p></td>
                     <td className="px-4 py-3">
                       <ul className="space-y-1">
                         {enr.filter((e) => e.userId === s.id).map((e) => {
