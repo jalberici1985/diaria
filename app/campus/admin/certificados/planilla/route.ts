@@ -1,6 +1,6 @@
 import { getSessionUser } from "@/lib/auth/session";
 import { certificateRegistry, fecha, toCsv } from "@/lib/campus/admin-data";
-import { SITE_URL } from "@/lib/site";
+import { PUBLIC_URL } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 
@@ -10,7 +10,7 @@ export async function GET() {
   const rows = await certificateRegistry();
   const csv = toCsv([
     ["Código", "Nombre en el certificado", "Correo", "Curso", "Carga horaria", "Fecha de emisión", "Nota final (%)", "Verificación"],
-    ...rows.map((r) => [r.code, r.fullName, r.email, r.course, r.duration, fecha(r.issuedAt), r.finalScore, `${SITE_URL}/certificados/${r.code}`]),
+    ...rows.map((r) => [r.code, r.fullName, r.email, r.course, r.duration, fecha(r.issuedAt), r.finalScore, `${PUBLIC_URL}/certificados/${r.code}`]),
   ]);
   return new Response(csv, {
     headers: {
