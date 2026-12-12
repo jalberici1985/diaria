@@ -3,7 +3,6 @@ import Catalog from "@/components/Catalog";
 import Logo from "@/components/Logo";
 import Faq from "@/components/Faq";
 import ProximosCursos from "@/components/ProximosCursos";
-import VerificarForm from "@/components/VerificarForm";
 
 export const dynamic = "force-dynamic";
 
@@ -60,18 +59,10 @@ export default function Inicio() {
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-8">
-        <div className="grid gap-6 md:grid-cols-[1.6fr_1fr]">
-          <div>
-            <span className="block text-xs font-semibold text-brand">Preguntas frecuentes</span>
-            <h2 className="mb-4 text-xl font-bold text-navy sm:text-2xl">Cómo funciona</h2>
-            <Faq />
-          </div>
-          <div id="verificar" className="h-fit space-y-3 rounded-2xl border border-line bg-surf p-5">
-            <span className="block text-xs font-semibold text-brand">Certificados</span>
-            <h2 className="text-lg font-bold text-navy">Verificar un certificado</h2>
-            <p className="text-sm text-slate-600">Ingresá el código que figura en el certificado para confirmar que es válido.</p>
-            <VerificarForm />
-          </div>
+        <div className="max-w-3xl">
+          <span className="block text-xs font-semibold text-brand">Preguntas frecuentes</span>
+          <h2 className="mb-4 text-xl font-bold text-navy sm:text-2xl">Cómo funciona</h2>
+          <Faq />
         </div>
       </section>
     </>

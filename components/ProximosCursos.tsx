@@ -1,18 +1,18 @@
 import { PROXIMOS } from "@/content/proximos";
 import CourseTitle from "./CourseTitle";
+import { EMAIL } from "@/lib/site";
 
 /** Cursos en preparación, con el cartel "Próximamente". */
 export default function ProximosCursos() {
   return (
     <section aria-labelledby="proximos" className="space-y-4">
       <div>
-        <span className="block text-xs font-semibold text-brand">Nuevos cursos en preparación</span>
+        <span className="block text-xs font-semibold text-brand">Nuevos cursos</span>
         <h2 id="proximos" className="text-xl font-bold text-navy sm:text-2xl">
           Próximamente
         </h2>
         <p className="mt-1 max-w-2xl text-sm text-slate-600">
-          Estos cursos se suman a la oferta en breve. Mantienen la misma modalidad: cursada asincrónica, entregable aplicado y
-          certificado con código de verificación.
+          Estos cursos se suman a la oferta en breve.
         </p>
       </div>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -33,6 +33,10 @@ export default function ProximosCursos() {
           </article>
         ))}
       </div>
+      <p className="rounded-2xl border border-line bg-surf px-4 py-3 text-sm text-slate-700">
+        ¿Sos docente o formador y querés proponer un curso? Escribinos a{" "}
+        <a href={`mailto:${EMAIL}`} className="font-semibold text-brand underline hover:text-navy">{EMAIL}</a> y conversamos.
+      </p>
     </section>
   );
 }
