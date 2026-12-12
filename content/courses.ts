@@ -28,7 +28,7 @@ export const DEFAULTS = {
   duration: "20 horas reloj",
   modality: "Autogestionado · En línea",
   priceArs: 25000,
-  priceUsd: 25,
+  priceUsd: 15,
 };
 
 export const SEED_COURSES: SeedCourse[] = [
@@ -38,18 +38,18 @@ export const SEED_COURSES: SeedCourse[] = [
     title: "Claude para Docencia e Investigación",
     banner: "/banners/claude-docencia-investigacion.jpg",
     purpose:
-      "Un curso centrado en la tarea docente: proyectos por materia, secuencias didácticas, materiales interactivos y rúbricas automáticas con artefactos, y asistentes de tutoría, siempre bajo criterio docente. Como complemento, el mismo método aplicado a la lectura de bibliografía para investigar.",
+      "Un curso centrado en la tarea docente: proyectos por materia, secuencias didácticas, materiales interactivos, rúbricas automáticas con artefactos y asistentes de tutoría, siempre bajo criterio docente. Como complemento, el mismo método aplicado a la lectura de bibliografía para investigar.",
     deliverable: "Kit de planificación de una unidad: secuencia, material interactivo, rúbrica automática y asistente de tutoría probado.",
     rationale:
-      "Las conversaciones aisladas con asistentes de IA producen resultados dispersos. Este curso organiza el trabajo en torno a la planificación, la evaluación y la tutoría de una asignatura concreta; la investigación aparece como una aplicación más de ese método, no como eje del curso.",
+      "Las conversaciones aisladas con asistentes de IA producen resultados dispersos. Este curso organiza el trabajo en torno a la planificación, la evaluación y la tutoría de una asignatura concreta. La investigación aparece como una aplicación más de ese método, no como eje del curso.",
     audience: "Docentes de distintos niveles que quieran usar Claude en la planificación, los materiales, la evaluación y la tutoría de sus materias. También es útil para docentes que investigan.",
     objective:
-      "Diseñar una unidad con Claude, crear materiales interactivos y una rúbrica automática con artefactos, y configurar un asistente de tutoría acotado al programa de la materia.",
+      "Diseñar una unidad con Claude, crear materiales interactivos y rúbricas automáticas con artefactos y configurar un asistente de tutoría acotado al programa de la materia.",
     modules: [
       ["Diseño de secuencias didácticas", "Objetivos, actividades y tiempos de una unidad."],
       ["Materiales interactivos con artefactos", "Cuestionarios con devolución, simuladores de caso y exploradores de conceptos."],
       ["Rúbricas automáticas con artefactos", "Corrector docente y autoevaluación para estudiantes a partir de una rúbrica."],
-      ["Asistentes de tutoría estructurada", "Instrucciones, fuentes y límites del asistente, y el mismo criterio para leer bibliografía al investigar."],
+      ["Asistentes de tutoría estructurada", "Instrucciones, fuentes y límites del asistente. El mismo criterio sirve para leer bibliografía al investigar."],
     ],
   },
   {
@@ -58,17 +58,17 @@ export const SEED_COURSES: SeedCourse[] = [
     title: "Gemini Notebook en Educación Superior",
     banner: "/banners/gemini-notebook-educacion-superior.jpg",
     purpose:
-      "Curaduría de fuentes propias (bibliografía, reglamentos, programas), síntesis cruzada de documentos y resúmenes en audio a partir de material cerrado de la materia.",
-    deliverable: "Cuaderno de estudio curado y guía de lectura con resumen en audio de una unidad temática.",
+      "Cuadernos de trabajo por unidad, armados con las fuentes propias de la materia (bibliografía, programas y reglamentos). Sobre ese material cerrado se hacen consultas con citas verificables, notas de síntesis, guías de estudio, mapas mentales, tarjetas, cuestionarios y resúmenes en audio.",
+    deliverable: "Cuaderno de trabajo curado de una unidad temática, con guía de estudio y resumen en audio.",
     rationale:
       "Gemini Notebook (ex NotebookLM) limita sus respuestas a las fuentes cargadas por el docente, lo que facilita el control de citas y la producción de material de estudio.",
     audience: "Docentes de nivel superior, coordinadores académicos y equipos de tutoría.",
     objective:
-      "Armar cuadernos acotados a bibliografía validada y producir guías de estudio y resúmenes en audio.",
+      "Armar cuadernos de trabajo acotados a bibliografía validada y producir con ellos guías de estudio, mapas mentales, cuestionarios y resúmenes en audio.",
     modules: [
       ["Curaduría de fuentes propias", "Selección y organización de documentos por unidad."],
       ["Síntesis cruzada de documentos", "Consultas con verificación de citas."],
-      ["Guías de estudio", "Esquemas de lectura y cuestionarios orientadores."],
+      ["Guías de estudio", "Esquemas de lectura, mapas mentales, tarjetas y cuestionarios."],
       ["Resúmenes en audio", "Resúmenes en audio personalizados de una unidad."],
     ],
   },

@@ -39,7 +39,7 @@ Imagen superior, título, duración y modalidad, propósito, 4 contenidos, entre
 5. Elaboración de Apuntes y Gestión Bibliográfica con IA
 
 ## Comercio
-- $25.000 ARS por curso; desde el exterior, precio fijo US$ 25 por curso (no se convierte con tipo de cambio).
+- $25.000 ARS por curso; desde el exterior, precio fijo US$ 15 por curso (aprox. ARS 25.000 ÷ 1.630; no se actualiza solo con el tipo de cambio).
 - 15% de descuento automático desde 3 cursos; código promocional de prueba BIENVENIDA10. Los descuentos no se suman: se aplica el mayor.
 - Reglas de precio solo en `lib/pricing.ts`; el servidor siempre recalcula el total.
 - Mercado Pago para ARS; Stripe para USD. Pago todavía no habilitado.
