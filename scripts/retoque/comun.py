@@ -57,3 +57,48 @@ def rotated_text(img, xy, text, f, fill, angle):
     L=L.resize((2*C//S,2*C//S),Image.LANCZOS)
     base=img.convert('RGBA'); base.alpha_composite(L,(int(round(xy[0]-C/S)),int(round(xy[1]-C/S))))
     return base.convert(img.mode)
+
+def _offset_quad(quad, d):
+    """Desplaza cada esquina d píxeles hacia afuera (d<0: hacia adentro), en la dirección de la diagonal."""
+    cx=sum(p[0] for p in quad)/4; cy=sum(p[1] for p in quad)/4
+    out=[]
+    for x,y in quad:
+        vx,vy=x-cx,y-cy; n=(vx*vx+vy*vy)**0.5
+        out.append((x+vx/n*d*1.41, y+vy/n*d*1.41))
+    return out
+
+def paste_screen(base, flat, quad, over=20, band=12, thr=45, soften=0.7):
+    """Pega `flat` como pantalla de un equipo, recortada con la forma real del marco oscuro.
+    quad: esquinas de la pantalla (intersección de los bordes medidos); ahí queda el contenido.
+    Alrededor se agrega una franja de `over` píxeles que repite el borde de la pantalla, y todo se recorta donde
+    empieza el marco: así calza aunque los bordes de la foto no sean rectos y respeta las esquinas redondeadas.
+    El marco solo se busca en una franja de `band` píxeles hacia adentro, para no confundirlo con texto oscuro."""
+    ref=base.copy()
+    w,h=flat.size
+    fw=coeffs([(0,0),(w,0),(w,h),(0,h)],quad)   # pantalla plana -> foto
+    def fwd(x,y):
+        a,b,c,d,e,f,g,hh=fw; z=g*x+hh*y+1; return ((a*x+b*y+c)/z,(d*x+e*y+f)/z)
+    sx=w/max(abs(quad[1][0]-quad[0][0]),1)       # píxeles de la pantalla por píxel de la foto (aprox.)
+    P=int(over*sx*1.6)+4
+    padded=Image.fromarray(np.pad(np.asarray(flat),((P,P),(P,P),(0,0)),mode='edge'))
+    big=[fwd(-P,-P),fwd(w+P,-P),fwd(w+P,h+P),fwd(-P,h+P)]
+    W2,H2=padded.size
+    warped=padded.transform(base.size, Image.PERSPECTIVE, coeffs(big,[(0,0),(W2,0),(W2,H2),(0,H2)]), Image.BICUBIC)
+    if soften: warped=warped.filter(ImageFilter.GaussianBlur(soften*0.7))
+    lim_q=_offset_quad(quad, over)
+    xs=[p[0] for p in lim_q]; ys=[p[1] for p in lim_q]
+    x0,y0,x1,y1=int(min(xs))-6,int(min(ys))-6,int(max(xs))+7,int(max(ys))+7
+    lum=ref.crop((x0,y0,x1,y1)).convert('L')
+    dark=lum.point(lambda v:255 if v<thr else 0)
+    sh=lambda q:[(x-x0,y-y0) for x,y in q]
+    lim=Image.new('L',dark.size,0); ImageDraw.Draw(lim).polygon(sh(lim_q),fill=255)
+    dark=Image.composite(dark,Image.new('L',dark.size,255),lim)          # afuera del área ampliada: marco
+    ImageDraw.Draw(dark).polygon(sh(_offset_quad(quad,-band)),fill=0)    # adentro de la franja: pantalla
+    # apertura: borra trazos finos (letras de la pantalla vieja que tocan el marco) y conserva el marco, que es ancho
+    dark=dark.filter(ImageFilter.MinFilter(7)).filter(ImageFilter.MaxFilter(7))
+    ImageDraw.floodfill(dark,(0,0),128,thresh=0)
+    # cierre: rellena las muescas que dejan las letras viejas junto al borde (la pantalla es convexa y no cambia)
+    m=dark.point(lambda v:0 if v==128 else 255).filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.MinFilter(9)).filter(ImageFilter.GaussianBlur(soften))
+    mask=Image.new('L',base.size,0); mask.paste(m,(x0,y0))
+    base.paste(warped,(0,0),mask)
+    return base

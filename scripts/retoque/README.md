@@ -6,6 +6,8 @@ Genera los 6 banners de `public/banners/` a partir de los originales en `assets/
 
 Requiere Python 3 con Pillow y numpy, y las fuentes Inter y Liberation Serif instaladas.
 
+Las pantallas de Gemini Notebook y de Evaluación se pegan con `paste_screen` (`comun.py`): esquinas medidas sobre los bordes reales y recorte con la forma del marco oscuro, para que calcen aunque los bordes de la foto no sean rectos y respeten las esquinas redondeadas.
+
 Qué hace cada uno:
 - Portada: imagen completa 21:9 (es el único banner con rostros); se borran las palabras en inglés de la pizarra.
 - Claude: recorte sin el rostro, escritorio claro en lugar de la mesa de madera, pantalla nueva en castellano.

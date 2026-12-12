@@ -19,8 +19,8 @@ def card(y0,y1): d.rounded_rectangle((135,y0,1050,y1),18,fill='white',outline=(2
 card(280,500)
 d.ellipse((165,310,235,380),fill=GL); d.text((178,326),'MG',font=font('Bold',28),fill=G)
 d.text((255,312),'Estudiante 14 · Comisión B',font=font('SemiBold',30),fill=TX)
-d.text((255,352),'Trayecto: Evaluación con IA',font=font('Regular',24),fill=MU)
-d.text((165,410),'Avance del trayecto',font=font('SemiBold',27),fill=TX); d.text((940,410),'62%',font=font('Bold',27),fill=G)
+d.text((255,352),'Curso: Evaluación con IA',font=font('Regular',24),fill=MU)
+d.text((165,410),'Avance del curso',font=font('SemiBold',27),fill=TX); d.text((940,410),'62%',font=font('Bold',27),fill=G)
 d.rounded_rectangle((165,455,1020,475),10,fill=(228,233,230)); d.rounded_rectangle((165,455,695,475),10,fill=G)
 card(525,1000)
 d.text((165,550),'Rúbrica analítica',font=font('Bold',30),fill=TX)
@@ -43,7 +43,8 @@ d.text((165,1365),'Sugerencias del asistente',font=font('Bold',28),fill=TX)
 d.text((165,1415),'✓ Revisar criterios del nivel 2',font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',24),fill=G)
 s.save(os.path.join(os.path.dirname(os.path.abspath(__file__)),'pantalla_tablet.png'))
 s=Image.eval(s,lambda v:int(v*0.97))
-paste_quad(im,s,[(1200,378),(1756,448),(1656,1231),(1102,1162)],soften=0.5)
+# esquinas medidas sobre los bordes reales de la pantalla (ajuste de rectas al cambio marco/pantalla)
+paste_screen(im,s,[(1206.3,372.4),(1760.1,448.4),(1656.0,1229.0),(1099.9,1158.7)])
 
 # ---------- relleno (inpainting simple por convolución normalizada) ----------
 # nota adhesiva: se borra el texto "Pedagogical..."

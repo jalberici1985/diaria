@@ -32,7 +32,7 @@ card(460,500,1130,760)
 d.text((495,525),'Resumen en audio',font=font('SemiBold',30),fill=TX)
 rnd=random.Random(4); x=500
 while x<1080:
-    h=int(abs(rnd.gauss(0,1))*28+6)*(1.6 if 640<x<900 else 1); col=BL if x<760 else (170,190,220)
+    h=min(46,int(abs(rnd.gauss(0,1))*22+6)*(1.4 if 640<x<900 else 1)); col=BL if x<760 else (170,190,220)
     d.line((x,630-h,x,630+h),fill=col,width=4); x+=9
 d.polygon([(500,690),(500,724),(528,707)],fill=TX); d.text((545,690),'4:32 / 12:40',font=font('Regular',22),fill=MU)
 d.rounded_rectangle((700,703,1090,711),4,fill=(220,226,236)); d.rounded_rectangle((700,703,860,711),4,fill=BL); d.ellipse((852,697,872,717),fill=BL)
@@ -54,7 +54,8 @@ s.save(os.path.join(os.path.dirname(os.path.abspath(__file__)),'pantalla_gemini.
 s=Image.eval(s,lambda v:int(v*0.96))
 # pegar en la tablet, sin tapar los ganchos del soporte
 orig=im.copy()
-paste_quad(im,s,[(286,316),(780,258),(981,697),(540,863)],soften=0.6)
+# esquinas medidas sobre los bordes reales de la pantalla (ajuste de rectas al cambio marco/pantalla)
+paste_screen(im,s,[(276.9,318.5),(770.7,255.4),(985.1,696.1),(544.3,866.5)])
 keep=Image.new('L',im.size,0); dk=ImageDraw.Draw(keep)
 dk.polygon([(700,826),(752,808),(764,830),(764,866),(698,872)],fill=255)
 dk.polygon([(818,790),(858,762),(904,752),(910,802),(820,814)],fill=255)
