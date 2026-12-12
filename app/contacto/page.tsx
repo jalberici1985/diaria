@@ -17,7 +17,7 @@ export default function Contacto() {
         </div>
         <div className="flex flex-col justify-between gap-3 rounded-2xl border border-line bg-surf p-4 sm:flex-row sm:items-center">
           <div>
-            <span className="block text-xs font-semibold text-slate-500">Correo electrónico</span>
+            <span className="block text-xs font-semibold text-slate-600">Correo electrónico</span>
             <span className="text-base font-semibold text-navy">{EMAIL}</span>
           </div>
           <div className="flex gap-2">
@@ -29,7 +29,7 @@ export default function Contacto() {
         </div>
         <div className="flex flex-col justify-between gap-3 rounded-2xl border border-line bg-surf p-4 sm:flex-row sm:items-center">
           <div>
-            <span className="block text-xs font-semibold text-slate-500">Instagram</span>
+            <span className="block text-xs font-semibold text-slate-600">Instagram</span>
             <span className="text-base font-semibold text-navy">@{INSTAGRAM}</span>
           </div>
           <a

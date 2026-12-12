@@ -96,7 +96,7 @@ export default function StepView({ step, ctx }: { step: Step; ctx: StepContext }
                   <span className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wide text-slate-500">
                     <span className="rounded-full bg-mint px-2 py-0.5 text-brand">{r.kind}</span>
                     {r.source}
-                    {r.lang === "en" && <span className="rounded-full bg-surf px-2 py-0.5">en inglés</span>}
+                    {r.lang === "en" && <span className="rounded-full bg-surf px-2 py-0.5 text-slate-600">en inglés</span>}
                   </span>
                   <span className="mt-1 block font-bold text-navy">{r.title} ↗</span>
                   <span className="mt-0.5 block text-sm text-slate-600">{r.note}</span>

@@ -42,7 +42,7 @@ export default function Footer() {
           conducentes a título de grado ni posgrado oficial en los términos de la Ley de Educación Nacional N° 26.206 y la Ley de
           Educación Superior N° 24.521.
         </p>
-        <p className="text-[0.72rem] text-slate-500">© {new Date().getFullYear()} DIARIA. Todos los derechos reservados.</p>
+        <p className="text-[0.72rem] text-slate-400">© {new Date().getFullYear()} DIARIA. Todos los derechos reservados.</p>
       </div>
     </footer>
   );

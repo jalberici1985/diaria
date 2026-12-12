@@ -41,12 +41,12 @@ export default async function ModulePage({ params }: { params: Promise<{ slug: s
       <CampusBar user={user} />
       <section className="px-4 py-6">
         <div className="mx-auto max-w-6xl">
-          <nav className="mb-3 text-sm text-slate-500">
+          <nav className="mb-3 text-sm text-slate-600">
             <Link href={`/campus/${slug}`} className="font-semibold text-brand hover:underline">{course.title}</Link> · Módulo {n}
           </nav>
           <div className="grid gap-6 lg:grid-cols-[260px_1fr]">
             {/* índice del módulo */}
-            <aside className="lg:sticky lg:top-4 lg:self-start">
+            <aside className="lg:sticky lg:top-24 lg:self-start">
               <div className="rounded-2xl border border-line bg-white p-4">
                 <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Módulo {n} de {content.modules.length}</p>
                 <p className="mb-3 font-bold leading-snug text-navy">{mod.title}</p>
@@ -76,7 +76,7 @@ export default async function ModulePage({ params }: { params: Promise<{ slug: s
               {steps.map((s, i) => {
                 const key = stepKey(n, s.kind);
                 return (
-                  <article key={key} id={key} className="scroll-mt-4 rounded-2xl border border-line bg-white p-5 sm:p-6">
+                  <article key={key} id={key} className="scroll-mt-24 rounded-2xl border border-line bg-white p-5 sm:p-6">
                     <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Paso {i + 1} · {stepLabel(s)} · {s.minutes} min</p>
                     <h2 className="mb-4 text-xl font-bold text-navy">{s.title}</h2>
                     <StepView
@@ -102,7 +102,7 @@ export default async function ModulePage({ params }: { params: Promise<{ slug: s
                 </section>
               )}
 
-              <article id={quizKey} className="scroll-mt-4 rounded-2xl border-2 border-brand/30 bg-white p-5 sm:p-6">
+              <article id={quizKey} className="scroll-mt-24 rounded-2xl border-2 border-brand/30 bg-white p-5 sm:p-6">
                 <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Cierre del módulo · 5 tarjetas · se aprueba con 4</p>
                 <h2 className="mb-4 text-xl font-bold text-navy">Tarjetas de evaluación</h2>
                 <QuizCards

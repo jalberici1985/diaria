@@ -83,7 +83,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
                   <div className={`flex items-start gap-4 rounded-2xl border p-4 ${finalOpen ? "border-brand/40 bg-mint" : "border-line bg-surf opacity-70"}`}>
                     <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-lg ${cert ? "bg-brand text-white" : "bg-white text-brand"}`}>{cert ? <Check className="h-5 w-5" /> : finalOpen ? "★" : "🔒"}</span>
                     <div>
-                      <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Cierre</p>
+                      <p className="text-xs font-semibold uppercase tracking-wide text-slate-600">Cierre</p>
                       <p className="font-bold text-navy">Entregable, evaluación final y certificado</p>
                       <p className="mt-1 text-sm text-slate-600">
                         {finalOpen

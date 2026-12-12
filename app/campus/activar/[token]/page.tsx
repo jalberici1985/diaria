@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { and, eq, gt, isNull } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
 import { hashToken } from "@/lib/auth/token";
@@ -27,7 +28,7 @@ export default async function Activar({ params }: { params: Promise<{ token: str
         ) : (
           <>
             <h1 className="text-2xl font-bold text-navy">El enlace venció o ya se usó</h1>
-            <p className="text-sm text-slate-600">Escribinos a {EMAIL} y te enviamos uno nuevo.</p>
+            <p className="text-sm text-slate-600">Pedí uno nuevo en <Link href="/campus/recuperar" className="font-semibold text-brand underline">¿Olvidaste tu contraseña?</Link> o escribinos a {EMAIL}.</p>
           </>
         )}
       </div>

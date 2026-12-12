@@ -63,7 +63,7 @@ export default async function Admin() {
                 {!students.length && <tr><td colSpan={3} className="px-4 py-4 text-slate-500">Todavía no hay estudiantes.</td></tr>}
                 {students.map((s) => (
                   <tr key={s.id} className="border-t border-line align-top">
-                    <td className="px-4 py-3"><p className="font-semibold text-navy">{s.name}</p><p className="text-xs text-slate-500">{s.email}</p><p className="text-xs text-slate-400">Alta: {s.createdAt.toLocaleDateString("es-AR", { timeZone: "America/Argentina/Buenos_Aires" })}</p></td>
+                    <td className="px-4 py-3"><p className="font-semibold text-navy">{s.name}</p><p className="text-xs text-slate-500">{s.email}</p><p className="text-xs text-slate-500">Alta: {s.createdAt.toLocaleDateString("es-AR", { timeZone: "America/Argentina/Buenos_Aires" })}</p></td>
                     <td className="px-4 py-3">
                       <ul className="space-y-1">
                         {enr.filter((e) => e.userId === s.id).map((e) => {

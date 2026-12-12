@@ -59,7 +59,7 @@ export default async function Campus() {
               return (
                 <Link key={c.id} href={`/campus/${c.slug}`} className="group overflow-hidden rounded-2xl border border-line bg-white transition hover:shadow-md">
                   {c.banner && (
-                    <div className="relative aspect-[16/7]">
+                    <div className="relative aspect-video">
                       <Image src={c.banner} alt="" fill sizes="(min-width:768px) 560px, 100vw" className="object-cover" />
                     </div>
                   )}

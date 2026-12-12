@@ -15,7 +15,7 @@ export default function Price({
     <span className="flex flex-col leading-tight">
       <span className={`${main} font-extrabold text-navy`}>{formatArs(ars)}</span>
       <span className="mt-0.5 text-xs text-slate-500">
-        {formatUsd(usd)} <span className="text-slate-400">· pago desde el exterior</span>
+        {formatUsd(usd)} <span className="text-slate-500">· pago desde el exterior</span>
       </span>
     </span>
   );

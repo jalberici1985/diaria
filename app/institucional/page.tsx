@@ -11,7 +11,7 @@ export default function Institucional() {
           <h1 className="text-2xl font-bold text-navy sm:text-3xl">Propósito académico de DIARIA</h1>
           <p className="leading-relaxed text-slate-700">
             DIARIA es un espacio de capacitación docente y actualización profesional pensado para profesores de distintos niveles
-            educativos y equipos de gestión académica. Los trayectos abordan el uso de herramientas digitales, análisis de datos e
+            educativos y equipos de gestión académica. Los cursos abordan el uso de herramientas digitales, análisis de datos e
             inteligencia artificial en tareas concretas de enseñanza y evaluación.
           </p>
           <p className="leading-relaxed text-slate-700">
@@ -60,7 +60,7 @@ export default function Institucional() {
             Las propuestas formativas de DIARIA constituyen trayectos de capacitación, actualización y perfeccionamiento
             profesional continuo. No revisten carácter de carrera ni conducen a la obtención de títulos de grado o posgrado oficial
             en los términos de la Ley de Educación Nacional N° 26.206 y la Ley de Educación Superior N° 24.521. Los certificados
-            emitidos acreditan la aprobación de las actividades y del entregable práctico correspondiente a cada trayecto.
+            emitidos acreditan la aprobación de las actividades y del entregable práctico correspondiente a cada curso.
           </p>
         </div>
       </div>

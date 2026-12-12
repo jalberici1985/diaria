@@ -24,7 +24,7 @@ export default async function Cierre({ params }: { params: Promise<{ slug: strin
       <CampusBar user={user} />
       <section className="px-4 py-6">
         <div className="mx-auto max-w-3xl space-y-5">
-          <nav className="text-sm text-slate-500">
+          <nav className="text-sm text-slate-600">
             <Link href={`/campus/${slug}`} className="font-semibold text-brand hover:underline">{course.title}</Link> · Cierre
           </nav>
           <CourseTitle as="h1">{course.title}</CourseTitle>

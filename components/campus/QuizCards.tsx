@@ -66,9 +66,9 @@ export default function QuizCards({
   return (
     <div className="space-y-4">
       {alreadyPassed && <p className="rounded-xl bg-mint p-3 text-sm font-semibold text-brand">Ya aprobaste esta evaluación. Podés repetirla para repasar.</p>}
-      <div className="flex gap-1.5" aria-hidden>
+      <div className="flex gap-1.5">
         {questions.map((_, j) => (
-          <button key={j} type="button" onClick={() => setI(j)} className={`h-2 flex-1 rounded-full ${j === i ? "bg-navy" : answers[j] >= 0 ? "bg-sage" : "bg-line"}`} />
+          <button key={j} type="button" aria-label={`Ir a la pregunta ${j + 1}`} onClick={() => setI(j)} className={`h-2 flex-1 rounded-full ${j === i ? "bg-navy" : answers[j] >= 0 ? "bg-sage" : "bg-line"}`} />
         ))}
       </div>
       <div className="rounded-2xl border border-line bg-white p-5 shadow-sm">
