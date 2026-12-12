@@ -1,5 +1,5 @@
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont, ImageFilter
+from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
 F='/usr/share/fonts/opentype/inter/Inter-'
 def font(w, s): return ImageFont.truetype(F+w+'.otf', s)
 SERIF='/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf'
@@ -67,12 +67,12 @@ def _offset_quad(quad, d):
         out.append((x+vx/n*d*1.41, y+vy/n*d*1.41))
     return out
 
-def paste_screen(base, flat, quad, over=20, band=12, thr=45, soften=0.7):
-    """Pega `flat` como pantalla de un equipo, recortada con la forma real del marco oscuro.
-    quad: esquinas de la pantalla (intersección de los bordes medidos); ahí queda el contenido.
-    Alrededor se agrega una franja de `over` píxeles que repite el borde de la pantalla, y todo se recorta donde
-    empieza el marco: así calza aunque los bordes de la foto no sean rectos y respeta las esquinas redondeadas.
-    El marco solo se busca en una franja de `band` píxeles hacia adentro, para no confundirlo con texto oscuro."""
+def paste_screen(base, flat, quad, over=14, band=12, thr=60, soften=0.7):
+    """Pega `flat` como pantalla de un equipo, recortada con la forma real de la pantalla.
+    quad: esquinas de la pantalla (intersección de los bordes medidos); ahí queda el contenido. Alrededor se agrega
+    una franja que repite el borde de la pantalla, por si los bordes de la foto no son rectos. La zona que se pinta es
+    la parte clara conectada con el centro, que se detiene en el marco negro: no sale del equipo y respeta las
+    esquinas redondeadas. Un anillo fino del color del marco tapa restos de la pantalla vieja junto al borde."""
     ref=base.copy()
     w,h=flat.size
     fw=coeffs([(0,0),(w,0),(w,h),(0,h)],quad)   # pantalla plana -> foto
@@ -89,16 +89,28 @@ def paste_screen(base, flat, quad, over=20, band=12, thr=45, soften=0.7):
     xs=[p[0] for p in lim_q]; ys=[p[1] for p in lim_q]
     x0,y0,x1,y1=int(min(xs))-6,int(min(ys))-6,int(max(xs))+7,int(max(ys))+7
     lum=ref.crop((x0,y0,x1,y1)).convert('L')
-    dark=lum.point(lambda v:255 if v<thr else 0)
     sh=lambda q:[(x-x0,y-y0) for x,y in q]
-    lim=Image.new('L',dark.size,0); ImageDraw.Draw(lim).polygon(sh(lim_q),fill=255)
-    dark=Image.composite(dark,Image.new('L',dark.size,255),lim)          # afuera del área ampliada: marco
-    ImageDraw.Draw(dark).polygon(sh(_offset_quad(quad,-band)),fill=0)    # adentro de la franja: pantalla
-    # apertura: borra trazos finos (letras de la pantalla vieja que tocan el marco) y conserva el marco, que es ancho
+    dark=lum.point(lambda v:255 if v<thr else 0)
+    # apertura: borra trazos finos (letras de la pantalla vieja junto al borde) y conserva el marco, que es ancho
     dark=dark.filter(ImageFilter.MinFilter(7)).filter(ImageFilter.MaxFilter(7))
-    ImageDraw.floodfill(dark,(0,0),128,thresh=0)
-    # cierre: rellena las muescas que dejan las letras viejas junto al borde (la pantalla es convexa y no cambia)
-    m=dark.point(lambda v:0 if v==128 else 255).filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.MinFilter(9)).filter(ImageFilter.GaussianBlur(soften))
-    mask=Image.new('L',base.size,0); mask.paste(m,(x0,y0))
+    light=dark.point(lambda v:0 if v else 255)
+    ImageDraw.Draw(light).polygon(sh(_offset_quad(quad,-band)),fill=255)  # el centro siempre es pantalla
+    lim=Image.new('L',light.size,0); ImageDraw.Draw(lim).polygon(sh(lim_q),fill=255)
+    light=Image.composite(light,Image.new('L',light.size,0),lim)            # nunca más allá del área ampliada
+    # la pantalla es la zona clara conectada con el centro: se detiene en el marco y no sale del equipo
+    cx=sum(p[0] for p in quad)/4-x0; cy=sum(p[1] for p in quad)/4-y0
+    ImageDraw.floodfill(light,(int(cx),int(cy)),128,thresh=0)
+    # cierre: rellena muescas del borde (la pantalla es convexa y no cambia); luego se achica 1 px para no tocar el marco
+    m=light.point(lambda v:255 if v==128 else 0).filter(ImageFilter.MaxFilter(15)).filter(ImageFilter.MinFilter(15))
+    m=m.filter(ImageFilter.MinFilter(3))
+    # borde antialiasado: se difumina el escalonado de los píxeles y se vuelve a afinar con contraste
+    aa=lambda im:im.filter(ImageFilter.GaussianBlur(1.6)).point(lambda v:max(0,min(255,int((v-128)*2.4+128))))
+    # anillo de 4 px junto al borde, pintado del color del marco: tapa restos de la pantalla vieja (letras, barras)
+    ring=ImageChops.subtract(m.filter(ImageFilter.MaxFilter(9)),m)
+    px=np.asarray(ref.crop((x0,y0,x1,y1))).reshape(-1,3); lv=np.asarray(lum).reshape(-1)
+    bez=tuple(int(v) for v in np.median(px[lv<thr*0.6],axis=0)) if (lv<thr*0.6).any() else (18,18,20)
+    rmask=Image.new('L',base.size,0); rmask.paste(aa(ring),(x0,y0))
+    base.paste(Image.new('RGB',base.size,bez),(0,0),rmask)
+    mask=Image.new('L',base.size,0); mask.paste(aa(m),(x0,y0))
     base.paste(warped,(0,0),mask)
     return base
