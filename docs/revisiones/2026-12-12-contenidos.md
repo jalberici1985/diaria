@@ -132,7 +132,7 @@ Los cursos están muy bien armados para 20 horas y para un curso pago.
 
 ## Algo que vale para todos los cursos (propuesta)
 
-En muchas preguntas de evaluación, la respuesta correcta es la **más larga y detallada**, y eso es una pista para quien responde sin estudiar. Ya corregí las opciones incorrectas más absurdas, pero equilibrar las ~225 preguntas (largo parecido entre opciones) es un trabajo grande. Te propongo hacerlo en una sesión aparte, curso por curso.
+En muchas preguntas de evaluación, la respuesta correcta es la **más larga y detallada**, y eso es una pista para quien responde sin estudiar. Ya corregí las opciones incorrectas más absurdas, pero equilibrar las 150 preguntas (largo parecido entre opciones) es un trabajo grande. Te propongo hacerlo en una sesión aparte, curso por curso.
 
 ## Prioridades
 
