@@ -329,8 +329,15 @@ Copilot en Power BI y otros asistentes pueden explicarte un error, sugerir trans
           kind: "recursos",
           title: "Para profundizar",
           minutes: 5,
-          intro: "Documentación oficial de Power Query.",
+          intro: "Una planilla para practicar y la documentación oficial de Power Query.",
           items: [
+            {
+              title: "Planilla de ejemplo para practicar",
+              url: "/recursos/planilla-ejemplo-power-bi.xlsx",
+              source: "DIARIA",
+              kind: "plantilla",
+              note: "Datos ficticios de 30 estudiantes, 3 materias y 2 cohortes: una hoja de asistencia desordenada para limpiar con Power Query y las tablas de hechos, estudiantes y materias para armar el modelo. Sirve también para las medidas del módulo 3.",
+            },
             {
               title: "Documentación de Power Query",
               url: "https://learn.microsoft.com/en-us/power-query/",
@@ -356,7 +363,7 @@ Copilot en Power BI y otros asistentes pueden explicarte un error, sugerir trans
           intro: "Segunda pieza del entregable: un modelo de datos ordenado, con datos ficticios o anonimizados.",
           steps: [
             "Abrí Power BI Desktop o Power Query en Excel (las dos opciones sirven para esta práctica).",
-            "Prepará una planilla de ejemplo con 30 estudiantes ficticios, 3 materias y 2 cohortes.",
+            "Si no tenés una base propia, descargá la planilla de ejemplo de DIARIA (en «Para profundizar»): trae 30 estudiantes ficticios, 3 materias y 2 cohortes. Si preferís, armá una con la misma estructura.",
             "Importala y aplicá al menos tres transformaciones de la tabla de la lectura.",
             "Separá una tabla de estudiantes y una de materias, y relacionalas con la tabla de hechos.",
             "Si te trabás, describí la estructura a la IA con la consigna de abajo.",

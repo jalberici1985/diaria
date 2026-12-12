@@ -5,6 +5,7 @@ import type { CourseContent, Resource } from "@/content/campus/types";
 import { RECURSOS_GENERALES } from "@/content/campus/recursos-generales";
 import { plain } from "./notebook";
 import { safe, wrap } from "./certificate-pdf";
+import { PUBLIC_URL } from "@/lib/site";
 
 const NAVY = rgb(0x1f / 255, 0x3a / 255, 0x2e / 255);
 const BRAND = rgb(0x3b / 255, 0x59 / 255, 0x48 / 255);
@@ -59,7 +60,8 @@ class Writer {
     this.text(`${r.title}${r.lang === "en" ? " (en inglés)" : ""}`, { font: this.f.sansB, size: 10, gap: 0 });
     this.text(`${r.source} · ${r.kind}`, { size: 8.5, color: GREY, gap: 0 });
     this.text(r.note, { size: 9.5, gap: 0 });
-    this.text(r.url, { size: 8.5, color: BRAND, gap: 8 });
+    // Los archivos propios (/recursos/...) se imprimen con la dirección pública definitiva
+    this.text(r.url.startsWith("/") ? `${PUBLIC_URL}${r.url}` : r.url, { size: 8.5, color: BRAND, gap: 8 });
   }
 }
 

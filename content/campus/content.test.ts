@@ -67,7 +67,7 @@ describe("contenido del campus", () => {
       it("recursos con direcciones https y recuadros conocidos", () => {
         for (const m of c.modules) {
           for (const s of m.steps) {
-            if (s.kind === "recursos") for (const r of s.items) expect(r.url).toMatch(/^https:\/\//);
+            if (s.kind === "recursos") for (const r of s.items) expect(r.url).toMatch(/^(https:\/\/|\/recursos\/)/);
             if (s.kind === "lectura") {
               for (const b of parse(s.body)) if (b.t === "box") expect(BOXES).toContain(b.kind);
             }
