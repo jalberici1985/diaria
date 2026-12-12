@@ -42,9 +42,8 @@ export default function Footer() {
           </nav>
         </div>
         <p className="text-[0.72rem] leading-relaxed text-slate-400">
-          Aviso institucional: Los cursos de DIARIA constituyen propuestas de formación continua y actualización profesional no
-          conducentes a título de grado ni posgrado oficial en los términos de la Ley de Educación Nacional N° 26.206 y la Ley de
-          Educación Superior N° 24.521.
+          Aviso institucional: los cursos de DIARIA son propuestas de formación continua y actualización profesional no conducentes a
+          título de grado ni posgrado oficial (Leyes N° 26.206 y N° 24.521).
         </p>
         <p className="text-[0.72rem] text-slate-400">© {new Date().getFullYear()} DIARIA. Todos los derechos reservados.</p>
       </div>

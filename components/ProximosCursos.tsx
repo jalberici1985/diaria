@@ -15,6 +15,10 @@ export default function ProximosCursos() {
           Estos cursos se suman a la oferta en breve.
         </p>
       </div>
+      <p className="rounded-2xl border border-line bg-surf px-4 py-3 text-sm text-slate-700">
+        ¿Sos docente o formador y querés proponer un curso? Escribinos a{" "}
+        <a href={`mailto:${EMAIL}`} className="font-semibold text-brand underline hover:text-navy">{EMAIL}</a>.
+      </p>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {PROXIMOS.map((c) => (
           <article key={c.title} className="flex flex-col gap-3 rounded-2xl border border-dashed border-brand/40 bg-white p-5">
@@ -33,10 +37,6 @@ export default function ProximosCursos() {
           </article>
         ))}
       </div>
-      <p className="rounded-2xl border border-line bg-surf px-4 py-3 text-sm text-slate-700">
-        ¿Sos docente o formador y querés proponer un curso? Escribinos a{" "}
-        <a href={`mailto:${EMAIL}`} className="font-semibold text-brand underline hover:text-navy">{EMAIL}</a> y conversamos.
-      </p>
     </section>
   );
 }

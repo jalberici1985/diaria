@@ -23,7 +23,7 @@ const SECCIONES: { t: string; p: React.ReactNode }[] = [
   },
   {
     t: "5. Dónde se guardan",
-    p: "Los datos se alojan en proveedores con medidas de seguridad: Vercel (sitio, San Pablo y Estados Unidos), Supabase (base de datos, San Pablo) y Google Workspace (correo). Las contraseñas se guardan cifradas y nadie puede verlas.",
+    p: "Los datos se alojan en proveedores con medidas de seguridad: Vercel, Supabase y Google Workspace. Las contraseñas se guardan cifradas y nadie puede verlas.",
   },
   {
     t: "6. Cookies",
@@ -31,7 +31,7 @@ const SECCIONES: { t: string; p: React.ReactNode }[] = [
   },
   {
     t: "7. Derechos sobre los datos",
-    p: `El acceso, la rectificación, la actualización o la supresión de los datos se piden a ${EMAIL}. El acceso es gratuito a intervalos no inferiores a seis meses, salvo interés legítimo acreditado (Ley N° 25.326, art. 14). La supresión no procede si los datos deben conservarse por ley o para verificar un certificado emitido. LA AGENCIA DE ACCESO A LA INFORMACIÓN PÚBLICA, en su carácter de Órgano de Control de la Ley N° 25.326, tiene la atribución de atender las denuncias y reclamos que interpongan quienes resulten afectados en sus derechos por incumplimiento de las normas vigentes en materia de protección de datos personales.`,
+    p: `El acceso, la rectificación, la actualización o la supresión de los datos se piden a ${EMAIL}. El acceso es gratuito a intervalos no inferiores a seis meses, salvo interés legítimo acreditado (Ley N° 25.326, art. 14). La supresión no procede si los datos deben conservarse por ley o para verificar un certificado emitido. La Agencia de Acceso a la Información Pública, órgano de control de la Ley N° 25.326, atiende las denuncias y reclamos por incumplimiento de las normas de protección de datos personales.`,
   },
   {
     t: "8. Cambios en esta política",
