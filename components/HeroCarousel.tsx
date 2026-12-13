@@ -1,0 +1,163 @@
+"use client";
+
+import Link from "next/link";
+import { useCallback, useEffect, useRef, useState } from "react";
+
+// Carrusel de la portada: un banner por eje (general, IA, herramientas digitales, beneficios).
+// Cambia solo cada 7 segundos, se detiene al tocarlo o pasar el mouse y se desliza con el dedo.
+type Slide = {
+  label: string;
+  title: React.ReactNode;
+  text: string;
+  cta: { href: string; label: string };
+  bg: string;
+};
+
+const Resaltado = ({ children }: { children: React.ReactNode }) => <span className="text-[#C3E3CF]">{children}</span>;
+
+const SLIDES: Slide[] = [
+  {
+    label: "Formación docente continua",
+    title: (
+      <>
+        Herramientas digitales, <Resaltado>IA</Resaltado> e innovación en la práctica docente
+      </>
+    ),
+    text: "Cursos cortos para docentes de distintos niveles educativos y equipos de gestión académica. Cada propuesta termina con un recurso, tablero o instrumento listo para aplicar en tus clases.",
+    cta: { href: "/cursos", label: "Ver cursos" },
+    bg: "from-navy via-[#2F6049] to-brand",
+  },
+  {
+    label: "Inteligencia artificial",
+    title: (
+      <>
+        La <Resaltado>IA</Resaltado> como aliada, con criterio docente
+      </>
+    ),
+    text: "Planificá, creá materiales y evaluá con Claude y Gemini Notebook, sin perder tu mirada. Próximamente, también con Copilot.",
+    cta: { href: "/cursos", label: "Ver cursos de IA" },
+    bg: "from-[#1B3329] via-[#24483A] to-[#2F5A54]",
+  },
+  {
+    label: "Herramientas digitales",
+    title: (
+      <>
+        Datos que ayudan a <Resaltado>decidir</Resaltado>
+      </>
+    ),
+    text: "Convertí planillas en tableros para seguir la cursada y anticipar el abandono temprano.",
+    cta: { href: "/cursos/indicadores-power-bi", label: "Conocé el curso de Power BI" },
+    bg: "from-[#3B5948] via-[#4A6B58] to-[#5C7F6B]",
+  },
+  {
+    label: "Beneficios",
+    title: (
+      <>
+        Aprendé a tu ritmo, con <Resaltado>15% de descuento</Resaltado>
+      </>
+    ),
+    text: "Desde 3 cursos. Cursada asincrónica, entregable aplicado al aula y certificado verificable.",
+    cta: { href: "/cursos", label: "Ver cursos" },
+    bg: "from-[#14261E] via-[#1F3A2E] to-[#2B4A3C]",
+  },
+];
+
+const INTERVALO = 7000;
+
+export default function HeroCarousel() {
+  const [i, setI] = useState(0);
+  const [pausa, setPausa] = useState(false);
+  const toque = useRef<number | null>(null);
+  const n = SLIDES.length;
+  const ir = useCallback((k: number) => setI(((k % n) + n) % n), [n]);
+
+  useEffect(() => {
+    if (pausa || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = setTimeout(() => ir(i + 1), INTERVALO);
+    return () => clearTimeout(t);
+  }, [i, pausa, ir]);
+
+  return (
+    <section
+      aria-roledescription="carrusel"
+      aria-label="Novedades de DIARIA"
+      className="relative overflow-hidden text-white"
+      onMouseEnter={() => setPausa(true)}
+      onMouseLeave={() => setPausa(false)}
+      onFocus={() => setPausa(true)}
+      onBlur={() => setPausa(false)}
+      onTouchStart={(e) => {
+        toque.current = e.touches[0].clientX;
+        setPausa(true);
+      }}
+      onTouchEnd={(e) => {
+        const inicio = toque.current;
+        toque.current = null;
+        if (inicio === null) return;
+        const dx = e.changedTouches[0].clientX - inicio;
+        if (Math.abs(dx) > 40) ir(dx < 0 ? i + 1 : i - 1);
+      }}
+    >
+      <div
+        className="flex transition-transform duration-500 ease-out motion-reduce:transition-none"
+        style={{ transform: `translateX(-${i * 100}%)` }}
+      >
+        {SLIDES.map((s, k) => {
+          const Titulo = k === 0 ? "h1" : "h2";
+          return (
+            <div
+              key={k}
+              role="group"
+              aria-roledescription="banner"
+              aria-label={`${k + 1} de ${n}`}
+              aria-hidden={k !== i}
+              inert={k !== i}
+              className={`w-full shrink-0 bg-gradient-to-br ${s.bg} px-4 pt-10 pb-14 sm:px-14`}
+            >
+              <div className="mx-auto max-w-6xl space-y-3">
+                <span className="inline-block rounded-full border border-white/20 bg-white/10 px-3 py-0.5 text-xs font-medium text-mint">
+                  {s.label}
+                </span>
+                <Titulo className="max-w-4xl font-display text-3xl leading-tight font-semibold sm:text-[2.6rem]">{s.title}</Titulo>
+                <p className="max-w-2xl text-sm leading-relaxed text-emerald-50/90 sm:text-base">{s.text}</p>
+                <Link
+                  href={s.cta.href}
+                  className="mt-2 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-bold text-navy shadow-sm hover:bg-mint"
+                >
+                  {s.cta.label} <span aria-hidden="true">→</span>
+                </Link>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      <button
+        onClick={() => ir(i - 1)}
+        aria-label="Banner anterior"
+        className="absolute top-1/2 left-3 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/15 text-xl hover:bg-white/30 sm:flex"
+      >
+        ‹
+      </button>
+      <button
+        onClick={() => ir(i + 1)}
+        aria-label="Banner siguiente"
+        className="absolute top-1/2 right-3 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/15 text-xl hover:bg-white/30 sm:flex"
+      >
+        ›
+      </button>
+
+      <div className="absolute inset-x-0 bottom-4 flex justify-center gap-2">
+        {SLIDES.map((_, k) => (
+          <button
+            key={k}
+            onClick={() => ir(k)}
+            aria-label={`Ir al banner ${k + 1}`}
+            aria-current={k === i}
+            className={`h-2 rounded-full transition-all ${k === i ? "w-6 bg-white" : "w-2 bg-white/40 hover:bg-white/70"}`}
+          />
+        ))}
+      </div>
+    </section>
+  );
+}
