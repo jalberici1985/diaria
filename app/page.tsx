@@ -27,8 +27,18 @@ export default function Inicio() {
 
       <div className="mx-auto max-w-6xl px-4 pt-6">
         <div className="relative aspect-[21/9] overflow-hidden rounded-2xl border border-line bg-mint">
-          <Image src="/banners/portada.jpg" alt="Docentes trabajando alrededor de una mesa en una sala de profesores" fill priority sizes="(min-width:1152px) 1120px, 100vw" className="object-cover" />
-          <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/55 to-transparent" />
+          <Image
+            src="/banners/portada.jpg"
+            alt="Docentes trabajando alrededor de una mesa en una sala de profesores"
+            fill
+            priority
+            sizes="(min-width:1152px) 1120px, 100vw"
+            className="object-cover"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/55 to-transparent"
+          />
           <div className="absolute bottom-2 left-2 origin-bottom-left scale-[0.68] [filter:drop-shadow(0_1px_3px_rgba(0,0,0,0.55))] sm:bottom-5 sm:left-5 sm:scale-100">
             <Logo variant="dark" />
           </div>
@@ -41,9 +51,7 @@ export default function Inicio() {
         <Catalog />
       </section>
 
-      <div className="mx-auto max-w-6xl px-4 pb-8">
-        <ProximosCursos />
-      </div>
+      <ProximosCursos />
 
       <section className="border-t border-line bg-white px-4 py-7">
         <div className="mx-auto grid max-w-3xl grid-cols-2 gap-4">

@@ -239,7 +239,7 @@ Cuando una respuesta te sirve, guardala como **nota** dentro del cuaderno. Las n
 Una actividad muy formativa es darles a tus estudiantes una respuesta del cuaderno **con un error plantado** y pedirles que lo encuentren con las citas. Entrena exactamente la habilidad que más necesitan con estas herramientas: leer críticamente y volver a la fuente.
 
 :::idea Para seguir aprendiendo
-Si querés llevar estas síntesis a fichas de lectura y a un apunte propio citado en APA, con una biblioteca ordenada en Zotero, eso lo trabajamos en el curso **Elaboración de Apuntes y Gestión Bibliográfica con IA**.
+Si querés llevar estas síntesis a fichas de lectura y a un apunte propio citado en APA, con una biblioteca ordenada en Zotero, eso lo trabajamos en el curso **IA para la Elaboración de Apuntes y la Gestión Bibliográfica**.
 :::`,
         },
         {
@@ -474,7 +474,7 @@ Proponé un esquema de práctica distribuida: tarjetas el día de la clase, el c
 Según la versión, el cuaderno también ofrece un modo de **guía de aprendizaje** que, en lugar de dar respuestas, hace preguntas abiertas y acompaña paso a paso. Es una buena opción para que tus estudiantes estudien con el cuaderno sin que la herramienta piense por ellos.
 
 :::idea Para seguir aprendiendo
-Una guía de estudio acompaña a un texto, no lo reemplaza. Si lo que necesitás es escribir tu propio apunte de la materia, con tu voz y bibliografía verificada, el curso **Elaboración de Apuntes y Gestión Bibliográfica con IA** se dedica a eso.
+Una guía de estudio acompaña a un texto, no lo reemplaza. Si lo que necesitás es escribir tu propio apunte de la materia, con tu voz y bibliografía verificada, el curso **IA para la Elaboración de Apuntes y la Gestión Bibliográfica** se dedica a eso.
 :::`,
         },
         {

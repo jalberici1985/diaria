@@ -115,7 +115,7 @@ export const SEED_COURSES: SeedCourse[] = [
   {
     slug: "redaccion-academica-ia",
     category: "Investigación Académica",
-    title: "Elaboración de Apuntes y Gestión Bibliográfica con IA",
+    title: "IA para la Elaboración de Apuntes y la Gestión Bibliográfica",
     banner: "/banners/redaccion-academica-ia.jpg",
     purpose:
       "Elaboración de apuntes de clase, fichas de lectura y material didáctico propio para el dictado, con búsqueda y sistematización bibliográfica rigurosa.",
