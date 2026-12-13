@@ -6,7 +6,7 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3
 export const PUBLIC_URL = "https://www.diariacapacitacion.com.ar";
 
 // Cuenta oficial de Instagram (sin @).
-export const INSTAGRAM = "diaria.pedagogia";
+export const INSTAGRAM = "diaria.capacitacion";
 export const INSTAGRAM_URL = `https://www.instagram.com/${INSTAGRAM}/`;
 
 // Correo de contacto institucional.
