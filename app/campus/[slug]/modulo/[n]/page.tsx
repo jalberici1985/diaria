@@ -42,6 +42,7 @@ export default async function ModulePage({ params }: { params: Promise<{ slug: s
       <CampusBar user={user} />
       <section className="px-4 py-6">
         <div className="mx-auto max-w-6xl">
+          <BannerCampus imagen={bannerModulo(n)} texto={`Módulo ${n}`} className="mb-4 lg:aspect-auto lg:h-40" />
           <nav className="mb-3 text-sm text-slate-600">
             <Link href={`/campus/${slug}`} className="font-semibold text-brand hover:underline">{course.title}</Link> · Módulo {n}
           </nav>
@@ -68,7 +69,6 @@ export default async function ModulePage({ params }: { params: Promise<{ slug: s
             </aside>
 
             <div className="min-w-0 space-y-5">
-              <BannerCampus imagen={bannerModulo(n)} texto={`Módulo ${n}`} />
               <header className="rounded-2xl bg-navy p-5 text-white sm:p-6">
                 <h1 className="text-2xl font-bold">{mod.title}</h1>
                 <p className="mt-2 text-sm text-slate-200"><span className="font-semibold text-white">Objetivo:</span> {mod.goal}</p>
@@ -104,7 +104,7 @@ export default async function ModulePage({ params }: { params: Promise<{ slug: s
               )}
 
               <article id={quizKey} className="scroll-mt-24 rounded-2xl border-2 border-brand/30 bg-white p-5 sm:p-6">
-                <BannerCampus imagen="evaluacion" marca={false} texto="Evaluación del módulo" className="mb-5" />
+                <BannerCampus imagen="evaluacion" marca={false} centrado texto="Evaluación del módulo" className="mb-5" />
                 <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Cierre del módulo · 5 tarjetas · se aprueba con 4</p>
                 <h2 className="mb-4 text-xl font-bold text-navy">Tarjetas de evaluación</h2>
                 <QuizCards

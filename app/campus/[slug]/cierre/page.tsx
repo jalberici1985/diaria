@@ -81,7 +81,7 @@ export default async function Cierre({ params }: { params: Promise<{ slug: strin
           </article>
 
           <article className="rounded-2xl border-2 border-brand/30 bg-white p-5 sm:p-6">
-            <BannerCampus imagen="evaluacion" marca={false} texto="Evaluación final" className="mb-5" />
+            <BannerCampus imagen="evaluacion" marca={false} centrado texto="Evaluación final" className="mb-5" />
             <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Paso 2 · Evaluación final · 10 preguntas · se aprueba con 7</p>
             <h2 className="mb-4 text-xl font-bold text-navy">Evaluación final</h2>
             <QuizCards
