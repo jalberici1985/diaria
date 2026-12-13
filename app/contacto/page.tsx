@@ -18,10 +18,10 @@ export default function Contacto() {
         <div className="flex flex-col justify-between gap-3 rounded-2xl border border-line bg-surf p-4 sm:flex-row sm:items-center">
           <div>
             <span className="block text-xs font-semibold text-slate-600">Correo electrónico</span>
-            <span className="text-base font-semibold text-navy">{EMAIL}</span>
+            <span className="text-sm font-semibold break-all text-navy sm:text-base">{EMAIL}</span>
           </div>
-          <div className="flex gap-2">
-            <a href={`mailto:${EMAIL}`} className="inline-flex items-center gap-2 rounded-xl bg-brand px-4 py-2 text-sm font-bold text-white hover:bg-navy">
+          <div className="flex flex-wrap gap-2">
+            <a href={`mailto:${EMAIL}`} className="inline-flex items-center gap-2 whitespace-nowrap rounded-xl bg-brand px-4 py-2 text-sm font-bold text-white hover:bg-navy">
               <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
                 <rect x="3" y="5" width="18" height="14" rx="2" />
                 <path d="m3 7 9 6 9-6" />
