@@ -10,7 +10,7 @@ export default function Footer() {
         <div className="flex flex-col justify-between gap-4 border-b border-white/10 pb-4 md:flex-row md:items-center">
           <div className="space-y-2">
             <Logo variant="dark" />
-            <p className="text-xs text-slate-400">Formación docente continua en tecnología educativa, evaluación y gestión académica.</p>
+            <p className="text-xs text-slate-400">Formación docente continua en herramientas digitales, IA e innovación educativa.</p>
           </div>
           <nav className="flex flex-wrap gap-4 text-xs font-semibold">
             {NAV.filter((n) => n.href !== "/contacto").map((n) => (

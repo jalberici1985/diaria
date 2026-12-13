@@ -20,7 +20,7 @@ const display = Source_Serif_4({
 export const metadata: Metadata = {
   title: { default: "DIARIA — Capacitación docente", template: "%s · DIARIA" },
   description:
-    "Formación docente continua en línea: inteligencia artificial, tecnología e innovación educativa aplicadas a la práctica docente.",
+    "Formación docente continua en línea: herramientas digitales, inteligencia artificial e innovación aplicadas a la práctica docente.",
   metadataBase: new URL(SITE_URL),
   openGraph: {
     type: "website",
