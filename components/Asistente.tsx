@@ -58,17 +58,10 @@ function Respuesta({ tema, cursos }: { tema: Tema; cursos: { slug: string; title
       );
     case "precios":
       return (
-        <Lista>
-          <li>
-            Cada curso: <b>{formatArs(DEFAULTS.priceArs)}</b>.
-          </li>
-          <li>
-            Desde el exterior: <b>{formatUsd(DEFAULTS.priceUsd)}</b>.
-          </li>
-          <li>
-            Llevando {BULK_MIN_ITEMS} cursos o más: <b>{DESCUENTO}% de descuento</b> automático en el carrito.
-          </li>
-        </Lista>
+        <>
+          Cada curso cuesta <b>{formatArs(DEFAULTS.priceArs)}</b> ({formatUsd(DEFAULTS.priceUsd)} desde el exterior). Llevando{" "}
+          {BULK_MIN_ITEMS} cursos o más tenés <b>{DESCUENTO}% de descuento</b> automático en el carrito.
+        </>
       );
     case "cursada":
       return (
@@ -89,33 +82,21 @@ function Respuesta({ tema, cursos }: { tema: Tema; cursos: { slug: string; title
       );
     case "certificados":
       return (
-        <Lista>
-          <li>
-            <b>Certificado digital en PDF</b> al completar el curso.
-          </li>
-          <li>Con código de verificación y código QR.</li>
-          <li>
-            Se verifica en línea desde{" "}
-            <Link href="/certificados" className="font-semibold text-brand underline">
-              Verificar certificado
-            </Link>
-            .
-          </li>
-        </Lista>
+        <>
+          Al completar el curso descargás un <b>certificado digital en PDF</b> con código de verificación y código QR. Se puede verificar en
+          línea desde{" "}
+          <Link href="/certificados" className="font-semibold text-brand underline">
+            Verificar certificado
+          </Link>
+          .
+        </>
       );
     case "pagos":
       return (
-        <Lista>
-          <li>
-            <b>En pesos:</b> con Mercado Pago.
-          </li>
-          <li>
-            <b>Desde el exterior:</b> en dólares, con tarjeta.
-          </li>
-          <li>
-            <b>Factura:</b> pedila por mail dentro de las 24 horas del pago.
-          </li>
-        </Lista>
+        <>
+          En pesos pagás con <b>Mercado Pago</b> y desde el exterior en dólares con <b>tarjeta</b>. Si necesitás factura, pedila por mail
+          dentro de las 24 horas del pago.
+        </>
       );
     case "cuenta":
       return (
@@ -137,15 +118,13 @@ function Respuesta({ tema, cursos }: { tema: Tema; cursos: { slug: string; title
       );
     case "mail":
       return (
-        <Lista>
-          <li>
-            Escribinos a{" "}
-            <a href={`mailto:${EMAIL}`} className="font-semibold break-all text-brand underline">
-              {EMAIL}
-            </a>
-            .
-          </li>
-        </Lista>
+        <>
+          Escribinos a{" "}
+          <a href={`mailto:${EMAIL}`} className="font-semibold break-all text-brand underline">
+            {EMAIL}
+          </a>{" "}
+          y te respondemos a la brevedad.
+        </>
       );
   }
 }
