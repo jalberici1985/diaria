@@ -22,7 +22,7 @@ const SLIDES: Slide[] = [
         Herramientas digitales, <Resaltado>IA</Resaltado> e innovación en la práctica docente
       </>
     ),
-    text: "Cursos cortos para docentes y equipos de gestión académica. Cada propuesta termina con un recurso listo para aplicar en tus clases.",
+    text: "Cursos cortos para docentes de distintos niveles educativos y equipos de gestión académica que quieren incorporar la inteligencia artificial y las herramientas digitales con criterio propio. Cada propuesta termina con un recurso, tablero o instrumento listo para aplicar en tus clases.",
     cta: { href: "/cursos", label: "Ver cursos" },
   },
   {
@@ -107,21 +107,18 @@ export default function HeroCarousel() {
               aria-label={`${k + 1} de ${n}`}
               aria-hidden={k !== i}
               inert={k !== i}
-              className="w-full shrink-0 px-4 pt-10 pb-14 sm:px-14"
+              className="flex w-full shrink-0 px-4 pt-10 pb-14 sm:px-14"
             >
-              <div className="mx-auto max-w-6xl space-y-3">
+              <div className="mx-auto flex w-full max-w-6xl flex-col items-start gap-3">
                 <span className="inline-block rounded-full border border-white/20 bg-white/10 px-3 py-0.5 text-xs font-medium text-mint">
                   {s.label}
                 </span>
-                <Titulo className="flex min-h-[3.75em] flex-col justify-end max-w-4xl font-display text-3xl leading-tight font-semibold sm:min-h-[2.5em] sm:text-[2.6rem]">
-                  <span>{s.title}</span>
-                </Titulo>
-                <p className="min-h-[4.875em] max-w-2xl text-sm leading-relaxed text-emerald-50/90 sm:min-h-[3.25em] sm:text-base">
-                  {s.text}
-                </p>
+                <Titulo className="max-w-4xl font-display text-3xl leading-tight font-semibold sm:text-[2.6rem]">{s.title}</Titulo>
+                <p className="max-w-2xl text-sm leading-relaxed text-emerald-50/90 sm:min-h-[3.25em] sm:text-base">{s.text}</p>
+                <span aria-hidden="true" className="h-2" />
                 <Link
                   href={s.cta.href}
-                  className="mt-2 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-bold text-navy shadow-sm hover:bg-mint"
+                  className="mt-auto inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-bold text-navy shadow-sm hover:bg-mint"
                 >
                   {s.cta.label} <span aria-hidden="true">→</span>
                 </Link>
