@@ -5,6 +5,7 @@ import { SITE_URL } from "@/lib/site";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import VolverArriba from "@/components/VolverArriba";
+import Asistente from "@/components/Asistente";
 import { CartProvider } from "@/components/CartProvider";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -42,6 +43,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <main className="flex-1">{children}</main>
           <Footer />
           <VolverArriba />
+          <Asistente />
         </CartProvider>
       </body>
     </html>

@@ -25,8 +25,8 @@ export default function VolverArriba() {
       onClick={() =>
         window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })
       }
-      className={`fixed right-4 z-40 flex h-11 w-11 items-center justify-center rounded-full bg-navy/90 text-white shadow-lg backdrop-blur transition-all duration-300 md:hidden ${
-        enFicha ? "bottom-24" : "bottom-5"
+      className={`fixed right-[1.375rem] z-40 flex h-11 w-11 items-center justify-center rounded-full bg-navy/90 text-white shadow-lg backdrop-blur transition-all duration-300 md:hidden ${
+        enFicha ? "bottom-[10.5rem]" : "bottom-24"
       } ${visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0"}`}
     >
       <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.4">

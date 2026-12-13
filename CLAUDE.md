@@ -62,6 +62,9 @@ Propio, dentro del mismo sitio (no Moodle): páginas internas. Roles: estudiante
 - Las respuestas correctas nunca llegan al navegador; las opciones se reordenan solas (`content/campus/index.ts`). `npm test` revisa vocabulario prohibido, cantidad de preguntas y respuestas válidas.
 - Reglas de avance en `lib/campus/rules.ts`; certificado en `lib/campus/certificate-pdf.ts`.
 
+## Asistente de la página
+- `components/Asistente.tsx`: globito abajo a la derecha con opciones cerradas (sin IA, costo cero): cursos, precios y descuentos, cursada, certificados, pagos y factura, cuenta y contraseña, enviar un mail. Precios y descuentos salen de `DEFAULTS` y `lib/pricing.ts`; la lista de cursos, de `/api/catalogo`. No aparece en `/campus`. Si cambia algo del funcionamiento (pagos, certificados, cuenta), actualizar sus respuestas.
+
 ## Dominio y correo (hecho, diciembre 2026)
 - nic.ar delega en `ns1.vercel-dns.com` y `ns2.vercel-dns.com`; los registros DNS se administran en Vercel (Domains → diariacapacitacion.com.ar → DNS Records).
 - Google Workspace verificado (TXT `google-site-verification`), Gmail activo (MX `smtp.google.com`, prioridad 1), DKIM (TXT `google._domainkey`) y SPF (TXT `v=spf1 include:_spf.google.com ~all`).
