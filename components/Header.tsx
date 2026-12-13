@@ -29,7 +29,7 @@ export default function Header() {
           <Logo />
         </Link>
 
-        <nav className="hidden gap-1 rounded-xl border border-line bg-surf p-1 md:flex">
+        <nav className="hidden gap-1 rounded-xl border border-line bg-surf p-1 lg:flex">
           {NAV.map((n) => (
             <Link
               key={n.href}
@@ -63,7 +63,7 @@ export default function Header() {
           </Link>
           <button
             onClick={() => setOpen(!open)}
-            className="rounded-xl border border-line p-2 text-navy md:hidden"
+            className="rounded-xl border border-line p-2 text-navy lg:hidden"
             aria-label="Menú"
             aria-expanded={open}
           >
@@ -72,7 +72,7 @@ export default function Header() {
         </div>
       </div>
       {open && (
-        <div className="space-y-1 border-t border-line bg-white px-4 py-3 md:hidden">
+        <div className="space-y-1 border-t border-line bg-white px-4 py-3 lg:hidden">
           {NAV.map((n) => (
             <Link key={n.href} href={n.href} onClick={() => setOpen(false)} className="block rounded-xl px-3 py-2 text-sm font-semibold">
               {n.label}
