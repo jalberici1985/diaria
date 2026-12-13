@@ -194,7 +194,7 @@ export default function Asistente() {
         >
           <div className="flex items-center justify-between bg-gradient-to-br from-navy to-brand px-4 py-3 text-white">
             <div>
-              <p className="text-sm font-bold">Asistente DIARIA</p>
+              <p className="text-[0.85rem] font-bold">Asistente DIARIA</p>
               <p className="text-[0.7rem] text-emerald-50/80">Respuestas rápidas sobre cursos, cursada y pagos</p>
             </div>
             <button
@@ -206,10 +206,10 @@ export default function Asistente() {
             </button>
           </div>
 
-          <div className="flex-1 space-y-3 overflow-y-auto bg-surf p-3 text-sm" aria-live="polite">
+          <div className="flex-1 space-y-3 overflow-y-auto bg-surf p-3 text-[0.8rem]" aria-live="polite">
             {mensajes.map((m, k) =>
               m.de === "persona" ? (
-                <p key={k} className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-sm bg-brand px-3 py-2 text-white">
+                <p key={k} className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-sm bg-brand px-3 py-1.5 text-white">
                   {m.texto}
                 </p>
               ) : (
@@ -221,28 +221,45 @@ export default function Asistente() {
                 </div>
               ),
             )}
-            <div className="flex flex-wrap gap-1.5 pt-1">
-              {opciones.map((o) =>
-                o.href ? (
-                  <Link
-                    key={o.label}
-                    href={o.href}
-                    onClick={() => elegir(o)}
-                    className="rounded-full bg-navy px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand"
-                  >
-                    {o.label} →
-                  </Link>
-                ) : (
-                  <button
-                    key={o.label}
-                    onClick={() => elegir(o)}
-                    className="rounded-full border border-brand/40 bg-white px-3 py-1.5 text-xs font-semibold text-brand hover:bg-mint"
-                  >
-                    {o.label}
-                  </button>
-                ),
-              )}
-            </div>
+            {/* Opciones en lista con letras (A, B, C…), sin recuadros */}
+            <ul className="space-y-0.5 pt-1">
+              {opciones
+                .filter((o) => o !== VOLVER)
+                .map((o, k) => {
+                  const contenido = (
+                    <>
+                      <span className="w-4 shrink-0 font-bold text-brand">{String.fromCharCode(65 + k)}.</span>
+                      <span className="group-hover:underline">
+                        {o.label}
+                        {o.href && " →"}
+                      </span>
+                    </>
+                  );
+                  const clase =
+                    "group flex w-full items-baseline gap-1.5 rounded-lg px-2 py-1.5 text-left text-[0.8rem] font-semibold text-navy hover:bg-mint";
+                  return (
+                    <li key={o.label}>
+                      {o.href ? (
+                        <Link href={o.href} onClick={() => elegir(o)} className={clase}>
+                          {contenido}
+                        </Link>
+                      ) : (
+                        <button onClick={() => elegir(o)} className={clase}>
+                          {contenido}
+                        </button>
+                      )}
+                    </li>
+                  );
+                })}
+            </ul>
+            {opciones.includes(VOLVER) && (
+              <button
+                onClick={() => elegir(VOLVER)}
+                className="px-2 text-[0.75rem] font-semibold text-slate-500 hover:text-navy hover:underline"
+              >
+                {VOLVER.label}
+              </button>
+            )}
             <div ref={fin} />
           </div>
         </div>
