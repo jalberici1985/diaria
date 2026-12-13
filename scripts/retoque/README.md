@@ -15,3 +15,9 @@ Qué hace cada uno:
 - Evaluación: rúbrica, hoja de criterios, nota adhesiva y tablet en castellano; avatar con iniciales.
 - Power BI (`powerbi.py`, original `powerbi-v2.jpg` con el logo): tablero completo en castellano pegado en perspectiva; la mano que señala queda por delante.
 - Redacción: página del monitor en castellano con bibliografía real.
+
+## Banners del campus
+
+    python3 scripts/retoque/campus.py
+
+Recorta a 6:1 y desenfoca las 6 fotos de `assets/banners-campus-originales/` (mismo escritorio a distintas horas) en `public/banners/campus/`. El borde superior de cada recorte está en `RECORTES`. El texto y el velo verde los pone `components/campus/BannerCampus.tsx`.

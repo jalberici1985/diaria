@@ -5,6 +5,7 @@ import ProgressBar from "@/components/campus/ProgressBar";
 import MarkDone, { Check } from "@/components/campus/MarkDone";
 import QuizCards from "@/components/campus/QuizCards";
 import StepView from "@/components/campus/StepView";
+import BannerCampus, { bannerModulo } from "@/components/campus/BannerCampus";
 import { loadCourse } from "@/lib/campus/page-data";
 import Markdown from "@/components/campus/Markdown";
 import { DELIVERABLE_KEY, moduleUnlocked, stepKey, stepLabel, visibleSteps } from "@/lib/campus/rules";
@@ -67,8 +68,8 @@ export default async function ModulePage({ params }: { params: Promise<{ slug: s
             </aside>
 
             <div className="min-w-0 space-y-5">
+              <BannerCampus imagen={bannerModulo(n)} texto={`Módulo ${n}`} />
               <header className="rounded-2xl bg-navy p-5 text-white sm:p-6">
-                <p className="text-xs font-semibold uppercase tracking-wide text-sage">Módulo {n}</p>
                 <h1 className="text-2xl font-bold">{mod.title}</h1>
                 <p className="mt-2 text-sm text-slate-200"><span className="font-semibold text-white">Objetivo:</span> {mod.goal}</p>
               </header>
@@ -103,6 +104,7 @@ export default async function ModulePage({ params }: { params: Promise<{ slug: s
               )}
 
               <article id={quizKey} className="scroll-mt-24 rounded-2xl border-2 border-brand/30 bg-white p-5 sm:p-6">
+                <BannerCampus imagen="evaluacion" texto="Evaluación del módulo" className="mb-5" />
                 <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Cierre del módulo · 5 tarjetas · se aprueba con 4</p>
                 <h2 className="mb-4 text-xl font-bold text-navy">Tarjetas de evaluación</h2>
                 <QuizCards

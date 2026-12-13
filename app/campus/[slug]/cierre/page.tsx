@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import CampusBar from "@/components/campus/CampusBar";
 import EntregaForm from "@/components/campus/EntregaForm";
 import QuizCards from "@/components/campus/QuizCards";
+import BannerCampus from "@/components/campus/BannerCampus";
 import CourseTitle from "@/components/CourseTitle";
 import { loadCourse } from "@/lib/campus/page-data";
 import { DELIVERABLE_KEY, FINAL_KEY, canCertify, finalUnlocked } from "@/lib/campus/rules";
@@ -30,6 +31,7 @@ export default async function Cierre({ params }: { params: Promise<{ slug: strin
           <CourseTitle as="h1">{course.title}</CourseTitle>
 
           <article className="rounded-2xl border border-line bg-white p-5 sm:p-6">
+            <BannerCampus imagen="entrega-final" texto="Entrega final" className="mb-5" />
             <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Paso 1 · Entregable</p>
             <h2 className="mb-2 text-xl font-bold text-navy">{d.title}</h2>
             <p className="mb-4 text-slate-700">{d.description}</p>
@@ -79,6 +81,7 @@ export default async function Cierre({ params }: { params: Promise<{ slug: strin
           </article>
 
           <article className="rounded-2xl border-2 border-brand/30 bg-white p-5 sm:p-6">
+            <BannerCampus imagen="evaluacion" texto="Evaluación final" className="mb-5" />
             <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Paso 2 · Evaluación final · 10 preguntas · se aprueba con 7</p>
             <h2 className="mb-4 text-xl font-bold text-navy">Evaluación final</h2>
             <QuizCards
