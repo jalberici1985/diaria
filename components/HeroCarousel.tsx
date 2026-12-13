@@ -10,7 +10,6 @@ type Slide = {
   title: React.ReactNode;
   text: string;
   cta: { href: string; label: string };
-  bg: string;
 };
 
 const Resaltado = ({ children }: { children: React.ReactNode }) => <span className="text-[#C3E3CF]">{children}</span>;
@@ -23,9 +22,8 @@ const SLIDES: Slide[] = [
         Herramientas digitales, <Resaltado>IA</Resaltado> e innovación en la práctica docente
       </>
     ),
-    text: "Cursos cortos para docentes de distintos niveles educativos y equipos de gestión académica. Cada propuesta termina con un recurso, tablero o instrumento listo para aplicar en tus clases.",
+    text: "Cursos cortos para docentes y equipos de gestión académica. Cada propuesta termina con un recurso listo para aplicar en tus clases.",
     cta: { href: "/cursos", label: "Ver cursos" },
-    bg: "from-navy via-[#2F6049] to-brand",
   },
   {
     label: "Inteligencia artificial",
@@ -36,7 +34,6 @@ const SLIDES: Slide[] = [
     ),
     text: "Planificá, creá materiales y evaluá con Claude y Gemini Notebook, sin perder tu mirada. Próximamente, también con Copilot.",
     cta: { href: "/cursos", label: "Ver cursos de IA" },
-    bg: "from-[#1B3329] via-[#24483A] to-[#2F5A54]",
   },
   {
     label: "Herramientas digitales",
@@ -45,9 +42,8 @@ const SLIDES: Slide[] = [
         Datos que ayudan a <Resaltado>decidir</Resaltado>
       </>
     ),
-    text: "Convertí planillas en tableros para seguir la cursada y anticipar el abandono temprano.",
+    text: "Convertí planillas en tableros de control para seguir la cursada, anticipar el abandono temprano y decidir con datos.",
     cta: { href: "/cursos/indicadores-power-bi", label: "Conocé el curso de Power BI" },
-    bg: "from-[#3B5948] via-[#4A6B58] to-[#5C7F6B]",
   },
   {
     label: "Beneficios",
@@ -56,9 +52,8 @@ const SLIDES: Slide[] = [
         Aprendé a tu ritmo, con <Resaltado>15% de descuento</Resaltado>
       </>
     ),
-    text: "Desde 3 cursos. Cursada asincrónica, entregable aplicado al aula y certificado verificable.",
+    text: "Llevando 3 cursos o más. Cursada asincrónica, entregable aplicado al aula y certificado verificable.",
     cta: { href: "/cursos", label: "Ver cursos" },
-    bg: "from-[#14261E] via-[#1F3A2E] to-[#2B4A3C]",
   },
 ];
 
@@ -81,7 +76,7 @@ export default function HeroCarousel() {
     <section
       aria-roledescription="carrusel"
       aria-label="Novedades de DIARIA"
-      className="relative overflow-hidden text-white"
+      className="relative overflow-hidden bg-gradient-to-br from-navy via-[#2F6049] to-brand text-white"
       onMouseEnter={() => setPausa(true)}
       onMouseLeave={() => setPausa(false)}
       onFocus={() => setPausa(true)}
@@ -112,14 +107,18 @@ export default function HeroCarousel() {
               aria-label={`${k + 1} de ${n}`}
               aria-hidden={k !== i}
               inert={k !== i}
-              className={`w-full shrink-0 bg-gradient-to-br ${s.bg} px-4 pt-10 pb-14 sm:px-14`}
+              className="w-full shrink-0 px-4 pt-10 pb-14 sm:px-14"
             >
               <div className="mx-auto max-w-6xl space-y-3">
                 <span className="inline-block rounded-full border border-white/20 bg-white/10 px-3 py-0.5 text-xs font-medium text-mint">
                   {s.label}
                 </span>
-                <Titulo className="max-w-4xl font-display text-3xl leading-tight font-semibold sm:text-[2.6rem]">{s.title}</Titulo>
-                <p className="max-w-2xl text-sm leading-relaxed text-emerald-50/90 sm:text-base">{s.text}</p>
+                <Titulo className="flex min-h-[3.75em] flex-col justify-end max-w-4xl font-display text-3xl leading-tight font-semibold sm:min-h-[2.5em] sm:text-[2.6rem]">
+                  <span>{s.title}</span>
+                </Titulo>
+                <p className="min-h-[4.875em] max-w-2xl text-sm leading-relaxed text-emerald-50/90 sm:min-h-[3.25em] sm:text-base">
+                  {s.text}
+                </p>
                 <Link
                   href={s.cta.href}
                   className="mt-2 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-bold text-navy shadow-sm hover:bg-mint"
