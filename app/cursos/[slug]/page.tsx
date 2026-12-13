@@ -173,11 +173,11 @@ export default async function Programa({ params }: Params) {
 
       {/* En celulares, barra de compra pegada abajo mientras se lee el programa */}
       <div className="sticky bottom-0 z-30 -mx-4 mt-6 flex items-center gap-3 border-t border-line bg-white/95 px-4 py-3 shadow-[0_-4px_12px_rgba(0,0,0,0.08)] backdrop-blur lg:hidden">
-        <div className="shrink-0">
-          <span className="block text-base font-extrabold text-navy">{formatArs(c.priceArs)}</span>
-          <span className="block text-xs text-slate-500">{formatUsd(c.priceUsd)}</span>
+        <div className="min-w-0 flex-1 leading-tight">
+          <span className="block text-base font-extrabold whitespace-nowrap text-navy">{formatArs(c.priceArs)}</span>
+          <span className="mt-0.5 block text-xs text-slate-500">{formatUsd(c.priceUsd)} · pago desde el exterior</span>
         </div>
-        <div className="min-w-0 flex-1">
+        <div className="shrink-0">
           <AddToCart slug={c.slug} size="grande" />
         </div>
       </div>
