@@ -73,26 +73,6 @@ export const SEED_COURSES: SeedCourse[] = [
     ],
   },
   {
-    slug: "evaluacion-seguimiento-ia",
-    category: "Evaluación y Seguimiento",
-    title: "Evaluación y Seguimiento del Estudiante con IA",
-    banner: "/banners/evaluacion-seguimiento-ia.jpg",
-    purpose:
-      "Diseño de evaluaciones formativas y sumativas, rúbricas y seguimiento del avance estudiantil, manteniendo el criterio docente.",
-    deliverable: "Instrumento de evaluación con rúbrica completa y esquema de seguimiento del estudiante.",
-    rationale:
-      "La evaluación requiere consignas situadas y criterios explícitos frente a las herramientas digitales disponibles.",
-    audience: "Docentes de todos los niveles, coordinadores de carrera y equipos docentes.",
-    objective:
-      "Diseñar instrumentos de evaluación formativa y sumativa con matrices de rúbrica y seguimiento del desempeño.",
-    modules: [
-      ["Evaluación formativa", "Chequeos breves y detección temprana de dificultades."],
-      ["Consignas sumativas basadas en casos", "Situaciones problema con fundamentación propia."],
-      ["Matrices de rúbricas", "Criterios observables por nivel de logro."],
-      ["Seguimiento del avance", "Esquema de registro y retroalimentación."],
-    ],
-  },
-  {
     slug: "indicadores-power-bi",
     category: "Gestión y Analítica",
     title: "Indicadores Académicos y Tableros de Control con Power BI",
@@ -130,6 +110,26 @@ export const SEED_COURSES: SeedCourse[] = [
       ["Fichas de lectura", "Registro analítico de textos y citas."],
       ["Apuntes y material didáctico", "Redacción de materiales para el dictado."],
       ["Revisión y verificación de fuentes", "Control de referencias y autoría."],
+    ],
+  },
+  {
+    slug: "evaluacion-seguimiento-ia",
+    category: "Evaluación y Seguimiento",
+    title: "Evaluación y Seguimiento del Estudiante con IA",
+    banner: "/banners/evaluacion-seguimiento-ia.jpg",
+    purpose:
+      "Diseño de evaluaciones formativas y sumativas, rúbricas y seguimiento del avance estudiantil, manteniendo el criterio docente.",
+    deliverable: "Instrumento de evaluación con rúbrica completa y esquema de seguimiento del estudiante.",
+    rationale:
+      "La evaluación requiere consignas situadas y criterios explícitos frente a las herramientas digitales disponibles.",
+    audience: "Docentes de todos los niveles, coordinadores de carrera y equipos docentes.",
+    objective:
+      "Diseñar instrumentos de evaluación formativa y sumativa con matrices de rúbrica y seguimiento del desempeño.",
+    modules: [
+      ["Evaluación formativa", "Chequeos breves y detección temprana de dificultades."],
+      ["Consignas sumativas basadas en casos", "Situaciones problema con fundamentación propia."],
+      ["Matrices de rúbricas", "Criterios observables por nivel de logro."],
+      ["Seguimiento del avance", "Esquema de registro y retroalimentación."],
     ],
   },
 ];
