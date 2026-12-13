@@ -104,7 +104,7 @@ export default async function ModulePage({ params }: { params: Promise<{ slug: s
               )}
 
               <article id={quizKey} className="scroll-mt-24 rounded-2xl border-2 border-brand/30 bg-white p-5 sm:p-6">
-                <BannerCampus imagen="evaluacion" texto="Evaluación del módulo" className="mb-5" />
+                <BannerCampus imagen="evaluacion" marca={false} texto="Evaluación del módulo" className="mb-5" />
                 <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Cierre del módulo · 5 tarjetas · se aprueba con 4</p>
                 <h2 className="mb-4 text-xl font-bold text-navy">Tarjetas de evaluación</h2>
                 <QuizCards

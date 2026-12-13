@@ -12,7 +12,8 @@ export function bannerModulo(n: number): BannerCampusImagen {
   return `modulo-${((n - 1) % 4) + 1}` as BannerCampusImagen;
 }
 
-export default function BannerCampus({ imagen, texto, className = "" }: { imagen: BannerCampusImagen; texto: string; className?: string }) {
+/** marca: muestra «DIARIA · Capacitación docente» (no hace falta donde ya hay un banner arriba en la misma página). */
+export default function BannerCampus({ imagen, texto, marca = true, className = "" }: { imagen: BannerCampusImagen; texto: string; marca?: boolean; className?: string }) {
   return (
     <div className={`relative h-[84px] overflow-hidden rounded-2xl border border-line bg-mint sm:h-auto sm:aspect-[6/1] ${className}`}>
       <Image
@@ -23,12 +24,14 @@ export default function BannerCampus({ imagen, texto, className = "" }: { imagen
         className="object-cover object-right"
       />
       <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-navy/90 via-navy/60 to-navy/10" />
-      <div className="relative flex h-full flex-col justify-center px-4 sm:px-7">
-        <p className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-mint/85 sm:text-xs">
-          <Isotipo variant="dark" className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-          DIARIA · Capacitación docente
-        </p>
-        <p className="mt-0.5 text-xl font-bold leading-tight text-white sm:mt-1 sm:text-3xl">{texto}</p>
+      <div className="relative flex h-full flex-col justify-center gap-0.5 px-4 sm:gap-1 sm:px-7">
+        {marca && (
+          <p className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-mint/85 sm:text-xs">
+            <Isotipo variant="dark" className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+            DIARIA · Capacitación docente
+          </p>
+        )}
+        <p className="text-xl font-bold leading-tight text-white sm:text-3xl">{texto}</p>
       </div>
     </div>
   );
