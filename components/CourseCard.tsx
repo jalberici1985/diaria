@@ -44,8 +44,16 @@ export default function CourseCard({ c }: { c: CourseWithModules }) {
           <span className="text-xs font-bold text-navy">Entregable</span>
           <p className="text-sm leading-snug text-slate-800">{c.deliverable}</p>
         </div>
-        <Link href={`/cursos/${c.slug}`} className="text-xs font-semibold text-brand underline">
-          Ver programa completo
+        <Link
+          href={`/cursos/${c.slug}`}
+          className="group inline-flex items-center gap-1.5 self-start text-sm font-bold text-brand hover:text-navy"
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.2">
+            <circle cx="11" cy="11" r="6.5" />
+            <path d="m16 16 4.5 4.5" strokeLinecap="round" />
+          </svg>
+          <span className="underline decoration-brand/30 underline-offset-4 group-hover:decoration-navy">Ver programa completo</span>
+          <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
         </Link>
         <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-line pt-3">
           <Price ars={c.priceArs} usd={c.priceUsd} />

@@ -13,7 +13,7 @@ export default function ProximosCursos() {
           <h2 id="proximos" className="text-xl font-bold text-navy sm:text-2xl">
             Próximamente
           </h2>
-          <p className="mt-1 max-w-2xl text-sm text-slate-600">Estos cursos se suman a la oferta en breve.</p>
+          <p className="mt-1 max-w-2xl text-sm text-slate-600">Nuevas propuestas para seguir ampliando tu formación.</p>
         </div>
         <p className="rounded-2xl border border-line bg-white px-4 py-3 text-sm text-slate-700">
           ¿Sos docente o formador y querés proponer un curso? Escribinos a{" "}
