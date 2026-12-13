@@ -13,6 +13,6 @@ export async function POST(req: Request) {
   const [rows, promos] = await Promise.all([getCoursesBySlugs(slugs), getActivePromos()]);
   const items = rows
     .sort((a, b) => slugs.indexOf(a.slug) - slugs.indexOf(b.slug))
-    .map((c) => ({ slug: c.slug, title: c.title, priceArs: c.priceArs, priceUsd: c.priceUsd }));
+    .map((c) => ({ slug: c.slug, title: c.title, priceArs: c.priceArs, priceUsd: c.priceUsd, banner: c.banner }));
   return NextResponse.json(quote(items, code, promos));
 }

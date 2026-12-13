@@ -4,7 +4,7 @@
 export const BULK_MIN_ITEMS = 3;
 export const BULK_RATE = 0.15;
 
-export type PricedItem = { slug: string; title: string; priceArs: number; priceUsd: number };
+export type PricedItem = { slug: string; title: string; priceArs: number; priceUsd: number; banner?: string | null };
 
 export type Quote = {
   items: PricedItem[];

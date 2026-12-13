@@ -1,8 +1,8 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { EMAIL } from "@/lib/site";
 import { useCart } from "@/components/CartProvider";
 import { BULK_MIN_ITEMS, formatArs, formatUsd, type Quote } from "@/lib/pricing";
 
@@ -14,7 +14,11 @@ export default function Carrito() {
 
   useEffect(() => {
     let live = true;
-    fetch("/api/cotizar", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ slugs, code: applied }) })
+    fetch("/api/cotizar", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ slugs, code: applied }),
+    })
       .then((r) => r.json())
       .then((d) => live && setQ(d))
       .catch(() => live && setQ(null));
@@ -28,7 +32,19 @@ export default function Carrito() {
   return (
     <section className="px-4 py-8">
       <div className="mx-auto max-w-2xl space-y-4 rounded-2xl border border-line bg-white p-6">
-        <h1 className="text-2xl font-bold text-navy">Tu carrito</h1>
+        <div className="flex items-center gap-3">
+          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-mint text-brand">
+            <svg aria-hidden="true" viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.9">
+              <path d="M3 4h2l2.4 11h10.2L20 7H6" />
+              <circle cx="9" cy="19" r="1.4" />
+              <circle cx="17" cy="19" r="1.4" />
+            </svg>
+          </span>
+          <div>
+            <h1 className="text-2xl font-bold text-navy">Tu carrito</h1>
+            {n > 0 && <p className="text-xs text-slate-500">{n === 1 ? "1 curso elegido" : `${n} cursos elegidos`}</p>}
+          </div>
+        </div>
         {!q ? (
           <p className="text-sm text-slate-500">Calculando…</p>
         ) : !n ? (
@@ -42,23 +58,64 @@ export default function Carrito() {
           <>
             <ul className="divide-y divide-line">
               {q.items.map((c) => (
-                <li key={c.slug} className="flex justify-between gap-3 py-3">
-                  <div className="min-w-0">
-                    <p className="text-sm font-semibold text-navy">{c.title}</p>
+                <li key={c.slug} className="flex items-center gap-3 py-3">
+                  {c.banner && (
+                    <Link
+                      href={`/cursos/${c.slug}`}
+                      className="relative hidden h-14 w-24 shrink-0 overflow-hidden rounded-lg border border-line sm:block"
+                    >
+                      <Image src={c.banner} alt="" fill sizes="96px" className="object-cover" />
+                    </Link>
+                  )}
+                  <div className="min-w-0 flex-1">
+                    <Link href={`/cursos/${c.slug}`} className="text-sm font-semibold text-navy hover:underline">
+                      {c.title}
+                    </Link>
                     <p className="text-xs text-slate-600">{formatArs(c.priceArs)}</p>
                     <p className="text-xs text-slate-500">{formatUsd(c.priceUsd)} · pago desde el exterior</p>
                   </div>
-                  <button onClick={() => remove(c.slug)} className="shrink-0 text-xs text-rose-600">
+                  <button
+                    onClick={() => remove(c.slug)}
+                    aria-label={`Quitar ${c.title}`}
+                    className="inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-1 text-xs text-rose-600 hover:bg-rose-50"
+                  >
+                    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
+                      <path d="M4 7h16M10 11v6M14 11v6M6 7l1 12h10l1-12M9 7V4h6v3" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
                     Quitar
                   </button>
                 </li>
               ))}
             </ul>
-            <p className="text-xs text-slate-600">
-              {n >= BULK_MIN_ITEMS
-                ? "Descuento del 15% aplicado por 3 o más cursos."
-                : `Con ${BULK_MIN_ITEMS - n === 1 ? "1 curso más" : `${BULK_MIN_ITEMS - n} cursos más`} obtenés 15% de descuento.`}
-            </p>
+            <div className="rounded-xl border border-brand/20 bg-mint p-3">
+              <p className="flex items-center gap-2 text-xs font-semibold text-navy">
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  className="h-4 w-4 text-brand"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                >
+                  <path d="M20 12 12 20l-8-8V4h8z" strokeLinejoin="round" />
+                  <circle cx="8" cy="8" r="1.3" fill="currentColor" />
+                </svg>
+                {n >= BULK_MIN_ITEMS
+                  ? "¡Listo! Tenés 15% de descuento por llevar 3 cursos o más."
+                  : `Con ${BULK_MIN_ITEMS - n === 1 ? "1 curso más" : `${BULK_MIN_ITEMS - n} cursos más`} obtenés 15% de descuento.`}
+              </p>
+              <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white" aria-hidden="true">
+                <div
+                  className="h-full rounded-full bg-brand transition-all"
+                  style={{ width: `${Math.min(n / BULK_MIN_ITEMS, 1) * 100}%` }}
+                />
+              </div>
+              {n < BULK_MIN_ITEMS && (
+                <Link href="/cursos" className="mt-2 inline-block text-xs font-semibold text-brand underline hover:text-navy">
+                  Sumar otro curso →
+                </Link>
+              )}
+            </div>
             <form
               className="flex gap-2"
               onSubmit={(e) => {
@@ -79,7 +136,7 @@ export default function Carrito() {
             {q.promoCode && q.reason === "cantidad" && (
               <p className="text-xs text-slate-500">Los descuentos no se suman: se aplica el mayor.</p>
             )}
-            <dl className="space-y-1 text-sm">
+            <dl className="space-y-1 rounded-xl bg-surf p-4 text-sm">
               <div className="flex justify-between">
                 <dt>Subtotal</dt>
                 <dd>{formatArs(q.subtotalArs)}</dd>
@@ -104,10 +161,13 @@ export default function Carrito() {
             </button>
             <p className="text-xs leading-relaxed text-slate-600">
               Al finalizar la compra se aceptan los{" "}
-              <Link href="/terminos" className="font-semibold text-brand underline">Términos y Condiciones</Link>.
+              <Link href="/terminos" className="font-semibold text-brand underline">
+                Términos y Condiciones
+              </Link>
+              .
             </p>
             <p className="text-xs leading-relaxed text-slate-600">
-              Para solicitar factura, escribir a {EMAIL} dentro de las 24 horas de realizado el pago.
+              Para solicitar factura, escribir por mail dentro de las 24 horas de realizado el pago.
             </p>
           </>
         )}
