@@ -73,7 +73,7 @@ Propio, dentro del mismo sitio (no Moodle): páginas internas. Roles: estudiante
 - Google Workspace verificado (TXT `google-site-verification`), Gmail activo (MX `smtp.google.com`, prioridad 1), DKIM (TXT `google._domainkey`) y SPF (TXT `v=spf1 include:_spf.google.com ~all`).
 - El sitio ya responde con y sin www (probado en diciembre 2026). Revisar que `NEXT_PUBLIC_SITE_URL` en Vercel sea https://www.diariacapacitacion.com.ar.
 - Pendiente (recordarlo cuando pregunte lo pendiente): DMARC en Vercel → Domains → diariacapacitacion.com.ar → DNS Records: Name `_dmarc`, Type `TXT`, Value `v=DMARC1; p=none; rua=mailto:contacto@diariacapacitacion.com.ar`.
-- Pendiente (recordarlo cuando pregunte lo pendiente): pedir la clasificación del dominio como «Education» en los filtros web institucionales (Fortinet FortiGuard primero; después Palo Alto, Cisco Talos, Zscaler y Broadcom/Symantec). Motivo: desde la red de su trabajo apareció «La conexión no es privada» con un dominio nuevo; con datos móviles anda bien.
+- Clasificación del dominio en filtros web (hecho, diciembre 2026): Fortinet figuraba como «Gambling» (probable dueño anterior del dominio) → pedido de revisión a Education enviado; Palo Alto ya estaba en Educational-Institutions; Cisco Talos sin categoría → ticket a Education; Broadcom/Symantec sin calificar → pedido a Educación. Pendiente: confirmar la respuesta de Fortinet (revisar en fortiguard.com/webfilter); si sigue en Gambling a la semana, reenviar aclarando que el contenido de apuestas era de un dueño anterior.
 - El certificado y el registro de certificados ya usan la dirección definitiva (`PUBLIC_URL` en `lib/site.ts`).
 
 ## Pendiente (en orden)
@@ -85,7 +85,7 @@ Propio, dentro del mismo sitio (no Moodle): páginas internas. Roles: estudiante
 8. Grabar en NotebookLM los 2 videos y 2 podcasts de cada curso y pegar los enlaces en el campus.
 6. ~~Incorporar los 6 banners y el logo definitivo.~~ Hecho. Banners retocados (sin rostros, pantallas en castellano, logos de Claude, Gemini Notebook y Power BI). La portada es la imagen completa, con rostros, y es la única excepción. Todo se regenera con `python3 scripts/retoque/build.py` (pantallas de Claude y Gemini realineadas al marco). El logo de la portada va sin recuadro blanco. Pendiente: revisión final en celular.
 7. Antes de lanzar: verificar la marca DIARIA en el INPI (clase 41). Trámite guardado; al firmar dio error de CUIT de titulares (pendiente).
-9. DMARC y clasificación del dominio en filtros web institucionales (ver «Dominio y correo»).
+9. DMARC y confirmar la reclasificación de Fortinet (ver «Dominio y correo»).
 
 ## Regla de trabajo
 Nunca poner credenciales en el código ni en el repositorio: usar variables de entorno.
