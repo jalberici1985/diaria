@@ -71,7 +71,7 @@ export type Module = {
   steps: Step[];
   /** Bibliografía citada en el módulo, en formato APA 7 (markdown: los enlaces van como [texto](url)) */
   bibliografia: string[];
-  /** Tarjetas de evaluación (5 preguntas; se aprueba con 4) */
+  /** Tarjetas de evaluación (5 preguntas; se aprueba con 3) */
   quiz: Question[];
 };
 
@@ -92,6 +92,6 @@ export type CourseContent = {
     /** Texto de integración que se escribe en el cierre, además de las cuatro entregas de los módulos */
     integracion: { ask: string; maxWords: number };
   };
-  /** Evaluación final (10 preguntas; se aprueba con 7) */
+  /** Evaluación final (10 preguntas; se aprueba con 6) */
   final: Question[];
 };

@@ -92,10 +92,12 @@ export default function Flashcards({
                 aria-live="polite"
               >
                 <span className="mb-3 text-xs font-semibold uppercase tracking-wide text-slate-500">
-                  {f ? "Respuesta" : `Ficha ${k + 1} de ${cards.length} · tocá para ver la respuesta`}
+                  {f ? "Respuesta" : `Ficha ${k + 1} de ${cards.length}`}
                 </span>
                 <span className={`text-base sm:text-lg ${f ? "text-slate-700" : "font-bold text-navy"}`}>{f ? c.back : c.front}</span>
-                {f && <span className="mt-3 text-xs font-semibold text-brand">Tocá de nuevo para ver la pregunta</span>}
+                <span className="mt-3 text-xs font-semibold text-brand">
+                  {f ? "Tocá de nuevo para ver la pregunta" : "Tocá para ver la respuesta"}
+                </span>
               </button>
             </div>
           );

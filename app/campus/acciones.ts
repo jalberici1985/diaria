@@ -204,6 +204,26 @@ export async function responderEvaluacion(slug: string, quizKey: string, answers
   return { ...g, passed: ok, explanations };
 }
 
+/**
+ * Devolución inmediata de una pregunta de la evaluación de un módulo: dice si la opción es correcta y por qué.
+ * No revela cuál es la correcta si no la eligió. La aprobación se calcula igual al enviar todas las respuestas.
+ */
+export async function comprobarRespuesta(
+  slug: string,
+  quizKey: string,
+  index: number,
+  answer: number,
+): Promise<{ correct: boolean; explanation: string } | { error: string }> {
+  const { content, done, admin } = await load(slug);
+  const m = quizKey.match(/^m(\d+)\.evaluacion$/);
+  const n = m ? Number(m[1]) : 0;
+  const mod = content.modules[n - 1];
+  if (!mod || !moduleUnlocked(n, done, admin)) return { error: "Este módulo todavía no está habilitado." };
+  const q = mod.quiz[index];
+  if (!q || !Number.isInteger(answer) || answer < 0 || answer >= q.options.length) return { error: "Respuesta inválida." };
+  return { correct: q.correct === answer, explanation: q.explanation };
+}
+
 export async function emitirCertificado(slug: string, _prev: string | null, form: FormData): Promise<string | null> {
   const { u, course, done } = await load(slug);
   if (u.role === "admin") return "El administrador ve una vista previa: los certificados se emiten a estudiantes.";

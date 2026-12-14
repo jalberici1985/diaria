@@ -20,7 +20,7 @@ const ESTILO: Record<Step["kind"], { icono: string; caja: string }> = {
   infografia: { icono: "🗺️", caja: "border-line bg-surf" },
   practica: { icono: "✍️", caja: "border-brand/25 bg-mint/50" },
   repaso: { icono: "💡", caja: "border-sage/40 bg-white" },
-  recursos: { icono: "🔎", caja: "border-line bg-surf" },
+  recursos: { icono: "🔎", caja: "border-line bg-white" },
 };
 const icono = (s: Step) => (s.kind === "audiovisual" && s.format === "podcast" ? "🎧" : ESTILO[s.kind].icono);
 import { notebookInstructions, notebookSource } from "@/lib/campus/notebook";
@@ -43,7 +43,7 @@ export default async function ModulePage({ params }: { params: Promise<{ slug: s
   const items = [
     ...steps.map((s) => ({ key: stepKey(n, s.kind), label: stepLabel(s), icono: icono(s) })),
     { key: quizKey, label: `Evaluación del módulo ${n}`, icono: "✅" },
-    ...extra.map((s) => ({ key: stepKey(n, s.kind), label: stepLabel(s), icono: icono(s) })),
+    ...extra.map((s) => ({ key: stepKey(n, s.kind), label: stepLabel(s), icono: icono(s), opcional: true })),
   ];
   const sub = subs.get(n);
   const ctx = {
@@ -113,9 +113,15 @@ export default async function ModulePage({ params }: { params: Promise<{ slug: s
                 </p>
                 <p className="mb-3 font-bold leading-snug text-navy">{mod.title}</p>
                 <ProgressBar value={Math.round((k / items.length) * 100)} />
-                <ol className="mt-3 space-y-1">
-                  {items.map((it) => (
+                <p className="mb-1 mt-4 text-xs font-semibold uppercase tracking-wide text-slate-500">Contenidos del módulo</p>
+                <ol className="space-y-1">
+                  {items.map((it, x) => (
                     <li key={it.key}>
+                      {"opcional" in it && !("opcional" in (items[x - 1] ?? {})) && (
+                        <p className="mx-2 mb-1 mt-2 border-t-2 border-sage pt-2 text-[11px] font-semibold uppercase tracking-wide text-brand">
+                          Optativo
+                        </p>
+                      )}
                       <a href={`#${it.key}`} className="flex items-start gap-2 rounded-lg px-2 py-1.5 text-sm hover:bg-surf">
                         <span
                           className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full ${done.has(it.key) ? "bg-brand text-white" : "border-2 border-line"}`}
@@ -153,31 +159,38 @@ export default async function ModulePage({ params }: { params: Promise<{ slug: s
 
               <article id={quizKey} className="scroll-mt-24 rounded-2xl border-2 border-brand/30 bg-white p-5 sm:p-6">
                 <BannerCampus imagen="evaluacion" marca={false} centrado texto={`Evaluación del módulo ${n}`} className="mb-5" />
-                <Encabezado icono="✅" texto={`Paso ${steps.length + 1} · Cierre del módulo · 5 preguntas · se aprueba con 4`} />
+                <Encabezado icono="✅" texto={`Paso ${steps.length + 1} · Cierre del módulo · 5 preguntas · se aprueba con 3`} />
                 <h2 className="sr-only">Evaluación del módulo {n}</h2>
                 <QuizCards
                   slug={slug}
                   quizKey={quizKey}
                   questions={mod.quiz.map(({ prompt, options }) => ({ prompt, options }))}
-                  passLabel="necesitás 4 respuestas correctas de 5."
+                  passLabel="necesitás 3 respuestas correctas de 5."
                   alreadyPassed={approved}
                   revealExplanations="siempre"
+                  inmediata
                 />
               </article>
 
-              {extra.map((s, i) => paso(s, steps.length + 2 + i))}
+              {/* parte optativa: franja de otro color, como «Próximamente» en la portada */}
+              <div className="space-y-5 rounded-2xl border-t-4 border-sage bg-mint p-4 sm:p-5">
+                <p className="flex items-center gap-2 text-sm font-bold text-brand">
+                  <span aria-hidden>✨</span>Optativo · para seguir aprendiendo
+                </p>
+                {extra.map((s, i) => paso(s, steps.length + 2 + i))}
 
-              {mod.bibliografia.length > 0 && (
-                <section className="rounded-2xl border border-line bg-white p-5 sm:p-6">
-                  <Encabezado icono="📚" texto={`Módulo ${n}`} />
-                  <h2 className="mb-3 text-lg font-bold text-navy">Bibliografía</h2>
-                  <div className="space-y-2 text-sm text-slate-700 [&_a]:break-all">
-                    {mod.bibliografia.map((b, i) => (
-                      <Markdown key={i} source={b} />
-                    ))}
-                  </div>
-                </section>
-              )}
+                {mod.bibliografia.length > 0 && (
+                  <section className="rounded-2xl border border-line bg-white p-5 sm:p-6">
+                    <Encabezado icono="📚" texto={`Módulo ${n}`} />
+                    <h2 className="mb-3 text-lg font-bold text-navy">Bibliografía</h2>
+                    <div className="space-y-2 text-sm text-slate-700 [&_a]:break-all">
+                      {mod.bibliografia.map((b, i) => (
+                        <Markdown key={i} source={b} />
+                      ))}
+                    </div>
+                  </section>
+                )}
+              </div>
 
               <div className="flex flex-wrap justify-between gap-2">
                 {n > 1 ? (

@@ -1,8 +1,8 @@
 // Reglas de avance del campus. Funciones puras: se prueban con vitest.
 import type { CourseContent, Step, StepKind } from "@/content/campus/types";
 
-export const MODULE_PASS = 4 / 5; // tarjetas de evaluación
-export const FINAL_PASS = 0.7; // evaluación final
+export const MODULE_PASS = 3 / 5; // evaluación del módulo: 3 de 5
+export const FINAL_PASS = 0.6; // evaluación final: 6 de 10
 
 export const stepKey = (module: number, kind: StepKind | "evaluacion") => `m${module}.${kind}`;
 export const FINAL_KEY = "final.evaluacion";

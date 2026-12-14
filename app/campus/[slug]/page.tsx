@@ -187,9 +187,8 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
               <div className="rounded-2xl border border-line bg-white p-4 text-sm text-slate-600">
                 <p className="mb-1 font-bold text-navy">Cómo se aprueba</p>
                 <p>
-                  En cada módulo enviás una parte de tu entregable y respondés la evaluación del módulo (5 preguntas): con 4 correctas se
-                  habilita el siguiente. Al final integrás las cuatro partes en el entregable y hacés una evaluación de 10 preguntas (se
-                  aprueba con 7). Podés reintentar las veces que necesites.
+                  En cada módulo enviás una parte de tu entregable y respondés la evaluación del módulo (5 preguntas): con 3 correctas se
+                  habilita el siguiente. Al final integrás las cuatro partes en el entregable y hacés una evaluación de 10 preguntas (se aprueba con 6). Podés reintentar las veces que necesites.
                 </p>
               </div>
             </aside>

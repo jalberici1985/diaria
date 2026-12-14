@@ -53,9 +53,9 @@ describe("reglas del campus", () => {
   });
   it("corrección y umbrales", () => {
     expect(grade([q, q, q], [1, 0, 1])).toEqual({ score: 2, total: 3, results: [true, false, true] });
-    expect(passed(4, 5, MODULE_PASS)).toBe(true);
-    expect(passed(3, 5, MODULE_PASS)).toBe(false);
-    expect(passed(7, 10, FINAL_PASS)).toBe(true);
-    expect(passed(6, 10, FINAL_PASS)).toBe(false);
+    expect(passed(3, 5, MODULE_PASS)).toBe(true);
+    expect(passed(2, 5, MODULE_PASS)).toBe(false);
+    expect(passed(6, 10, FINAL_PASS)).toBe(true);
+    expect(passed(5, 10, FINAL_PASS)).toBe(false);
   });
 });

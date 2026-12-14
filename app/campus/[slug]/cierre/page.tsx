@@ -111,14 +111,14 @@ export default async function Cierre({ params }: { params: Promise<{ slug: strin
           <article className="rounded-2xl border-2 border-brand/30 bg-white p-5 sm:p-6">
             <BannerCampus imagen="evaluacion" marca={false} centrado texto="Evaluación final" className="mb-5" />
             <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-              Paso 2 · Evaluación final · 10 preguntas · se aprueba con 7
+              Paso 2 · Evaluación final · 10 preguntas · se aprueba con 6
             </p>
             <h2 className="mb-4 text-xl font-bold text-navy">Evaluación final</h2>
             <QuizCards
               slug={slug}
               quizKey={FINAL_KEY}
               questions={content.final.map(({ prompt, options }) => ({ prompt, options }))}
-              passLabel="necesitás 7 respuestas correctas de 10."
+              passLabel="necesitás 6 respuestas correctas de 10."
               alreadyPassed={done.has(FINAL_KEY)}
               revealExplanations="al-aprobar"
             />
