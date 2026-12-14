@@ -11,6 +11,11 @@ const curso: CourseContent = {
     "Diseñar un tablero claro, que responda preguntas concretas de gestión.",
     "Trabajar con datos de estudiantes respetando la Ley 25.326.",
   ],
+  herramientas: [
+    { name: "Power BI Desktop (descarga)", url: "https://www.microsoft.com/es-es/download/details.aspx?id=58494", note: "Instalador oficial y gratuito para Windows 10 u 11. También está en Microsoft Store." },
+    { name: "Cómo obtener Power BI Desktop", url: "https://learn.microsoft.com/es-es/power-bi/fundamentals/desktop-get-the-desktop", note: "Guía oficial de Microsoft con los requisitos y las dos formas de instalarlo." },
+    { name: "Microsoft Copilot", url: "https://copilot.microsoft.com", note: "Asistente de IA que vas a usar como ayuda para escribir fórmulas DAX." },
+  ],
   modules: [
     // ───────────────────────── MÓDULO 1 ─────────────────────────
     {
@@ -20,7 +25,6 @@ const curso: CourseContent = {
         {
           kind: "lectura",
           title: "Primero la pregunta, después el gráfico",
-          minutes: 12,
           body: `Un **indicador** es un dato que resume algo importante y se sigue en el tiempo para tomar decisiones. El error más común al armar tableros es empezar por los datos disponibles («tenemos esta planilla, hagamos gráficos») en lugar de empezar por las **preguntas** que la institución necesita responder.
 
 :::idea De la pregunta al indicador
@@ -70,7 +74,6 @@ Este curso mira los indicadores desde la gestión institucional. Si te interesa 
         {
           kind: "esquema",
           title: "De la pregunta a la decisión",
-          minutes: 3,
           intro: "Un indicador vale si cierra este recorrido.",
           diagram: {
             type: "proceso",
@@ -99,7 +102,6 @@ Este curso mira los indicadores desde la gestión institucional. Si te interesa 
         {
           kind: "recursos",
           title: "Para profundizar",
-          minutes: 5,
           intro: "Un clásico sobre retención y la ruta oficial de aprendizaje de Power BI.",
           items: [
             {
@@ -123,7 +125,6 @@ Este curso mira los indicadores desde la gestión institucional. Si te interesa 
         {
           kind: "practica",
           title: "Las fichas técnicas de tus indicadores",
-          minutes: 25,
           intro: "Primera pieza del entregable: cinco indicadores con su ficha técnica.",
           steps: [
             "Escribí tres preguntas de gestión de tu institución o tu carrera.",
@@ -152,8 +153,7 @@ Señalá los indicadores cuyo denominador puede interpretarse de más de una man
         },
         {
           kind: "repaso",
-          title: "Repaso rápido",
-          minutes: 4,
+          title: "Fichas para repasar lo central",
           cards: [
             { front: "¿Por dónde conviene empezar un tablero?", back: "Por las preguntas de gestión, no por los datos disponibles." },
             { front: "¿Qué es una cohorte?", back: "El grupo de estudiantes que ingresó el mismo año. Es la unidad para retención y graduación." },
@@ -209,7 +209,6 @@ Señalá los indicadores cuyo denominador puede interpretarse de más de una man
         {
           kind: "lectura",
           title: "Datos ordenados, tableros confiables",
-          minutes: 12,
           body: `La mayor parte del trabajo de un tablero no está en los gráficos, sino en **ordenar los datos**. Las planillas institucionales suelen tener celdas combinadas, encabezados en varias filas, totales mezclados con datos, nombres escritos de distintas maneras y una hoja por mes.
 
 **Power Query** es la herramienta de Power BI (también presente en Excel) para importar y transformar datos. Su gran ventaja: cada transformación queda registrada como un **paso aplicado**. Cuando llega la planilla del mes siguiente, actualizás y todos los pasos se repiten solos. Y nunca modifica el archivo original.
@@ -254,7 +253,6 @@ Copilot en Power BI y otros asistentes pueden explicarte un error, sugerir trans
         {
           kind: "esquema",
           title: "El modelo en estrella",
-          minutes: 3,
           intro: "Una tabla de hechos en el centro, rodeada de dimensiones.",
           diagram: {
             type: "ciclo",
@@ -285,7 +283,6 @@ Copilot en Power BI y otros asistentes pueden explicarte un error, sugerir trans
         {
           kind: "infografia",
             title: "Mapa del módulo",
-            minutes: 2,
             intro: "El ordenamiento de planillas y el modelo de datos, de un vistazo.",
             map: {
               center: "Datos ordenados para un tablero",
@@ -328,7 +325,6 @@ Copilot en Power BI y otros asistentes pueden explicarte un error, sugerir trans
         {
           kind: "recursos",
           title: "Para profundizar",
-          minutes: 5,
           intro: "Una planilla para practicar y la documentación oficial de Power Query.",
           items: [
             {
@@ -359,7 +355,6 @@ Copilot en Power BI y otros asistentes pueden explicarte un error, sugerir trans
         {
           kind: "practica",
           title: "Tu modelo de datos",
-          minutes: 30,
           intro: "Segunda pieza del entregable: un modelo de datos ordenado, con datos ficticios o anonimizados.",
           steps: [
             "Abrí Power BI Desktop o Power Query en Excel (las dos opciones sirven para esta práctica).",
@@ -388,8 +383,7 @@ Explicame los pasos en la interfaz de Power Query, uno por uno. Al final, agreg�
         },
         {
           kind: "repaso",
-          title: "Repaso rápido",
-          minutes: 4,
+          title: "Fichas para repasar lo central",
           cards: [
             { front: "¿Qué ventaja tiene Power Query frente a ordenar a mano?", back: "Cada paso queda registrado y se repite solo al actualizar, sin tocar el original." },
             { front: "¿Qué es una tabla ordenada?", back: "Una fila por observación, una columna por variable, un valor por celda." },
@@ -446,7 +440,6 @@ Explicame los pasos en la interfaz de Power Query, uno por uno. Al final, agreg�
         {
           kind: "lectura",
           title: "Medidas que responden y gráficos que se entienden",
-          minutes: 14,
           body: `En Power BI, los indicadores se calculan con **medidas** escritas en **DAX** (Data Analysis Expressions), un lenguaje de fórmulas parecido al de Excel. La diferencia central: una medida se recalcula según el **contexto** (los filtros que aplica el usuario). La misma medida «Tasa de aprobación» muestra el total, el valor de una materia o el de una cohorte según lo que se elija.
 
 ## Medidas básicas para indicadores académicos
@@ -494,7 +487,6 @@ Copilot en Power BI (según la licencia) y otros asistentes pueden **escribir y 
         {
           kind: "esquema",
           title: "Elegir la visualización",
-          minutes: 3,
           intro: "La pregunta define el gráfico.",
           diagram: {
             type: "matriz",
@@ -525,7 +517,6 @@ Copilot en Power BI (según la licencia) y otros asistentes pueden **escribir y 
         {
           kind: "recursos",
           title: "Para profundizar",
-          minutes: 5,
           intro: "Referencias oficiales de DAX y ruta de aprendizaje.",
           items: [
             {
@@ -549,7 +540,6 @@ Copilot en Power BI (según la licencia) y otros asistentes pueden **escribir y 
         {
           kind: "practica",
           title: "Tus medidas y visualizaciones",
-          minutes: 30,
           intro: "Tercera pieza del entregable: las medidas de tus indicadores y una visualización por pregunta.",
           steps: [
             "Sobre el modelo del módulo 2, creá las medidas de al menos tres de tus indicadores.",
@@ -578,8 +568,7 @@ Escribí cada medida, explicá qué hace cada función y decime cómo verificar 
         },
         {
           kind: "repaso",
-          title: "Repaso rápido",
-          minutes: 4,
+          title: "Fichas para repasar lo central",
           cards: [
             { front: "¿Qué es una medida en Power BI?", back: "Un cálculo en DAX que se recalcula según los filtros del contexto." },
             { front: "¿Para qué sirve CALCULATE?", back: "Para cambiar el contexto de un cálculo, por ejemplo, filtrar solo aprobados." },
@@ -635,7 +624,6 @@ Escribí cada medida, explicá qué hace cada función y decime cómo verificar 
         {
           kind: "lectura",
           title: "Un tablero para decidir",
-          minutes: 12,
           body: `Un **tablero de control** reúne los indicadores en una o pocas páginas, organizadas para que una persona entienda la situación en segundos y pueda profundizar si lo necesita.
 
 ## Estructura de una página
@@ -681,7 +669,6 @@ Existen plantillas de tableros de retención para educación superior que muestr
         {
           kind: "esquema",
           title: "La página en Z",
-          minutes: 3,
           intro: "Cuatro franjas, de lo general a lo accionable.",
           diagram: {
             type: "capas",
@@ -710,7 +697,6 @@ Existen plantillas de tableros de retención para educación superior que muestr
         {
           kind: "infografia",
             title: "Mapa del módulo",
-            minutes: 2,
             intro: "El prototipo de tablero, del diseño a la publicación segura.",
             map: {
               center: "Un tablero que se entiende en un minuto",
@@ -752,7 +738,6 @@ Existen plantillas de tableros de retención para educación superior que muestr
         {
           kind: "recursos",
           title: "Para profundizar",
-          minutes: 5,
           intro: "Formación oficial y documentación de seguridad.",
           items: [
             {
@@ -775,7 +760,6 @@ Existen plantillas de tableros de retención para educación superior que muestr
         {
           kind: "practica",
           title: "Tu prototipo de tablero",
-          minutes: 35,
           intro: "Cuarta pieza del entregable: el prototipo de una página de tablero, probado con un usuario.",
           steps: [
             "Definí la audiencia de la página y las tres preguntas que tiene que responder.",
@@ -804,8 +788,7 @@ Para cada gráfico, sugerí un título que diga el mensaje.`,
         },
         {
           kind: "repaso",
-          title: "Repaso rápido",
-          minutes: 4,
+          title: "Fichas para repasar lo central",
           cards: [
             { front: "¿Cómo se recorre visualmente una página de tablero?", back: "En forma de Z: de arriba a la izquierda hacia abajo a la derecha." },
             { front: "¿Qué va en la primera fila?", back: "3 a 5 tarjetas con los indicadores centrales y su comparación." },

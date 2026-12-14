@@ -33,24 +33,24 @@ export type Resource = {
 };
 
 export type Step =
-  | { kind: "lectura"; title: string; minutes: number; body: string }
-  | { kind: "esquema"; title: string; minutes: number; intro: string; diagram: Diagram; caption?: string }
+  | { kind: "lectura"; title: string; body: string }
+  | { kind: "esquema"; title: string; intro: string; diagram: Diagram; caption?: string }
   | {
       /** Video o podcast generado en NotebookLM. El enlace lo carga el administrador desde el campus (tabla module_media);
        *  sin enlace, el paso solo lo ve el administrador, con los textos para NotebookLM. */
       kind: "audiovisual";
       format: "video" | "podcast";
       title: string;
+      /** Duración aproximada que se le pide a NotebookLM (solo la ve el administrador) */
       minutes: number;
       /** Ideas en orden: base del documento fuente que se sube a NotebookLM (ver lib/campus/notebook.ts) */
       script: string[];
     }
-  | { kind: "infografia"; title: string; minutes: number; intro: string; map: MindMap }
-  | { kind: "recursos"; title: string; minutes: number; intro: string; items: Resource[] }
+  | { kind: "infografia"; title: string; intro: string; map: MindMap }
+  | { kind: "recursos"; title: string; intro: string; items: Resource[] }
   | {
       kind: "practica";
       title: string;
-      minutes: number;
       intro: string;
       /** Consigna lista para copiar en la herramienta */
       prompt?: string;
@@ -60,7 +60,7 @@ export type Step =
       /** Parte del entregable final que se escribe y envía desde el campus */
       entrega: { title: string; ask: string; maxWords: number };
     }
-  | { kind: "repaso"; title: string; minutes: number; cards: { front: string; back: string }[] };
+  | { kind: "repaso"; title: string; cards: { front: string; back: string }[] };
 
 export type StepKind = Step["kind"];
 
@@ -81,6 +81,8 @@ export type CourseContent = {
   welcome: string;
   /** Lo que el estudiante va a poder hacer al terminar */
   outcomes: string[];
+  /** Herramientas del curso, con su enlace oficial (verificado), para tener a mano desde la presentación */
+  herramientas: { name: string; url: string; note: string }[];
   modules: Module[];
   deliverable: {
     title: string;

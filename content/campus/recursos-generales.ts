@@ -1,6 +1,6 @@
 import type { Resource } from "./types";
 
-// Recursos seleccionados que van en la guía descargable de todos los cursos.
+// Recursos seleccionados que se muestran en la presentación de todos los cursos (recuadro «Para tener a mano»).
 // Antes de agregar uno, verificar que la dirección exista y que sea la fuente original.
 export const RECURSOS_GENERALES: Resource[] = [
   {

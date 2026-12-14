@@ -11,6 +11,12 @@ const curso: CourseContent = {
     "Convertir lecturas en apuntes y material didáctico claros para tus estudiantes.",
     "Verificar referencias y declarar el uso de IA según las normas APA.",
   ],
+  herramientas: [
+    { name: "Zotero", url: "https://www.zotero.org/download/", note: "Gestor bibliográfico gratuito: la aplicación y el conector para el navegador." },
+    { name: "Google Académico", url: "https://scholar.google.com", note: "Buscador de bibliografía académica." },
+    { name: "Claude", url: "https://claude.ai", note: "Asistente de IA para fichar lecturas y armar apuntes." },
+    { name: "Gemini", url: "https://gemini.google.com", note: "Asistente de IA de Google, otra opción para las mismas tareas." },
+  ],
   modules: [
     // ───────────────────────── MÓDULO 1 ─────────────────────────
     {
@@ -20,7 +26,6 @@ const curso: CourseContent = {
         {
           kind: "lectura",
           title: "Buscar bien y guardar mejor",
-          minutes: 12,
           body: `Una buena bibliografía empieza por una buena **búsqueda** y se sostiene con una buena **organización**. La IA puede ayudar en ambas, pero tiene un límite importante: los chats generales pueden **inventar referencias** que parecen reales.
 
 :::dato Qué dice la investigación
@@ -64,7 +69,6 @@ Zotero guarda lo que encuentra en la página. Revisá autor, año, título y DOI
         {
           kind: "esquema",
           title: "De la pregunta a la biblioteca",
-          minutes: 3,
           intro: "Cinco pasos para una bibliografía que se puede usar.",
           diagram: {
             type: "proceso",
@@ -94,7 +98,6 @@ Zotero guarda lo que encuentra en la página. Revisá autor, año, título y DOI
         {
           kind: "recursos",
           title: "Para profundizar",
-          minutes: 5,
           intro: "Fuentes de búsqueda, Zotero y la evidencia sobre referencias inventadas.",
           items: [
             {
@@ -141,7 +144,6 @@ Zotero guarda lo que encuentra en la página. Revisá autor, año, título y DOI
         {
           kind: "practica",
           title: "Tu biblioteca de una unidad",
-          minutes: 30,
           intro: "Primera pieza del entregable: una colección de Zotero con al menos 10 referencias verificadas.",
           steps: [
             "Descargá Zotero y su conector para el navegador desde el sitio oficial (zotero.org).",
@@ -170,8 +172,7 @@ No inventes referencias ni títulos de artículos: solo términos y estrategias 
         },
         {
           kind: "repaso",
-          title: "Repaso rápido",
-          minutes: 4,
+          title: "Fichas para repasar lo central",
           cards: [
             { front: "¿Qué encontraron Walters y Wilder (2023)?", back: "Que un 55% (GPT-3.5) y un 18% (GPT-4) de las citas generadas eran inventadas." },
             { front: "¿Para qué conviene usar la IA en la búsqueda?", back: "Para ampliar palabras de búsqueda, traducir conceptos y sugerir qué rastrear, no para obtener referencias." },
@@ -227,7 +228,6 @@ No inventes referencias ni títulos de artículos: solo términos y estrategias 
         {
           kind: "lectura",
           title: "Fichar para pensar",
-          minutes: 12,
           body: `Una **ficha de lectura** registra lo central de un texto para poder usarlo después: en una clase, un apunte o una publicación. Bien hecha, ahorra releer y evita citar de memoria.
 
 ## Qué tiene una ficha completa
@@ -272,7 +272,6 @@ Acá fichamos texto por texto. Si querés trabajar con varias fuentes a la vez, 
         {
           kind: "esquema",
           title: "Qué se delega y qué no",
-          minutes: 3,
           intro: "La IA acelera los campos descriptivos. Los campos interpretativos son tuyos.",
           diagram: {
             type: "comparacion",
@@ -303,7 +302,6 @@ Acá fichamos texto por texto. Si querés trabajar con varias fuentes a la vez, 
         {
           kind: "infografia",
             title: "Mapa del módulo",
-            minutes: 2,
             intro: "Las partes de una ficha de lectura y el lugar de la IA.",
             map: {
               center: "Ficha de lectura con tres voces",
@@ -345,7 +343,6 @@ Acá fichamos texto por texto. Si querés trabajar con varias fuentes a la vez, 
         {
           kind: "recursos",
           title: "Para profundizar",
-          minutes: 5,
           intro: "Normas para citar y parafrasear.",
           items: [
             {
@@ -369,7 +366,6 @@ Acá fichamos texto por texto. Si querés trabajar con varias fuentes a la vez, 
         {
           kind: "practica",
           title: "Tres fichas de lectura",
-          minutes: 30,
           intro: "Segunda pieza del entregable: tres fichas completas de textos de tu biblioteca.",
           steps: [
             "Elegí tres textos centrales de la colección del módulo 1.",
@@ -396,8 +392,7 @@ No escribas comentario personal ni valoración: esa parte la hago yo.`,
         },
         {
           kind: "repaso",
-          title: "Repaso rápido",
-          minutes: 4,
+          title: "Fichas para repasar lo central",
           cards: [
             { front: "¿Cuáles son las tres voces de una ficha?", back: "Lo que dice el autor (paráfrasis), cómo lo dice (cita textual) y lo que pensás vos (comentario)." },
             { front: "¿Qué campos podés pedir en borrador a la IA?", back: "Tema, tesis, argumentos y conceptos, siempre revisados." },
@@ -453,7 +448,6 @@ No escribas comentario personal ni valoración: esa parte la hago yo.`,
         {
           kind: "lectura",
           title: "Del texto académico al apunte de clase",
-          minutes: 12,
           body: `Un **apunte** es un texto escrito para tus estudiantes que organiza los contenidos de una unidad con tu voz: selecciona, ordena, explica y conecta con la bibliografía. No reemplaza las lecturas: las **acompaña** y las hace accesibles.
 
 ## Estructura de un buen apunte
@@ -504,7 +498,6 @@ Guías de estudio, tarjetas y resúmenes en audio generados a partir de tus fuen
         {
           kind: "esquema",
           title: "Anatomía de un apunte",
-          minutes: 3,
           intro: "De lo general a la práctica.",
           diagram: {
             type: "capas",
@@ -534,7 +527,6 @@ Guías de estudio, tarjetas y resúmenes en audio generados a partir de tus fuen
         {
           kind: "recursos",
           title: "Para profundizar",
-          minutes: 5,
           intro: "Evidencia sobre técnicas de estudio para diseñar actividades.",
           items: [
             {
@@ -557,7 +549,6 @@ Guías de estudio, tarjetas y resúmenes en audio generados a partir de tus fuen
         {
           kind: "practica",
           title: "Tu apunte de una unidad",
-          minutes: 40,
           intro: "Tercera pieza del entregable: un apunte de 4 a 8 páginas, citado y con actividades.",
           steps: [
             "Usá la consigna de abajo con tus tres fichas para obtener una estructura.",
@@ -585,8 +576,7 @@ Usá solo las ideas de las fichas y señalá qué autor sostiene cada una.`,
         },
         {
           kind: "repaso",
-          title: "Repaso rápido",
-          minutes: 4,
+          title: "Fichas para repasar lo central",
           cards: [
             { front: "¿Qué hace un apunte respecto de la bibliografía?", back: "La acompaña y la hace accesible, pero no la reemplaza." },
             { front: "¿Qué tiene cada sección del apunte?", back: "Un concepto, un ejemplo y la referencia a la bibliografía." },
@@ -642,7 +632,6 @@ Usá solo las ideas de las fichas y señalá qué autor sostiene cada una.`,
         {
           kind: "lectura",
           title: "Ninguna referencia sin verificar",
-          minutes: 12,
           body: `Antes de compartir un apunte, una presentación o una publicación, conviene aplicar una **revisión final** con un protocolo fijo. Los errores más frecuentes cuando se trabaja con IA son referencias inexistentes, citas alteradas, datos sin fuente y atribuciones equivocadas.
 
 ## Protocolo de verificación en cuatro pasos
@@ -690,7 +679,6 @@ Las herramientas de IA no pueden figurar como autoras: no pueden asumir responsa
         {
           kind: "esquema",
           title: "Protocolo de verificación",
-          minutes: 3,
           intro: "Cuatro pasos para cada referencia.",
           diagram: {
             type: "proceso",
@@ -719,7 +707,6 @@ Las herramientas de IA no pueden figurar como autoras: no pueden asumir responsa
         {
           kind: "infografia",
             title: "Mapa del módulo",
-            minutes: 2,
             intro: "El protocolo de verificación y la declaración de uso de IA.",
             map: {
               center: "Bibliografía verificada",
@@ -763,7 +750,6 @@ Las herramientas de IA no pueden figurar como autoras: no pueden asumir responsa
         {
           kind: "recursos",
           title: "Para profundizar",
-          minutes: 5,
           intro: "Herramientas de verificación y normas de citación.",
           items: [
             {
@@ -795,7 +781,6 @@ Las herramientas de IA no pueden figurar como autoras: no pueden asumir responsa
         {
           kind: "practica",
           title: "Auditoría de tu apunte",
-          minutes: 25,
           intro: "Cuarta pieza del entregable: el apunte del módulo 3 auditado, con su registro de verificación.",
           steps: [
             "Hacé una tabla con todas las referencias del apunte y los cuatro pasos del protocolo como columnas.",
@@ -824,8 +809,7 @@ No corrijas ni completes referencias por tu cuenta: solo señalá los problemas 
         },
         {
           kind: "repaso",
-          title: "Repaso rápido",
-          minutes: 4,
+          title: "Fichas para repasar lo central",
           cards: [
             { front: "¿Cuáles son los cuatro pasos del protocolo?", back: "Existencia, metadatos, contenido y cita textual." },
             { front: "Nombrá dos señales de una referencia inventada.", back: "DOI que no resuelve o lleva a otro artículo. Volumen que no corresponde al año (también: autores reales combinados)." },

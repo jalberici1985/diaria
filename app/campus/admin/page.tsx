@@ -5,7 +5,7 @@ import { requireAdmin } from "@/lib/auth/session";
 import { getContent } from "@/content/campus";
 import { percent } from "@/lib/campus/rules";
 import { allMedia } from "@/lib/campus/data";
-import { pendingCounts } from "@/lib/campus/admin-data";
+import { fecha, pendingCounts } from "@/lib/campus/admin-data";
 import Link from "next/link";
 import AltaForm from "./AltaForm";
 import NuevoEnlace from "./NuevoEnlace";
@@ -32,12 +32,16 @@ export default async function Admin() {
           <div>
             <h1 className="text-2xl font-bold text-navy">Estudiantes</h1>
             <p className="text-sm text-slate-600">
-              Alta manual mientras el pago en línea no está habilitado. Al dar de alta se genera un enlace para que el estudiante cree su contraseña. Por ahora
-              lo enviás vos por correo (el panel te da el correo de bienvenida listo para copiar). Cuando se conecten los pagos y los correos, esto será automático.
+              Alta manual mientras el pago en línea no está habilitado. Al dar de alta se genera un enlace para que el estudiante cree su
+              contraseña. Por ahora lo enviás vos por correo (el panel te da el correo de bienvenida listo para copiar). Cuando se conecten
+              los pagos y los correos, esto será automático.
             </p>
           </div>
           {(pend.revocations > 0 || pend.access > 0) && (
-            <Link href="/campus/admin/solicitudes" className="block rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm font-semibold text-amber-900">
+            <Link
+              href="/campus/admin/solicitudes"
+              className="block rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm font-semibold text-amber-900"
+            >
               Tenés solicitudes pendientes: {pend.revocations} de arrepentimiento y {pend.access} de contraseña nueva. Ver solicitudes →
             </Link>
           )}
@@ -50,34 +54,74 @@ export default async function Admin() {
             <div className="flex flex-wrap gap-2">
               {/* descarga de archivo: enlace común, no navegación interna */}
               {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-              <a href="/campus/admin/estudiantes/planilla" className="rounded-full border border-brand px-4 py-2 text-sm font-semibold text-brand hover:bg-mint">Descargar estudiantes (Excel)</a>
-              <Link href="/campus/admin/certificados" className="rounded-full border border-brand px-4 py-2 text-sm font-semibold text-brand hover:bg-mint">Registro de certificados</Link>
+              <a
+                href="/campus/admin/estudiantes/planilla"
+                className="rounded-full border border-brand px-4 py-2 text-sm font-semibold text-brand hover:bg-mint"
+              >
+                Descargar estudiantes (Excel)
+              </a>
+              <Link
+                href="/campus/admin/certificados"
+                className="rounded-full border border-brand px-4 py-2 text-sm font-semibold text-brand hover:bg-mint"
+              >
+                Registro de certificados
+              </Link>
+              <Link
+                href="/campus/admin/encuestas"
+                className="rounded-full border border-brand px-4 py-2 text-sm font-semibold text-brand hover:bg-mint"
+              >
+                Encuestas de satisfacción
+              </Link>
             </div>
           </div>
           <div className="overflow-hidden rounded-2xl border border-line bg-white">
             <table className="w-full text-left text-sm">
               <thead className="bg-mint text-navy">
-                <tr><th className="px-4 py-2">Estudiante</th><th className="px-4 py-2">Cursos y avance</th><th className="px-4 py-2">Acceso</th></tr>
+                <tr>
+                  <th className="px-4 py-2">Estudiante y correo</th>
+                  <th className="px-4 py-2">Cursos, avance y fechas</th>
+                  <th className="px-4 py-2">Acceso</th>
+                </tr>
               </thead>
               <tbody>
-                {!students.length && <tr><td colSpan={3} className="px-4 py-4 text-slate-500">Todavía no hay estudiantes.</td></tr>}
+                {!students.length && (
+                  <tr>
+                    <td colSpan={3} className="px-4 py-4 text-slate-500">
+                      Todavía no hay estudiantes.
+                    </td>
+                  </tr>
+                )}
                 {students.map((s) => (
                   <tr key={s.id} className="border-t border-line align-top">
-                    <td className="px-4 py-3"><p className="font-semibold text-navy">{s.name}</p><p className="text-xs text-slate-500">{s.email}</p><p className="text-xs text-slate-500">Alta: {s.createdAt.toLocaleDateString("es-AR", { timeZone: "America/Argentina/Buenos_Aires" })}</p></td>
+                    <td className="px-4 py-3">
+                      <p className="font-semibold text-navy">{s.name}</p>
+                      <p className="text-xs text-slate-500">{s.email}</p>
+                      <p className="text-xs text-slate-500">Alta: {fecha(s.createdAt)}</p>
+                    </td>
                     <td className="px-4 py-3">
                       <ul className="space-y-1">
-                        {enr.filter((e) => e.userId === s.id).map((e) => {
-                          const c = byId.get(e.courseId)!;
-                          const content = getContent(c.slug);
-                          const done = new Set(prog.filter((p) => p.userId === s.id && p.courseId === c.id).map((p) => p.stepKey));
-                          const cert = certs.find((x) => x.userId === s.id && x.courseId === c.id);
-                          return (
-                            <li key={e.id} className="text-xs text-slate-700">
-                              {c.title} · <strong className="text-navy">{content ? percent(content, done, false, media[c.slug]) : 0}%</strong>
-                              {cert && <span className="ml-1 rounded-full bg-mint px-2 py-0.5 font-semibold text-brand">certificado {cert.code}</span>}
-                            </li>
-                          );
-                        })}
+                        {enr
+                          .filter((e) => e.userId === s.id)
+                          .map((e) => {
+                            const c = byId.get(e.courseId)!;
+                            const content = getContent(c.slug);
+                            const done = new Set(prog.filter((p) => p.userId === s.id && p.courseId === c.id).map((p) => p.stepKey));
+                            const cert = certs.find((x) => x.userId === s.id && x.courseId === c.id);
+                            return (
+                              <li key={e.id} className="text-xs text-slate-700">
+                                {c.title} ·{" "}
+                                <strong className="text-navy">{content ? percent(content, done, false, media[c.slug]) : 0}%</strong>
+                                {cert && (
+                                  <span className="ml-1 rounded-full bg-mint px-2 py-0.5 font-semibold text-brand">
+                                    certificado {cert.code}
+                                  </span>
+                                )}
+                                <span className="block text-slate-500">
+                                  Inscripción: {fecha(e.createdAt)} · Finalización: {cert ? fecha(cert.issuedAt) : "en curso"}
+                                </span>
+                              </li>
+                            );
+                          })}
                       </ul>
                     </td>
                     <td className="px-4 py-3 text-xs">

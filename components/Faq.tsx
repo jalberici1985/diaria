@@ -12,11 +12,11 @@ const PREGUNTAS: { q: string; a: React.ReactNode }[] = [
   },
   {
     q: "¿Qué contenidos tiene cada curso?",
-    a: "Cuatro módulos. Cada uno incluye lectura, esquema visual, video o podcast con mapa ilustrado, recursos seleccionados, una práctica con entrega, tarjetas de repaso y bibliografía citada. Además, una guía descargable de herramientas y recursos.",
+    a: "Cuatro módulos. Cada uno incluye lectura, esquema visual, video o podcast con mapa ilustrado, una práctica con entrega, autoevaluación, evaluación del módulo, recursos para profundizar y bibliografía actualizada.",
   },
   {
     q: "¿Hay horarios fijos?",
-    a: "No. La cursada es asincrónica y autogestionada: empezás cuando quieras y avanzás a tu ritmo. Cada módulo se habilita al aprobar las tarjetas de evaluación del anterior.",
+    a: "No. La cursada es asincrónica y autogestionada: empezás cuando quieras y avanzás a tu ritmo. Cada módulo se habilita al aprobar la evaluación del anterior.",
   },
   {
     q: "¿Cómo obtengo el certificado?",
@@ -26,9 +26,12 @@ const PREGUNTAS: { q: string; a: React.ReactNode }[] = [
     q: "¿Cuáles son los términos y condiciones?",
     a: (
       <>
-        El acceso es personal e intransferible y el material es para uso propio. Podés arrepentirte de la compra dentro de los 10 días corridos (Ley 24.240).
-        Si necesitás factura, escribí a {EMAIL} dentro de las 24 horas de realizado el pago.{" "}
-        <Link href="/terminos" className="font-semibold text-brand underline">Leer los términos completos</Link>.
+        El acceso es personal e intransferible y el material es para uso propio. Podés arrepentirte de la compra dentro de los 10 días
+        corridos (Ley 24.240). Si necesitás factura, escribí a {EMAIL} dentro de las 24 horas de realizado el pago.{" "}
+        <Link href="/terminos" className="font-semibold text-brand underline">
+          Leer los términos completos
+        </Link>
+        .
       </>
     ),
   },

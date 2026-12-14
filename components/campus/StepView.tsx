@@ -18,12 +18,19 @@ export type StepContext = {
   submission?: { body: string; sentAt: string | null };
   /** Entregas cerradas: ya se envió el entregable final */
   locked: boolean;
+  /** Clave del paso y si ya está completado (para el completado automático) */
+  stepKey?: string;
+  done?: boolean;
 };
 
 export default function StepView({ step, ctx }: { step: Step; ctx: StepContext }) {
   switch (step.kind) {
     case "lectura":
-      return <Markdown source={step.body} />;
+      return (
+        <div className="max-w-[70ch] text-[1.03rem] leading-relaxed">
+          <Markdown source={step.body} />
+        </div>
+      );
     case "esquema":
       return (
         <div className="space-y-4">
@@ -36,10 +43,18 @@ export default function StepView({ step, ctx }: { step: Step; ctx: StepContext }
       const m = ctx.mediaUrl ? mediaKind(ctx.mediaUrl) : null;
       const player = m ? (
         m.type === "audio" ? (
-          <audio controls preload="none" src={m.src} className="w-full">Tu navegador no reproduce audio.</audio>
+          <audio controls preload="none" src={m.src} className="w-full">
+            Tu navegador no reproduce audio.
+          </audio>
         ) : (
           <div className="aspect-video overflow-hidden rounded-xl bg-black">
-            <iframe src={m.src} title={step.title} className="h-full w-full" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" loading="lazy" />
+            <iframe
+              src={m.src}
+              title={step.title}
+              className="h-full w-full"
+              allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen"
+              loading="lazy"
+            />
           </div>
         )
       ) : null;
@@ -50,14 +65,22 @@ export default function StepView({ step, ctx }: { step: Step; ctx: StepContext }
           {player}
           <div className="space-y-4 rounded-xl border border-dashed border-amber-300 bg-amber-50 p-4">
             <p className="text-sm font-semibold text-amber-800">
-              Solo lo ve el administrador. {ctx.mediaUrl ? "Ya hay un enlace cargado: los estudiantes ven este paso." : "Los estudiantes no ven este paso hasta que cargues el enlace."}
+              Solo lo ve el administrador.{" "}
+              {ctx.mediaUrl
+                ? "Ya hay un enlace cargado: los estudiantes ven este paso."
+                : "Los estudiantes no ven este paso hasta que cargues el enlace."}
             </p>
             <div>
               <p className="mb-1 text-sm font-bold text-navy">Cómo generar {what} en NotebookLM</p>
               <ol className="list-decimal space-y-1 pl-5 text-sm text-slate-700">
                 <li>Creá un cuaderno nuevo con el nombre del módulo.</li>
-                <li>Agregá como fuente el <strong>documento fuente</strong> de abajo (opción de pegar texto copiado).</li>
-                <li>Pedí {step.format === "video" ? "un resumen en video" : "un resumen en audio"} y, en sus opciones de personalización, pegá las <strong>instrucciones</strong>. Elegí español como idioma.</li>
+                <li>
+                  Agregá como fuente el <strong>documento fuente</strong> de abajo (opción de pegar texto copiado).
+                </li>
+                <li>
+                  Pedí {step.format === "video" ? "un resumen en video" : "un resumen en audio"} y, en sus opciones de personalización, pegá
+                  las <strong>instrucciones</strong>. Elegí español como idioma.
+                </li>
                 <li>Revisalo completo antes de publicarlo: que no tenga errores ni datos que no estén en la fuente.</li>
                 <li>
                   {step.format === "video"
@@ -92,7 +115,12 @@ export default function StepView({ step, ctx }: { step: Step; ctx: StepContext }
           <ul className="space-y-2">
             {step.items.map((r, i) => (
               <li key={i}>
-                <a href={r.url} target="_blank" rel="noopener noreferrer" className="block rounded-xl border border-line bg-white p-3 transition hover:border-sage hover:shadow-sm">
+                <a
+                  href={r.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block rounded-xl border border-line bg-white p-3 transition hover:border-sage hover:shadow-sm"
+                >
                   <span className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wide text-slate-500">
                     <span className="rounded-full bg-mint px-2 py-0.5 text-brand">{r.kind}</span>
                     {r.source}
@@ -113,7 +141,9 @@ export default function StepView({ step, ctx }: { step: Step; ctx: StepContext }
           <ol className="space-y-2">
             {step.steps.map((s, i) => (
               <li key={i} className="flex gap-3 rounded-xl border border-line bg-white p-3 text-sm text-slate-700">
-                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-mint text-xs font-bold text-brand">{i + 1}</span>
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-mint text-xs font-bold text-brand">
+                  {i + 1}
+                </span>
                 {s}
               </li>
             ))}
@@ -122,13 +152,25 @@ export default function StepView({ step, ctx }: { step: Step; ctx: StepContext }
           <div className="rounded-xl bg-mint p-4">
             <p className="mb-2 text-sm font-bold text-navy">Revisá tu resultado</p>
             <ul className="space-y-1.5 text-sm text-slate-700">
-              {step.checklist.map((c, i) => <li key={i} className="flex gap-2"><span className="text-brand">☐</span>{c}</li>)}
+              {step.checklist.map((c, i) => (
+                <li key={i} className="flex gap-2">
+                  <span className="text-brand">☐</span>
+                  {c}
+                </li>
+              ))}
             </ul>
           </div>
-          <div className="rounded-xl border-2 border-brand/30 p-4">
-            <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Entrega del módulo {ctx.module} · parte {ctx.module} de 4 del entregable final · máximo {step.entrega.maxWords} palabras</p>
-            <p className="mb-1 font-bold text-navy">{step.entrega.title}</p>
-            <p className="mb-3 text-sm text-slate-700"><Inline text={step.entrega.ask} /></p>
+          <div className="rounded-xl border-2 border-brand/30 bg-white p-4">
+            <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-slate-500">
+              <span aria-hidden className="text-lg">
+                📤
+              </span>
+              Entrega del módulo {ctx.module} · parte {ctx.module} de 4 del entregable final · máximo {step.entrega.maxWords} palabras
+            </p>
+            <p className="mb-1 mt-1 font-bold text-navy">{step.entrega.title}</p>
+            <p className="mb-3 text-sm text-slate-700">
+              <Inline text={step.entrega.ask} />
+            </p>
             <EntregaForm
               slug={ctx.slug}
               module={ctx.module}
@@ -142,6 +184,6 @@ export default function StepView({ step, ctx }: { step: Step; ctx: StepContext }
         </div>
       );
     case "repaso":
-      return <Flashcards cards={step.cards} />;
+      return <Flashcards cards={step.cards} slug={ctx.slug} stepKey={ctx.stepKey ?? ""} done={!!ctx.done} />;
   }
 }

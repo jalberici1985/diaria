@@ -10,6 +10,10 @@ const curso: CourseContent = {
     "Diseñar guías de estudio, tarjetas y cuestionarios orientados a la práctica de recuperación.",
     "Producir y revisar un resumen en audio de una unidad, pensado para tus estudiantes.",
   ],
+  herramientas: [
+    { name: "Gemini Notebook (ex NotebookLM)", url: "https://notebooklm.google.com", note: "Entrás con tu cuenta de Google. La dirección anterior redirige sola a la herramienta." },
+    { name: "Centro de ayuda de Gemini Notebook", url: "https://support.google.com/notebooklm", note: "Ayuda oficial de Google sobre fuentes, cuadernos y resúmenes en audio." },
+  ],
   modules: [
     // ───────────────────────── MÓDULO 1 ─────────────────────────
     {
@@ -19,7 +23,6 @@ const curso: CourseContent = {
         {
           kind: "lectura",
           title: "El cuaderno vale lo que valen sus fuentes",
-          minutes: 12,
           body: `Gemini Notebook es un cuaderno de investigación con IA: cargás documentos (PDF, documentos y presentaciones de Google, páginas web, videos de YouTube, archivos de audio, textos pegados) y la herramienta responde **a partir de esas fuentes**, con citas numeradas que te llevan al fragmento original. A esto se lo llama trabajar con **material cerrado**: la IA no responde "de memoria", sino sobre lo que vos elegiste.
 
 Por eso el primer trabajo no es técnico, sino de **curaduría**: decidir qué entra y qué no.
@@ -63,7 +66,6 @@ En julio de 2026, NotebookLM pasó a llamarse **Gemini Notebook**. Según Google
         {
           kind: "esquema",
           title: "De la carpeta desordenada al cuaderno curado",
-          minutes: 3,
           intro: "Cuatro pasos antes de hacer la primera pregunta.",
           diagram: {
             type: "proceso",
@@ -92,7 +94,6 @@ En julio de 2026, NotebookLM pasó a llamarse **Gemini Notebook**. Según Google
         {
           kind: "recursos",
           title: "Para profundizar",
-          minutes: 5,
           intro: "Documentación oficial y guías de uso.",
           items: [
             {
@@ -115,7 +116,6 @@ En julio de 2026, NotebookLM pasó a llamarse **Gemini Notebook**. Según Google
         {
           kind: "practica",
           title: "Tu cuaderno de una unidad",
-          minutes: 25,
           intro: "Primera pieza del entregable: el cuaderno curado de una unidad de tu materia.",
           steps: [
             "Elegí una unidad y juntá sus fuentes en una carpeta. Descartá lo que no responde a los objetivos.",
@@ -143,8 +143,7 @@ Usá solo la información de las fuentes y citá cada afirmación.`,
         },
         {
           kind: "repaso",
-          title: "Repaso rápido",
-          minutes: 4,
+          title: "Fichas para repasar lo central",
           cards: [
             { front: "¿Qué significa trabajar con «material cerrado»?", back: "Que la herramienta responde a partir de las fuentes que vos cargaste, con citas al fragmento original." },
             { front: "¿Por qué conviene un cuaderno por unidad y no uno por materia?", back: "Porque las respuestas se concentran en lo relevante y las citas son más fáciles de revisar." },
@@ -200,7 +199,6 @@ Usá solo la información de las fuentes y citá cada afirmación.`,
         {
           kind: "lectura",
           title: "Preguntar entre documentos y verificar",
-          minutes: 12,
           body: `La potencia de un cuaderno aparece cuando le pedís que **relacione** fuentes: comparar autores, encontrar acuerdos y tensiones, rastrear un concepto a lo largo de la bibliografía o contrastar lo que dice el reglamento con lo que dice el programa. A eso lo llamamos **síntesis cruzada**.
 
 ## Cinco tipos de preguntas que cruzan fuentes
@@ -245,7 +243,6 @@ Si querés llevar estas síntesis a fichas de lectura y a un apunte propio citad
         {
           kind: "esquema",
           title: "Rutina de verificación de citas",
-          minutes: 3,
           intro: "Cuatro preguntas para cada afirmación que vayas a usar.",
           diagram: {
             type: "ciclo",
@@ -275,7 +272,6 @@ Si querés llevar estas síntesis a fichas de lectura y a un apunte propio citad
         {
           kind: "infografia",
             title: "Mapa del módulo",
-            minutes: 2,
             intro: "La síntesis cruzada y su verificación, de un vistazo.",
             map: {
               center: "Síntesis cruzada verificada",
@@ -319,7 +315,6 @@ Si querés llevar estas síntesis a fichas de lectura y a un apunte propio citad
         {
           kind: "recursos",
           title: "Para profundizar",
-          minutes: 5,
           intro: "Fuentes oficiales y una lectura sobre retención útil para practicar comparaciones.",
           items: [
             {
@@ -343,7 +338,6 @@ Si querés llevar estas síntesis a fichas de lectura y a un apunte propio citad
         {
           kind: "practica",
           title: "Tres preguntas cruzadas, verificadas",
-          minutes: 25,
           intro: "Segunda pieza del entregable: tres notas verificadas que cruzan fuentes de tu unidad.",
           steps: [
             "En el cuaderno de tu unidad, hacé una pregunta de comparación usando la consigna de abajo.",
@@ -369,8 +363,7 @@ Al final, señalá una tensión entre ambos que podría servir para un debate en
         },
         {
           kind: "repaso",
-          title: "Repaso rápido",
-          minutes: 4,
+          title: "Fichas para repasar lo central",
           cards: [
             { front: "¿Qué es una síntesis cruzada?", back: "Una respuesta que relaciona varias fuentes: compara, rastrea, contrasta o detecta huecos." },
             { front: "¿Una respuesta con citas es siempre correcta?", back: "No. La cita permite verificar, pero la síntesis puede resumir mal o sacar frases de contexto." },
@@ -426,7 +419,6 @@ Al final, señalá una tensión entre ambos que podría servir para un debate en
         {
           kind: "lectura",
           title: "Guías que hacen practicar, no solo leer",
-          minutes: 12,
           body: `Gemini Notebook puede generar, a partir de tus fuentes, varios formatos de estudio: guías de estudio, documentos de síntesis, preguntas frecuentes, líneas de tiempo, mapas mentales, **tarjetas** y **cuestionarios**. La tentación es generar todo y compartirlo. La propuesta de este módulo es otra: elegir **qué formato sirve para qué** y revisarlo antes de que llegue a tus estudiantes.
 
 ## Qué dice la investigación sobre estudiar
@@ -480,7 +472,6 @@ Una guía de estudio acompaña a un texto, no lo reemplaza. Si lo que necesitás
         {
           kind: "esquema",
           title: "Qué formato para qué propósito",
-          minutes: 3,
           intro: "Elegí según lo que el estudiante tiene que hacer, no según lo que la herramienta puede generar.",
           diagram: {
             type: "matriz",
@@ -512,7 +503,6 @@ Una guía de estudio acompaña a un texto, no lo reemplaza. Si lo que necesitás
         {
           kind: "recursos",
           title: "Para profundizar",
-          minutes: 5,
           intro: "La evidencia sobre técnicas de estudio y la documentación de la herramienta.",
           items: [
             {
@@ -543,7 +533,6 @@ Una guía de estudio acompaña a un texto, no lo reemplaza. Si lo que necesitás
         {
           kind: "practica",
           title: "La guía de lectura de tu unidad",
-          minutes: 25,
           intro: "Tercera pieza del entregable: una guía de lectura con preguntas orientadoras, diez tarjetas y un cuestionario corto.",
           steps: [
             "Usá la consigna de abajo para generar el borrador de la guía de lectura.",
@@ -573,8 +562,7 @@ Ninguna pregunta tiene que poder responderse copiando una frase textual. Citá l
         },
         {
           kind: "repaso",
-          title: "Repaso rápido",
-          minutes: 4,
+          title: "Fichas para repasar lo central",
           cards: [
             { front: "¿Qué dos técnicas de estudio tienen más respaldo según Dunlosky (2013)?", back: "La práctica de recuperación y la práctica distribuida." },
             { front: "¿Qué tres momentos tiene una buena guía de lectura?", back: "Antes, durante y después de leer." },
@@ -630,7 +618,6 @@ Ninguna pregunta tiene que poder responderse copiando una frase textual. Citá l
         {
           kind: "lectura",
           title: "El resumen en audio como puerta de entrada",
-          minutes: 12,
           body: `El **resumen en audio** (Audio Overview) es una de las funciones más conocidas de la herramienta: a partir de tus fuentes, genera una conversación entre dos voces que presentan y discuten los temas centrales. Puede generarse en castellano y, según la versión, en distintos formatos (por ejemplo, un análisis en profundidad, un resumen breve, una crítica o un debate) y con instrucciones de personalización.
 
 ## Para qué sirve (y para qué no)
@@ -683,7 +670,6 @@ Tres usos que funcionan:
         {
           kind: "esquema",
           title: "Del cuaderno al audio que vale la pena compartir",
-          minutes: 3,
           intro: "Cuatro pasos para que el audio sume y no confunda.",
           diagram: {
             type: "proceso",
@@ -712,7 +698,6 @@ Tres usos que funcionan:
         {
           kind: "infografia",
             title: "Mapa del módulo",
-            minutes: 2,
             intro: "El resumen en audio de una unidad, de la personalización a la cursada.",
             map: {
               center: "Resumen en audio de una unidad",
@@ -755,7 +740,6 @@ Tres usos que funcionan:
         {
           kind: "recursos",
           title: "Para profundizar",
-          minutes: 5,
           intro: "Documentación oficial del resumen en audio y principios de diseño multimedia.",
           items: [
             {
@@ -770,7 +754,6 @@ Tres usos que funcionan:
         {
           kind: "practica",
           title: "El resumen en audio de tu unidad",
-          minutes: 25,
           intro: "Cuarta pieza del entregable: un resumen en audio personalizado, revisado y presentado.",
           steps: [
             "En el cuaderno de tu unidad, pedí un resumen en audio y buscá sus opciones de personalización.",
@@ -800,8 +783,7 @@ Cierre: terminá con dos preguntas para pensar antes de la próxima clase.`,
         },
         {
           kind: "repaso",
-          title: "Repaso rápido",
-          minutes: 4,
+          title: "Fichas para repasar lo central",
           cards: [
             { front: "¿Para qué sirve mejor un resumen en audio?", back: "Como puerta de entrada antes de leer y como repaso. No reemplaza la lectura." },
             { front: "Nombrá tres aspectos que podés personalizar.", back: "Audiencia, foco y tono (también límites y cierre)." },

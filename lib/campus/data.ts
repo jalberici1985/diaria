@@ -68,7 +68,14 @@ export async function bestFinalScore(userId: number, courseId: number, quizKey: 
   const rows = await db
     .select({ s: quizAttempts.score, t: quizAttempts.total })
     .from(quizAttempts)
-    .where(and(eq(quizAttempts.userId, userId), eq(quizAttempts.courseId, courseId), eq(quizAttempts.quizKey, quizKey), eq(quizAttempts.passed, true)));
+    .where(
+      and(
+        eq(quizAttempts.userId, userId),
+        eq(quizAttempts.courseId, courseId),
+        eq(quizAttempts.quizKey, quizKey),
+        eq(quizAttempts.passed, true),
+      ),
+    );
   return rows.reduce((m, r) => Math.max(m, Math.round((r.s / r.t) * 100)), 0);
 }
 
@@ -78,6 +85,14 @@ export async function certificateFor(userId: number, courseId: number) {
     .from(certificates)
     .where(and(eq(certificates.userId, userId), eq(certificates.courseId, courseId)));
   return c ?? null;
+}
+
+export async function surveyFor(userId: number, courseId: number) {
+  const [s] = await db
+    .select({ id: schema.surveys.id })
+    .from(schema.surveys)
+    .where(and(eq(schema.surveys.userId, userId), eq(schema.surveys.courseId, courseId)));
+  return s ?? null;
 }
 
 export async function certificateByCode(code: string) {
@@ -120,7 +135,10 @@ export type Submission = typeof submissions.$inferSelect;
 
 /** Entregas del estudiante en un curso, por módulo (0 = texto de integración del cierre). */
 export async function submissionsFor(userId: number, courseId: number) {
-  const rows = await db.select().from(submissions).where(and(eq(submissions.userId, userId), eq(submissions.courseId, courseId)));
+  const rows = await db
+    .select()
+    .from(submissions)
+    .where(and(eq(submissions.userId, userId), eq(submissions.courseId, courseId)));
   return new Map(rows.map((r) => [r.module, r]));
 }
 
@@ -138,7 +156,11 @@ export async function saveSubmission(userId: number, courseId: number, module: n
 /** Para el administrador: entregas enviadas, con estudiante y curso, de la más reciente a la más antigua. */
 export async function sentSubmissions() {
   return db
-    .select({ s: submissions, user: { id: users.id, name: users.name, email: users.email }, course: { id: courses.id, slug: courses.slug, title: courses.title } })
+    .select({
+      s: submissions,
+      user: { id: users.id, name: users.name, email: users.email },
+      course: { id: courses.id, slug: courses.slug, title: courses.title },
+    })
     .from(submissions)
     .innerJoin(users, eq(submissions.userId, users.id))
     .innerJoin(courses, eq(submissions.courseId, courses.id))

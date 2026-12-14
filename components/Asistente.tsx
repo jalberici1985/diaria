@@ -73,7 +73,7 @@ function Respuesta({ tema, cursos }: { tema: Tema; cursos: { slug: string; title
             <b>4 módulos</b> con lectura, esquema visual, video o podcast, recursos y una práctica.
           </li>
           <li>
-            <b>Avance:</b> al final de cada módulo, 5 tarjetas de evaluación habilitan el siguiente.
+            <b>Avance:</b> al final de cada módulo, una evaluación de 5 preguntas habilita el siguiente.
           </li>
           <li>
             <b>Resultado:</b> un entregable propio, aplicado a tu materia.

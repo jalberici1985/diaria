@@ -12,7 +12,10 @@ export function parse(src: string): Block[] {
   let i = 0;
   while (i < lines.length) {
     const l = lines[i];
-    if (!l.trim()) { i++; continue; }
+    if (!l.trim()) {
+      i++;
+      continue;
+    }
     const box = l.match(/^:::(\w+)\s*(.*)$/);
     if (box) {
       const body: string[] = [];
@@ -22,8 +25,16 @@ export function parse(src: string): Block[] {
       out.push({ t: "box", kind: box[1], title: box[2].trim(), body: body.join("\n") });
       continue;
     }
-    if (l.startsWith("### ")) { out.push({ t: "h3", text: l.slice(4) }); i++; continue; }
-    if (l.startsWith("## ")) { out.push({ t: "h2", text: l.slice(3) }); i++; continue; }
+    if (l.startsWith("### ")) {
+      out.push({ t: "h3", text: l.slice(4) });
+      i++;
+      continue;
+    }
+    if (l.startsWith("## ")) {
+      out.push({ t: "h2", text: l.slice(3) });
+      i++;
+      continue;
+    }
     if (l.startsWith("> ")) {
       const q: string[] = [];
       while (i < lines.length && lines[i].startsWith("> ")) q.push(lines[i++].slice(2));
@@ -45,7 +56,10 @@ export function parse(src: string): Block[] {
     if (l.startsWith("|")) {
       const rows: string[][] = [];
       while (i < lines.length && lines[i].startsWith("|")) {
-        const cells = lines[i++].split("|").slice(1, -1).map((c) => c.trim());
+        const cells = lines[i++]
+          .split("|")
+          .slice(1, -1)
+          .map((c) => c.trim());
         if (!cells.every((c) => /^:?-{2,}:?$/.test(c))) rows.push(cells);
       }
       out.push({ t: "table", rows });

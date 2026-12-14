@@ -11,6 +11,10 @@ const curso: CourseContent = {
     "Convertir una rúbrica analítica en un corrector docente y una autoevaluación para estudiantes.",
     "Configurar y probar un asistente de tutoría con fuentes y límites claros.",
   ],
+  herramientas: [
+    { name: "Claude", url: "https://claude.ai", note: "Donde vas a trabajar todo el curso. Con la cuenta gratuita alcanza para empezar." },
+    { name: "Centro de ayuda de Claude", url: "https://support.claude.com", note: "Guías oficiales sobre proyectos, artefactos y planes, en inglés." },
+  ],
   modules: [
     // ───────────────────────── MÓDULO 1 ─────────────────────────
     {
@@ -20,7 +24,6 @@ const curso: CourseContent = {
         {
           kind: "lectura",
           title: "Claude como colaborador de diseño, no como autor",
-          minutes: 12,
           body: `Claude es un asistente conversacional de Anthropic que trabaja muy bien con textos largos: lee un programa completo, una bibliografía o un reglamento y responde sobre ese material. Para la tarea docente, lo más útil no es pedirle "una clase sobre X", sino usarlo como un colega que propone, revisa y reformula **bajo tu criterio**.
 
 ## El marco de las 4D
@@ -74,7 +77,6 @@ Rara vez el primer resultado es el final. Funciona mejor una conversación en tr
         {
           kind: "esquema",
           title: "Diseño inverso con Claude, en cuatro pasos",
-          minutes: 3,
           intro: "El orden importa: Claude te ayuda más cuando vos ya definiste el destino.",
           diagram: {
             type: "proceso",
@@ -104,7 +106,6 @@ Rara vez el primer resultado es el final. Funciona mejor una conversación en tr
         {
           kind: "recursos",
           title: "Para profundizar",
-          minutes: 5,
           intro: "Una selección breve y confiable. No hace falta leer todo: elegí según tu interés.",
           items: [
             {
@@ -144,7 +145,6 @@ Rara vez el primer resultado es el final. Funciona mejor una conversación en tr
         {
           kind: "practica",
           title: "Tu secuencia de una unidad",
-          minutes: 25,
           intro: "Vas a producir la primera pieza de tu kit: la secuencia de una unidad real de tu materia.",
           steps: [
             "Creá en Claude un proyecto con el nombre de tu materia y subí el programa y la bibliografía de una unidad.",
@@ -175,8 +175,7 @@ Límites: no inventes bibliografía ni datos. Si falta información, preguntame 
         },
         {
           kind: "repaso",
-          title: "Repaso rápido",
-          minutes: 4,
+          title: "Fichas para repasar lo central",
           cards: [
             { front: "¿Cuáles son las 4D de la fluidez con IA?", back: "Delegación, Descripción, Discernimiento y Diligencia." },
             { front: "¿Cuáles son las seis partes de un buen pedido?", back: "Contexto, tarea, insumos, formato, criterios y límites." },
@@ -233,7 +232,6 @@ Límites: no inventes bibliografía ni datos. Si falta información, preguntame 
         {
           kind: "lectura",
           title: "De la respuesta en el chat a un recurso que se usa",
-          minutes: 12,
           body: `Hasta acá usaste Claude para producir **texto**: una secuencia, una tabla, una propuesta. Una de sus capacidades más potentes para la docencia es otra: los **artefactos**. Un artefacto es un contenido que Claude arma en un panel aparte de la conversación y que se puede ver, usar, ajustar y compartir: un documento, un esquema, una página o **una pequeña aplicación interactiva** que funciona en el navegador.
 
 No hace falta saber programar. Describís en castellano qué querés que haga el material, Claude lo construye y vos lo ajustás conversando: "agregá una pista antes de mostrar la respuesta", "que funcione bien en el celular", "cambiá el caso por uno de una escuela rural".
@@ -278,7 +276,6 @@ Un artefacto es tan bueno como la consigna que lo sostiene. Si querés profundiz
         {
           kind: "esquema",
           title: "Cinco decisiones para un material interactivo",
-          minutes: 3,
           intro: "Antes de escribir el pedido, respondé estas cinco preguntas. El orden importa.",
           diagram: {
             type: "proceso",
@@ -310,7 +307,6 @@ Un artefacto es tan bueno como la consigna que lo sostiene. Si querés profundiz
         {
           kind: "infografia",
           title: "Mapa del módulo",
-          minutes: 2,
           intro: "Las ideas del módulo de un vistazo. Volvé a este mapa cuando armes tu pedido.",
           map: {
             center: "Materiales interactivos con artefactos",
@@ -325,7 +321,6 @@ Un artefacto es tan bueno como la consigna que lo sostiene. Si querés profundiz
         {
           kind: "recursos",
           title: "Para profundizar",
-          minutes: 5,
           intro: "Documentación oficial y la investigación que respalda este tipo de materiales.",
           items: [
             {
@@ -357,7 +352,6 @@ Un artefacto es tan bueno como la consigna que lo sostiene. Si querés profundiz
         {
           kind: "practica",
           title: "Un material interactivo para tu unidad",
-          minutes: 30,
           intro: "Segunda pieza del kit: un material interactivo para un momento concreto de la unidad que planificaste en el módulo 1.",
           steps: [
             "Mirá tu secuencia del módulo 1 y elegí un momento donde tus estudiantes necesiten practicar o aplicar.",
@@ -388,8 +382,7 @@ Si algo del contenido no está en los materiales, no lo inventes: avisame.`,
         },
         {
           kind: "repaso",
-          title: "Repaso rápido",
-          minutes: 4,
+          title: "Fichas para repasar lo central",
           cards: [
             { front: "¿Qué es un artefacto de Claude?", back: "Un contenido que Claude arma en un panel aparte: un documento, un esquema o una pequeña aplicación interactiva que se ajusta conversando." },
             { front: "¿Qué dos hallazgos de la investigación respaldan los materiales interactivos?", back: "La práctica de recuperación (Dunlosky y colegas, 2013) y la devolución con información útil (Wisniewski, Zierer y Hattie, 2020)." },
@@ -446,7 +439,6 @@ Si algo del contenido no está en los materiales, no lo inventes: avisame.`,
         {
           kind: "lectura",
           title: "Una rúbrica que calcula, explica y orienta",
-          minutes: 12,
           body: `Una **rúbrica analítica** separa una producción en **criterios** (qué se valora), describe cada **nivel de logro** con **descriptores observables** y asigna un **peso** a cada criterio. Bien hecha, hace la corrección más justa y la devolución más específica. Además, potencia el aprendizaje cuando se comparte **antes** de la tarea y se usa para la autoevaluación (Panadero y Jonsson, 2013).
 
 En este módulo vas a dar un paso más: convertir tu rúbrica en una **herramienta interactiva** con los artefactos que conociste en el módulo 2.
@@ -487,7 +479,6 @@ El corrector no necesita nombres. Trabajá con códigos o números de entrega y 
         {
           kind: "esquema",
           title: "De la rúbrica a la herramienta",
-          minutes: 3,
           intro: "Cada paso se apoya en el anterior: sin una rúbrica sólida y reglas claras, la herramienta automatiza errores.",
           diagram: {
             type: "capas",
@@ -518,7 +509,6 @@ El corrector no necesita nombres. Trabajá con códigos o números de entrega y 
         {
           kind: "recursos",
           title: "Para profundizar",
-          minutes: 5,
           intro: "La investigación de base sobre rúbricas y la documentación para crear herramientas interactivas.",
           items: [
             {
@@ -550,7 +540,6 @@ El corrector no necesita nombres. Trabajá con códigos o números de entrega y 
         {
           kind: "practica",
           title: "Tu rúbrica interactiva",
-          minutes: 30,
           intro: "Tercera pieza del kit: la rúbrica de una tarea de tu unidad, convertida en corrector docente y en autoevaluación para estudiantes.",
           steps: [
             "Elegí una tarea de tu secuencia y escribí (o revisá) su rúbrica: de 3 a 5 criterios, 4 niveles y descriptores observables.",
@@ -581,8 +570,7 @@ Condiciones: en castellano, que funcione en el celular, sin guardar ni enviar da
         },
         {
           kind: "repaso",
-          title: "Repaso rápido",
-          minutes: 4,
+          title: "Fichas para repasar lo central",
           cards: [
             { front: "¿Qué tres cosas revisás de una rúbrica antes de automatizarla?", back: "Que los criterios sean distintos, que los descriptores sean observables y que los pesos reflejen lo central." },
             { front: "¿Qué hace el corrector docente?", back: "Calcula la nota con tus reglas a partir de los niveles que marcás y arma un borrador de devolución con los descriptores." },
@@ -638,7 +626,6 @@ Condiciones: en castellano, que funcione en el celular, sin guardar ni enviar da
         {
           kind: "lectura",
           title: "Un tutor que hace preguntas, no que da respuestas",
-          minutes: 12,
           body: `Un **asistente de tutoría** es una configuración de Claude (por ejemplo, un Proyecto con instrucciones y documentos) pensada para acompañar a tus estudiantes: responder dudas sobre la bibliografía, proponer ejercicios, explicar con ejemplos. Bien diseñado, extiende tu presencia fuera del aula. Mal diseñado, se convierte en una máquina de hacer la tarea.
 
 ## El modo de aprendizaje
@@ -678,7 +665,6 @@ Para la tarea de investigación vale el mismo principio. Un proyecto con tus pap
         {
           kind: "esquema",
           title: "Las cinco capas de un asistente de tutoría",
-          minutes: 3,
           intro: "Diseñalo de arriba hacia abajo y probalo al final.",
           diagram: {
             type: "capas",
@@ -709,7 +695,6 @@ Para la tarea de investigación vale el mismo principio. Un proyecto con tus pap
         {
           kind: "infografia",
           title: "Mapa del módulo",
-          minutes: 2,
           intro: "El diseño de un asistente de tutoría, de un vistazo.",
           map: {
             center: "Un tutor que hace preguntas",
@@ -724,7 +709,6 @@ Para la tarea de investigación vale el mismo principio. Un proyecto con tus pap
         {
           kind: "recursos",
           title: "Para profundizar",
-          minutes: 5,
           intro: "Documentación y guías para escribir instrucciones efectivas.",
           items: [
             {
@@ -748,7 +732,6 @@ Para la tarea de investigación vale el mismo principio. Un proyecto con tus pap
         {
           kind: "practica",
           title: "Tu asistente de tutoría, probado",
-          minutes: 30,
           intro: "Cuarta y última pieza del kit: un asistente configurado y probado con cinco situaciones.",
           steps: [
             "Creá un proyecto nuevo solo para el tutor (separado del de diseño) y subí el material de la unidad.",
@@ -778,8 +761,7 @@ Para la tarea de investigación vale el mismo principio. Un proyecto con tus pap
         },
         {
           kind: "repaso",
-          title: "Repaso rápido",
-          minutes: 4,
+          title: "Fichas para repasar lo central",
           cards: [
             { front: "¿Qué hace el modo de aprendizaje de Claude?", back: "Guía con preguntas al estilo socrático en lugar de dar respuestas directas." },
             { front: "¿Cuáles son las cinco capas del diseño de un tutor?", back: "Propósito, fuentes, comportamiento, límites y prueba." },

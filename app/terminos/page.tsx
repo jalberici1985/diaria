@@ -22,7 +22,7 @@ const SECCIONES: { t: string; p: string }[] = [
   },
   {
     t: "5. Cursada, entregas y certificado",
-    p: "Cada curso tiene cuatro módulos que se habilitan de manera progresiva al aprobar las tarjetas de evaluación. Las entregas de cada módulo se integran en un entregable final. El certificado digital se emite al enviar el entregable final y aprobar la evaluación final. Incluye un código de verificación que cualquier persona puede consultar en este sitio.",
+    p: "Cada curso tiene cuatro módulos que se habilitan de manera progresiva al aprobar la evaluación de cada módulo. Las entregas de cada módulo se integran en un entregable final. El certificado digital se emite al enviar el entregable final y aprobar la evaluación final. Incluye un código de verificación que cualquier persona puede consultar en este sitio.",
   },
   {
     t: "6. Propiedad intelectual",

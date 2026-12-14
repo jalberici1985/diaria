@@ -3,10 +3,16 @@ import { mediaKind } from "./media";
 
 describe("enlaces de videos y podcasts", () => {
   it("acepta YouTube, Vimeo, Google Drive y audio", () => {
-    expect(mediaKind("https://www.youtube.com/watch?v=dQw4w9WgXcQ")).toEqual({ type: "iframe", src: "https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ", ratio: "video" });
+    expect(mediaKind("https://www.youtube.com/watch?v=dQw4w9WgXcQ")).toEqual({
+      type: "iframe",
+      src: "https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ",
+      ratio: "video",
+    });
     expect(mediaKind("https://youtu.be/dQw4w9WgXcQ?si=x")?.type).toBe("iframe");
     expect(mediaKind("https://vimeo.com/123456")).toMatchObject({ src: "https://player.vimeo.com/video/123456" });
-    expect(mediaKind("https://drive.google.com/file/d/1AbCdEfGhIjKlMnOpQrStUvWxYz/view?usp=sharing")).toMatchObject({ src: "https://drive.google.com/file/d/1AbCdEfGhIjKlMnOpQrStUvWxYz/preview" });
+    expect(mediaKind("https://drive.google.com/file/d/1AbCdEfGhIjKlMnOpQrStUvWxYz/view?usp=sharing")).toMatchObject({
+      src: "https://drive.google.com/file/d/1AbCdEfGhIjKlMnOpQrStUvWxYz/preview",
+    });
     expect(mediaKind("https://example.com/podcast/m2.mp3")).toEqual({ type: "audio", src: "https://example.com/podcast/m2.mp3" });
   });
   it("rechaza otros enlaces", () => {

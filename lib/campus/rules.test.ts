@@ -7,11 +7,12 @@ const course: CourseContent = {
   slug: "x",
   welcome: "",
   outcomes: [],
+  herramientas: [],
   modules: [1, 2].map(() => ({
     title: "m",
     goal: "",
     steps: [
-      { kind: "lectura", title: "", minutes: 5, body: "" },
+      { kind: "lectura", title: "", body: "" },
       { kind: "audiovisual", format: "podcast", title: "", minutes: 3, script: [] },
     ],
     bibliografia: [],

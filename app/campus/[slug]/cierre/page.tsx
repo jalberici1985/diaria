@@ -7,16 +7,18 @@ import BannerCampus from "@/components/campus/BannerCampus";
 import CourseTitle from "@/components/CourseTitle";
 import { loadCourse } from "@/lib/campus/page-data";
 import { DELIVERABLE_KEY, FINAL_KEY, canCertify, finalUnlocked } from "@/lib/campus/rules";
-import { certificateFor } from "@/lib/campus/data";
+import { certificateFor, surveyFor } from "@/lib/campus/data";
 import CertForm from "./CertForm";
+import Encuesta from "./Encuesta";
 
 export const dynamic = "force-dynamic";
 
 export default async function Cierre({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const { user, course, content, done, admin, subs } = await loadCourse(slug);
-  if (!finalUnlocked(content, done, admin)) redirect(`/campus/${slug}`);
+  const { user, course, content, done, admin, libre, subs } = await loadCourse(slug);
+  if (!finalUnlocked(content, done, libre)) redirect(`/campus/${slug}`);
   const cert = await certificateFor(user.id, course.id);
+  const encuesta = cert ? await surveyFor(user.id, course.id) : null;
   const d = content.deliverable;
   const ready = canCertify(done);
 
@@ -26,7 +28,10 @@ export default async function Cierre({ params }: { params: Promise<{ slug: strin
       <section className="px-4 py-6">
         <div className="mx-auto max-w-3xl space-y-5">
           <nav className="text-sm text-slate-600">
-            <Link href={`/campus/${slug}`} className="font-semibold text-brand hover:underline">{course.title}</Link> · Cierre
+            <Link href={`/campus/${slug}`} className="font-semibold text-brand hover:underline">
+              {course.title}
+            </Link>{" "}
+            · Cierre
           </nav>
           <CourseTitle as="h1">{course.title}</CourseTitle>
 
@@ -44,13 +49,21 @@ export default async function Cierre({ params }: { params: Promise<{ slug: strin
                   <li key={i} className="rounded-xl border border-line p-3">
                     <details>
                       <summary className="flex cursor-pointer flex-wrap items-center justify-between gap-2 text-sm">
-                        <span className="font-semibold text-navy">Módulo {i + 1} · {p && p.kind === "practica" ? p.entrega.title : m.title}</span>
-                        <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${sub?.submittedAt ? "bg-mint text-brand" : "bg-amber-50 text-amber-800"}`}>
+                        <span className="font-semibold text-navy">
+                          Módulo {i + 1} · {p && p.kind === "practica" ? p.entrega.title : m.title}
+                        </span>
+                        <span
+                          className={`rounded-full px-2 py-0.5 text-xs font-semibold ${sub?.submittedAt ? "bg-mint text-brand" : "bg-amber-50 text-amber-800"}`}
+                        >
                           {sub?.submittedAt ? "✓ Enviada" : sub ? "Borrador" : "Pendiente"}
                         </span>
                       </summary>
                       <div className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-slate-700">
-                        {sub?.body || <Link href={`/campus/${slug}/modulo/${i + 1}#m${i + 1}.practica`} className="font-semibold text-brand underline">Ir a la entrega del módulo {i + 1}</Link>}
+                        {sub?.body || (
+                          <Link href={`/campus/${slug}/modulo/${i + 1}#m${i + 1}.practica`} className="font-semibold text-brand underline">
+                            Ir a la entrega del módulo {i + 1}
+                          </Link>
+                        )}
                       </div>
                     </details>
                   </li>
@@ -58,13 +71,26 @@ export default async function Cierre({ params }: { params: Promise<{ slug: strin
               })}
             </ol>
             <p className="mb-2 text-sm font-bold text-navy">Cómo integrarlo</p>
-            <ol className="mb-4 list-decimal space-y-1.5 pl-5 text-sm text-slate-700">{d.steps.map((s, i) => <li key={i}>{s}</li>)}</ol>
+            <ol className="mb-4 list-decimal space-y-1.5 pl-5 text-sm text-slate-700">
+              {d.steps.map((s, i) => (
+                <li key={i}>{s}</li>
+              ))}
+            </ol>
             <div className="mb-4 rounded-xl bg-mint p-4">
               <p className="mb-2 text-sm font-bold text-navy">Antes de enviarlo, verificá que cumpla con</p>
-              <ul className="space-y-1.5 text-sm text-slate-700">{d.criteria.map((c, i) => <li key={i} className="flex gap-2"><span className="text-brand">☐</span>{c}</li>)}</ul>
+              <ul className="space-y-1.5 text-sm text-slate-700">
+                {d.criteria.map((c, i) => (
+                  <li key={i} className="flex gap-2">
+                    <span className="text-brand">☐</span>
+                    {c}
+                  </li>
+                ))}
+              </ul>
             </div>
             <div className="rounded-xl border-2 border-brand/30 p-4">
-              <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Integración final · máximo {d.integracion.maxWords} palabras</p>
+              <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                Integración final · máximo {d.integracion.maxWords} palabras
+              </p>
               <p className="mb-3 text-sm text-slate-700">{d.integracion.ask}</p>
               <EntregaForm
                 slug={slug}
@@ -76,13 +102,17 @@ export default async function Cierre({ params }: { params: Promise<{ slug: strin
                 admin={admin}
                 sendLabel="Enviar entregable final"
               />
-              {done.has(DELIVERABLE_KEY) && <p className="mt-2 text-xs text-slate-500">Entregable final enviado: tus entregas quedaron cerradas.</p>}
+              {done.has(DELIVERABLE_KEY) && (
+                <p className="mt-2 text-xs text-slate-500">Entregable final enviado: tus entregas quedaron cerradas.</p>
+              )}
             </div>
           </article>
 
           <article className="rounded-2xl border-2 border-brand/30 bg-white p-5 sm:p-6">
             <BannerCampus imagen="evaluacion" marca={false} centrado texto="Evaluación final" className="mb-5" />
-            <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Paso 2 · Evaluación final · 10 preguntas · se aprueba con 7</p>
+            <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+              Paso 2 · Evaluación final · 10 preguntas · se aprueba con 7
+            </p>
             <h2 className="mb-4 text-xl font-bold text-navy">Evaluación final</h2>
             <QuizCards
               slug={slug}
@@ -99,16 +129,36 @@ export default async function Cierre({ params }: { params: Promise<{ slug: strin
             <h2 className="mb-3 text-xl font-bold text-navy">Tu certificado</h2>
             {cert ? (
               <div className="space-y-3">
-                <p className="text-slate-700">Certificado emitido a nombre de <strong className="text-navy">{cert.fullName}</strong>. Código de verificación: <strong className="text-navy">{cert.code}</strong>.</p>
+                <p className="text-slate-700">
+                  Certificado emitido a nombre de <strong className="text-navy">{cert.fullName}</strong>. Código de verificación:{" "}
+                  <strong className="text-navy">{cert.code}</strong>.
+                </p>
                 <div className="flex flex-wrap gap-2">
-                  <a href={`/campus/${slug}/certificado`} className="rounded-full bg-brand px-5 py-2.5 text-sm font-bold text-white hover:bg-navy">Descargar certificado (PDF)</a>
-                  <Link href={`/certificados/${cert.code}`} className="rounded-full border border-line px-5 py-2.5 text-sm font-semibold text-navy">Página de verificación</Link>
+                  <a
+                    href={`/campus/${slug}/certificado`}
+                    className="rounded-full bg-brand px-5 py-2.5 text-sm font-bold text-white hover:bg-navy"
+                  >
+                    Descargar certificado (PDF)
+                  </a>
+                  <Link
+                    href={`/certificados/${cert.code}`}
+                    className="rounded-full border border-line px-5 py-2.5 text-sm font-semibold text-navy"
+                  >
+                    Página de verificación
+                  </Link>
                 </div>
               </div>
             ) : admin ? (
               <div className="space-y-3">
-                <p className="text-sm text-slate-600">Como administrador podés ver cómo queda el certificado. Los certificados reales se emiten a nombre de cada estudiante.</p>
-                <a href={`/campus/${slug}/certificado`} className="inline-block rounded-full bg-brand px-5 py-2.5 text-sm font-bold text-white hover:bg-navy">Ver vista previa (PDF)</a>
+                <p className="text-sm text-slate-600">
+                  Como administrador podés ver cómo queda el certificado. Los certificados reales se emiten a nombre de cada estudiante.
+                </p>
+                <a
+                  href={`/campus/${slug}/certificado`}
+                  className="inline-block rounded-full bg-brand px-5 py-2.5 text-sm font-bold text-white hover:bg-navy"
+                >
+                  Ver vista previa (PDF)
+                </a>
               </div>
             ) : ready ? (
               <CertForm slug={slug} defaultName={user.name} />
@@ -116,9 +166,32 @@ export default async function Cierre({ params }: { params: Promise<{ slug: strin
               <p className="text-sm text-slate-600">Se habilita cuando envíes el entregable final y apruebes la evaluación final.</p>
             )}
             <p className="mt-4 text-xs text-slate-500">
-              El certificado acredita la aprobación de un curso de formación continua. No conduce a título de grado ni posgrado oficial (Leyes 26.206 y 24.521).
+              El certificado acredita la aprobación de un curso de formación continua. No conduce a título de grado ni posgrado oficial
+              (Leyes 26.206 y 24.521).
             </p>
           </article>
+
+          {cert && (
+            <article className="rounded-2xl border border-sage/40 bg-mint/50 p-5 sm:p-6">
+              <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-slate-500">
+                <span aria-hidden className="text-base">
+                  💬
+                </span>
+                Optativa · 5 preguntas
+              </p>
+              <h2 className="mb-1 text-xl font-bold text-navy">¿Cómo te resultó el curso?</h2>
+              {encuesta ? (
+                <p className="text-slate-700">¡Gracias por responder! Tu opinión nos ayuda a mejorar los cursos.</p>
+              ) : (
+                <>
+                  <p className="mb-4 text-sm text-slate-700">
+                    Contanos tu experiencia en menos de un minuto. Tu opinión nos ayuda a mejorar los cursos.
+                  </p>
+                  <Encuesta slug={slug} />
+                </>
+              )}
+            </article>
+          )}
         </div>
       </section>
     </>

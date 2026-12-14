@@ -11,6 +11,11 @@ const curso: CourseContent = {
     "Organizar el seguimiento del avance para detectar a tiempo a quien necesita ayuda.",
     "Usar la IA con criterios éticos y de protección de datos personales.",
   ],
+  herramientas: [
+    { name: "Claude", url: "https://claude.ai", note: "Asistente de IA para diseñar consignas, rúbricas y devoluciones." },
+    { name: "Gemini", url: "https://gemini.google.com", note: "Asistente de IA de Google, otra opción para las mismas tareas." },
+    { name: "Hojas de cálculo de Google", url: "https://sheets.google.com", note: "Para la planilla de seguimiento del avance (también sirve Excel)." },
+  ],
   modules: [
     // ───────────────────────── MÓDULO 1 ─────────────────────────
     {
@@ -20,7 +25,6 @@ const curso: CourseContent = {
         {
           kind: "lectura",
           title: "Evaluar para aprender",
-          minutes: 12,
           body: `La **evaluación formativa** es la que se usa para ajustar la enseñanza y el aprendizaje mientras todavía hay tiempo: no para poner una nota, sino para saber dónde está cada estudiante y qué necesita para avanzar.
 
 :::dato Qué dice la investigación
@@ -65,7 +69,6 @@ Una devolución sirve si llega **antes** de la próxima tarea. Por eso conviene 
         {
           kind: "esquema",
           title: "Las tres preguntas de la devolución",
-          minutes: 3,
           intro: "Toda devolución útil recorre estos tres pasos.",
           diagram: {
             type: "proceso",
@@ -94,7 +97,6 @@ Una devolución sirve si llega **antes** de la próxima tarea. Por eso conviene 
         {
           kind: "recursos",
           title: "Para profundizar",
-          minutes: 5,
           intro: "La investigación de base sobre evaluación formativa y devolución.",
           items: [
             {
@@ -126,7 +128,6 @@ Una devolución sirve si llega **antes** de la próxima tarea. Por eso conviene 
         {
           kind: "practica",
           title: "Tu plan formativo de una unidad",
-          minutes: 25,
           intro: "Primera pieza del entregable: tres momentos formativos planificados para una unidad.",
           steps: [
             "Elegí una unidad y marcá dos puntos críticos donde suelen aparecer errores.",
@@ -154,8 +155,7 @@ Para cada opción, decime qué significa que un estudiante la elija y qué harí
         },
         {
           kind: "repaso",
-          title: "Repaso rápido",
-          minutes: 4,
+          title: "Fichas para repasar lo central",
           cards: [
             { front: "¿Para qué sirve la evaluación formativa?", back: "Para ajustar la enseñanza y el aprendizaje mientras todavía hay tiempo." },
             { front: "¿Cuáles son las tres preguntas de la devolución?", back: "¿Hacia dónde voy? ¿Cómo voy? ¿Qué sigue?" },
@@ -212,7 +212,6 @@ Para cada opción, decime qué significa que un estudiante la elija y qué harí
         {
           kind: "lectura",
           title: "Casos que piden pensar",
-          minutes: 12,
           body: `La evaluación **sumativa** certifica lo aprendido al final de una unidad o materia. Con herramientas de IA al alcance de todos, una consigna que pide «explicar» o «resumir» se resuelve en segundos. La respuesta no es prohibir: es **rediseñar** la evaluación para que muestre lo que solo el estudiante puede mostrar.
 
 ## Por qué casos
@@ -253,7 +252,6 @@ Para que la evaluación muestre el aprendizaje del estudiante, sumá **evidencia
         {
           kind: "esquema",
           title: "Consigna fácil de delegar o consigna situada",
-          minutes: 3,
           intro: "Qué cambia cuando la evaluación se rediseña.",
           diagram: {
             type: "comparacion",
@@ -284,7 +282,6 @@ Para que la evaluación muestre el aprendizaje del estudiante, sumá **evidencia
         {
           kind: "infografia",
             title: "Mapa del módulo",
-            minutes: 2,
             intro: "Las piezas de una evaluación sumativa basada en casos.",
             map: {
               center: "Casos que piden pensar",
@@ -327,7 +324,6 @@ Para que la evaluación muestre el aprendizaje del estudiante, sumá **evidencia
         {
           kind: "recursos",
           title: "Para profundizar",
-          minutes: 5,
           intro: "Orientaciones internacionales sobre IA generativa en educación.",
           items: [
             {
@@ -350,7 +346,6 @@ Para que la evaluación muestre el aprendizaje del estudiante, sumá **evidencia
         {
           kind: "practica",
           title: "Tu caso evaluativo",
-          minutes: 25,
           intro: "Segunda pieza del entregable: un caso sumativo situado, probado con IA.",
           steps: [
             "Elegí los conceptos de una unidad que querés evaluar.",
@@ -378,8 +373,7 @@ Después, generá dos variantes del caso con datos distintos y la misma dificult
         },
         {
           kind: "repaso",
-          title: "Repaso rápido",
-          minutes: 4,
+          title: "Fichas para repasar lo central",
           cards: [
             { front: "¿Qué diferencia a un caso de una pregunta de definición?", back: "Presenta una situación con datos y pide una decisión fundamentada." },
             { front: "Nombrá tres rasgos de un buen caso.", back: "Datos concretos, una tensión, una decisión fundamentada (también: conceptos sin nombrarlos y situado)." },
@@ -435,7 +429,6 @@ Después, generá dos variantes del caso con datos distintos y la misma dificult
         {
           kind: "lectura",
           title: "Rúbricas que orientan y evalúan",
-          minutes: 12,
           body: `Una **rúbrica** es una matriz que cruza **criterios** (qué se evalúa) con **niveles de logro** (qué tan bien) y describe en cada celda cómo se ve ese nivel. Bien construida, sirve para tres cosas a la vez: evaluar con más consistencia, dar devolución y que los estudiantes sepan qué se espera **antes** de empezar.
 
 :::dato Qué dice la investigación
@@ -482,7 +475,6 @@ Una vez que tu rúbrica está calibrada, se puede convertir en una herramienta i
         {
           kind: "esquema",
           title: "Anatomía de una rúbrica analítica",
-          minutes: 3,
           intro: "De lo general a lo observable.",
           diagram: {
             type: "capas",
@@ -512,7 +504,6 @@ Una vez que tu rúbrica está calibrada, se puede convertir en una herramienta i
         {
           kind: "recursos",
           title: "Para profundizar",
-          minutes: 5,
           intro: "Investigación sobre el uso de rúbricas.",
           items: [
             {
@@ -536,7 +527,6 @@ Una vez que tu rúbrica está calibrada, se puede convertir en una herramienta i
         {
           kind: "practica",
           title: "La rúbrica de tu caso",
-          minutes: 25,
           intro: "Tercera pieza del entregable: la rúbrica analítica del caso del módulo 2, calibrada.",
           steps: [
             "Usá la consigna de abajo con el caso que diseñaste en el módulo 2.",
@@ -563,8 +553,7 @@ Al final, señalá el descriptor que te parezca más difícil de aplicar y por q
         },
         {
           kind: "repaso",
-          title: "Repaso rápido",
-          minutes: 4,
+          title: "Fichas para repasar lo central",
           cards: [
             { front: "¿Qué cruza una rúbrica?", back: "Criterios (qué se evalúa) con niveles de logro (qué tan bien)." },
             { front: "¿Cuándo conviene una rúbrica analítica?", back: "En trabajos complejos y formativos, porque da devolución por criterio." },
@@ -620,7 +609,6 @@ Al final, señalá el descriptor que te parezca más difícil de aplicar y por q
         {
           kind: "lectura",
           title: "Ver a tiempo quién necesita ayuda",
-          minutes: 12,
           body: `El **seguimiento del avance** consiste en registrar de forma sistemática cómo avanza cada estudiante, para intervenir antes de que sea tarde. En los primeros años de una carrera, unas pocas semanas sin asistir o sin entregar pueden anticipar un abandono temprano.
 
 ## Indicadores simples, registrados siempre
@@ -667,7 +655,6 @@ Para quien quiera ir más allá, el curso **Indicadores Académicos y Tableros d
         {
           kind: "esquema",
           title: "Ciclo de seguimiento",
-          minutes: 3,
           intro: "Un ciclo semanal breve, sostenido durante toda la cursada.",
           diagram: {
             type: "ciclo",
@@ -697,7 +684,6 @@ Para quien quiera ir más allá, el curso **Indicadores Académicos y Tableros d
         {
           kind: "infografia",
             title: "Mapa del módulo",
-            minutes: 2,
             intro: "El seguimiento del avance, del registro a la intervención.",
             map: {
               center: "Seguimiento que llega a tiempo",
@@ -740,7 +726,6 @@ Para quien quiera ir más allá, el curso **Indicadores Académicos y Tableros d
         {
           kind: "recursos",
           title: "Para profundizar",
-          minutes: 5,
           intro: "Marco de referencia sobre retención y protección de datos.",
           items: [
             {
@@ -763,7 +748,6 @@ Para quien quiera ir más allá, el curso **Indicadores Académicos y Tableros d
         {
           kind: "practica",
           title: "Tu sistema de seguimiento",
-          minutes: 25,
           intro: "Cuarta pieza del entregable: un registro de seguimiento con alertas e intervenciones definidas.",
           steps: [
             "Definí 3 o 4 indicadores y la regla que dispara una alerta.",
@@ -790,8 +774,7 @@ Uso datos ficticios: no te voy a pasar datos reales.`,
         },
         {
           kind: "repaso",
-          title: "Repaso rápido",
-          minutes: 4,
+          title: "Fichas para repasar lo central",
           cards: [
             { front: "¿Para qué sirve el seguimiento del avance?", back: "Para detectar a tiempo a quien necesita ayuda e intervenir antes del abandono." },
             { front: "¿Por qué definir la alerta antes de mirar los datos?", back: "Para evitar sesgos y no depender de la memoria." },

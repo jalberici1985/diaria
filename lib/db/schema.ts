@@ -142,6 +142,23 @@ export const submissions = pgTable(
   (t) => [uniqueIndex("submissions_user_course_module").on(t.userId, t.courseId, t.module)],
 ).enableRLS();
 
+/** Encuesta de satisfacción optativa, después del certificado: 4 preguntas de 1 a 5 y un comentario. Una por estudiante y curso. */
+export const surveys = pgTable(
+  "surveys",
+  {
+    id: serial("id").primaryKey(),
+    userId: integer("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+    courseId: integer("course_id").notNull().references(() => courses.id, { onDelete: "cascade" }),
+    q1: integer("q1").notNull(),
+    q2: integer("q2").notNull(),
+    q3: integer("q3").notNull(),
+    q4: integer("q4").notNull(),
+    comment: text("comment").notNull().default(""),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [uniqueIndex("surveys_user_course").on(t.userId, t.courseId)],
+).enableRLS();
+
 /** Enlace del video o podcast de cada módulo (YouTube, Vimeo o Google Drive). Lo carga el administrador desde el campus. */
 export const moduleMedia = pgTable(
   "module_media",

@@ -128,8 +128,7 @@ export default async function Programa({ params }: Params) {
                     control.
                   </li>
                   <li className="flex gap-2">
-                    <span className="text-brand">✓</span>Una guía descargable de herramientas y recursos seleccionados, con bibliografía
-                    verificada.
+                    <span className="text-brand">✓</span>Recursos seleccionados y bibliografía actualizada y verificada en cada módulo.
                   </li>
                   <li className="flex gap-2">
                     <span className="text-brand">✓</span>Dos videos y dos podcasts del curso, para ver o escuchar cuando quieras.

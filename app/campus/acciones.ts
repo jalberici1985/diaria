@@ -1,17 +1,41 @@
 "use server";
-import { headers } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { and, eq, gt, isNull } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
 import { endSession, login, requireAdmin, requireUser, startSession } from "@/lib/auth/session";
 import { certificateCode, hashPassword, hashToken, newAccessToken } from "@/lib/auth/token";
-import { bestFinalScore, certificateFor, courseForUser, doneSet, markDone, mediaFor, saveAttempt, saveSubmission, setMedia, submissionsFor } from "@/lib/campus/data";
+import {
+  bestFinalScore,
+  certificateFor,
+  courseForUser,
+  doneSet,
+  markDone,
+  mediaFor,
+  saveAttempt,
+  saveSubmission,
+  setMedia,
+  submissionsFor,
+} from "@/lib/campus/data";
 import { mediaKind } from "@/lib/campus/media";
 import {
-  DELIVERABLE_KEY, FINAL_KEY, FINAL_PASS, MODULE_PASS, canCertify, countWords, finalUnlocked, grade, moduleUnlocked, passed, stepKey, visibleSteps,
+  DELIVERABLE_KEY,
+  FINAL_KEY,
+  FINAL_PASS,
+  MODULE_PASS,
+  canCertify,
+  countWords,
+  finalUnlocked,
+  grade,
+  moduleUnlocked,
+  passed,
+  stepKey,
+  visibleSteps,
 } from "@/lib/campus/rules";
 import { SITE_URL } from "@/lib/site";
+import { leerEncuesta } from "@/lib/campus/encuesta";
+import { VISTA_COOKIE } from "@/lib/campus/vista";
 import { bienvenidaAsunto, bienvenidaTexto } from "@/lib/email/bienvenida";
 
 // ---------- Ingreso ----------
@@ -51,9 +75,18 @@ export async function activarCuenta(_prev: string | null, form: FormData): Promi
   const [t] = await db
     .select()
     .from(schema.accessTokens)
-    .where(and(eq(schema.accessTokens.tokenHash, hashToken(token)), isNull(schema.accessTokens.usedAt), gt(schema.accessTokens.expiresAt, new Date())));
+    .where(
+      and(
+        eq(schema.accessTokens.tokenHash, hashToken(token)),
+        isNull(schema.accessTokens.usedAt),
+        gt(schema.accessTokens.expiresAt, new Date()),
+      ),
+    );
   if (!t) return "El enlace venció o ya fue usado. Pedí uno nuevo a contacto@diariacapacitacion.com.ar.";
-  await db.update(schema.users).set({ passwordHash: hashPassword(pw) }).where(eq(schema.users.id, t.userId));
+  await db
+    .update(schema.users)
+    .set({ passwordHash: hashPassword(pw) })
+    .where(eq(schema.users.id, t.userId));
   await db.update(schema.accessTokens).set({ usedAt: new Date() }).where(eq(schema.accessTokens.tokenHash, t.tokenHash));
   await startSession(t.userId, "student");
   redirect("/campus");
@@ -97,7 +130,9 @@ export async function guardarEntrega(slug: string, module: number, body: string,
   const { u, course, content, done, admin } = await load(slug);
   if (admin) return { ok: false, error: "Como administrador ves la consigna. Las entregas las hacen los estudiantes." };
   if (done.has(DELIVERABLE_KEY)) return { ok: false, error: "Ya enviaste el entregable final: tus entregas quedaron cerradas." };
-  const text = String(body ?? "").replace(/\r\n/g, "\n").trim();
+  const text = String(body ?? "")
+    .replace(/\r\n/g, "\n")
+    .trim();
   let max: number;
   if (module === 0) {
     if (!finalUnlocked(content, done, false)) return { ok: false, error: "Primero aprobá los cuatro módulos." };
@@ -105,7 +140,8 @@ export async function guardarEntrega(slug: string, module: number, body: string,
   } else {
     const mod = content.modules[module - 1];
     const p = mod?.steps.find((s) => s.kind === "practica");
-    if (!mod || !p || p.kind !== "practica" || !moduleUnlocked(module, done, false)) return { ok: false, error: "Este módulo todavía no está habilitado." };
+    if (!mod || !p || p.kind !== "practica" || !moduleUnlocked(module, done, false))
+      return { ok: false, error: "Este módulo todavía no está habilitado." };
     max = p.entrega.maxWords;
   }
   const words = countWords(text);
@@ -114,7 +150,8 @@ export async function guardarEntrega(slug: string, module: number, body: string,
   if (module === 0 && submit) {
     const subs = await submissionsFor(u.id, course.id);
     const missing = content.modules.map((_, i) => i + 1).filter((n) => !subs.get(n)?.submittedAt);
-    if (missing.length) return { ok: false, error: `Antes enviá la entrega de ${missing.length > 1 ? "los módulos" : "el módulo"} ${missing.join(", ")}.` };
+    if (missing.length)
+      return { ok: false, error: `Antes enviá la entrega de ${missing.length > 1 ? "los módulos" : "el módulo"} ${missing.join(", ")}.` };
   }
   await saveSubmission(u.id, course.id, module, text, submit);
   if (submit) await markDone(u.id, course.id, module === 0 ? DELIVERABLE_KEY : stepKey(module, "practica"));
@@ -171,14 +208,44 @@ export async function emitirCertificado(slug: string, _prev: string | null, form
   const { u, course, done } = await load(slug);
   if (u.role === "admin") return "El administrador ve una vista previa: los certificados se emiten a estudiantes.";
   if (!canCertify(done)) return "Para emitir el certificado tenés que enviar el entregable final y aprobar la evaluación final.";
-  const fullName = String(form.get("nombre") ?? "").replace(/\s+/g, " ").trim();
+  const fullName = String(form.get("nombre") ?? "")
+    .replace(/\s+/g, " ")
+    .trim();
   if (fullName.length < 5 || fullName.length > 90) return "Escribí tu nombre y apellido completos.";
   if (!(await certificateFor(u.id, course.id))) {
     const score = await bestFinalScore(u.id, course.id, FINAL_KEY);
-    await db.insert(schema.certificates).values({ code: certificateCode(), userId: u.id, courseId: course.id, fullName, finalScore: score }).onConflictDoNothing();
+    await db
+      .insert(schema.certificates)
+      .values({ code: certificateCode(), userId: u.id, courseId: course.id, fullName, finalScore: score })
+      .onConflictDoNothing();
   }
   revalidatePath(`/campus/${slug}`, "layout");
   return null;
+}
+
+/** Encuesta de satisfacción optativa: solo con el certificado emitido, una vez por curso. */
+export async function enviarEncuesta(slug: string, _prev: string | null, form: FormData): Promise<string | null> {
+  const { u, course } = await load(slug);
+  if (u.role === "admin") return "La encuesta la responden los estudiantes.";
+  if (!(await certificateFor(u.id, course.id))) return "La encuesta se habilita al emitir el certificado.";
+  const r = leerEncuesta((k) => form.get(k));
+  if (!r) return "Respondé las cuatro preguntas.";
+  await db
+    .insert(schema.surveys)
+    .values({ userId: u.id, courseId: course.id, ...r })
+    .onConflictDoNothing();
+  revalidatePath(`/campus/${slug}/cierre`);
+  return null;
+}
+
+/** El administrador alterna entre su vista y la del estudiante. */
+export async function cambiarVista(modo: "estudiante" | "administrador") {
+  await requireAdmin();
+  const c = await cookies();
+  if (modo === "estudiante")
+    c.set(VISTA_COOKIE, "estudiante", { httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", path: "/campus" });
+  else c.delete({ name: VISTA_COOKIE, path: "/campus" });
+  revalidatePath("/campus", "layout");
 }
 
 // ---------- Administración de estudiantes ----------
@@ -202,20 +269,27 @@ export type AltaResult = { ok: true; link: string; name: string; subject: string
 
 export async function crearAlumno(_prev: AltaResult, form: FormData): Promise<AltaResult> {
   await requireAdmin();
-  const name = String(form.get("nombre") ?? "").replace(/\s+/g, " ").trim();
-  const email = String(form.get("correo") ?? "").trim().toLowerCase();
+  const name = String(form.get("nombre") ?? "")
+    .replace(/\s+/g, " ")
+    .trim();
+  const email = String(form.get("correo") ?? "")
+    .trim()
+    .toLowerCase();
   const courseIds = form.getAll("cursos").map(Number).filter(Number.isInteger);
   if (name.length < 3) return { ok: false, error: "Falta el nombre." };
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { ok: false, error: "El correo no es válido." };
   if (!courseIds.length) return { ok: false, error: "Elegí al menos un curso." };
   const [existing] = await db.select().from(schema.users).where(eq(schema.users.email, email));
   if (existing && existing.role !== "student") return { ok: false, error: "Ese correo no se puede usar." };
-  const userId = existing?.id ?? (await db.insert(schema.users).values({ email, name, role: "student" }).returning({ id: schema.users.id }))[0].id;
+  const userId =
+    existing?.id ?? (await db.insert(schema.users).values({ email, name, role: "student" }).returning({ id: schema.users.id }))[0].id;
   for (const courseId of courseIds) {
     await db.insert(schema.enrollments).values({ userId, courseId, source: "admin" }).onConflictDoNothing();
   }
   const link = await newLink(userId);
-  const titles = (await db.select({ id: schema.courses.id, title: schema.courses.title }).from(schema.courses)).filter((c) => courseIds.includes(c.id)).map((c) => c.title);
+  const titles = (await db.select({ id: schema.courses.id, title: schema.courses.title }).from(schema.courses))
+    .filter((c) => courseIds.includes(c.id))
+    .map((c) => c.title);
   const mailData = { name: existing?.name ?? name, email, courses: titles, activationLink: link, siteUrl: await origin() };
   revalidatePath("/campus/admin");
   return { ok: true, link, name, subject: bienvenidaAsunto(mailData), mail: bienvenidaTexto(mailData) };
