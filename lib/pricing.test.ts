@@ -12,11 +12,11 @@ describe("quote", () => {
     expect(q.reason).toBeNull();
   });
 
-  it("15% desde 3 cursos", () => {
+  it("10% desde 3 cursos", () => {
     const q = quote([c(1), c(2), c(3)], null, PROMOS);
-    expect(q.discountArs).toBe(11250);
-    expect(q.totalArs).toBe(63750);
-    expect(q.totalUsd).toBe(63.75);
+    expect(q.discountArs).toBe(7500);
+    expect(q.totalArs).toBe(67500);
+    expect(q.totalUsd).toBe(67.5);
     expect(q.reason).toBe("cantidad");
   });
 
@@ -29,8 +29,9 @@ describe("quote", () => {
   });
 
   it("los descuentos no se suman: gana el mayor", () => {
-    const q = quote([c(1), c(2), c(3)], "BIENVENIDA10", PROMOS);
-    expect(q.rate).toBe(0.15);
+    const q = quote([c(1), c(2), c(3)], "VEINTE", { ...PROMOS, VEINTE: 0.2 });
+    expect(q.rate).toBe(0.2);
+    expect(q.reason).toBe("codigo");
   });
 
   it("código inválido", () => {

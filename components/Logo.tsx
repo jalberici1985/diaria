@@ -32,7 +32,7 @@ export function Isotipo({ variant = "light", className = "" }: { variant?: "ligh
 export default function Logo({ variant = "light", slogan = true, className = "", sloganClassName = "" }: Props) {
   const dark = variant === "dark";
   return (
-    <span className={`inline-flex items-center gap-3 ${className}`}>
+    <span className={`inline-flex items-center gap-2 sm:gap-3 ${className}`}>
       <Isotipo variant={variant} className="h-10 w-10 shrink-0" />
       <span className="flex flex-col leading-none">
         <span className={`text-[1.55rem] font-extrabold tracking-[0.04em] ${dark ? "text-white" : "text-navy"}`}>

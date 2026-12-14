@@ -163,6 +163,7 @@ export default async function Programa({ params }: Params) {
             </div>
             <AddToCart slug={c.slug} size="grande" />
             <ul className="space-y-1.5 text-xs text-slate-600">
+              <li>✓ Inicio inmediato</li>
               <li>✓ {c.modality}</li>
               <li>✓ {c.duration}</li>
               <li>✓ Certificado digital verificable</li>

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { BULK_RATE } from "@/lib/pricing";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 // Carrusel de la portada: un banner por eje (general, IA, herramientas digitales, beneficios).
@@ -52,7 +53,7 @@ const SLIDES: Slide[] = [
     label: "Beneficios",
     title: (
       <>
-        Aprendé a tu ritmo, con <Resaltado>15% de descuento</Resaltado>
+        Aprendé a tu ritmo, con <Resaltado>{Math.round(BULK_RATE * 100)}% de descuento</Resaltado>
       </>
     ),
     text: "Llevando 3 cursos o más. Cursada asincrónica, entregable aplicado al aula y certificado verificable.",

@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useCart } from "@/components/CartProvider";
-import { BULK_MIN_ITEMS, formatArs, formatUsd, type Quote } from "@/lib/pricing";
+import { BULK_MIN_ITEMS, BULK_RATE, formatArs, formatUsd, type Quote } from "@/lib/pricing";
 
 export default function Carrito() {
   const { slugs, remove } = useCart();
@@ -101,8 +101,8 @@ export default function Carrito() {
                   <circle cx="8" cy="8" r="1.3" fill="currentColor" />
                 </svg>
                 {n >= BULK_MIN_ITEMS
-                  ? "¡Listo! Tenés 15% de descuento por llevar 3 cursos o más."
-                  : `Con ${BULK_MIN_ITEMS - n === 1 ? "1 curso más" : `${BULK_MIN_ITEMS - n} cursos más`} obtenés 15% de descuento.`}
+                  ? `¡Listo! Tenés ${Math.round(BULK_RATE * 100)}% de descuento por llevar ${BULK_MIN_ITEMS} cursos o más.`
+                  : `Con ${BULK_MIN_ITEMS - n === 1 ? "1 curso más" : `${BULK_MIN_ITEMS - n} cursos más`} obtenés ${Math.round(BULK_RATE * 100)}% de descuento.`}
               </p>
               <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white" aria-hidden="true">
                 <div

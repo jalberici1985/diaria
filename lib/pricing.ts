@@ -2,7 +2,7 @@
 // El servidor siempre recalcula: nunca se confía en montos enviados por el navegador.
 
 export const BULK_MIN_ITEMS = 3;
-export const BULK_RATE = 0.15;
+export const BULK_RATE = 0.1;
 
 export type PricedItem = { slug: string; title: string; priceArs: number; priceUsd: number; banner?: string | null };
 
@@ -10,7 +10,7 @@ export type Quote = {
   items: PricedItem[];
   subtotalArs: number;
   subtotalUsd: number;
-  /** Descuento aplicado (el mayor entre el 15% por cantidad y el código; no se suman) */
+  /** Descuento aplicado (el mayor entre el descuento por cantidad y el código; no se suman) */
   rate: number;
   reason: "cantidad" | "codigo" | null;
   discountArs: number;

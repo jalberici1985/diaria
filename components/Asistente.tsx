@@ -35,7 +35,7 @@ function Lista({ children }: { children: React.ReactNode }) {
 function Respuesta({ tema, cursos }: { tema: Tema; cursos: { slug: string; title: string }[] | null }) {
   switch (tema) {
     case "inicio":
-      return <>¡Hola! 👋 Soy el asistente de DIARIA. ¿Sobre qué querés saber?</>;
+      return <>¡Hola! 👋 Te ayudo a encontrar tu próximo curso en DIARIA. ¿Qué querés saber?</>;
     case "cursos":
       return (
         <>

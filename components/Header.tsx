@@ -43,7 +43,7 @@ export default function Header() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <Link
             href="/carrito"
             className={`relative rounded-full border p-2 transition-colors ${saltando ? "carrito-salta border-brand bg-brand text-white" : "border-line text-navy"}`}
@@ -58,8 +58,16 @@ export default function Header() {
               {slugs.length}
             </span>
           </Link>
-          <Link href="/campus" className="rounded-full bg-navy px-4 py-2 text-xs font-bold text-white hover:bg-brand sm:text-sm">
-            Campus
+          <Link
+            href="/campus"
+            className="inline-flex items-center gap-1.5 rounded-full bg-navy px-3 py-2 sm:px-4 text-xs font-bold whitespace-nowrap text-white hover:bg-brand sm:text-sm"
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24" className="hidden h-4 w-4 sm:block" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M14 4h5v16h-5M10 8l4 4-4 4M14 12H4" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            {/* Texto completo donde entra sin partirse; en celular y con el menú completo apretado, solo "Campus" */}
+            <span className="sm:hidden lg:inline xl:hidden">Campus</span>
+            <span className="hidden sm:inline lg:hidden xl:inline">Ingresar al campus</span>
           </Link>
           <button
             onClick={() => setOpen(!open)}

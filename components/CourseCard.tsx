@@ -14,20 +14,31 @@ export function Clock() {
   );
 }
 
+/** Los cursos son de inicio continuo: se empieza apenas se compra. */
+export function InicioInmediato() {
+  return (
+    <span className="inline-flex items-center gap-1 rounded-full bg-mint px-2 py-0.5 text-[0.7rem] font-bold text-brand">
+      <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-emerald-600" />
+      Inicio inmediato
+    </span>
+  );
+}
+
 export default function CourseCard({ c }: { c: CourseWithModules }) {
   return (
     <article className="flex min-w-0 flex-col rounded-2xl border border-line bg-white shadow-sm transition hover:-translate-y-1 hover:border-brand hover:shadow-md">
       <div className="relative m-3 mb-0 aspect-video overflow-hidden rounded-[10px] bg-mint">
-        {c.banner && (
-          <Image src={c.banner} alt="" fill sizes="(min-width:1024px) 560px, 100vw" className="object-cover" />
-        )}
+        {c.banner && <Image src={c.banner} alt="" fill sizes="(min-width:1024px) 560px, 100vw" className="object-cover" />}
       </div>
       <div className="flex min-w-0 flex-1 flex-col gap-3.5 p-5 pt-4">
         <CourseTitle>{c.title}</CourseTitle>
-        <p className="flex items-center gap-1.5 text-xs text-slate-500">
-          <Clock />
-          {c.duration} · {c.modality}
-        </p>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-slate-500">
+          <span className="flex items-center gap-1.5">
+            <Clock />
+            {c.duration} · {c.modality}
+          </span>
+          <InicioInmediato />
+        </div>
         <div>
           <span className="text-xs font-bold text-brand">Propósito</span>
           <p className="text-sm leading-relaxed text-slate-600">{c.purpose}</p>
@@ -53,7 +64,9 @@ export default function CourseCard({ c }: { c: CourseWithModules }) {
             <path d="m16 16 4.5 4.5" strokeLinecap="round" />
           </svg>
           <span className="underline decoration-brand/30 underline-offset-4 group-hover:decoration-navy">Ver programa completo</span>
-          <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
+          <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">
+            →
+          </span>
         </Link>
         <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-line pt-3">
           <Price ars={c.priceArs} usd={c.priceUsd} />

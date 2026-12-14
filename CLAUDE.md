@@ -41,7 +41,7 @@ Imagen superior, título, duración y modalidad, propósito, 4 contenidos, entre
 
 ## Comercio
 - $25.000 ARS por curso; desde el exterior, precio fijo US$ 15 por curso (aprox. ARS 25.000 ÷ 1.630; no se actualiza solo con el tipo de cambio).
-- 15% de descuento automático desde 3 cursos; código promocional de prueba BIENVENIDA10. Los descuentos no se suman: se aplica el mayor.
+- 10% de descuento automático desde 3 cursos (`BULK_RATE` en `lib/pricing.ts`; carrito, carrusel y asistente lo leen de ahí); código promocional de prueba BIENVENIDA10. Los descuentos no se suman: se aplica el mayor.
 - Reglas de precio solo en `lib/pricing.ts`; el servidor siempre recalcula el total.
 - Mercado Pago para ARS; Stripe para USD. Pago todavía no habilitado.
 

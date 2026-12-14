@@ -16,7 +16,7 @@ export default function ProximosCursos() {
           <p className="mt-1 max-w-2xl text-sm text-slate-600">Nuevas propuestas para seguir ampliando tu formación.</p>
         </div>
         <p className="rounded-2xl border border-line bg-white px-4 py-3 text-sm text-slate-700">
-          ¿Sos docente o formador y querés proponer un curso? Escribinos a{" "}
+          ¿Sos docente y querés proponer un curso? Escribinos a{" "}
           <a href={`mailto:${EMAIL}`} className="font-semibold text-brand underline hover:text-navy">
             {EMAIL}
           </a>
