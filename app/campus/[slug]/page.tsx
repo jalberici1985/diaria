@@ -52,10 +52,66 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
                 </div>
               </div>
               <div>
-                <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-slate-500">Tu avance</p>
-                <ProgressBar value={pct} />
+                <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">Lo que vas a lograr</p>
+                <ul className="space-y-2 text-sm text-slate-700">
+                  {content.outcomes.map((o, i) => (
+                    <li key={i} className="flex gap-2">
+                      <span className="text-brand">✓</span>
+                      {o}
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <div className="flex flex-wrap gap-2">
+            </div>
+          </div>
+
+          {/* lo que hace falta antes de entrar a los módulos */}
+          <div className="space-y-4">
+            <h2 className="text-lg font-bold text-navy">Antes de empezar</h2>
+            <div className="grid gap-4 md:grid-cols-2">
+              <div className="rounded-2xl border border-brand/30 bg-mint p-5 text-sm">
+                <p className="mb-1 font-bold text-navy">🛠️ Lo que vas a usar</p>
+                <p className="mb-3 text-slate-600">
+                  Creá tu cuenta antes de entrar al módulo 1. Cada nombre es un enlace: tocalo para abrir la página oficial.
+                </p>
+                <ul className="space-y-3">
+                  {content.herramientas.map((h) => (
+                    <li key={h.url}>
+                      <a
+                        href={h.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-semibold text-brand underline-offset-2 hover:underline"
+                      >
+                        {h.name} ↗
+                      </a>
+                      <span className="block text-xs text-slate-600">{h.note}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="rounded-2xl border border-line bg-white p-5 text-sm text-slate-700">
+                <p className="mb-3 font-bold text-navy">✅ Cómo se aprueba el curso</p>
+                <ol className="space-y-2">
+                  {[
+                    "En cada módulo enviás una parte de tu entregable.",
+                    "Respondés la evaluación del módulo. Con 3 de 5 correctas se habilita el siguiente.",
+                    "Al final integrás tu entregable y hacés la evaluación final. Se aprueba con 6 de 10 y podés reintentar las veces que necesites.",
+                  ].map((t, i) => (
+                    <li key={i} className="flex gap-3">
+                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-mint text-xs font-bold text-brand">
+                        {i + 1}
+                      </span>
+                      <span>{t}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </div>
+            <div className="rounded-2xl border border-line bg-white p-5">
+              <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-slate-500">Tu avance</p>
+              <ProgressBar value={pct} />
+              <div className="mt-4 flex flex-wrap gap-2">
                 {next >= 0 ? (
                   <Link
                     href={`/campus/${slug}/modulo/${next + 1}`}
@@ -75,123 +131,98 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
             </div>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-[1fr_280px]">
-            <div className="space-y-3">
-              <h2 className="text-lg font-bold text-navy">Recorrido del curso</h2>
-              {content.modules.map((m, i) => {
-                const n = i + 1;
-                const open = moduleUnlocked(n, done, libre);
-                const steps = visibleSteps(m.steps, admin, media[n]);
-                const keys = [...steps.map((s) => stepKey(n, s.kind)), stepKey(n, "evaluacion")];
-                const k = keys.filter((x) => done.has(x)).length;
-                const approved = done.has(stepKey(n, "evaluacion"));
-                const card = (
-                  <div
-                    className={`flex items-start gap-4 rounded-2xl border p-4 transition ${open ? "border-line bg-white hover:border-sage hover:shadow-sm" : "border-line bg-surf opacity-70"}`}
+          <div className="space-y-3">
+            <h2 className="text-lg font-bold text-navy">Los módulos</h2>
+            {content.modules.map((m, i) => {
+              const n = i + 1;
+              const open = moduleUnlocked(n, done, libre);
+              const steps = visibleSteps(m.steps, admin, media[n]);
+              const keys = [...steps.map((s) => stepKey(n, s.kind)), stepKey(n, "evaluacion")];
+              const k = keys.filter((x) => done.has(x)).length;
+              const approved = done.has(stepKey(n, "evaluacion"));
+              const card = (
+                <div
+                  className={`flex items-start gap-4 rounded-2xl border p-4 transition ${open ? "border-line bg-white hover:border-sage hover:shadow-sm" : "border-line bg-surf opacity-70"}`}
+                >
+                  <span
+                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm font-bold ${approved ? "bg-brand text-white" : open ? "bg-mint text-brand" : "bg-line text-slate-500"}`}
                   >
-                    <span
-                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm font-bold ${approved ? "bg-brand text-white" : open ? "bg-mint text-brand" : "bg-line text-slate-500"}`}
-                    >
-                      {approved ? <Check className="h-5 w-5" /> : open ? n : "🔒"}
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Módulo {n}</p>
-                      <p className="font-bold text-navy">{m.title}</p>
-                      <p className="mt-1 text-sm text-slate-600">{m.goal}</p>
-                      <p className="mt-2 text-xs font-semibold text-brand">
-                        {approved ? "Aprobado" : open ? `${k} de ${keys.length} pasos` : `Se habilita al aprobar el módulo ${n - 1}`}
-                      </p>
-                    </div>
+                    {approved ? <Check className="h-5 w-5" /> : open ? n : "🔒"}
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Módulo {n}</p>
+                    <p className="font-bold text-navy">{m.title}</p>
+                    <p className="mt-1 text-sm text-slate-600">{m.goal}</p>
+                    <p className="mt-2 text-xs font-semibold text-brand">
+                      {approved ? "Aprobado" : open ? `${k} de ${keys.length} pasos` : `Se habilita al aprobar el módulo ${n - 1}`}
+                    </p>
                   </div>
-                );
-                return open ? (
-                  <Link key={n} href={`/campus/${slug}/modulo/${n}`} className="block">
-                    {card}
-                  </Link>
-                ) : (
-                  <div key={n}>{card}</div>
-                );
-              })}
-              {(() => {
-                const card = (
-                  <div
-                    className={`flex items-start gap-4 rounded-2xl border p-4 ${finalOpen ? "border-brand/40 bg-mint" : "border-line bg-surf opacity-70"}`}
+                </div>
+              );
+              return open ? (
+                <Link key={n} href={`/campus/${slug}/modulo/${n}`} className="block">
+                  {card}
+                </Link>
+              ) : (
+                <div key={n}>{card}</div>
+              );
+            })}
+            {(() => {
+              const card = (
+                <div
+                  className={`flex items-start gap-4 rounded-2xl border p-4 ${finalOpen ? "border-brand/40 bg-mint" : "border-line bg-surf opacity-70"}`}
+                >
+                  <span
+                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-lg ${cert ? "bg-brand text-white" : "bg-white text-brand"}`}
                   >
-                    <span
-                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-lg ${cert ? "bg-brand text-white" : "bg-white text-brand"}`}
-                    >
-                      {cert ? <Check className="h-5 w-5" /> : finalOpen ? "★" : "🔒"}
-                    </span>
-                    <div>
-                      <p className="text-xs font-semibold uppercase tracking-wide text-slate-600">Cierre</p>
-                      <p className="font-bold text-navy">Entregable, evaluación final y certificado</p>
-                      <p className="mt-1 text-sm text-slate-600">
-                        {finalOpen
-                          ? `${done.has(DELIVERABLE_KEY) ? "✓" : "○"} Entregable · ${done.has(FINAL_KEY) ? "✓" : "○"} Evaluación final · ${cert ? "✓" : "○"} Certificado`
-                          : "Se habilita al aprobar los cuatro módulos."}
-                      </p>
-                    </div>
+                    {cert ? <Check className="h-5 w-5" /> : finalOpen ? "★" : "🔒"}
+                  </span>
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-wide text-slate-600">Cierre</p>
+                    <p className="font-bold text-navy">Entregable, evaluación final y certificado</p>
+                    <p className="mt-1 text-sm text-slate-600">
+                      {finalOpen
+                        ? `${done.has(DELIVERABLE_KEY) ? "✓" : "○"} Entregable · ${done.has(FINAL_KEY) ? "✓" : "○"} Evaluación final · ${cert ? "✓" : "○"} Certificado`
+                        : "Se habilita al aprobar los cuatro módulos."}
+                    </p>
                   </div>
-                );
-                return finalOpen ? (
-                  <Link href={`/campus/${slug}/cierre`} className="block">
-                    {card}
-                  </Link>
-                ) : (
-                  card
-                );
-              })()}
-            </div>
+                </div>
+              );
+              return finalOpen ? (
+                <Link href={`/campus/${slug}/cierre`} className="block">
+                  {card}
+                </Link>
+              ) : (
+                card
+              );
+            })()}
+          </div>
 
-            <aside className="space-y-3">
-              <div className="rounded-2xl border border-line bg-white p-4">
-                <p className="mb-2 font-bold text-navy">Al terminar vas a poder</p>
-                <ul className="space-y-2 text-sm text-slate-700">
-                  {content.outcomes.map((o, i) => (
-                    <li key={i} className="flex gap-2">
-                      <span className="text-brand">✓</span>
-                      {o}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="rounded-2xl border border-brand/30 bg-mint p-4 text-sm">
-                <p className="mb-2 font-bold text-navy">🛠️ Herramientas del curso</p>
-                <ul className="space-y-2">
-                  {content.herramientas.map((h) => (
-                    <li key={h.url}>
-                      <a href={h.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand hover:underline">
-                        {h.name} ↗
-                      </a>
-                      <span className="block text-xs text-slate-600">{h.note}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="rounded-2xl border border-line bg-white p-4 text-sm">
-                <p className="mb-2 font-bold text-navy">📌 Para tener a mano</p>
-                <ul className="space-y-2">
-                  {RECURSOS_GENERALES.map((r) => (
-                    <li key={r.url}>
-                      <a href={r.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand hover:underline">
-                        {r.title} ↗
-                      </a>
-                      <span className="block text-xs text-slate-600">
-                        {r.source}
-                        {r.lang === "en" ? " · en inglés" : ""}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="rounded-2xl border border-line bg-white p-4 text-sm text-slate-600">
-                <p className="mb-1 font-bold text-navy">Cómo se aprueba</p>
-                <p>
-                  En cada módulo enviás una parte de tu entregable y respondés la evaluación del módulo (5 preguntas): con 3 correctas se
-                  habilita el siguiente. Al final integrás las cuatro partes en el entregable y hacés una evaluación de 10 preguntas (se aprueba con 6). Podés reintentar las veces que necesites.
-                </p>
-              </div>
-            </aside>
+          {/* parte optativa: misma franja que «Optativo» dentro de los módulos */}
+          <div className="space-y-3 rounded-2xl border-t-4 border-sage bg-mint p-5 sm:p-6">
+            <p className="flex items-center gap-2 font-bold text-navy">
+              <span aria-hidden>📚</span>Lecturas sobre IA en educación
+            </p>
+            <p className="text-sm font-semibold text-brand">Optativas, para profundizar. Cada título es un enlace.</p>
+            <ul className="grid gap-3 md:grid-cols-2">
+              {RECURSOS_GENERALES.map((r) => (
+                <li key={r.url} className="rounded-xl border border-line bg-white p-4 text-sm">
+                  <a
+                    href={r.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-brand underline-offset-2 hover:underline"
+                  >
+                    {r.title} ↗
+                  </a>
+                  <span className="mt-0.5 block text-xs text-slate-500">
+                    {r.source}
+                    {r.lang === "en" ? " · en inglés" : ""}
+                  </span>
+                  {r.note && <span className="mt-2 block text-slate-600">{r.note.split(/(?<=\.) /)[0]}</span>}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
