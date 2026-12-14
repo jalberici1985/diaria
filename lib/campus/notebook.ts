@@ -75,6 +75,7 @@ export function notebookInstructions(n: number, mod: Module, step: Audiovisual) 
       `Generá un video explicativo de ${step.minutes} a ${step.minutes + 2} minutos sobre el módulo ${n}: "${mod.title}".`,
       `Objetivo: que quien lo mire pueda ${mod.goal.charAt(0).toLowerCase()}${mod.goal.slice(1)}`,
       ...comun,
+      `La primera diapositiva es la portada y su título es exactamente "Módulo ${n}: ${mod.title}", sin cambiarlo, traducirlo ni agregarle palabras. Debajo, en letra más chica: "DIARIA · Capacitación docente".`,
       `Estilo visual: sobrio y profesional, fondos claros con verdes oscuros, esquemas y tablas simples. Sin imágenes de personas, sin cerebros digitales ni efectos de neón.`,
       `Todo el texto que aparezca en pantalla tiene que estar en español: títulos, rótulos, esquemas e imágenes. Nada de texto en inglés ni de letras sin sentido de fondo o dentro de las imágenes.`,
       `Usá imágenes sin texto incorporado: íconos, formas y esquemas simples. Si una imagen necesita un rótulo, escribilo como texto aparte, en español.`,
