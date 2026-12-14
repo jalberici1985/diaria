@@ -3,6 +3,7 @@ import { and, asc, desc, eq, inArray } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
 import type { SessionUser } from "@/lib/auth/session";
 import { getContent } from "@/content/campus";
+import { MEDIOS } from "@/content/campus/medios";
 
 import type { MediaMap } from "./rules";
 
@@ -106,14 +107,15 @@ export async function certificateByCode(code: string) {
 
 // ---------- Videos y podcasts ----------
 
+/** Enlaces de un curso: los de content/campus/medios.ts y, encima, los que cargó el administrador en el campus. */
 export async function mediaFor(slug: string): Promise<MediaMap> {
   const rows = await db.select().from(moduleMedia).where(eq(moduleMedia.courseSlug, slug));
-  return Object.fromEntries(rows.map((r) => [r.module, r.url]));
+  return { ...MEDIOS[slug], ...Object.fromEntries(rows.map((r) => [r.module, r.url])) };
 }
 
 /** Todos los enlaces, por curso (para los paneles con varios cursos). */
 export async function allMedia(): Promise<Record<string, MediaMap>> {
-  const out: Record<string, MediaMap> = {};
+  const out: Record<string, MediaMap> = Object.fromEntries(Object.entries(MEDIOS).map(([k, v]) => [k, { ...v }]));
   for (const r of await db.select().from(moduleMedia)) (out[r.courseSlug] ??= {})[r.module] = r.url;
   return out;
 }

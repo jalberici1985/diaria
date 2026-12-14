@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import { allContent } from "./index";
 import { SEED_COURSES as courses } from "../courses";
 import { parse } from "../../lib/campus/markdown";
+import { MEDIOS } from "./medios";
+import { mediaKind } from "../../lib/campus/media";
 
 // Vocabulario que la identidad de DIARIA no usa (ver CLAUDE.md).
 const PROHIBIDAS = /\b(clave|claves|cátedra|catedra|desgranamiento|microcredencial\w*|pedag[oó]gic\w*)\b/i;
@@ -88,5 +90,18 @@ describe("orden de las opciones", () => {
     const counts = [0, 1, 2, 3].map((p) => pos.filter((x) => x === p).length);
     // 150 preguntas: ninguna posición debería concentrar más del 40 %
     for (const n of counts) expect(n / pos.length).toBeLessThan(0.4);
+  });
+});
+
+describe("enlaces de videos y podcasts cargados en el código", () => {
+  it("son de un curso existente, de un módulo existente y de un servicio aceptado", () => {
+    for (const [slug, mods] of Object.entries(MEDIOS)) {
+      const c = allContent().find((x) => x.slug === slug);
+      expect(c, slug).toBeTruthy();
+      for (const [n, url] of Object.entries(mods)) {
+        expect(c!.modules[Number(n) - 1], `${slug} módulo ${n}`).toBeTruthy();
+        expect(mediaKind(url), url).toBeTruthy();
+      }
+    }
   });
 });
