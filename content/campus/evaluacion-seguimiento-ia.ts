@@ -28,12 +28,12 @@ const curso: CourseContent = {
           body: `La **evaluación formativa** es la que se usa para ajustar la enseñanza y el aprendizaje mientras todavía hay tiempo: no para poner una nota, sino para saber dónde está cada estudiante y qué necesita para avanzar.
 
 :::dato Qué dice la investigación
-Black y Wiliam (1998) revisaron unos 250 estudios y concluyeron que fortalecer la evaluación formativa produce mejoras significativas en el aprendizaje. Un metaanálisis más reciente sobre la **devolución** (Wisniewski, Zierer y Hattie, 2020; 435 estudios) encontró un efecto medio de d = 0,48, mayor cuando la devolución da información sobre la tarea y el proceso, no solo elogios o notas.
+La evaluación formativa tiene respaldo sólido. Una revisión sistemática de 2021, centrada en estudiantes universitarios, reunió evidencia de que la evaluación formativa y la **devolución** pueden mejorar el desempeño. Y las revisiones recientes sobre modelos de devolución coinciden en que ayuda más la información sobre la tarea y el proceso que los elogios o la nota sola.
 :::
 
 ## Las tres preguntas de la devolución
 
-Una devolución útil responde tres preguntas (Hattie y Timperley, 2007):
+Uno de los modelos de devolución más usados propone que una devolución útil responda tres preguntas:
 
 1. **¿Hacia dónde voy?** El objetivo y los criterios de logro.
 2. **¿Cómo voy?** Qué hay en el trabajo respecto de esos criterios.
@@ -78,7 +78,7 @@ Una devolución sirve si llega **antes** de la próxima tarea. Por eso conviene 
               { title: "¿Qué sigue?", text: "Una acción concreta y posible para mejorar." },
             ],
           },
-          caption: "Basado en Hattie y Timperley (2007).",
+          caption: "Modelo de las tres preguntas de la devolución.",
         },
         {
           kind: "audiovisual",
@@ -97,30 +97,22 @@ Una devolución sirve si llega **antes** de la próxima tarea. Por eso conviene 
         {
           kind: "recursos",
           title: "Para profundizar",
-          intro: "La investigación de base sobre evaluación formativa y devolución.",
+          intro: "Investigación reciente sobre evaluación formativa y devolución.",
           items: [
             {
-              title: "Assessment and Classroom Learning (Black y Wiliam, 1998)",
-              url: "https://doi.org/10.1080/0969595980050102",
-              source: "Assessment in Education",
+              title: "Evaluación formativa y devolución en la educación superior (2021)",
+              url: "https://doi.org/10.1002/rev3.3292",
+              source: "Review of Education",
               kind: "investigación",
-              note: "La revisión que instaló la evaluación formativa en la agenda educativa.",
+              note: "Revisión sistemática de estudios con estudiantes universitarios sobre el efecto de la evaluación formativa y la devolución. De acceso abierto.",
               lang: "en",
             },
             {
-              title: "The Power of Feedback Revisited (Wisniewski, Zierer y Hattie, 2020)",
-              url: "https://doi.org/10.3389/fpsyg.2019.03087",
-              source: "Frontiers in Psychology",
+              title: "Modelos de devolución: hacia un modelo integrador (2022)",
+              url: "https://doi.org/10.1016/j.edurev.2021.100416",
+              source: "Educational Research Review",
               kind: "investigación",
-              note: "Metaanálisis de 435 estudios sobre el efecto de la devolución. Acceso abierto.",
-              lang: "en",
-            },
-            {
-              title: "The Power of Feedback (Hattie y Timperley, 2007)",
-              url: "https://doi.org/10.3102/003465430298487",
-              source: "Review of Educational Research",
-              kind: "investigación",
-              note: "El modelo de las tres preguntas de la devolución.",
+              note: "Compara catorce modelos de devolución y propone cinco elementos a cuidar: mensaje, implementación, estudiante, contexto y agentes. De acceso abierto.",
               lang: "en",
             },
           ],
@@ -159,16 +151,15 @@ Para cada opción, decime qué significa que un estudiante la elija y qué harí
           cards: [
             { front: "¿Para qué sirve la evaluación formativa?", back: "Para ajustar la enseñanza y el aprendizaje mientras todavía hay tiempo." },
             { front: "¿Cuáles son las tres preguntas de la devolución?", back: "¿Hacia dónde voy? ¿Cómo voy? ¿Qué sigue?" },
-            { front: "¿Qué efecto encontró el metaanálisis de Wisniewski y colegas (2020)?", back: "Un efecto medio de d = 0,48, mayor cuando la devolución informa sobre la tarea y el proceso." },
+            { front: "¿Qué tipo de devolución ayuda más, según la investigación?", back: "La que informa sobre la tarea y el proceso y dice qué hacer después, no solo elogios o notas." },
             { front: "¿Qué es una pregunta bisagra?", back: "Una pregunta en un punto crítico de la clase cuyas opciones revelan errores frecuentes." },
             { front: "¿Qué hacés antes de usar un trabajo de un estudiante con IA?", back: "Lo anonimizás: sin nombre ni datos personales." },
           ],
         },
       ],
       bibliografia: [
-        "Black, P., & Wiliam, D. (1998). Assessment and classroom learning. *Assessment in Education: Principles, Policy & Practice, 5*(1), 7–74. [https://doi.org/10.1080/0969595980050102](https://doi.org/10.1080/0969595980050102)",
-        "Hattie, J., & Timperley, H. (2007). The power of feedback. *Review of Educational Research, 77*(1), 81–112. [https://doi.org/10.3102/003465430298487](https://doi.org/10.3102/003465430298487)",
-        "Wisniewski, B., Zierer, K., & Hattie, J. (2020). The power of feedback revisited: A meta-analysis of educational feedback research. *Frontiers in Psychology, 10*, 3087. [https://doi.org/10.3389/fpsyg.2019.03087](https://doi.org/10.3389/fpsyg.2019.03087)"
+        "Morris, R., Perry, T., & Wardle, L. (2021). Formative assessment and feedback for learning in higher education: A systematic review. *Review of Education, 9*(3), e3292. [https://doi.org/10.1002/rev3.3292](https://doi.org/10.1002/rev3.3292)",
+        "Panadero, E., & Lipnevich, A. A. (2022). A review of feedback models and typologies: Towards an integrative model of feedback elements. *Educational Research Review, 35*, 100416. [https://doi.org/10.1016/j.edurev.2021.100416](https://doi.org/10.1016/j.edurev.2021.100416)",
       ],
       quiz: [
         {
@@ -432,7 +423,7 @@ Después, generá dos variantes del caso con datos distintos y la misma dificult
           body: `Una **rúbrica** es una matriz que cruza **criterios** (qué se evalúa) con **niveles de logro** (qué tan bien) y describe en cada celda cómo se ve ese nivel. Bien construida, sirve para tres cosas a la vez: evaluar con más consistencia, dar devolución y que los estudiantes sepan qué se espera **antes** de empezar.
 
 :::dato Qué dice la investigación
-Jonsson y Svingby (2007) revisaron 75 estudios y concluyeron que las rúbricas mejoran la confiabilidad de la evaluación, sobre todo si son analíticas, específicas de la tarea y acompañadas de ejemplos. Panadero y Jonsson (2013) mostraron que su uso formativo favorece la autorregulación cuando los estudiantes las usan para revisar su propio trabajo.
+Un metaanálisis de 2023 encontró un efecto moderado y positivo de las rúbricas sobre el desempeño académico. Rinden más cuando son analíticas, específicas de la tarea y acompañadas de ejemplos, y cuando los estudiantes las usan para revisar su propio trabajo antes de entregar.
 :::
 
 ## Analítica u holística
@@ -507,19 +498,19 @@ Una vez que tu rúbrica está calibrada, se puede convertir en una herramienta i
           intro: "Investigación sobre el uso de rúbricas.",
           items: [
             {
-              title: "The use of scoring rubrics: Reliability, validity and educational consequences (Jonsson y Svingby, 2007)",
-              url: "https://doi.org/10.1016/j.edurev.2007.05.002",
-              source: "Educational Research Review",
+              title: "Efectos de las rúbricas en el aprendizaje: metaanálisis (2023)",
+              url: "https://doi.org/10.1007/s10648-023-09823-4",
+              source: "Educational Psychology Review",
               kind: "investigación",
-              note: "Revisión de 75 estudios sobre confiabilidad y validez de las rúbricas.",
+              note: "Encuentra un efecto moderado y positivo de las rúbricas sobre el desempeño académico. De acceso abierto.",
               lang: "en",
             },
             {
-              title: "The use of scoring rubrics for formative assessment purposes revisited (Panadero y Jonsson, 2013)",
-              url: "https://doi.org/10.1016/j.edurev.2013.01.002",
+              title: "Modelos de devolución: hacia un modelo integrador (2022)",
+              url: "https://doi.org/10.1016/j.edurev.2021.100416",
               source: "Educational Research Review",
               kind: "investigación",
-              note: "Cómo las rúbricas apoyan la autorregulación del estudiante.",
+              note: "Compara catorce modelos de devolución y propone cinco elementos a cuidar: mensaje, implementación, estudiante, contexto y agentes. De acceso abierto.",
               lang: "en",
             },
           ],
@@ -559,13 +550,13 @@ Al final, señalá el descriptor que te parezca más difícil de aplicar y por q
             { front: "¿Cuándo conviene una rúbrica analítica?", back: "En trabajos complejos y formativos, porque da devolución por criterio." },
             { front: "¿Qué es un descriptor observable?", back: "Uno que describe lo que se ve en el trabajo, sin adjetivos vagos." },
             { front: "¿Qué es calibrar una rúbrica?", back: "Aplicarla a trabajos reales o de ejemplo y ajustar donde hay dudas." },
-            { front: "¿Qué mostró Panadero y Jonsson (2013)?", back: "Que el uso formativo de rúbricas favorece la autorregulación." },
+            { front: "¿Qué encontró un metaanálisis reciente sobre rúbricas?", back: "Un efecto moderado y positivo sobre el desempeño académico." },
           ],
         },
       ],
       bibliografia: [
-        "Jonsson, A., & Svingby, G. (2007). The use of scoring rubrics: Reliability, validity and educational consequences. *Educational Research Review, 2*(2), 130–144. [https://doi.org/10.1016/j.edurev.2007.05.002](https://doi.org/10.1016/j.edurev.2007.05.002)",
-        "Panadero, E., & Jonsson, A. (2013). The use of scoring rubrics for formative assessment purposes revisited: A review. *Educational Research Review, 9*, 129–144. [https://doi.org/10.1016/j.edurev.2013.01.002](https://doi.org/10.1016/j.edurev.2013.01.002)"
+        "Panadero, E., & Lipnevich, A. A. (2022). A review of feedback models and typologies: Towards an integrative model of feedback elements. *Educational Research Review, 35*, 100416. [https://doi.org/10.1016/j.edurev.2021.100416](https://doi.org/10.1016/j.edurev.2021.100416)",
+        "Panadero, E., Jonsson, A., Pinedo, L., & Fernández-Castilla, B. (2023). Effects of rubrics on academic performance, self-regulated learning, and self-efficacy: A meta-analytic review. *Educational Psychology Review, 35*(4), 113. [https://doi.org/10.1007/s10648-023-09823-4](https://doi.org/10.1007/s10648-023-09823-4)",
       ],
       quiz: [
         {
@@ -726,14 +717,22 @@ Para quien quiera ir más allá, el curso **Indicadores Académicos y Tableros d
         {
           kind: "recursos",
           title: "Para profundizar",
-          intro: "Marco de referencia sobre retención y protección de datos.",
+          intro: "Investigación reciente sobre abandono y alerta temprana y el marco legal de protección de datos.",
           items: [
             {
-              title: "Dropout from higher education (Tinto, 1975)",
-              url: "https://doi.org/10.3102/00346543045001089",
-              source: "Review of Educational Research",
+              title: "Abandono en la educación superior en línea: revisión sistemática (2024)",
+              url: "https://doi.org/10.1186/s41239-024-00450-9",
+              source: "International Journal of Educational Technology in Higher Education",
               kind: "investigación",
-              note: "Modelo clásico sobre integración académica y social y permanencia en los estudios.",
+              note: "Revisa 110 estudios sobre los factores que aumentan el riesgo de abandono en carreras y cursos en línea. De acceso abierto.",
+              lang: "en",
+            },
+            {
+              title: "Analíticas de aprendizaje y sistemas de alerta temprana (2024)",
+              url: "https://doi.org/10.3390/educsci14020176",
+              source: "Education Sciences",
+              kind: "investigación",
+              note: "Revisión sistemática sobre cómo los datos de cursada ayudan a intervenir a tiempo y a mejorar la devolución. De acceso abierto.",
               lang: "en",
             },
             {
@@ -785,8 +784,9 @@ Uso datos ficticios: no te voy a pasar datos reales.`,
         },
       ],
       bibliografia: [
-        "Tinto, V. (1975). Dropout from higher education: A theoretical synthesis of recent research. *Review of Educational Research, 45*(1), 89–125. [https://doi.org/10.3102/00346543045001089](https://doi.org/10.3102/00346543045001089)",
-        "Ley 25.326 de Protección de los Datos Personales. (2000). Boletín Oficial de la República Argentina. [https://servicios.infoleg.gob.ar/infolegInternet/anexos/60000-64999/64790/texact.htm](https://servicios.infoleg.gob.ar/infolegInternet/anexos/60000-64999/64790/texact.htm)"
+        "Ley 25.326 de Protección de los Datos Personales. (2000). Boletín Oficial de la República Argentina. [https://servicios.infoleg.gob.ar/infolegInternet/anexos/60000-64999/64790/texact.htm](https://servicios.infoleg.gob.ar/infolegInternet/anexos/60000-64999/64790/texact.htm)",
+        "Rahmani, A. M., Groot, W., & Rahmani, H. (2024). Dropout in online higher education: A systematic literature review. *International Journal of Educational Technology in Higher Education, 21*, 19. [https://doi.org/10.1186/s41239-024-00450-9](https://doi.org/10.1186/s41239-024-00450-9)",
+        "Sharif, H., & Atif, A. (2024). The evolving classroom: How learning analytics is shaping the future of education and feedback mechanisms. *Education Sciences, 14*(2), 176. [https://doi.org/10.3390/educsci14020176](https://doi.org/10.3390/educsci14020176)",
       ],
       quiz: [
         {
@@ -858,7 +858,7 @@ Uso datos ficticios: no te voy a pasar datos reales.`,
       explanation: "La acción concreta para mejorar es la parte más útil y más olvidada.",
     },
     {
-      prompt: "Según Wisniewski y colegas (2020), ¿qué devolución tiene más efecto?",
+      prompt: "Según la investigación sobre devolución, ¿qué devolución tiene más efecto?",
       options: ["Elogios sobre la persona y su esfuerzo", "La nota con una comparación con el grupo", "Información sobre la tarea y el proceso", "Premios y sanciones según el resultado"],
       correct: 2,
       explanation: "La devolución informativa es la más efectiva.",

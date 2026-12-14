@@ -28,7 +28,7 @@ const curso: CourseContent = {
 
 ## El marco de las 4D
 
-Anthropic, junto con los profesores Rick Dakan y Joseph Feller, difunde un marco de "fluidez con IA" que ordena bien el trabajo docente con estas herramientas. Son cuatro competencias:
+Anthropic difunde un marco de "fluidez con IA" que ordena bien el trabajo docente con estas herramientas. Son cuatro competencias:
 
 - **Delegación**: decidir qué parte de la tarea conviene hacer con IA y cuál no. Redactar diez variantes de un caso, sí. Decidir qué se evalúa en tu materia, no.
 - **Descripción**: explicar con claridad lo que necesitás: contexto, propósito, formato y criterios.
@@ -58,9 +58,9 @@ En Claude podés crear **Proyectos**: espacios con instrucciones y archivos que 
 
 ## Diseño inverso: empezar por el final
 
-La forma más sólida de planificar una unidad es el **diseño inverso** (Wiggins y McTighe): primero definís qué tienen que poder hacer tus estudiantes, después qué evidencia te va a mostrar que lo lograron y recién al final elegís las actividades. Claude es muy bueno en el tercer paso si vos resolviste bien los dos primeros.
+La forma más sólida de planificar una unidad es el **diseño inverso** o alineado: primero definís qué tienen que poder hacer tus estudiantes, después qué evidencia te va a mostrar que lo lograron y recién al final elegís las actividades. Claude es muy bueno en el tercer paso si vos resolviste bien los dos primeros.
 
-A eso sumale los **principios de Merrill** para que cada clase active saberes previos, muestre ejemplos, haga practicar y pida aplicar lo aprendido a un problema real.
+A eso sumale una secuencia de clase que active saberes previos, muestre ejemplos, haga practicar y pida aplicar lo aprendido a un problema real. Cuando objetivos, actividades y evaluación están alineados, cada clase suma al mismo resultado.
 
 :::atencion Cuidado con la bibliografía
 Si le pedís lecturas sin adjuntar fuentes, Claude puede proponer títulos que no existen o con datos incorrectos. Pedile siempre que trabaje con los materiales que le das. Después verificá cada referencia.
@@ -87,7 +87,7 @@ Rara vez el primer resultado es el final. Funciona mejor una conversación en tr
               { title: "Revisión", text: "Le pedís que critique su propuesta y vos ajustás con tu criterio." },
             ],
           },
-          caption: "Basado en el diseño inverso de Wiggins y McTighe y en los principios de Merrill.",
+          caption: "Diseño inverso: los objetivos y la evidencia definen las actividades, y no al revés.",
         },
         {
           kind: "audiovisual",
@@ -133,11 +133,19 @@ Rara vez el primer resultado es el final. Funciona mejor una conversación en tr
               lang: "en",
             },
             {
-              title: "Principios de Merrill (First Principles of Instruction)",
-              url: "https://doi.org/10.1007/BF02505024",
-              source: "Educational Technology Research and Development",
+              title: "Diseño de unidades alineadas: objetivos, actividades y evaluación (2022)",
+              url: "https://doi.org/10.3390/educsci12070438",
+              source: "Education Sciences",
               kind: "investigación",
-              note: "El artículo clásico de M. David Merrill (2002) sobre activación, demostración, aplicación e integración.",
+              note: "Propone plantillas para diseñar una unidad partiendo de los resultados de aprendizaje y alineando con ellos actividades y evaluaciones. De acceso abierto.",
+              lang: "en",
+            },
+            {
+              title: "Marco de competencias en IA para docentes (2024)",
+              url: "https://doi.org/10.54675/ZJTE2084",
+              source: "UNESCO",
+              kind: "guía",
+              note: "Cinco dimensiones y quince competencias para usar la IA en la enseñanza con criterio, de lo básico a lo avanzado.",
               lang: "en",
             },
           ],
@@ -187,8 +195,8 @@ Límites: no inventes bibliografía ni datos. Si falta información, preguntame 
       ],
       bibliografia: [
         "Dakan, R., Feller, J., & Anthropic. (2025). *AI Fluency: Framework & Foundations* [Curso en línea]. Anthropic. [https://www.anthropic.com/ai-fluency](https://www.anthropic.com/ai-fluency)",
-        "Merrill, M. D. (2002). First principles of instruction. *Educational Technology Research and Development, 50*(3), 43–59. [https://doi.org/10.1007/BF02505024](https://doi.org/10.1007/BF02505024)",
-        "Wiggins, G., & McTighe, J. (2005). *Understanding by design* (2.ª ed.). ASCD.",
+        "Maffei, A., Boffa, E., Lupi, F., & Lanzetta, M. (2022). On the design of constructively aligned educational unit. *Education Sciences, 12*(7), 438. [https://doi.org/10.3390/educsci12070438](https://doi.org/10.3390/educsci12070438)",
+        "Miao, F., & Cukurova, M. (2024). *AI competency framework for teachers*. UNESCO. [https://doi.org/10.54675/ZJTE2084](https://doi.org/10.54675/ZJTE2084)",
       ],
       quiz: [
         {
@@ -238,7 +246,7 @@ No hace falta saber programar. Describís en castellano qué querés que haga el
 
 ## Por qué vale la pena
 
-Los materiales interactivos permiten algo que un texto no ofrece: que el estudiante **haga** algo y reciba una **devolución inmediata**. Eso conecta con dos hallazgos sólidos de la investigación: la **práctica de recuperación** (intentar responder antes de volver a leer) es una de las técnicas de estudio con más respaldo (Dunlosky y colegas, 2013). Además, la devolución ayuda más cuanto más información útil contiene (Wisniewski, Zierer y Hattie, 2020).
+Los materiales interactivos permiten algo que un texto no ofrece: que el estudiante **haga** algo y reciba una **devolución inmediata**. Eso conecta con dos hallazgos sólidos de la investigación: la **práctica de recuperación** (intentar responder antes de volver a leer) es una de las técnicas con más respaldo, también en aulas reales y no solo en laboratorio. Además, la devolución ayuda más cuanto más información útil contiene: qué está bien, qué falta y cómo seguir.
 
 ## Qué podés construir
 
@@ -287,7 +295,7 @@ Un artefacto es tan bueno como la consigna que lo sostiene. Si querés profundiz
               { title: "Prueba", text: "Lo recorrés como estudiante y ajustás antes de compartirlo." },
             ],
           },
-          caption: "Basado en la práctica de recuperación (Dunlosky y colegas, 2013) y en la investigación sobre devolución (Wisniewski, Zierer y Hattie, 2020).",
+          caption: "Basado en la investigación reciente sobre práctica de recuperación y devolución.",
         },
         {
           kind: "audiovisual",
@@ -340,11 +348,11 @@ Un artefacto es tan bueno como la consigna que lo sostiene. Si querés profundiz
               lang: "en",
             },
             {
-              title: "Improving Students' Learning With Effective Learning Techniques (Dunlosky y colegas, 2013)",
-              url: "https://doi.org/10.1177/1529100612453266",
-              source: "Psychological Science in the Public Interest",
+              title: "La práctica de recuperación beneficia el aprendizaje en el aula (2021)",
+              url: "https://doi.org/10.1007/s10648-021-09595-9",
+              source: "Educational Psychology Review",
               kind: "investigación",
-              note: "La revisión de referencia sobre técnicas de estudio: la práctica de recuperación es de las más efectivas.",
+              note: "Revisión sistemática de 50 experimentos en escuelas y aulas reales: la mayoría muestra beneficios medianos o grandes de intentar recordar antes de releer.",
               lang: "en",
             },
           ],
@@ -385,7 +393,7 @@ Si algo del contenido no está en los materiales, no lo inventes: avisame.`,
           title: "Fichas para repasar lo central",
           cards: [
             { front: "¿Qué es un artefacto de Claude?", back: "Un contenido que Claude arma en un panel aparte: un documento, un esquema o una pequeña aplicación interactiva que se ajusta conversando." },
-            { front: "¿Qué dos hallazgos de la investigación respaldan los materiales interactivos?", back: "La práctica de recuperación (Dunlosky y colegas, 2013) y la devolución con información útil (Wisniewski, Zierer y Hattie, 2020)." },
+            { front: "¿Qué dos hallazgos de la investigación respaldan los materiales interactivos?", back: "La práctica de recuperación (intentar responder antes de releer) y la devolución con información útil." },
             { front: "¿Qué tres preguntas se suman al pedido de un artefacto?", back: "Qué hace el estudiante (interacción), qué ve después (devolución) y en qué condiciones (castellano, celular, sin datos personales)." },
             { front: "¿Cómo se prueba un artefacto?", back: "Como estudiante: recorriendo todos los caminos, equivocándose a propósito y verificando cada explicación con las fuentes." },
             { front: "¿Por qué el curso no indica botones?", back: "Porque las funciones y la forma de compartir cambian con cada actualización: lo que perdura es saber qué pedir y cómo revisarlo." },
@@ -393,9 +401,9 @@ Si algo del contenido no está en los materiales, no lo inventes: avisame.`,
         },
       ],
       bibliografia: [
+        "Agarwal, P. K., Nunes, L. D., & Blunt, J. R. (2021). Retrieval practice consistently benefits student learning: A systematic review of applied research in schools and classrooms. *Educational Psychology Review, 33*, 1409–1453. [https://doi.org/10.1007/s10648-021-09595-9](https://doi.org/10.1007/s10648-021-09595-9)",
         "Anthropic. (s. f.). *What are artifacts and how do I use them?* Claude Help Center. [https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them](https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them)",
-        "Dunlosky, J., Rawson, K. A., Marsh, E. J., Nathan, M. J., & Willingham, D. T. (2013). Improving students' learning with effective learning techniques. *Psychological Science in the Public Interest, 14*(1), 4–58. [https://doi.org/10.1177/1529100612453266](https://doi.org/10.1177/1529100612453266)",
-        "Wisniewski, B., Zierer, K., & Hattie, J. (2020). The power of feedback revisited: A meta-analysis of educational feedback research. *Frontiers in Psychology, 10*, 3087. [https://doi.org/10.3389/fpsyg.2019.03087](https://doi.org/10.3389/fpsyg.2019.03087)",
+        "Panadero, E., & Lipnevich, A. A. (2022). A review of feedback models and typologies: Towards an integrative model of feedback elements. *Educational Research Review, 35*, 100416. [https://doi.org/10.1016/j.edurev.2021.100416](https://doi.org/10.1016/j.edurev.2021.100416)",
       ],
       quiz: [
         {
@@ -408,7 +416,7 @@ Si algo del contenido no está en los materiales, no lo inventes: avisame.`,
           prompt: "Pedís un cuestionario interactivo. ¿Qué tipo de devolución conviene pedir?",
           options: ["Solo «correcto» o «incorrecto», para que el estudiante busque solo", "Una explicación breve que remita a un concepto de tus materiales", "La nota final acumulada, visible al terminar todas las preguntas", "Ninguna, para no dar pistas que faciliten el próximo intento"],
           correct: 1,
-          explanation: "La devolución ayuda más cuanto más información útil contiene (Wisniewski, Zierer y Hattie, 2020).",
+          explanation: "La devolución ayuda más cuanto más información útil contiene: qué está bien, qué falta y cómo seguir.",
         },
         {
           prompt: "¿Cuál es la mejor forma de probar un simulador de caso antes de compartirlo?",
@@ -426,7 +434,7 @@ Si algo del contenido no está en los materiales, no lo inventes: avisame.`,
           prompt: "¿Por qué la práctica de recuperación justifica usar cuestionarios interactivos?",
           options: ["Porque reemplaza la lectura del material por una actividad más breve y dinámica", "Porque intentar responder antes de releer es una técnica de estudio muy respaldada", "Porque es más entretenida y eso alcanza para que el aprendizaje sea duradero", "Porque permite poner notas automáticas y ahorra tiempo de corrección al docente"],
           correct: 1,
-          explanation: "Dunlosky y colegas (2013) ubican la práctica de recuperación entre las técnicas con mayor respaldo.",
+          explanation: "La investigación ubica la práctica de recuperación entre las técnicas con mayor respaldo, también en aulas reales.",
         },
       ],
     },
@@ -439,7 +447,7 @@ Si algo del contenido no está en los materiales, no lo inventes: avisame.`,
         {
           kind: "lectura",
           title: "Una rúbrica que calcula, explica y orienta",
-          body: `Una **rúbrica analítica** separa una producción en **criterios** (qué se valora), describe cada **nivel de logro** con **descriptores observables** y asigna un **peso** a cada criterio. Bien hecha, hace la corrección más justa y la devolución más específica. Además, potencia el aprendizaje cuando se comparte **antes** de la tarea y se usa para la autoevaluación (Panadero y Jonsson, 2013).
+          body: `Una **rúbrica analítica** separa una producción en **criterios** (qué se valora), describe cada **nivel de logro** con **descriptores observables** y asigna un **peso** a cada criterio. Bien hecha, hace la corrección más justa y la devolución más específica. Además, potencia el aprendizaje cuando se comparte **antes** de la tarea y se usa para la autoevaluación: un metaanálisis reciente encontró un efecto moderado y positivo de las rúbricas sobre el desempeño.
 
 En este módulo vas a dar un paso más: convertir tu rúbrica en una **herramienta interactiva** con los artefactos que conociste en el módulo 2.
 
@@ -509,22 +517,14 @@ El corrector no necesita nombres. Trabajá con códigos o números de entrega y 
         {
           kind: "recursos",
           title: "Para profundizar",
-          intro: "La investigación de base sobre rúbricas y la documentación para crear herramientas interactivas.",
+          intro: "La investigación reciente sobre rúbricas y la documentación para crear herramientas interactivas.",
           items: [
             {
-              title: "The use of scoring rubrics for formative assessment purposes revisited (Panadero y Jonsson, 2013)",
-              url: "https://doi.org/10.1016/j.edurev.2013.01.002",
-              source: "Educational Research Review",
+              title: "Efectos de las rúbricas en el aprendizaje: metaanálisis (2023)",
+              url: "https://doi.org/10.1007/s10648-023-09823-4",
+              source: "Educational Psychology Review",
               kind: "investigación",
-              note: "Revisión sobre cómo las rúbricas apoyan la evaluación formativa y la autorregulación.",
-              lang: "en",
-            },
-            {
-              title: "The use of scoring rubrics: Reliability, validity and educational consequences (Jonsson y Svingby, 2007)",
-              url: "https://doi.org/10.1016/j.edurev.2007.05.002",
-              source: "Educational Research Review",
-              kind: "investigación",
-              note: "Revisión clásica sobre confiabilidad y validez de las rúbricas.",
+              note: "Encuentra un efecto moderado y positivo de las rúbricas sobre el desempeño académico. De acceso abierto.",
               lang: "en",
             },
             {
@@ -581,8 +581,7 @@ Condiciones: en castellano, que funcione en el celular, sin guardar ni enviar da
         },
       ],
       bibliografia: [
-        "Jonsson, A., & Svingby, G. (2007). The use of scoring rubrics: Reliability, validity and educational consequences. *Educational Research Review, 2*(2), 130–144. [https://doi.org/10.1016/j.edurev.2007.05.002](https://doi.org/10.1016/j.edurev.2007.05.002)",
-        "Panadero, E., & Jonsson, A. (2013). The use of scoring rubrics for formative assessment purposes revisited: A review. *Educational Research Review, 9*, 129–144. [https://doi.org/10.1016/j.edurev.2013.01.002](https://doi.org/10.1016/j.edurev.2013.01.002)",
+        "Panadero, E., Jonsson, A., Pinedo, L., & Fernández-Castilla, B. (2023). Effects of rubrics on academic performance, self-regulated learning, and self-efficacy: A meta-analytic review. *Educational Psychology Review, 35*(4), 113. [https://doi.org/10.1007/s10648-023-09823-4](https://doi.org/10.1007/s10648-023-09823-4)",
       ],
       quiz: [
         {
@@ -607,7 +606,7 @@ Condiciones: en castellano, que funcione en el celular, sin guardar ni enviar da
           prompt: "¿Qué muestra la versión de autoevaluación para estudiantes?",
           options: ["La nota final que le pondría el docente a su trabajo", "Qué les falta para llegar al nivel siguiente en cada criterio", "Las respuestas correctas de cada criterio, para copiarlas", "Su posición en el ranking del curso en cada uno de los criterios"],
           correct: 1,
-          explanation: "Usar la rúbrica para autoevaluarse antes de entregar es lo que más favorece la autorregulación (Panadero y Jonsson, 2013).",
+          explanation: "Compartir la rúbrica y usarla para autoevaluarse antes de entregar es su uso formativo: el estudiante sabe qué se espera y puede revisar su trabajo.",
         },
         {
           prompt: "¿Cómo se identifican las entregas en el corrector docente?",
@@ -773,6 +772,8 @@ Para la tarea de investigación vale el mismo principio. Un proyecto con tus pap
       ],
       bibliografia: [
         "Anthropic. (2025, 2 de abril). *Introducing Claude for Education*. [https://www.anthropic.com/news/introducing-claude-for-education](https://www.anthropic.com/news/introducing-claude-for-education)",
+        "Bond, M., Khosravi, H., De Laat, M., Bergdahl, N., Negrea, V., Oxley, E., Pham, P., Chong, S. W., & Siemens, G. (2024). A meta systematic review of artificial intelligence in higher education: A call for increased ethics, collaboration, and rigour. *International Journal of Educational Technology in Higher Education, 21*, 4. [https://doi.org/10.1186/s41239-023-00436-z](https://doi.org/10.1186/s41239-023-00436-z)",
+        "Miao, F., & Cukurova, M. (2024). *AI competency framework for teachers*. UNESCO. [https://doi.org/10.54675/ZJTE2084](https://doi.org/10.54675/ZJTE2084)",
         "Miao, F., & Holmes, W. (2024). *Guía para el uso de IA generativa en educación e investigación*. UNESCO. [https://unesdoc.unesco.org/ark:/48223/pf0000389227](https://unesdoc.unesco.org/ark:/48223/pf0000389227)",
       ],
       quiz: [

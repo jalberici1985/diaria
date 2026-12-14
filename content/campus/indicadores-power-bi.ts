@@ -46,7 +46,7 @@ const curso: CourseContent = {
 
 ## La cohorte como unidad
 
-Para retención y graduación, la unidad de análisis es la **cohorte**: el grupo que ingresó el mismo año. Comparar cohortes muestra si las intervenciones funcionan. El modelo de Tinto (1975) explica la permanencia por la **integración académica y social** del estudiante: por eso, además de notas, conviene mirar asistencia y participación.
+Para retención y graduación, la unidad de análisis es la **cohorte**: el grupo que ingresó el mismo año. Comparar cohortes muestra si las intervenciones funcionan. Las revisiones recientes sobre abandono muestran que pesan factores personales, académicos e institucionales y que las primeras señales aparecen durante la cursada: por eso, además de notas, conviene mirar **asistencia, participación y entregas**.
 
 ## La ficha técnica
 
@@ -102,14 +102,22 @@ Este curso mira los indicadores desde la gestión institucional. Si te interesa 
         {
           kind: "recursos",
           title: "Para profundizar",
-          intro: "Un clásico sobre retención y la ruta oficial de aprendizaje de Power BI.",
+          intro: "Datos e investigación reciente sobre graduación y abandono y la ruta oficial de aprendizaje de Power BI.",
           items: [
             {
-              title: "Dropout from higher education (Tinto, 1975)",
-              url: "https://doi.org/10.3102/00346543045001089",
-              source: "Review of Educational Research",
+              title: "Panorama de la educación 2025: indicadores de la OCDE",
+              url: "https://doi.org/10.1787/1c0d9c79-en",
+              source: "OCDE",
               kind: "investigación",
-              note: "El modelo de integración académica y social para entender la permanencia.",
+              note: "Edición dedicada a la educación superior: acceso, graduación y finalización de los estudios. Incluye a la Argentina.",
+              lang: "en",
+            },
+            {
+              title: "Abandono en la educación superior en línea: revisión sistemática (2024)",
+              url: "https://doi.org/10.1186/s41239-024-00450-9",
+              source: "International Journal of Educational Technology in Higher Education",
+              kind: "investigación",
+              note: "Revisa 110 estudios sobre los factores que aumentan el riesgo de abandono en carreras y cursos en línea. De acceso abierto.",
               lang: "en",
             },
             {
@@ -164,8 +172,9 @@ Señalá los indicadores cuyo denominador puede interpretarse de más de una man
         },
       ],
       bibliografia: [
-        "Tinto, V. (1975). Dropout from higher education: A theoretical synthesis of recent research. *Review of Educational Research, 45*(1), 89–125. [https://doi.org/10.3102/00346543045001089](https://doi.org/10.3102/00346543045001089)",
-        "Microsoft. (s. f.). *Get started with Microsoft Power BI* [Ruta de aprendizaje]. Microsoft Learn. [https://learn.microsoft.com/en-us/training/paths/get-started-power-bi/](https://learn.microsoft.com/en-us/training/paths/get-started-power-bi/)"
+        "Microsoft. (s. f.). *Get started with Microsoft Power BI* [Ruta de aprendizaje]. Microsoft Learn. [https://learn.microsoft.com/en-us/training/paths/get-started-power-bi/](https://learn.microsoft.com/en-us/training/paths/get-started-power-bi/)",
+        "OECD. (2025). *Education at a glance 2025: OECD indicators*. OECD Publishing. [https://doi.org/10.1787/1c0d9c79-en](https://doi.org/10.1787/1c0d9c79-en)",
+        "Rahmani, A. M., Groot, W., & Rahmani, H. (2024). Dropout in online higher education: A systematic literature review. *International Journal of Educational Technology in Higher Education, 21*, 19. [https://doi.org/10.1186/s41239-024-00450-9](https://doi.org/10.1186/s41239-024-00450-9)",
       ],
       quiz: [
         {
@@ -193,10 +202,10 @@ Señalá los indicadores cuyo denominador puede interpretarse de más de una man
           explanation: "Sin fórmula acordada, cada uno calcula distinto.",
         },
         {
-          prompt: "Según Tinto, ¿qué explica la permanencia?",
-          options: ["Solo las notas obtenidas en el primer año", "La integración académica y social", "El costo de los estudios y de la cuota", "La distancia entre el hogar y la institución"],
+          prompt: "Además de las notas, ¿qué conviene mirar para anticipar el abandono?",
+          options: ["Solo el promedio general de la carrera", "La asistencia, la participación y las entregas", "La cantidad de materias del plan de estudios", "El día de la semana en que se inscribió"],
           correct: 1,
-          explanation: "Por eso conviene mirar también asistencia y participación.",
+          explanation: "Son señales tempranas que se registran durante la cursada y permiten intervenir a tiempo.",
         },
       ],
     },
@@ -335,6 +344,13 @@ Copilot en Power BI y otros asistentes pueden explicarte un error, sugerir trans
               note: "Datos ficticios de 30 estudiantes, 3 materias y 2 cohortes: una hoja de asistencia desordenada para limpiar con Power Query y las tablas de hechos, estudiantes y materias para armar el modelo. Sirve también para las medidas del módulo 3.",
             },
             {
+              title: "Esquema en estrella en Power BI",
+              url: "https://learn.microsoft.com/es-es/power-bi/guidance/star-schema",
+              source: "Microsoft Learn",
+              kind: "documentación",
+              note: "Guía oficial para organizar los datos en tablas de hechos y de dimensiones, la base de un modelo claro y rápido.",
+            },
+            {
               title: "Documentación de Power Query",
               url: "https://learn.microsoft.com/en-us/power-query/",
               source: "Microsoft Learn",
@@ -394,9 +410,9 @@ Explicame los pasos en la interfaz de Power Query, uno por uno. Al final, agreg�
         },
       ],
       bibliografia: [
+        "Ley 25.326 de Protección de los Datos Personales. (2000). Boletín Oficial de la República Argentina. [https://servicios.infoleg.gob.ar/infolegInternet/anexos/60000-64999/64790/texact.htm](https://servicios.infoleg.gob.ar/infolegInternet/anexos/60000-64999/64790/texact.htm)",
         "Microsoft. (s. f.). *Power Query documentation*. Microsoft Learn. [https://learn.microsoft.com/en-us/power-query/](https://learn.microsoft.com/en-us/power-query/)",
-        "Wickham, H. (2014). Tidy data. *Journal of Statistical Software, 59*(10), 1–23. [https://doi.org/10.18637/jss.v059.i10](https://doi.org/10.18637/jss.v059.i10)",
-        "Ley 25.326 de Protección de los Datos Personales. (2000). Boletín Oficial de la República Argentina. [https://servicios.infoleg.gob.ar/infolegInternet/anexos/60000-64999/64790/texact.htm](https://servicios.infoleg.gob.ar/infolegInternet/anexos/60000-64999/64790/texact.htm)"
+        "Microsoft. (s. f.). *Understand star schema and the importance for Power BI*. Microsoft Learn. [https://learn.microsoft.com/en-us/power-bi/guidance/star-schema](https://learn.microsoft.com/en-us/power-bi/guidance/star-schema)",
       ],
       quiz: [
         {
