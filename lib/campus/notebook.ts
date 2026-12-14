@@ -87,6 +87,7 @@ export function notebookInstructions(n: number, mod: Module, step: Audiovisual) 
     `Generá un resumen en audio, en formato de conversación entre dos voces, de ${step.minutes} a ${step.minutes + 4} minutos, sobre el módulo ${n}: "${mod.title}".`,
     `Objetivo: que quien lo escuche pueda ${mod.goal.charAt(0).toLowerCase()}${mod.goal.slice(1)}`,
     ...comun,
+    `Empezá presentando el episodio con estas palabras exactas: "DIARIA, Capacitación docente. Módulo ${n}: ${mod.title}". Recién después arrancá la conversación.`,
     `Que una voz plantee las dudas típicas de un docente y la otra las responda con ejemplos concretos de clase.`,
     `Cerrá con un repaso de tres ideas centrales y con la invitación a hacer la práctica del módulo.`,
   ].join("\n");
