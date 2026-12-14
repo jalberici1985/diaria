@@ -1,6 +1,19 @@
 import { describe, expect, it } from "vitest";
 import type { CourseContent } from "@/content/campus/types";
-import { allKeys, countWords, canCertify, finalUnlocked, grade, moduleUnlocked, passed, percent, visibleSteps, MODULE_PASS, FINAL_PASS } from "./rules";
+import {
+  allKeys,
+  countWords,
+  canCertify,
+  finalUnlocked,
+  grade,
+  moduleUnlocked,
+  ordenPasos,
+  passed,
+  percent,
+  visibleSteps,
+  MODULE_PASS,
+  FINAL_PASS,
+} from "./rules";
 
 const q = { prompt: "p", options: ["a", "b"], correct: 1, explanation: "" };
 const course: CourseContent = {
@@ -57,5 +70,26 @@ describe("reglas del campus", () => {
     expect(passed(2, 5, MODULE_PASS)).toBe(false);
     expect(passed(6, 10, FINAL_PASS)).toBe(true);
     expect(passed(5, 10, FINAL_PASS)).toBe(false);
+  });
+});
+
+describe("orden de los pasos", () => {
+  it("el podcast abre el módulo y el video va después del esquema", () => {
+    const kinds = (steps: { kind: string; format?: string }[]) => steps.map((s) => s.format ?? s.kind);
+    const base = [{ kind: "recursos" }, { kind: "lectura" }, { kind: "esquema" }, { kind: "practica" }] as const;
+    expect(kinds(ordenPasos([...base, { kind: "audiovisual", format: "podcast" }]))).toEqual([
+      "podcast",
+      "lectura",
+      "esquema",
+      "practica",
+      "recursos",
+    ]);
+    expect(kinds(ordenPasos([...base, { kind: "audiovisual", format: "video" }]))).toEqual([
+      "lectura",
+      "esquema",
+      "video",
+      "practica",
+      "recursos",
+    ]);
   });
 });

@@ -71,7 +71,10 @@ export const STEP_LABEL: Record<StepKind | "evaluacion", string> = {
   evaluacion: "Evaluación del módulo",
 };
 
-/** Orden en que se muestran los pasos de un módulo: «Para profundizar» va después de la evaluación. */
+/** Orden en que se muestran los pasos de un módulo: «Para profundizar» va después de la evaluación
+ *  y el podcast abre el módulo, como introducción antes de la lectura. */
 const ORDEN: StepKind[] = ["lectura", "esquema", "audiovisual", "infografia", "practica", "repaso", "recursos"];
-export const ordenPasos = <T extends { kind: StepKind }>(steps: T[]) =>
-  [...steps].sort((a, b) => ORDEN.indexOf(a.kind) - ORDEN.indexOf(b.kind));
+const posicion = (s: { kind: StepKind; format?: string }) =>
+  s.kind === "audiovisual" && s.format === "podcast" ? -1 : ORDEN.indexOf(s.kind);
+export const ordenPasos = <T extends { kind: StepKind; format?: string }>(steps: T[]) =>
+  [...steps].sort((a, b) => posicion(a) - posicion(b));
