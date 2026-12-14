@@ -76,11 +76,12 @@ describe("reglas del campus", () => {
 describe("orden de los pasos", () => {
   it("el video o el podcast abre el módulo", () => {
     const kinds = (steps: { kind: string; format?: string }[]) => steps.map((s) => s.format ?? s.kind);
-    const base = [{ kind: "recursos" }, { kind: "lectura" }, { kind: "esquema" }, { kind: "practica" }] as const;
+    const base = [{ kind: "recursos" }, { kind: "lectura" }, { kind: "esquema" }, { kind: "practica" }, { kind: "repaso" }] as const;
     expect(kinds(ordenPasos([...base, { kind: "audiovisual", format: "podcast" }]))).toEqual([
       "podcast",
       "lectura",
       "esquema",
+      "repaso",
       "practica",
       "recursos",
     ]);
@@ -88,6 +89,7 @@ describe("orden de los pasos", () => {
       "video",
       "lectura",
       "esquema",
+      "repaso",
       "practica",
       "recursos",
     ]);
