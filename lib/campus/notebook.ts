@@ -63,6 +63,7 @@ export function notebookSource(courseTitle: string, n: number, mod: Module, step
 export function notebookInstructions(n: number, mod: Module, step: Audiovisual) {
   const comun = [
     `Idioma: español de Argentina, con un registro institucional, claro y cercano (tratamiento de "vos").`,
+    `Voces: acento argentino o latinoamericano neutro. Nunca acento de España: no uses "vosotros", "ordenador", "vale" ni la pronunciación de la "z" y la "c" como en España.`,
     `Público: docentes de secundario y de nivel superior. No des por sabido el vocabulario técnico: explicalo con ejemplos de aula.`,
     `Seguí el orden del apartado "Recorrido" de la fuente y terminá con la práctica que el docente tiene que hacer después.`,
     `Usá solo la información de la fuente: no agregues datos, estadísticas, autores ni herramientas que no estén ahí.`,
@@ -75,6 +76,10 @@ export function notebookInstructions(n: number, mod: Module, step: Audiovisual) 
       `Objetivo: que quien lo mire pueda ${mod.goal.charAt(0).toLowerCase()}${mod.goal.slice(1)}`,
       ...comun,
       `Estilo visual: sobrio y profesional, fondos claros con verdes oscuros, esquemas y tablas simples. Sin imágenes de personas, sin cerebros digitales ni efectos de neón.`,
+      `Todo el texto que aparezca en pantalla tiene que estar en español: títulos, rótulos, esquemas e imágenes. Nada de texto en inglés ni de letras sin sentido de fondo o dentro de las imágenes.`,
+      `Usá imágenes sin texto incorporado: íconos, formas y esquemas simples. Si una imagen necesita un rótulo, escribilo como texto aparte, en español.`,
+      `Todas las diapositivas con el mismo formato: título arriba, una sola idea por diapositiva, como máximo tres viñetas breves y la misma paleta y tipografía de principio a fin.`,
+      `Cada diapositiva tiene que corresponder a lo que se está diciendo en ese momento. No agregues diapositivas decorativas ni de relleno.`,
       `Incluí en pantalla un esquema que resuma las ideas centrales y, al final, una diapositiva con la consigna de práctica.`,
     ].join("\n");
   return [
