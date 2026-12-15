@@ -17,22 +17,22 @@ const ETIQUETAS = [
 ];
 
 function Titulo({ children }: { children: string }) {
-  return <h3 className="text-xl font-extrabold leading-tight text-navy sm:text-2xl">{children}</h3>;
+  return <h3 className="text-lg font-extrabold leading-tight text-navy sm:text-2xl">{children}</h3>;
 }
 
 function Diapositiva({ s }: { s: Slide }) {
   switch (s.tipo) {
     case "portada":
       return (
-        <div className="flex h-full flex-col justify-center gap-4 rounded-2xl bg-navy p-6 text-white sm:p-10">
+        <div className="flex h-full min-h-56 flex-col justify-center gap-4 rounded-2xl bg-navy p-6 text-white sm:p-10">
           <p className="text-xs font-semibold uppercase tracking-widest text-mint/80">DIARIA · Capacitación docente</p>
-          <p className="text-3xl font-extrabold leading-tight sm:text-4xl">{s.titulo}</p>
+          <p className="text-2xl font-extrabold leading-tight sm:text-4xl">{s.titulo}</p>
           {s.bajada && <p className="text-base text-mint sm:text-lg">{s.bajada}</p>}
         </div>
       );
     case "cierre":
       return (
-        <div className="flex h-full flex-col justify-center gap-3 rounded-2xl bg-navy p-6 text-white sm:p-10">
+        <div className="flex h-full min-h-56 flex-col justify-center gap-3 rounded-2xl bg-navy p-6 text-white sm:p-10">
           <p className="text-2xl font-extrabold leading-tight sm:text-3xl">{s.frase}</p>
           {s.bajada && <p className="text-base text-mint">{s.bajada}</p>}
         </div>
@@ -43,12 +43,15 @@ function Diapositiva({ s }: { s: Slide }) {
           <Titulo>{s.titulo}</Titulo>
           <div className="grid gap-3 sm:grid-cols-2">
             {s.tarjetas.map((t, i) => (
-              <div key={i} className="flex gap-3 rounded-xl border border-line bg-white p-4">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-mint text-lg" aria-hidden>
+              <div key={i} className="flex gap-3 rounded-xl border border-line bg-white p-3 sm:p-4">
+                <span
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-mint text-base sm:h-10 sm:w-10 sm:text-lg"
+                  aria-hidden
+                >
                   {t.icono}
                 </span>
                 <div>
-                  <p className="font-bold text-navy">{t.titulo}</p>
+                  <p className="text-sm font-bold text-navy sm:text-base">{t.titulo}</p>
                   <p className="text-sm text-slate-600">
                     <Inline text={t.texto} />
                   </p>
@@ -94,7 +97,7 @@ function Diapositiva({ s }: { s: Slide }) {
       return (
         <div className="space-y-4">
           <Titulo>{s.titulo}</Titulo>
-          <p className="rounded-xl border border-line bg-white p-4 leading-loose text-slate-800">
+          <p className="rounded-xl border border-line bg-white p-3 text-sm leading-7 text-slate-800 sm:p-4 sm:text-base sm:leading-loose">
             «
             {s.fragmentos.map((f, i) => (
               <span key={i} className={`rounded px-1 py-0.5 [box-decoration-break:clone] ${color(f.etiqueta)}`}>
@@ -103,9 +106,9 @@ function Diapositiva({ s }: { s: Slide }) {
             ))}
             »
           </p>
-          <ul className="flex flex-wrap gap-2 text-xs font-bold">
+          <ul className="flex flex-wrap gap-1.5 text-[11px] font-bold sm:gap-2 sm:text-xs">
             {etiquetas.map((e) => (
-              <li key={e} className={`rounded-full px-3 py-1 ${color(e)}`}>
+              <li key={e} className={`rounded-full px-2.5 py-0.5 sm:px-3 sm:py-1 ${color(e)}`}>
                 {e}
               </li>
             ))}
@@ -115,14 +118,14 @@ function Diapositiva({ s }: { s: Slide }) {
     }
     case "pantalla":
       return (
-        <div className="grid items-center gap-4 sm:grid-cols-[1fr_250px]">
+        <div className="grid items-center gap-3 sm:grid-cols-[1fr_250px] sm:gap-4">
           <div className="space-y-3">
             <Titulo>{s.titulo}</Titulo>
             {s.nota && <p className="text-sm text-slate-600">{s.nota}</p>}
             <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Ejemplo ilustrativo</p>
           </div>
           <div
-            className="mx-auto w-[250px] rounded-[2rem] border-[6px] border-navy bg-white p-3 shadow-lg"
+            className="mx-auto w-[230px] rounded-[2rem] border-[6px] sm:w-[250px] border-navy bg-white p-3 shadow-lg"
             aria-label="Maqueta de la pantalla de un celular"
           >
             <div className="mx-auto mb-2 h-1.5 w-14 rounded-full bg-line" />
@@ -148,7 +151,7 @@ function Diapositiva({ s }: { s: Slide }) {
           <Titulo>{s.titulo}</Titulo>
           <ol className="space-y-2">
             {s.items.map((it, i) => (
-              <li key={i} className="flex items-center gap-3 rounded-xl border border-line bg-white p-3">
+              <li key={i} className="flex items-center gap-3 rounded-xl border border-line bg-white p-2.5 text-sm sm:p-3 sm:text-base">
                 <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand text-sm font-bold text-white">
                   {i + 1}
                 </span>
@@ -166,10 +169,23 @@ function Diapositiva({ s }: { s: Slide }) {
 
 export default function Presentacion({ slides, avance }: { slides: Slide[]; avance?: Avance }) {
   const track = useRef<HTMLDivElement>(null);
+  const caras = useRef<(HTMLDivElement | null)[]>([]);
   const [i, setI] = useState(0);
+  const [alto, setAlto] = useState<number>();
   const { vistas, ver, completo } = useExplorar(slides.length, avance);
 
   useEffect(() => ver(i), [i]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // el recuadro se adapta a la diapositiva que se está viendo (en el celular, cada una entra en una pantalla)
+  useEffect(() => {
+    const el = caras.current[i];
+    if (!el) return;
+    const medir = () => setAlto(el.offsetHeight);
+    medir();
+    const ro = new ResizeObserver(medir);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [i]);
 
   const go = (n: number) => {
     const el = track.current;
@@ -198,7 +214,8 @@ export default function Presentacion({ slides, avance }: { slides: Slide[]; avan
           tabIndex={0}
           aria-roledescription="presentación"
           aria-label="Diapositivas"
-          className="flex snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand [&::-webkit-scrollbar]:hidden"
+          style={{ height: alto }}
+          className="flex items-start snap-x snap-mandatory overflow-x-auto overflow-y-hidden motion-safe:transition-[height] motion-safe:duration-300 [scrollbar-width:none] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand [&::-webkit-scrollbar]:hidden"
         >
           {slides.map((s, k) => (
             <div
@@ -207,13 +224,18 @@ export default function Presentacion({ slides, avance }: { slides: Slide[]; avan
               aria-roledescription="diapositiva"
               aria-label={`Diapositiva ${k + 1} de ${slides.length}`}
             >
-              <div className={`min-h-[22rem] sm:min-h-[24rem] ${k === i ? "motion-safe:animate-[aparecer_.4s_ease-out]" : ""}`}>
+              <div
+                ref={(el) => {
+                  caras.current[k] = el;
+                }}
+                className={`pb-1 sm:min-h-[22rem] ${k === i ? "motion-safe:animate-[aparecer_.4s_ease-out]" : ""}`}
+              >
                 <Diapositiva s={s} />
               </div>
             </div>
           ))}
         </div>
-        <div className="mt-2 flex items-center justify-between gap-2 px-1">
+        <div className="mt-2 flex items-center justify-center gap-4 px-1">
           <button
             type="button"
             onClick={() => go(Math.max(0, i - 1))}
