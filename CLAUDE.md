@@ -7,7 +7,7 @@ Academia de formación docente en línea (Argentina). El sitio es este proyecto 
 - PostgreSQL con Drizzle (`lib/db/schema.ts`, migraciones en `drizzle/`). En producción: Supabase (región San Pablo). Hosting: Vercel.
 - Dominio: diariacapacitacion.com.ar (registrado en NIC Argentina; renovación anual). Correo: contacto@diariacapacitacion.com.ar en Google Workspace (constante `EMAIL` en `lib/site.ts`).
 - Publicado en Vercel (proyecto "diaria", https://diaria-six.vercel.app; plan Pro Trial: revisar antes de lanzar, el gratuito es no comercial). Base: Supabase proyecto en San Pablo (sa-east-1), Transaction pooler. Variables cargadas en Vercel: DATABASE_URL, NEXT_PUBLIC_SITE_URL, ADMIN_USER, ADMIN_PASSWORD, SESSION_SECRET. Campus funcionando. Cada push a `main` se publica solo. El proyecto viejo de Supabase en Oregon no se usa (se puede borrar).
-- Pagos: Mercado Pago (ARS) y Stripe (USD), con confirmación por webhook.
+- Pagos: Mercado Pago (ARS) con confirmación por webhook (hecho). Exterior (USD): pendiente, sin Stripe.
 - Correos: Resend. Certificados: PDF generado en el servidor con código de verificación.
 - Supabase: en cada publicación de Vercel corre `npm run vercel-build` → `scripts/preparar-base.ts` (aplica migraciones pendientes y sincroniza siempre el catálogo desde `content/courses.ts`, respetando cursos ocultos). Solo hace falta `DATABASE_URL` (Transaction pooler, puerto 6543). Alternativa manual: `scripts/supabase-inicial.sql` en el SQL Editor. Tablas con RLS activado sin políticas: la API pública de Supabase no las expone; el sitio se conecta como dueño. Cambios posteriores: migraciones de Drizzle (`npm run db:migrate`).
 - Comandos: `npm run dev`, `npm test`, `npm run db:generate`, `npm run db:migrate`, `npm run db:seed`.
@@ -44,7 +44,8 @@ Tarjeta: imagen superior, título, duración y modalidad, propósito (unos 3 ren
 - $25.000 ARS por curso; desde el exterior, precio fijo US$ 15 por curso (aprox. ARS 25.000 ÷ 1.630; no se actualiza solo con el tipo de cambio).
 - 10% de descuento automático desde 3 cursos (`BULK_RATE` en `lib/pricing.ts`; carrito, carrusel y asistente lo leen de ahí); código promocional de prueba BIENVENIDA10. Los descuentos no se suman: se aplica el mayor.
 - Reglas de precio solo en `lib/pricing.ts`; el servidor siempre recalcula el total.
-- Mercado Pago para ARS; Stripe para USD. Pago todavía no habilitado.
+- Mercado Pago (Checkout Pro) para ARS, hecho en diciembre 2026: en el carrito, nombre, correo y aceptación de términos → `app/carrito/acciones.ts` crea la orden (tabla `orders`, total calculado en el servidor, código COM-XXXX-XXXX) y la preferencia → Mercado Pago → regreso a `/pago?orden=…` y aviso automático en `/api/mercadopago/webhook` (firma verificada con `MP_WEBHOOK_SECRET`; el pago siempre se vuelve a consultar a Mercado Pago y debe estar aprobado, en pesos y por el total exacto). `lib/pagos/ordenes.ts` confirma de forma idempotente: marca pagada, crea el estudiante si no existe e inscribe (`source: "pago"`). El navegador que pagó (cookie `compra_<código>`) ve el botón «Crear mi contraseña»; si ya tenía cuenta, «Ir al campus». Ventas en `/campus/admin/ventas` (con «Nuevo enlace» para mandar el acceso a mano mientras no esté Resend). Variables en Vercel: `MP_ACCESS_TOKEN` y `MP_WEBHOOK_SECRET`; sin `MP_ACCESS_TOKEN` el carrito avisa que el pago se habilita pronto. Prueba local sin plata: servidor simulado con `MP_API_URL`.
+- Pagos desde el exterior (USD): pendiente. Stripe no abre cuentas a negocios argentinos; evaluar PayPal, Hotmart o dLocal Go. Mientras tanto, el carrito invita a escribir por mail.
 
 ## Campus
 Propio, dentro del mismo sitio (no Moodle): páginas internas. Roles: estudiante y administrador.
@@ -98,7 +99,7 @@ Propio, dentro del mismo sitio (no Moodle): páginas internas. Roles: estudiante
 ## Pendiente (en orden)
 1. ~~Pasar el prototipo a un proyecto con servidor y base de datos.~~ Hecho: sitio público, catálogo en base de datos y carrito con cálculo en el servidor. Supabase y Vercel conectados; falta el dominio.
 2. ~~Campus propio: usuarios, contraseña, cursos comprados, módulos, entregables y certificados.~~ Hecho (entregas por módulo, certificado con firma y QR).
-3. Integrar Mercado Pago con confirmación por webhook; inscripción automática al pagar (links de pago y descuento).
+3. ~~Integrar Mercado Pago con confirmación por webhook; inscripción automática al pagar.~~ Hecho (falta cargar las credenciales en Vercel y probar con una compra real). Sigue: pagos desde el exterior.
 4. Panel de administración real (cursos, ocultar o mostrar, precios, alumnos). Ya hecho: acceso de administrador al campus con credenciales en variables de entorno; se quitó el acceso de prueba del prototipo.
 5. Envío del acceso al campus por correo (Resend; plantilla lista), correos transaccionales y facturación. Hecho: términos y condiciones, privacidad y botón de arrepentimiento (revisión legal pendiente; completar titular y CUIT en privacidad).
 8. Producir los 2 videos y 2 podcasts de cada curso (hechos y cargados: Claude completo y Gemini módulos 1 a 3).

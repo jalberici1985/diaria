@@ -197,6 +197,36 @@ export const accessRequests = pgTable("access_requests", {
   resolvedAt: timestamp("resolved_at", { withTimezone: true }),
 }).enableRLS();
 
+/** Compras desde el carrito. El monto se calcula en el servidor y se compara con el pago confirmado por la pasarela. */
+export const orders = pgTable(
+  "orders",
+  {
+    id: serial("id").primaryKey(),
+    /** Código visible de la compra: COM-XXXX-XXXX (va como referencia externa a la pasarela) */
+    code: text("code").notNull().unique(),
+    email: text("email").notNull(),
+    name: text("name").notNull(),
+    /** Cursos comprados con su precio al momento de la compra: [{ id, slug, title, price }] */
+    items: jsonb("items").notNull(),
+    currency: text("currency", { enum: ["ARS", "USD"] }).notNull(),
+    subtotal: numeric("subtotal", { precision: 12, scale: 2 }).notNull(),
+    discount: numeric("discount", { precision: 12, scale: 2 }).notNull(),
+    total: numeric("total", { precision: 12, scale: 2 }).notNull(),
+    promoCode: text("promo_code"),
+    provider: text("provider", { enum: ["mercadopago"] }).notNull(),
+    status: text("status", { enum: ["pendiente", "pagada", "rechazada"] }).notNull().default("pendiente"),
+    /** Identificador del pago en la pasarela */
+    paymentId: text("payment_id"),
+    /** Hash del código guardado en el navegador del comprador: permite mostrarle su enlace de activación */
+    browserHash: text("browser_hash").notNull(),
+    userId: integer("user_id").references(() => users.id, { onDelete: "set null" }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    paidAt: timestamp("paid_at", { withTimezone: true }),
+  },
+  (t) => [index("orders_status").on(t.status), index("orders_email").on(t.email)],
+).enableRLS();
+
+export type Order = typeof orders.$inferSelect;
 export type User = typeof users.$inferSelect;
 export type Certificate = typeof certificates.$inferSelect;
 export type Course = typeof courses.$inferSelect;

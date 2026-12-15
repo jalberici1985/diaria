@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getActivePromos, getCoursesBySlugs } from "@/lib/catalog";
 import { quote } from "@/lib/pricing";
+import { mercadoPagoActivo } from "@/lib/pagos/mercadopago";
 
 // Calcula el total del carrito en el servidor a partir de los cursos elegidos.
 export async function POST(req: Request) {
@@ -14,5 +15,5 @@ export async function POST(req: Request) {
   const items = rows
     .sort((a, b) => slugs.indexOf(a.slug) - slugs.indexOf(b.slug))
     .map((c) => ({ slug: c.slug, title: c.title, priceArs: c.priceArs, priceUsd: c.priceUsd, banner: c.banner }));
-  return NextResponse.json(quote(items, code, promos));
+  return NextResponse.json({ ...quote(items, code, promos), pagoArs: mercadoPagoActivo() });
 }

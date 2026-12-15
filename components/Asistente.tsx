@@ -98,8 +98,9 @@ function Respuesta({ tema, cursos }: { tema: Tema; cursos: { slug: string; title
     case "pagos":
       return (
         <>
-          En pesos pagás con <b>Mercado Pago</b> y desde el exterior en dólares con <b>tarjeta</b>. Si necesitás factura, pedila por mail
-          dentro de las 24 horas del pago.
+          En pesos pagás desde el carrito con <b>Mercado Pago</b> (tarjeta, dinero en cuenta u otros medios). Con el pago confirmado, la
+          inscripción es automática y creás tu contraseña del campus. Desde el exterior, escribinos y te pasamos cómo pagar en dólares. Si
+          necesitás factura, pedila por mail dentro de las 24 horas del pago.
         </>
       );
     case "cuenta":

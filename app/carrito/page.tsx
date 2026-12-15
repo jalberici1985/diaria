@@ -5,12 +5,14 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useCart } from "@/components/CartProvider";
 import { BULK_MIN_ITEMS, BULK_RATE, formatArs, formatUsd, type Quote } from "@/lib/pricing";
+import PagoCarrito from "@/components/PagoCarrito";
+import { EMAIL } from "@/lib/site";
 
 export default function Carrito() {
   const { slugs, remove } = useCart();
   const [code, setCode] = useState("");
   const [applied, setApplied] = useState("");
-  const [q, setQ] = useState<Quote | null>(null);
+  const [q, setQ] = useState<(Quote & { pagoArs?: boolean }) | null>(null);
 
   useEffect(() => {
     let live = true;
@@ -153,18 +155,9 @@ export default function Carrito() {
               </div>
               <p className="text-right text-xs text-slate-500">{formatUsd(q.totalUsd)} · pago desde el exterior</p>
             </dl>
-            <p className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
-              El pago en línea (Mercado Pago y Stripe) se habilita en la próxima etapa.
-            </p>
-            <button disabled className="w-full cursor-not-allowed rounded-full bg-brand/50 py-2.5 font-bold text-white">
-              Finalizar compra
-            </button>
+            <PagoCarrito slugs={slugs} promo={applied} activo={!!q.pagoArs} />
             <p className="text-xs leading-relaxed text-slate-600">
-              Al finalizar la compra se aceptan los{" "}
-              <Link href="/terminos" className="font-semibold text-brand underline">
-                Términos y Condiciones
-              </Link>
-              .
+              ¿Pagás desde el exterior? Escribinos a {EMAIL} y te enviamos cómo abonar en dólares.
             </p>
             <p className="text-xs leading-relaxed text-slate-600">
               Para solicitar factura, escribir por mail dentro de las 24 horas de realizado el pago.
