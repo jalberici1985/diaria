@@ -677,6 +677,143 @@ Las herramientas de IA no pueden figurar como autoras: no pueden asumir responsa
 - La bibliografía y las citas en el texto coinciden (sin referencias huérfanas).`,
         },
         {
+          kind: "presentacion",
+          title: "Verificar fuentes antes de compartir, paso a paso",
+          intro: "Un recorrido visual por lo que leíste: cómo detectar referencias inventadas, verificarlas y declarar el uso de IA.",
+          slides: [
+            {
+              tipo: "portada",
+              titulo: "Verificar fuentes antes de compartir",
+              bajada: "Módulo 4 · Revisión y verificación de fuentes",
+            },
+            {
+              tipo: "tarjetas",
+              titulo: "Los errores más frecuentes al trabajar con IA",
+              tarjetas: [
+                {
+                  icono: "👻",
+                  titulo: "Referencias inexistentes",
+                  texto: "Parecen reales, pero nadie las publicó",
+                },
+                {
+                  icono: "✂️",
+                  titulo: "Citas alteradas",
+                  texto: "Palabras o páginas que no coinciden",
+                },
+                {
+                  icono: "🔢",
+                  titulo: "Datos sin fuente",
+                  texto: "Números que nadie puede rastrear",
+                },
+                {
+                  icono: "🔀",
+                  titulo: "Atribuciones equivocadas",
+                  texto: "Una idea puesta en boca de otro autor",
+                },
+              ],
+            },
+            {
+              tipo: "tarjetas",
+              titulo: "Señales de una referencia inventada",
+              tarjetas: [
+                {
+                  icono: "🎯",
+                  titulo: "Título demasiado justo",
+                  texto: "Suena hecho a medida para tu tema",
+                },
+                {
+                  icono: "🔗",
+                  titulo: "DOI que falla",
+                  texto: "No resuelve o lleva a otro artículo",
+                },
+                {
+                  icono: "📅",
+                  titulo: "Volumen que no cierra",
+                  texto: "No corresponde al año de la revista",
+                },
+                {
+                  icono: "👥",
+                  titulo: "Autores combinados",
+                  texto: "Reales, pero nunca escribieron juntos",
+                },
+              ],
+            },
+            {
+              tipo: "pantalla",
+              titulo: "Comparar la referencia con la fuente",
+              nota: "Buscás por título exacto o por DOI y comparás dato por dato con lo que figura en tu bibliografía.",
+              encabezado: "Búsqueda por DOI",
+              pregunta: "¿Los datos coinciden con tu referencia?",
+              opciones: [
+                "Autores: coinciden",
+                "Año: 2021 en tu referencia, 2019 en la fuente",
+                "Título y revista: coinciden",
+              ],
+              elegida: 1,
+              devolucion: "El año no coincide: corregí la referencia según la fuente original antes de compartir el apunte.",
+            },
+            {
+              tipo: "tabla",
+              titulo: "Qué herramienta usar para cada control",
+              columnas: [
+                "Herramienta",
+                "Para qué",
+              ],
+              filas: [
+                [
+                  "Crossref",
+                  "Comparar metadatos por título o DOI",
+                ],
+                [
+                  "Google Académico",
+                  "Confirmar que existe y encontrar versiones",
+                ],
+                [
+                  "Semantic Scholar",
+                  "Ver el resumen y las referencias",
+                ],
+                [
+                  "Zotero",
+                  "Validar los DOI de toda una colección",
+                ],
+              ],
+            },
+            {
+              tipo: "tarjetas",
+              titulo: "Declarar el uso de IA según APA 7",
+              tarjetas: [
+                {
+                  icono: "💬",
+                  titulo: "Citar la herramienta",
+                  texto: "Si reproducís o parafraseás su respuesta. Autor: la empresa que la desarrolla, con nombre y versión del modelo.",
+                },
+                {
+                  icono: "📝",
+                  titulo: "Declarar el uso",
+                  texto: "Si la usaste para organizar, revisar o traducir: en una nota o en métodos, según pida la institución.",
+                },
+              ],
+              nota: "La IA no puede figurar como autora: no puede asumir responsabilidad por el contenido.",
+            },
+            {
+              tipo: "lista",
+              titulo: "Lista final antes de compartir",
+              items: [
+                "Todas las referencias pasaron el protocolo",
+                "Las citas textuales tienen página y fueron comparadas",
+                "Los datos numéricos tienen fuente",
+                "El uso de IA está declarado",
+                "Citas y bibliografía coinciden, sin referencias huérfanas",
+              ],
+            },
+            {
+              tipo: "cierre",
+              frase: "La responsabilidad es de quien firma.",
+              bajada: "Seguí con el esquema: el protocolo de verificación en cuatro pasos.",
+            },
+          ],
+        },
+        {
           kind: "esquema",
           title: "Protocolo de verificación",
           intro: "Cuatro pasos para cada referencia.",

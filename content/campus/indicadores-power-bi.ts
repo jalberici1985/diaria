@@ -260,6 +260,159 @@ Quitá en Power Query las columnas que el tablero no necesita: documento, domici
 Copilot en Power BI y otros asistentes pueden explicarte un error, sugerir transformaciones o escribir código M (el lenguaje detrás de Power Query) a partir de una descripción. Funciona bien si describís **la estructura** de la planilla (nombres de columnas y una fila de ejemplo con datos inventados), sin pegar datos reales.`,
         },
         {
+          kind: "presentacion",
+          title: "Ordenar una planilla con Power Query, paso a paso",
+          intro: "Un recorrido visual por lo que leíste: de una planilla institucional desordenada a una tabla lista para el tablero.",
+          slides: [
+            {
+              tipo: "portada",
+              titulo: "Ordenar una planilla con Power Query",
+              bajada: "Módulo 2 · Ordenamiento de planillas",
+            },
+            {
+              tipo: "tarjetas",
+              titulo: "Los problemas típicos de una planilla institucional",
+              tarjetas: [
+                {
+                  icono: "🔗",
+                  titulo: "Celdas combinadas",
+                  texto: "Y encabezados repartidos en varias filas",
+                },
+                {
+                  icono: "➕",
+                  titulo: "Totales mezclados",
+                  texto: "Subtotales y filas vacías entre los datos",
+                },
+                {
+                  icono: "✏️",
+                  titulo: "Nombres distintos",
+                  texto: "«Matemática I» y «Matematica 1»",
+                },
+                {
+                  icono: "🗂️",
+                  titulo: "Una hoja por mes",
+                  texto: "Los datos repartidos en muchos archivos",
+                },
+              ],
+            },
+            {
+              tipo: "tabla",
+              titulo: "Antes: una columna por fecha",
+              columnas: [
+                "ID",
+                "Materia",
+                "04/03",
+                "11/03",
+              ],
+              filas: [
+                [
+                  "E01",
+                  "Matemática I",
+                  "P",
+                  "A",
+                ],
+                [
+                  "E02",
+                  "Matematica 1",
+                  "P",
+                  "P",
+                ],
+                [
+                  "E03",
+                  "Matemática I",
+                  "A",
+                  "P",
+                ],
+              ],
+              nota: "Así no se puede analizar: las fechas son columnas y la materia está escrita de dos maneras.",
+            },
+            {
+              tipo: "tabla",
+              titulo: "Después: una fila por observación",
+              columnas: [
+                "ID",
+                "Materia",
+                "Fecha",
+                "Presente",
+              ],
+              filas: [
+                [
+                  "E01",
+                  "Matemática I",
+                  "04/03",
+                  "Sí",
+                ],
+                [
+                  "E01",
+                  "Matemática I",
+                  "11/03",
+                  "No",
+                ],
+                [
+                  "E02",
+                  "Matemática I",
+                  "04/03",
+                  "Sí",
+                ],
+              ],
+              nota: "Esta operación se llama anular dinamización de columnas.",
+            },
+            {
+              tipo: "lista",
+              titulo: "Los pasos en Power Query",
+              items: [
+                "Quitar las filas superiores y usar la primera como encabezado",
+                "Anular la dinamización de las columnas de fechas",
+                "Reemplazar valores para unificar los nombres",
+                "Cambiar el tipo de dato de la fecha",
+              ],
+              nota: "Cada paso queda registrado y se repite solo en la próxima actualización.",
+            },
+            {
+              tipo: "tarjetas",
+              titulo: "Un modelo en estrella",
+              tarjetas: [
+                {
+                  icono: "⭐",
+                  titulo: "Hechos",
+                  texto: "Lo que pasa: inscripciones, notas y asistencias",
+                },
+                {
+                  icono: "👤",
+                  titulo: "Estudiantes",
+                  texto: "Código, cohorte y carrera",
+                },
+                {
+                  icono: "📚",
+                  titulo: "Materias",
+                  texto: "Código y nombre normalizado",
+                },
+                {
+                  icono: "📅",
+                  titulo: "Calendario",
+                  texto: "Fecha, mes, cuatrimestre y año lectivo",
+                },
+              ],
+              nota: "Las tablas se relacionan por identificadores.",
+            },
+            {
+              tipo: "lista",
+              titulo: "Datos personales desde el primer paso",
+              items: [
+                "Quitá documento, domicilio, teléfono y correo",
+                "Reemplazá el nombre por un código de estudiante",
+                "Trabajá con datos agregados en el tablero",
+              ],
+              nota: "Ley 25.326: los datos se usan solo para la finalidad con la que se recolectaron.",
+            },
+            {
+              tipo: "cierre",
+              frase: "Ordená una vez, actualizá siempre.",
+              bajada: "Seguí con el esquema: el modelo en estrella, parte por parte.",
+            },
+          ],
+        },
+        {
           kind: "esquema",
           title: "El modelo en estrella",
           intro: "Una tabla de hechos en el centro, rodeada de dimensiones.",

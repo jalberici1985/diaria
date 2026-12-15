@@ -221,11 +221,11 @@ Un **caso** presenta una situación concreta, con datos, actores y restricciones
 
 | Componente | Ejemplo |
 |---|---|
-| Situación | Una escuela de tu ciudad tiene un 30% de abandono en primer año. Tenés los datos de asistencia de marzo a junio. |
+| Situación | Una escuela tiene un 30 % de abandono en primer año y tenés la asistencia de marzo a junio. |
 | Rol | Sos parte del equipo de orientación. |
 | Tarea | Proponé dos intervenciones y justificá cuál priorizarías. |
-| Restricción | Contás con un presupuesto limitado y dos horas semanales de un profesional. |
-| Evidencia del proceso | Entregá también tus notas de análisis de los datos. |
+| Restricción | Contás con dos horas semanales de un profesional. |
+| Evidencia del proceso | Entregá también tus notas de análisis. |
 | Criterios | Uso de los conceptos de la unidad, coherencia con los datos, factibilidad. |
 
 ## La IA como diseñadora de casos
@@ -239,6 +239,160 @@ Antes de usar un caso, pedile a una IA que lo resuelva. Si la respuesta obtiene 
 ## Evidencias de proceso
 
 Para que la evaluación muestre el aprendizaje del estudiante, sumá **evidencias de proceso**: borradores con fecha, notas de análisis, una breve defensa oral de la decisión, o una reflexión sobre qué cambió entre el borrador y la entrega. Y aclará en la consigna **qué uso de IA está permitido y cómo declararlo**.`,
+        },
+        {
+          kind: "presentacion",
+          title: "Del caso a la consigna evaluativa, paso a paso",
+          intro: "Un recorrido visual por lo que leíste: cómo armar un caso situado y convertirlo en una consigna difícil de delegar.",
+          slides: [
+            {
+              tipo: "portada",
+              titulo: "Del caso a la consigna evaluativa",
+              bajada: "Módulo 2 · Consignas sumativas basadas en casos",
+            },
+            {
+              tipo: "tarjetas",
+              titulo: "Cinco rasgos de un buen caso",
+              tarjetas: [
+                {
+                  icono: "🔢",
+                  titulo: "Datos concretos",
+                  texto: "Y algún dato irrelevante, como en la vida real",
+                },
+                {
+                  icono: "⚖️",
+                  titulo: "Una tensión",
+                  texto: "No hay una única respuesta obvia",
+                },
+                {
+                  icono: "✅",
+                  titulo: "Una decisión",
+                  texto: "Con su fundamento",
+                },
+                {
+                  icono: "🙈",
+                  titulo: "Conceptos sin nombrar",
+                  texto: "La consigna no los menciona",
+                },
+                {
+                  icono: "📍",
+                  titulo: "Situado",
+                  texto: "En algo que ocurrió en la cursada",
+                },
+              ],
+            },
+            {
+              tipo: "pedido",
+              titulo: "Una consigna completa, parte por parte",
+              fragmentos: [
+                {
+                  texto: "Una escuela tiene un 30 % de abandono en primer año y tenés la asistencia de marzo a junio. ",
+                  etiqueta: "Situación",
+                },
+                {
+                  texto: "Sos parte del equipo de orientación. ",
+                  etiqueta: "Rol",
+                },
+                {
+                  texto: "Proponé dos intervenciones y justificá cuál priorizarías. ",
+                  etiqueta: "Tarea",
+                },
+                {
+                  texto: "Contás con dos horas semanales de un profesional. ",
+                  etiqueta: "Restricción",
+                },
+                {
+                  texto: "Entregá también tus notas de análisis. ",
+                  etiqueta: "Evidencia del proceso",
+                },
+                {
+                  texto: "Se evalúan los conceptos, la coherencia con los datos y la factibilidad.",
+                  etiqueta: "Criterios",
+                },
+              ],
+            },
+            {
+              tipo: "tarjetas",
+              titulo: "La IA como diseñadora de casos",
+              tarjetas: [
+                {
+                  icono: "🔁",
+                  titulo: "Variantes",
+                  texto: "El mismo caso con datos distintos para cada grupo",
+                },
+                {
+                  icono: "📶",
+                  titulo: "Niveles",
+                  texto: "Versiones con mayor o menor complejidad",
+                },
+                {
+                  icono: "🕵️",
+                  titulo: "Dato engañoso",
+                  texto: "Un dato que el estudiante tiene que detectar",
+                },
+                {
+                  icono: "🧪",
+                  titulo: "Respuestas débiles",
+                  texto: "Anticipar las típicas y revisar ambigüedades",
+                },
+              ],
+            },
+            {
+              tipo: "pantalla",
+              titulo: "Probalo vos primero",
+              nota: "Antes de usar el caso, pedile a una IA que lo resuelva y corregí su respuesta con tu rúbrica.",
+              encabezado: "Prueba de la consigna",
+              pregunta: "La respuesta de la IA, corregida con tu rúbrica, obtiene:",
+              opciones: [
+                "4 de 10: le faltan datos de la cursada",
+                "8 de 10: aprueba sin esfuerzo",
+                "No puede resolverlo",
+              ],
+              elegida: 1,
+              devolucion: "Si aprueba sin esfuerzo, sumá más situación, más evidencia del proceso o una instancia oral.",
+            },
+            {
+              tipo: "tarjetas",
+              titulo: "Evidencias del proceso",
+              tarjetas: [
+                {
+                  icono: "📄",
+                  titulo: "Borradores con fecha",
+                  texto: "Muestran cómo avanzó el trabajo",
+                },
+                {
+                  icono: "🗒️",
+                  titulo: "Notas de análisis",
+                  texto: "El razonamiento detrás de la decisión",
+                },
+                {
+                  icono: "🎙️",
+                  titulo: "Defensa oral breve",
+                  texto: "Explicar y sostener la decisión",
+                },
+                {
+                  icono: "🔄",
+                  titulo: "Reflexión",
+                  texto: "Qué cambió entre el borrador y la entrega",
+                },
+              ],
+            },
+            {
+              tipo: "lista",
+              titulo: "Antes de usar el caso",
+              items: [
+                "Tiene datos concretos y una tensión",
+                "Pide una decisión fundamentada",
+                "No nombra los conceptos de la unidad",
+                "Aclara qué uso de IA está permitido y cómo declararlo",
+              ],
+            },
+            {
+              tipo: "cierre",
+              frase: "Evaluá lo que solo tu estudiante puede mostrar.",
+              bajada: "Seguí con el esquema: consigna fácil de delegar o consigna situada.",
+            },
+          ],
         },
         {
           kind: "esquema",

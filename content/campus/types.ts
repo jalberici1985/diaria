@@ -51,6 +51,8 @@ export type Slide =
       nota?: string;
     }
   | { tipo: "lista"; titulo: string; items: string[]; nota?: string }
+  /** Tabla breve (por ejemplo, una planilla antes y después de ordenarla) */
+  | { tipo: "tabla"; titulo: string; columnas: string[]; filas: string[][]; nota?: string }
   | { tipo: "cierre"; frase: string; bajada?: string };
 
 export type Step =

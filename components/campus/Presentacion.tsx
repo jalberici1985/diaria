@@ -39,37 +39,41 @@ function Diapositiva({ s }: { s: Slide }) {
       );
     case "tarjetas":
       return (
-        <div className="space-y-4">
+        <div className="space-y-2.5 sm:space-y-4">
           <Titulo>{s.titulo}</Titulo>
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid gap-2 sm:grid-cols-2 sm:gap-3">
             {s.tarjetas.map((t, i) => (
-              <div key={i} className="flex gap-3 rounded-xl border border-line bg-white p-3 sm:p-4">
+              <div key={i} className="flex gap-2.5 rounded-xl border border-line bg-white px-3 py-2 sm:gap-3 sm:p-4">
                 <span
-                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-mint text-base sm:h-10 sm:w-10 sm:text-lg"
+                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-mint text-sm sm:h-10 sm:w-10 sm:text-lg"
                   aria-hidden
                 >
                   {t.icono}
                 </span>
                 <div>
                   <p className="text-sm font-bold text-navy sm:text-base">{t.titulo}</p>
-                  <p className="text-sm text-slate-600">
+                  <p className="text-[13px] leading-snug text-slate-600 sm:text-sm">
                     <Inline text={t.texto} />
                   </p>
                 </div>
               </div>
             ))}
           </div>
-          {s.nota && <p className="rounded-xl bg-mint px-4 py-3 text-sm font-semibold text-brand">{s.nota}</p>}
+          {s.nota && (
+            <p className="rounded-xl bg-mint px-3 py-2 text-[13px] font-semibold leading-snug text-brand sm:px-4 sm:py-3 sm:text-sm">
+              {s.nota}
+            </p>
+          )}
         </div>
       );
     case "comparacion":
       return (
-        <div className="space-y-4">
+        <div className="space-y-2.5 sm:space-y-4">
           <Titulo>{s.titulo}</Titulo>
           <div className="grid items-stretch gap-3 sm:grid-cols-[1fr_auto_1fr]">
             {[s.izq, null, s.der].map((col, i) =>
               col ? (
-                <div key={i} className={`rounded-xl border p-4 ${i ? "border-brand bg-mint" : "border-line bg-white"}`}>
+                <div key={i} className={`rounded-xl border p-3 sm:p-4 ${i ? "border-brand bg-mint" : "border-line bg-white"}`}>
                   <p className="mb-2 font-bold text-navy">{col.titulo}</p>
                   <ul className="space-y-1.5 text-sm text-slate-700">
                     {col.items.map((it, j) => (
@@ -95,9 +99,9 @@ function Diapositiva({ s }: { s: Slide }) {
       const etiquetas = [...new Set(s.fragmentos.map((f) => f.etiqueta))];
       const color = (e: string) => ETIQUETAS[etiquetas.indexOf(e) % ETIQUETAS.length];
       return (
-        <div className="space-y-4">
+        <div className="space-y-2.5 sm:space-y-4">
           <Titulo>{s.titulo}</Titulo>
-          <p className="rounded-xl border border-line bg-white p-3 text-sm leading-7 text-slate-800 sm:p-4 sm:text-base sm:leading-loose">
+          <p className="rounded-xl border border-line bg-white p-2.5 text-[13px] leading-[1.4rem] text-slate-800 sm:p-4 sm:text-base sm:leading-loose">
             «
             {s.fragmentos.map((f, i) => (
               <span key={i} className={`rounded px-1 py-0.5 [box-decoration-break:clone] ${color(f.etiqueta)}`}>
@@ -118,10 +122,10 @@ function Diapositiva({ s }: { s: Slide }) {
     }
     case "pantalla":
       return (
-        <div className="grid items-center gap-3 sm:grid-cols-[1fr_250px] sm:gap-4">
-          <div className="space-y-3">
+        <div className="grid items-center gap-2 sm:grid-cols-[1fr_250px] sm:gap-4">
+          <div className="space-y-2 sm:space-y-3">
             <Titulo>{s.titulo}</Titulo>
-            {s.nota && <p className="text-sm text-slate-600">{s.nota}</p>}
+            {s.nota && <p className="text-[13px] leading-snug text-slate-600 sm:text-sm">{s.nota}</p>}
             <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Ejemplo ilustrativo</p>
           </div>
           <div
@@ -145,14 +149,52 @@ function Diapositiva({ s }: { s: Slide }) {
           </div>
         </div>
       );
+    case "tabla":
+      return (
+        <div className="space-y-2.5 sm:space-y-4">
+          <Titulo>{s.titulo}</Titulo>
+          <div className="overflow-x-auto rounded-xl border border-line bg-white">
+            <table className="w-full text-left text-[11px] sm:text-sm">
+              <thead className="bg-mint text-navy">
+                <tr>
+                  {s.columnas.map((c, i) => (
+                    <th key={i} className="whitespace-nowrap px-1 py-2 font-bold sm:px-3">
+                      {c}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {s.filas.map((f, i) => (
+                  <tr key={i} className="border-t border-line">
+                    {f.map((v, j) => (
+                      <td key={j} className={`${v.length <= 14 ? "whitespace-nowrap " : ""}px-1 py-1.5 text-slate-700 sm:px-3 sm:py-2`}>
+                        {v}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {s.nota && (
+            <p className="rounded-xl bg-mint px-3 py-2 text-[13px] font-semibold leading-snug text-brand sm:px-4 sm:py-3 sm:text-sm">
+              {s.nota}
+            </p>
+          )}
+        </div>
+      );
     case "lista":
       return (
-        <div className="space-y-4">
+        <div className="space-y-2.5 sm:space-y-4">
           <Titulo>{s.titulo}</Titulo>
-          <ol className="space-y-2">
+          <ol className="space-y-1.5 sm:space-y-2">
             {s.items.map((it, i) => (
-              <li key={i} className="flex items-center gap-3 rounded-xl border border-line bg-white p-2.5 text-sm sm:p-3 sm:text-base">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand text-sm font-bold text-white">
+              <li
+                key={i}
+                className="flex items-center gap-2.5 rounded-xl border border-line bg-white px-2.5 py-1.5 text-[13px] leading-snug sm:gap-3 sm:p-3 sm:text-base"
+              >
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand text-sm sm:h-8 sm:w-8 font-bold text-white">
                   {i + 1}
                 </span>
                 <span className="text-slate-800">
@@ -161,7 +203,11 @@ function Diapositiva({ s }: { s: Slide }) {
               </li>
             ))}
           </ol>
-          {s.nota && <p className="rounded-xl bg-mint px-4 py-3 text-sm font-semibold text-brand">{s.nota}</p>}
+          {s.nota && (
+            <p className="rounded-xl bg-mint px-3 py-2 text-[13px] font-semibold leading-snug text-brand sm:px-4 sm:py-3 sm:text-sm">
+              {s.nota}
+            </p>
+          )}
         </div>
       );
   }
@@ -210,7 +256,7 @@ export default function Presentacion({ slides, avance }: { slides: Slide[]; avan
               aria-roledescription="diapositiva"
               aria-label={`Diapositiva ${k + 1} de ${slides.length}`}
             >
-              <div className={`h-[30rem] overflow-y-auto sm:h-[23rem] ${k === i ? "motion-safe:animate-[aparecer_.4s_ease-out]" : ""}`}>
+              <div className={`h-[34rem] overflow-y-auto sm:h-[23rem] ${k === i ? "motion-safe:animate-[aparecer_.4s_ease-out]" : ""}`}>
                 <Diapositiva s={s} />
               </div>
             </div>

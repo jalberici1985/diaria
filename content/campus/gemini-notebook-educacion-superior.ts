@@ -241,6 +241,142 @@ Si querés llevar estas síntesis a fichas de lectura y a un apunte propio citad
 :::`,
         },
         {
+          kind: "presentacion",
+          title: "Preguntar cruzando fuentes, paso a paso",
+          intro: "Un recorrido visual por lo que leíste: cómo formular preguntas que relacionen fuentes y cómo verificar cada cita.",
+          slides: [
+            {
+              tipo: "portada",
+              titulo: "Preguntar cruzando fuentes",
+              bajada: "Módulo 2 · Síntesis cruzada de documentos",
+            },
+            {
+              tipo: "tarjetas",
+              titulo: "Cinco preguntas que cruzan fuentes",
+              tarjetas: [
+                {
+                  icono: "⚖️",
+                  titulo: "Comparar",
+                  texto: "¿En qué coinciden y en qué difieren dos autores?",
+                },
+                {
+                  icono: "🔎",
+                  titulo: "Rastrear",
+                  texto: "¿Cómo define cada fuente un mismo concepto?",
+                },
+                {
+                  icono: "📑",
+                  titulo: "Contrastar",
+                  texto: "¿El programa y el reglamento dicen lo mismo?",
+                },
+                {
+                  icono: "🕳️",
+                  titulo: "Detectar huecos",
+                  texto: "¿Qué objetivo no cubre la bibliografía?",
+                },
+                {
+                  icono: "🧩",
+                  titulo: "Aplicar",
+                  texto: "¿Cómo analizarías este caso con las fuentes?",
+                },
+              ],
+            },
+            {
+              tipo: "pedido",
+              titulo: "Una pregunta bien formulada, parte por parte",
+              fragmentos: [
+                {
+                  texto: "Compará lo que dicen las dos revisiones sobre el abandono universitario. ",
+                  etiqueta: "Pregunta",
+                },
+                {
+                  texto: "Respondé en una tabla con aspecto, revisión A, revisión B y si coinciden o difieren. ",
+                  etiqueta: "Formato",
+                },
+                {
+                  texto: "Citá cada afirmación. ",
+                  etiqueta: "Citas",
+                },
+                {
+                  texto: "Si una fuente no trata un aspecto, escribí «no lo trata».",
+                  etiqueta: "Límites",
+                },
+              ],
+            },
+            {
+              tipo: "pantalla",
+              titulo: "Una respuesta con citas: ¿qué revisarías primero?",
+              nota: "Cada afirmación trae un número que lleva al fragmento original. Lo que no tiene cita no viene de tus fuentes.",
+              encabezado: "Cuaderno · Unidad 2",
+              pregunta: "¿En qué coinciden las dos revisiones?",
+              opciones: [
+                "Ambas destacan el peso del primer año [1] [2]",
+                "Una prioriza las causas económicas [1]",
+                "Todos los autores coinciden en que el abandono es inevitable",
+              ],
+              elegida: 2,
+              devolucion: "Esta afirmación no tiene cita y generaliza: tratala como opinión de la herramienta y volvé a las fuentes.",
+            },
+            {
+              tipo: "lista",
+              titulo: "La rutina de verificación",
+              items: [
+                "Abrí la cita y leé el párrafo completo",
+                "Comprobá que el autor sostiene la idea y no que la critica",
+                "Revisá que no mezcle ideas de dos fuentes",
+                "Lo que no tiene cita es opinión de la herramienta",
+              ],
+            },
+            {
+              tipo: "tarjetas",
+              titulo: "Frases que conviene revisar dos veces",
+              tarjetas: [
+                {
+                  icono: "⚠️",
+                  titulo: "«Todos los autores coinciden en...»",
+                  texto: "¿Lo dicen todos o solo algunos?",
+                },
+                {
+                  icono: "⚠️",
+                  titulo: "«Es ampliamente aceptado que...»",
+                  texto: "¿Aceptado por quién? Buscá la cita.",
+                },
+                {
+                  icono: "⚠️",
+                  titulo: "«Siempre...»",
+                  texto: "Las fuentes rara vez son tan absolutas.",
+                },
+              ],
+              nota: "En las generalizaciones la síntesis suele alejarse de lo que dicen las fuentes.",
+            },
+            {
+              tipo: "comparacion",
+              titulo: "Del chat a la nota verificada",
+              izq: {
+                titulo: "Respuesta en el chat",
+                items: [
+                  "Queda en la conversación",
+                  "Todavía sin revisar",
+                  "Difícil de reutilizar",
+                ],
+              },
+              der: {
+                titulo: "Nota guardada",
+                items: [
+                  "Vuelve a usarse como fuente",
+                  "Marcada como verificada",
+                  "Arma de a poco la síntesis de la unidad",
+                ],
+              },
+            },
+            {
+              tipo: "cierre",
+              frase: "Una cita es una invitación a verificar.",
+              bajada: "Seguí con el esquema: la rutina de verificación de citas.",
+            },
+          ],
+        },
+        {
           kind: "esquema",
           title: "Rutina de verificación de citas",
           intro: "Cuatro preguntas para cada afirmación que vayas a usar.",

@@ -34,7 +34,7 @@ export default function ProximosCursos() {
               <CourseTitle>{c.title}</CourseTitle>
               <p className="text-sm leading-relaxed text-slate-600">{c.summary}</p>
               <div className="mt-auto rounded-xl bg-surf px-3 py-2.5">
-                <span className="text-xs font-bold text-navy">Entregable</span>
+                <span className="text-xs font-bold text-navy">Lo que vas a construir</span>
                 <p className="text-sm leading-snug text-slate-700">{c.deliverable}</p>
               </div>
             </article>
