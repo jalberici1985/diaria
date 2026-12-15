@@ -35,7 +35,7 @@ export default function StepView({ step, ctx }: { step: Step; ctx: StepContext }
       return (
         <div className="space-y-4">
           <p className="text-slate-700">{step.intro}</p>
-          <Diagram d={step.diagram} />
+          <Diagram d={step.diagram} avance={ctx.stepKey ? { slug: ctx.slug, stepKey: ctx.stepKey, done: !!ctx.done } : undefined} />
           {step.caption && <p className="text-sm italic text-slate-500">{step.caption}</p>}
         </div>
       );
@@ -105,7 +105,7 @@ export default function StepView({ step, ctx }: { step: Step; ctx: StepContext }
       return (
         <div className="space-y-4">
           <p className="text-slate-700">{step.intro}</p>
-          <MindMap map={step.map} />
+          <MindMap map={step.map} avance={ctx.stepKey ? { slug: ctx.slug, stepKey: ctx.stepKey, done: !!ctx.done } : undefined} />
         </div>
       );
     case "recursos":

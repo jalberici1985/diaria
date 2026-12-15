@@ -73,7 +73,7 @@ export default async function ModulePage({ params }: { params: Promise<{ slug: s
               : c
           }
         />
-        {s.kind !== "practica" && s.kind !== "repaso" && (
+        {s.kind !== "practica" && s.kind !== "repaso" && s.kind !== "esquema" && s.kind !== "infografia" && (
           <AutoDone
             slug={slug}
             stepKey={key}
