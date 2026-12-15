@@ -25,4 +25,6 @@ const PROPUESTA_CUERPO = [
   "",
   "Nombre y cargo de contacto:",
 ].join("\n");
+/** WhatsApp solo para instituciones, como complemento del mail (por ahora, el celular del director). */
+export const WHATSAPP_INSTITUCIONES = `https://wa.me/5491140875035?text=${encodeURIComponent("Hola, quisiera recibir una propuesta de DIARIA para mi institución.")}`;
 export const PROPUESTA_HREF = `mailto:${EMAIL}?subject=${encodeURIComponent("Propuesta para instituciones")}&body=${encodeURIComponent(PROPUESTA_CUERPO)}`;

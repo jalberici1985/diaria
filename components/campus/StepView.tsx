@@ -1,5 +1,6 @@
 import type { Step } from "@/content/campus/types";
 import { mediaKind } from "@/lib/campus/media";
+import { TRANSCRIPCIONES } from "@/content/campus/transcripciones";
 import Markdown, { Inline } from "./Markdown";
 import MindMap from "./MindMap";
 import Presentacion from "./Presentacion";
@@ -44,9 +45,26 @@ export default function StepView({ step, ctx }: { step: Step; ctx: StepContext }
       const m = ctx.mediaUrl ? mediaKind(ctx.mediaUrl) : null;
       const player = m ? (
         m.type === "audio" ? (
-          <audio controls preload="none" src={m.src} className="w-full">
-            Tu navegador no reproduce audio.
-          </audio>
+          <div className="space-y-3">
+            <audio controls preload="none" src={m.src} className="w-full">
+              Tu navegador no reproduce audio.
+            </audio>
+            {TRANSCRIPCIONES[m.src] && (
+              <details className="group rounded-xl border border-line bg-surf">
+                <summary className="flex cursor-pointer list-none items-center [&::-webkit-details-marker]:hidden justify-between gap-3 px-4 py-3 text-sm font-semibold text-brand">
+                  <span>📄 Leer la transcripción</span>
+                  <span aria-hidden className="transition group-open:rotate-180">
+                    ▾
+                  </span>
+                </summary>
+                <div className="space-y-3 border-t border-line px-4 py-4 text-sm leading-relaxed text-slate-700">
+                  {TRANSCRIPCIONES[m.src].map((p, i) => (
+                    <p key={i}>{p}</p>
+                  ))}
+                </div>
+              </details>
+            )}
+          </div>
         ) : m.type === "video" ? (
           <video
             controls
@@ -57,6 +75,8 @@ export default function StepView({ step, ctx }: { step: Step; ctx: StepContext }
             className="aspect-video w-full rounded-xl bg-black"
             controlsList="nodownload"
           >
+            {/* subtítulos optativos: se activan desde el botón CC del reproductor */}
+            {m.subtitulos && <track kind="subtitles" src={m.subtitulos} srcLang="es" label="Español" />}
             Tu navegador no reproduce video.
           </video>
         ) : (

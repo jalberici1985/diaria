@@ -16,7 +16,12 @@ describe("enlaces de videos y podcasts", () => {
     expect(mediaKind("https://example.com/podcast/m2.mp3")).toEqual({ type: "audio", src: "https://example.com/podcast/m2.mp3" });
   });
   it("acepta archivos propios en /medios", () => {
-    expect(mediaKind("/medios/claude-m1.mp4")).toEqual({ type: "video", src: "/medios/claude-m1.mp4", poster: "/medios/claude-m1.jpg" });
+    expect(mediaKind("/medios/claude-m1.mp4")).toEqual({
+      type: "video",
+      src: "/medios/claude-m1.mp4",
+      poster: "/medios/claude-m1.jpg",
+      subtitulos: "/medios/claude-m1.vtt",
+    });
     expect(mediaKind("/medios/claude-m2.mp3")).toEqual({ type: "audio", src: "/medios/claude-m2.mp3" });
     expect(mediaKind("/medios/../secreto.mp4")).toBeNull();
     expect(mediaKind("/otra/carpeta.mp4")).toBeNull();

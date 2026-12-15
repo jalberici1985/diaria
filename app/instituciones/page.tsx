@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { EMAIL, PROPUESTA_HREF } from "@/lib/site";
+import { EMAIL, PROPUESTA_HREF, WHATSAPP_INSTITUCIONES } from "@/lib/site";
 
 export const metadata = {
   title: "Para instituciones",
@@ -48,12 +48,22 @@ export default function Instituciones() {
             propuesta a medida o diseñar con nosotros un curso propio. Siempre con el mismo enfoque: herramientas aplicadas a tareas reales
             del aula y la gestión, con un material concreto al terminar.
           </p>
-          <a
-            href={PROPUESTA_HREF}
-            className="inline-flex items-center gap-2 rounded-xl bg-brand px-5 py-2.5 text-sm font-bold text-white hover:bg-navy"
-          >
-            ✉️ Pedí tu propuesta
-          </a>
+          <div className="flex flex-wrap gap-2">
+            <a
+              href={PROPUESTA_HREF}
+              className="inline-flex items-center gap-2 rounded-xl bg-brand px-5 py-2.5 text-sm font-bold text-white hover:bg-navy"
+            >
+              ✉️ Pedí tu propuesta
+            </a>
+            <a
+              href={WHATSAPP_INSTITUCIONES}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-xl border border-line bg-white px-5 py-2.5 text-sm font-bold text-brand hover:border-brand"
+            >
+              💬 WhatsApp
+            </a>
+          </div>
         </div>
 
         <div className="grid gap-4 md:grid-cols-3">
@@ -104,9 +114,19 @@ export default function Instituciones() {
               .
             </p>
           </div>
-          <a href={PROPUESTA_HREF} className="shrink-0 rounded-xl bg-white px-5 py-2.5 text-sm font-bold text-navy hover:bg-mint">
-            ✉️ Pedí tu propuesta
-          </a>
+          <div className="flex shrink-0 flex-wrap gap-2">
+            <a href={PROPUESTA_HREF} className="rounded-xl bg-white px-5 py-2.5 text-sm font-bold text-navy hover:bg-mint">
+              ✉️ Pedí tu propuesta
+            </a>
+            <a
+              href={WHATSAPP_INSTITUCIONES}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-xl border border-white/40 px-5 py-2.5 text-sm font-bold text-white hover:bg-white/10"
+            >
+              💬 WhatsApp
+            </a>
+          </div>
         </div>
       </div>
     </section>

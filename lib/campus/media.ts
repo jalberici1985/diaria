@@ -3,16 +3,18 @@
 export type MediaEmbed =
   | { type: "iframe"; src: string; ratio: "video" | "audio" }
   | { type: "audio"; src: string }
-  | { type: "video"; src: string; poster?: string };
+  | { type: "video"; src: string; poster?: string; subtitulos?: string };
 
-/** Archivos propios del sitio, en public/medios (videos con su portada .jpg del mismo nombre). */
+/** Archivos propios del sitio, en public/medios (videos con su portada .jpg y sus subtítulos .vtt del mismo nombre). */
 const PROPIO = /^\/medios\/[\w-]+\.(mp4|mp3|m4a)$/;
 
 /** Convierte un enlace en su forma para insertar: YouTube (sin cookies), Vimeo, Google Drive, archivo de audio o archivo propio en /medios. */
 export function mediaKind(url: string): MediaEmbed | null {
   const t = url.trim();
   if (PROPIO.test(t))
-    return t.endsWith(".mp4") ? { type: "video", src: t, poster: t.replace(/\.mp4$/, ".jpg") } : { type: "audio", src: t };
+    return t.endsWith(".mp4")
+      ? { type: "video", src: t, poster: t.replace(/\.mp4$/, ".jpg"), subtitulos: t.replace(/\.mp4$/, ".vtt") }
+      : { type: "audio", src: t };
   let u: URL;
   try {
     u = new URL(url.trim());

@@ -1,0 +1,298 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:03.711
+Hola, te damos la bienvenida a Claude para
+
+2
+00:00:03.711 --> 00:00:06.812
+Docencia e Investigación, un curso de DIARIA.
+
+3
+00:00:08.212 --> 00:00:12.447
+Durante cuatro módulos vas a usar Claude como un colega que propone,
+
+4
+00:00:12.447 --> 00:00:15.995
+revisa y reformula, siempre bajo tu criterio.
+
+5
+00:00:15.995 --> 00:00:19.634
+No vamos a aprender botones, que cambian con cada actualización,
+
+6
+00:00:19.634 --> 00:00:23.188
+sino un método de trabajo que podés aplicar en tu materia.
+
+7
+00:00:24.588 --> 00:00:28.920
+En el módulo uno diseñás la secuencia de una unidad.
+
+8
+00:00:28.920 --> 00:00:32.473
+En el dos creás un material interactivo para tus estudiantes.
+
+9
+00:00:32.473 --> 00:00:35.877
+En el tres convertís una rúbrica en una herramienta
+
+10
+00:00:35.877 --> 00:00:38.633
+que calcula la nota y orienta la devolución.
+
+11
+00:00:38.633 --> 00:00:42.804
+Y en el cuatro configurás un asistente de tutoría para tu materia.
+
+12
+00:00:44.204 --> 00:00:48.558
+En cada módulo leés, practicás y enviás una pieza real de tu materia.
+
+13
+00:00:48.558 --> 00:00:54.314
+Respondés una evaluación breve y se habilita el módulo siguiente.
+
+14
+00:00:54.314 --> 00:00:58.796
+Al final, las cuatro piezas forman tu kit de planificación.
+
+15
+00:01:00.196 --> 00:01:02.667
+Antes de empezar, una recomendación:
+
+16
+00:01:02.667 --> 00:01:04.685
+recorré la portada del curso.
+
+17
+00:01:04.685 --> 00:01:09.753
+Ahí encontrás los enlaces a las herramientas que vas a usar, los pasos para aprobar,
+
+18
+00:01:09.753 --> 00:01:13.924
+el recorrido completo de los módulos y lecturas optativas para profundizar.
+
+19
+00:01:13.924 --> 00:01:17.212
+Podés volver a ella cuando quieras desde el campus.
+
+20
+00:01:18.612 --> 00:01:19.801
+Empecemos.
+
+21
+00:01:19.801 --> 00:01:24.148
+En este primer módulo vas a diseñar con Claude la secuencia de una unidad,
+
+22
+00:01:24.148 --> 00:01:27.876
+partiendo de los objetivos y de la evidencia de aprendizaje que vas a pedir.
+
+23
+00:01:29.276 --> 00:01:31.351
+Una regla atraviesa todo el curso:
+
+24
+00:01:31.351 --> 00:01:32.741
+Claude propone y vos decidís.
+
+25
+00:01:32.741 --> 00:01:38.235
+Todo lo que llegue a tus estudiantes pasa antes por tu revisión.
+
+26
+00:01:38.235 --> 00:01:43.100
+Para trabajar así, Anthropic propone cuatro competencias, las cuatro D.
+
+27
+00:01:43.100 --> 00:01:47.214
+Delegar con criterio qué parte de la tarea conviene hacer con IA.
+
+28
+00:01:47.214 --> 00:01:50.113
+Describir con claridad lo que necesitás.
+
+29
+00:01:50.113 --> 00:01:53.755
+Discernir si la respuesta es correcta y adecuada para tu grupo.
+
+30
+00:01:53.755 --> 00:01:55.514
+Y actuar con diligencia:
+
+31
+00:01:55.514 --> 00:01:58.124
+revisar, citar y cuidar los datos.
+
+32
+00:01:59.524 --> 00:02:02.213
+La diferencia entre una respuesta genérica
+
+33
+00:02:02.213 --> 00:02:04.964
+y una útil casi siempre está en el pedido.
+
+34
+00:02:04.964 --> 00:02:07.416
+Un buen pedido tiene seis partes.
+
+35
+00:02:07.416 --> 00:02:08.556
+El contexto:
+
+36
+00:02:08.556 --> 00:02:11.806
+nivel, materia y grupo, por ejemplo segundo
+
+37
+00:02:11.806 --> 00:02:15.515
+año del profesorado, treinta y cinco estudiantes.
+
+38
+00:02:15.515 --> 00:02:17.580
+La tarea, con un verbo concreto:
+
+39
+00:02:17.580 --> 00:02:21.116
+proponé una secuencia de cuatro clases.
+
+40
+00:02:21.116 --> 00:02:21.771
+Los insumos:
+
+41
+00:02:21.771 --> 00:02:24.822
+el programa y la bibliografía de la unidad.
+
+42
+00:02:24.822 --> 00:02:26.015
+El formato:
+
+43
+00:02:26.015 --> 00:02:29.508
+una tabla con objetivo, actividad, tiempo y evidencia.
+
+44
+00:02:29.508 --> 00:02:30.747
+Los criterios:
+
+45
+00:02:30.747 --> 00:02:34.622
+que cada clase cierre con una producción breve evaluable.
+
+46
+00:02:34.622 --> 00:02:36.226
+Y los límites:
+
+47
+00:02:36.226 --> 00:02:39.340
+no inventar bibliografía y usar solo la adjunta.
+
+48
+00:02:40.740 --> 00:02:45.356
+Para no repetir ese contexto cada vez, creá un proyecto por materia:
+
+49
+00:02:45.356 --> 00:02:50.101
+un espacio donde guardás el programa, la bibliografía y una instrucción general.
+
+50
+00:02:50.101 --> 00:02:54.276
+Cada conversación nueva dentro del proyecto ya sabe de qué materia se trata.
+
+51
+00:02:55.676 --> 00:02:58.180
+Ahora, el método para planificar.
+
+52
+00:02:58.180 --> 00:03:01.121
+En el diseño inverso empezás por el final.
+
+53
+00:03:01.121 --> 00:03:04.285
+Primero definís qué tienen que poder hacer tus estudiantes.
+
+54
+00:03:04.285 --> 00:03:07.680
+Después, qué evidencia te va a mostrar que lo lograron.
+
+55
+00:03:07.680 --> 00:03:11.004
+Y recién al final elegís las actividades.
+
+56
+00:03:11.004 --> 00:03:15.668
+Claude es muy bueno en ese tercer paso si vos resolviste bien los dos primeros.
+
+57
+00:03:17.068 --> 00:03:19.535
+Rara vez el primer resultado es el final.
+
+58
+00:03:19.535 --> 00:03:21.409
+Trabajá en tres vueltas.
+
+59
+00:03:21.409 --> 00:03:24.739
+Primero pedí un borrador completo.
+
+60
+00:03:24.739 --> 00:03:28.198
+Después pedile que critique su propia propuesta con tus criterios:
+
+61
+00:03:28.198 --> 00:03:32.192
+qué clase tiene demasiada carga o dónde falta evidencia.
+
+62
+00:03:32.192 --> 00:03:36.700
+Por último, ajustá vos lo que no te convence y pedí la versión final.
+
+63
+00:03:38.100 --> 00:03:39.564
+Un cuidado importante:
+
+64
+00:03:39.564 --> 00:03:42.649
+si le pedís lecturas sin adjuntar fuentes,
+
+65
+00:03:42.649 --> 00:03:45.097
+Claude puede proponer títulos que no existen.
+
+66
+00:03:45.097 --> 00:03:49.236
+Pedile que use solo tus materiales y verificá cada referencia.
+
+67
+00:03:50.636 --> 00:03:53.676
+Tu práctica de este módulo es la secuencia de una unidad:
+
+68
+00:03:53.676 --> 00:03:56.431
+los objetivos y, para cada clase, la actividad
+
+69
+00:03:56.431 --> 00:03:59.684
+central, la producción de cierre y el tiempo.
+
+70
+00:03:59.684 --> 00:04:03.932
+Terminás con dos líneas sobre qué cambiaste de la propuesta de Claude y por qué.
+
+71
+00:04:05.332 --> 00:04:09.875
+Ahora seguí con la lectura del módulo, que desarrolla cada paso con ejemplos.
+
+72
+00:04:09.875 --> 00:04:10.793
+Recordá:
+
+73
+00:04:10.793 --> 00:04:13.126
+Claude propone, vos decidís.
+
+74
+00:04:13.126 --> 00:04:13.996
+¡Empecemos!
+

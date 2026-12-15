@@ -4,6 +4,10 @@ import { useRouter } from "next/navigation";
 import { guardarEntrega } from "@/app/campus/acciones";
 import { Check } from "./MarkDone";
 
+// mensajes breves al enviar
+const ENVIADA = "✅ ¡Entrega enviada! Queda guardada y la vas a retomar en la consigna final del curso.";
+const ENVIADA_FINAL = "🎉 ¡Entregable final enviado! Solo te falta la evaluación final para obtener tu certificado.";
+
 const words = (t: string) => (t.trim().match(/\S+/g) ?? []).length;
 
 type Props = {
@@ -32,7 +36,7 @@ export default function EntregaForm({ slug, module, maxWords, initial, sentAt, l
     start(async () => {
       const r = await guardarEntrega(slug, module, text, submit);
       if (!r.ok) return setMsg({ ok: false, text: r.error });
-      setMsg({ ok: true, text: submit ? "Entrega enviada." : "Borrador guardado. Podés seguir más tarde." });
+      setMsg({ ok: true, text: submit ? (module === 0 ? ENVIADA_FINAL : ENVIADA) : "Borrador guardado. Podés seguir más tarde." });
       if (submit) setEditing(false);
       router.refresh();
     });
@@ -46,6 +50,11 @@ export default function EntregaForm({ slug, module, maxWords, initial, sentAt, l
         <p className="inline-flex items-center gap-2 rounded-full bg-mint px-3 py-1 text-sm font-semibold text-brand">
           <Check /> Enviada el {new Date(sentAt).toLocaleDateString("es-AR", { day: "numeric", month: "long", year: "numeric" })}
         </p>
+        {msg?.ok && (
+          <p className="rounded-xl border border-sage/30 bg-mint px-4 py-3 text-sm font-semibold text-brand" role="status">
+            {msg.text}
+          </p>
+        )}
         <div className="whitespace-pre-wrap rounded-xl border border-line bg-white p-4 text-sm leading-relaxed text-slate-800">{initial}</div>
         {!locked && (
           <button type="button" onClick={() => { setText(initial); setEditing(true); setMsg(null); }} className="text-sm font-semibold text-brand underline">

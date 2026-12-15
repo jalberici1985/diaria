@@ -1,0 +1,274 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:03.483
+Hola, te damos la bienvenida al módulo tres:
+
+2
+00:00:03.483 --> 00:00:05.828
+rúbricas automáticas con artefactos.
+
+3
+00:00:07.228 --> 00:00:12.633
+En este módulo vas a tomar una rúbrica de tu materia y convertirla en una herramienta interactiva,
+
+4
+00:00:12.633 --> 00:00:15.682
+con los artefactos que conociste en el módulo dos.
+
+5
+00:00:15.682 --> 00:00:17.626
+Una sola rúbrica, dos usos:
+
+6
+00:00:17.626 --> 00:00:21.532
+un corrector para vos y una autoevaluación para tus estudiantes.
+
+7
+00:00:22.932 --> 00:00:24.504
+Empecemos por lo básico.
+
+8
+00:00:24.504 --> 00:00:30.406
+Una rúbrica analítica separa una producción en criterios, es decir, qué se valora.
+
+9
+00:00:30.406 --> 00:00:34.272
+Describe cada nivel de logro con descriptores observables.
+
+10
+00:00:34.272 --> 00:00:36.525
+Y le asigna un peso a cada criterio.
+
+11
+00:00:36.525 --> 00:00:40.932
+Bien hecha, hace la corrección más justa y la devolución más específica.
+
+12
+00:00:42.332 --> 00:00:45.188
+Pero una rúbrica no sirve solo para corregir.
+
+13
+00:00:45.188 --> 00:00:48.237
+Cuando la compartís antes de la tarea y tus estudiantes
+
+14
+00:00:48.237 --> 00:00:51.688
+la usan para autoevaluarse, también ayuda a aprender.
+
+15
+00:00:51.688 --> 00:00:54.612
+Un metaanálisis reciente encontró un efecto moderado
+
+16
+00:00:54.612 --> 00:00:57.068
+y positivo de las rúbricas sobre el desempeño.
+
+17
+00:00:58.468 --> 00:01:00.682
+Ahora, una advertencia:
+
+18
+00:01:00.682 --> 00:01:03.650
+ninguna herramienta arregla una rúbrica floja.
+
+19
+00:01:03.650 --> 00:01:06.995
+Antes de automatizar, revisá tres cosas.
+
+20
+00:01:06.995 --> 00:01:09.952
+Que tenga de tres a cinco criterios distintos,
+
+21
+00:01:09.952 --> 00:01:12.515
+para no penalizar dos veces la misma falla.
+
+22
+00:01:12.515 --> 00:01:15.258
+Que los descriptores sean observables:
+
+23
+00:01:15.258 --> 00:01:19.446
+por ejemplo, cita al menos dos autores de la unidad y los relaciona,
+
+24
+00:01:19.446 --> 00:01:22.830
+en lugar de usa las fuentes de manera adecuada.
+
+25
+00:01:22.830 --> 00:01:25.390
+Y que los pesos reflejen lo central:
+
+26
+00:01:25.390 --> 00:01:28.132
+lo más importante de la tarea tiene que valer más.
+
+27
+00:01:29.532 --> 00:01:32.916
+Con esa rúbrica vas a pedirle a Claude dos herramientas.
+
+28
+00:01:32.916 --> 00:01:35.299
+La primera es un corrector docente:
+
+29
+00:01:35.299 --> 00:01:37.483
+marcás el nivel de cada criterio,
+
+30
+00:01:37.483 --> 00:01:43.282
+la herramienta calcula la nota con los pesos y arma un borrador de devolución con los descriptores,
+
+31
+00:01:43.282 --> 00:01:44.724
+que después vos personalizás.
+
+32
+00:01:44.724 --> 00:01:48.626
+La segunda es una autoevaluación para tus estudiantes:
+
+33
+00:01:48.626 --> 00:01:49.743
+antes de entregar,
+
+34
+00:01:49.743 --> 00:01:52.129
+marcan dónde creen estar en cada criterio y
+
+35
+00:01:52.129 --> 00:01:54.780
+ven qué les falta para llegar al nivel siguiente.
+
+36
+00:01:56.180 --> 00:02:02.196
+Lo fundamental es que las reglas de cálculo sean explícitas, y que las escribas vos.
+
+37
+00:02:02.196 --> 00:02:03.431
+Qué vale cada nivel:
+
+38
+00:02:03.431 --> 00:02:08.830
+por ejemplo, destacado cuatro, logrado tres, en proceso dos e inicial uno.
+
+39
+00:02:08.830 --> 00:02:10.880
+Cuánto pesa cada criterio.
+
+40
+00:02:10.880 --> 00:02:15.013
+Cómo se lleva a la escala de uno a diez y cómo se redondea.
+
+41
+00:02:15.013 --> 00:02:18.206
+Y qué nota corresponde a aprobado.
+
+42
+00:02:18.206 --> 00:02:21.908
+Después le pedís a Claude que las respete al pie de la letra.
+
+43
+00:02:23.308 --> 00:02:25.422
+Veamos cómo se usa el corrector.
+
+44
+00:02:25.422 --> 00:02:28.837
+Marcás con un clic el nivel de cada criterio.
+
+45
+00:02:28.837 --> 00:02:31.445
+La herramienta calcula la nota y te muestra la
+
+46
+00:02:31.445 --> 00:02:33.926
+fórmula que usó, para que puedas controlarla.
+
+47
+00:02:33.926 --> 00:02:37.924
+Con los descriptores que elegiste arma un borrador de devolución.
+
+48
+00:02:37.924 --> 00:02:40.654
+Y ese borrador lo personalizás vos:
+
+49
+00:02:40.654 --> 00:02:42.752
+agregás lo que viste en ese trabajo en
+
+50
+00:02:42.752 --> 00:02:45.460
+particular, lo que la rúbrica sola no puede decir.
+
+51
+00:02:46.860 --> 00:02:49.765
+Antes de usar el corrector con trabajos reales,
+
+52
+00:02:49.765 --> 00:02:52.098
+probalo con dos casos que calcules a mano.
+
+53
+00:02:52.098 --> 00:02:56.261
+Uno con todos los criterios en el mismo nivel y otro mezclado.
+
+54
+00:02:56.261 --> 00:03:01.375
+Si el resultado no coincide, pedile que te muestre la fórmula que usa y corregila.
+
+55
+00:03:01.375 --> 00:03:04.716
+La herramienta propone, pero la nota la firmás vos.
+
+56
+00:03:06.116 --> 00:03:07.842
+Un cuidado importante:
+
+57
+00:03:07.842 --> 00:03:10.210
+el corrector no necesita nombres.
+
+58
+00:03:10.210 --> 00:03:16.240
+Identificá cada entrega con un código o un número y no pegues producciones con datos que identifiquen a nadie,
+
+59
+00:03:16.240 --> 00:03:19.432
+como pide la Ley de Protección de Datos Personales.
+
+60
+00:03:19.432 --> 00:03:22.916
+Si querés guardar las notas, copialas a tu planilla habitual.
+
+61
+00:03:24.316 --> 00:03:27.747
+Tu práctica de este módulo es la tercera pieza del kit.
+
+62
+00:03:27.747 --> 00:03:30.164
+Elegís una tarea de tu secuencia,
+
+63
+00:03:30.164 --> 00:03:35.700
+escribís o revisás su rúbrica y tus reglas de cálculo, y pedís las dos herramientas.
+
+64
+00:03:35.700 --> 00:03:38.768
+Las verificás con dos casos y enviás la rúbrica
+
+65
+00:03:38.768 --> 00:03:42.196
+resumida, las reglas y el resultado de la verificación.
+
+66
+00:03:43.596 --> 00:03:46.424
+Ahora seguí con la lectura del módulo, que desarrolla
+
+67
+00:03:46.424 --> 00:03:49.701
+cada paso con ejemplos y una consigna lista para usar.
+
+68
+00:03:49.701 --> 00:03:50.724
+¡Manos a la obra!
+

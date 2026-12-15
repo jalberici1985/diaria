@@ -4,6 +4,7 @@ import { allContent } from "./index";
 import { SEED_COURSES as courses } from "../courses";
 import { parse } from "../../lib/campus/markdown";
 import { MEDIOS } from "./medios";
+import { TRANSCRIPCIONES } from "./transcripciones";
 import { mediaKind } from "../../lib/campus/media";
 
 // Vocabulario que la identidad de DIARIA no usa (ver CLAUDE.md).
@@ -108,6 +109,9 @@ describe("enlaces de videos y podcasts cargados en el código", () => {
         if (url.startsWith("/medios/")) {
           expect(existsSync(`public${url}`), url).toBe(true);
           if (url.endsWith(".mp4")) expect(existsSync(`public${url.replace(/\.mp4$/, ".jpg")}`), url).toBe(true);
+          // subtítulos optativos del video y transcripción del podcast
+          if (url.endsWith(".mp4")) expect(existsSync(`public${url.replace(/\.mp4$/, ".vtt")}`), url).toBe(true);
+          if (url.endsWith(".mp3")) expect(TRANSCRIPCIONES[url]?.length, url).toBeGreaterThan(0);
         }
       }
     }

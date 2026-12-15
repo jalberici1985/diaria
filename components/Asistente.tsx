@@ -68,13 +68,13 @@ function Respuesta({ tema, cursos }: { tema: Tema; cursos: { slug: string; title
       return (
         <Lista>
           <li>
-            <b>A tu ritmo:</b> asincrónica, sin horarios fijos. Empezás cuando quieras.
+            <b>A tu ritmo:</b> asincrónica, sin horarios fijos. Empezás cuando quieras y tenés 6 meses de acceso.
           </li>
           <li>
             <b>Desde donde quieras:</b> pensados para cursar desde el celular o la computadora.
           </li>
           <li>
-            <b>4 módulos</b> con lectura, esquema visual, video o podcast, recursos y una práctica.
+            <b>4 módulos</b> con lectura, esquema visual, video o podcast, recursos y una práctica. Contenidos vigentes, revisados y actualizados.
           </li>
           <li>
             <b>Avance:</b> al final de cada módulo, una evaluación de 5 preguntas habilita el siguiente.

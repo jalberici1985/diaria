@@ -128,7 +128,7 @@ export default async function Programa({ params }: Params) {
                     control.
                   </li>
                   <li className="flex gap-2">
-                    <span className="text-brand">✓</span>Recursos seleccionados y bibliografía actualizada y verificada en cada módulo.
+                    <span className="text-brand">✓</span>Contenidos vigentes, revisados y actualizados de forma periódica, con bibliografía verificada en cada módulo.
                   </li>
                   <li className="flex gap-2">
                     <span className="text-brand">✓</span>Dos videos y dos podcasts del curso, para ver o escuchar cuando quieras.
@@ -166,6 +166,7 @@ export default async function Programa({ params }: Params) {
             <AddToCart slug={c.slug} size="grande" />
             <ul className="space-y-1.5 text-xs text-slate-600">
               <li>✓ Inicio inmediato</li>
+              <li>✓ 6 meses de acceso al campus</li>
               <li>✓ {c.modality}</li>
               <li>✓ {c.duration}</li>
               <li>✓ Certificado digital verificable</li>

@@ -10,6 +10,8 @@ import { loadCourse } from "@/lib/campus/page-data";
 import { DELIVERABLE_KEY, FINAL_KEY, canCertify, finalUnlocked } from "@/lib/campus/rules";
 import { certificateFor, surveyFor } from "@/lib/campus/data";
 import CertForm from "./CertForm";
+import IconoLinkedIn from "@/components/IconoLinkedIn";
+import { linkedinAgregar, linkedinCompartir } from "@/lib/campus/linkedin";
 import Encuesta from "./Encuesta";
 
 export const dynamic = "force-dynamic";
@@ -142,6 +144,33 @@ export default async function Cierre({ params }: { params: Promise<{ slug: strin
                   >
                     Página de verificación
                   </Link>
+                </div>
+                <div className="space-y-2 rounded-xl bg-surf p-4">
+                  <p className="flex items-center gap-2 text-sm font-semibold text-navy">
+                    <IconoLinkedIn className="h-4 w-4 text-[#0A66C2]" /> Sumalo a tu perfil de LinkedIn
+                  </p>
+                  <p className="text-xs text-slate-600">
+                    Se carga solo en «Licencias y certificaciones», con el código y el enlace de verificación. También podés contarlo en una
+                    publicación.
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    <a
+                      href={linkedinAgregar(course.title, cert.code, cert.issuedAt)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="rounded-full bg-[#0A66C2] px-4 py-2 text-sm font-bold text-white hover:bg-[#004182]"
+                    >
+                      ➕ Agregar a mi perfil
+                    </a>
+                    <a
+                      href={linkedinCompartir(cert.code)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="rounded-full border border-[#0A66C2] bg-white px-4 py-2 text-sm font-semibold text-[#0A66C2] hover:bg-[#0A66C2]/5"
+                    >
+                      Compartir en una publicación
+                    </a>
+                  </div>
                 </div>
               </div>
             ) : admin ? (

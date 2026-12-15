@@ -19,6 +19,14 @@ const PREGUNTAS: { q: string; a: React.ReactNode }[] = [
     a: "No. La cursada es asincrónica y autogestionada: empezás cuando quieras y avanzás a tu ritmo. Cada módulo se habilita al aprobar la evaluación del anterior.",
   },
   {
+    q: "¿Cuánto tiempo tengo para hacer el curso?",
+    a: "Tenés 6 meses de acceso al campus desde tu inscripción. Alcanza de sobra para completarlo a tu ritmo y volver a repasar el material las veces que quieras.",
+  },
+  {
+    q: "¿Los contenidos están actualizados?",
+    a: "Sí. Las herramientas digitales y de inteligencia artificial cambian rápido, por eso los cursos se revisan y actualizan de forma periódica: lecturas, consignas, videos y bibliografía (siempre de 2021 en adelante). Mientras tengas acceso, ves siempre la versión vigente.",
+  },
+  {
     q: "¿Puedo hacer el curso desde el celular?",
     a: "Sí. Los cursos están diseñados para hacerse completos tanto desde el celular como desde la computadora: lecturas, videos, podcasts, actividades interactivas, entregas y evaluaciones. Podés empezar en un dispositivo y seguir en otro, porque tu avance queda guardado.",
   },

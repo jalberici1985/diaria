@@ -10,7 +10,7 @@ const SECCIONES: { t: string; p: string }[] = [
   },
   {
     t: "2. Inscripción y acceso",
-    p: "La inscripción se completa con el pago del curso. Después del pago se envía un correo de bienvenida con un enlace personal para crear la contraseña del campus. El acceso es personal e intransferible. Cada estudiante es responsable de resguardar su contraseña y de no compartir su cuenta.",
+    p: "La inscripción se completa con el pago del curso. Después del pago se envía un correo de bienvenida con un enlace personal para crear la contraseña del campus. El acceso al campus dura 6 meses desde la inscripción: en ese plazo se puede cursar, repasar el material y descargar el certificado. Los certificados emitidos se pueden verificar en cualquier momento. El acceso es personal e intransferible. Cada estudiante es responsable de resguardar su contraseña y de no compartir su cuenta.",
   },
   {
     t: "3. Precios, pagos y facturación",
