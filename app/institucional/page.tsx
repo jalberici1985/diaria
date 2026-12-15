@@ -1,13 +1,13 @@
 import Image from "next/image";
 
-export const metadata = { title: "Nosotros" };
+export const metadata = { title: "Sobre DIARIA" };
 
 export default function Institucional() {
   return (
     <section className="px-4 py-8">
       <div className="mx-auto max-w-5xl space-y-5">
         <div className="space-y-3 rounded-2xl border border-line bg-white p-6">
-          <span className="block text-xs font-semibold text-brand">Nosotros</span>
+          <span className="block text-xs font-semibold text-brand">Sobre DIARIA</span>
           <h1 className="text-2xl font-bold text-navy sm:text-3xl">Propósito académico de DIARIA</h1>
           <p className="leading-relaxed text-slate-700">
             DIARIA es un espacio de <strong className="font-semibold text-navy">capacitación docente y actualización profesional</strong>{" "}

@@ -75,7 +75,7 @@ Propio, dentro del mismo sitio (no Moodle): páginas internas. Roles: estudiante
 - Voseo en todo el guion. El director escucha cada pieza antes de cargarla.
 
 ## Para instituciones
-- `/instituciones` (en el menú, antes de «Nosotros», que es `/institucional`): cursos para todo un equipo, cursos a medida y propuestas en colaboración con instituciones, con botón «Pedí tu propuesta» (`PROPUESTA_HREF` en `lib/site.ts`, mail con asunto y datos a completar). También se menciona en la portada (franja antes de las preguntas), en preguntas frecuentes, en contacto y en el asistente.
+- `/instituciones` (en el menú, antes de «Sobre DIARIA», que es `/institucional`): cursos para todo un equipo, cursos a medida y propuestas en colaboración con instituciones, con botón «Pedí tu propuesta» (`PROPUESTA_HREF` en `lib/site.ts`, mail con asunto y datos a completar). También se menciona en la portada (franja antes de las preguntas), en preguntas frecuentes, en contacto y en el asistente.
 - Diferencial a mencionar: los cursos están pensados para hacerse completos desde el celular o la computadora (portada, preguntas frecuentes, página de cada curso y asistente).
 
 ## Asistente de la página
