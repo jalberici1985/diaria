@@ -9,7 +9,7 @@ import { mediaKind } from "../../lib/campus/media";
 
 // Vocabulario que la identidad de DIARIA no usa (ver CLAUDE.md).
 const PROHIBIDAS = /\b(clave|claves|cátedra|catedra|desgranamiento|microcredencial\w*|pedag[oó]gic\w*)\b/i;
-const BOXES = new Set(["idea", "atencion", "ejemplo", "dato", "prompt"]);
+const BOXES = new Set(["idea", "atencion", "ejemplo", "dato", "prompt", "pasos"]);
 
 describe("contenido del campus", () => {
   const all = allContent();
@@ -51,6 +51,22 @@ describe("contenido del campus", () => {
           }
         }
         expect(c.deliverable.integracion.maxWords).toBeGreaterThanOrEqual(150);
+      });
+
+      it("primeros pasos y un paso a paso en la herramienta por módulo, con guía oficial", () => {
+        const pasos = (src: string) => parse(src).filter((b) => b.t === "box" && b.kind === "pasos");
+        const valido = (b: { body: string }) => {
+          expect(b.body).toMatch(/^1\. /m);
+          expect(b.body).toContain("Si no lo encontrás:");
+          expect(b.body).toMatch(/\]\(https:\/\//);
+        };
+        expect(pasos(c.primerosPasos)).toHaveLength(1);
+        pasos(c.primerosPasos).forEach((b) => b.t === "box" && valido(b));
+        for (const m of c.modules) {
+          const lecturas = m.steps.flatMap((s) => (s.kind === "lectura" ? pasos(s.body) : []));
+          expect(lecturas.length).toBeGreaterThanOrEqual(1);
+          lecturas.forEach((b) => b.t === "box" && valido(b));
+        }
       });
 
       it("evaluaciones de 5 preguntas por módulo y 10 en la final, con respuestas válidas", () => {

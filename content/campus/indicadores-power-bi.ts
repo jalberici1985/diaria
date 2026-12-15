@@ -16,6 +16,18 @@ const curso: CourseContent = {
     { name: "Cómo obtener Power BI Desktop", url: "https://learn.microsoft.com/es-es/power-bi/fundamentals/desktop-get-the-desktop", note: "Guía oficial de Microsoft con los requisitos y las dos formas de instalarlo." },
     { name: "Microsoft Copilot", url: "https://copilot.microsoft.com", note: "Asistente de IA que vas a usar como ayuda para escribir fórmulas DAX." },
   ],
+  primerosPasos: `:::pasos Instalar Power BI Desktop y dejarlo listo
+1. Abrí **Microsoft Store** en tu computadora con Windows, buscá **Power BI Desktop** y elegí **Obtener** (o descargá el instalador desde el enlace de «Lo que vas a usar»). Es gratuito.
+2. Abrilo. Para trabajar en tu computadora no hace falta iniciar sesión: si aparece la ventana de inicio de sesión, podés cerrarla.
+3. Si la aplicación no está en castellano, entrá en **Archivo** › **Opciones y configuración** › **Opciones** › **Configuración regional** y elegí el idioma de la aplicación. Se aplica al volver a abrirla.
+4. Descargá la **planilla de ejemplo** del módulo 2 (o preparate una copia de una planilla propia, sin datos personales) para practicar desde el primer módulo.
+5. Guardá tu trabajo como archivo **.pbix** en una carpeta del curso. Ese archivo es tu tablero: lo vas a ir completando módulo a módulo.
+
+Si no lo encontrás:
+- [Guía oficial: obtener Power BI Desktop](https://learn.microsoft.com/es-es/power-bi/fundamentals/desktop-get-the-desktop)
+- [Guía oficial: introducción a Power BI Desktop](https://learn.microsoft.com/es-es/power-bi/fundamentals/desktop-getting-started)
+- Power BI Desktop funciona solo en Windows. Si usás Mac, necesitás una computadora con Windows (por ejemplo, la de tu institución).
+:::`,
   modules: [
     // ───────────────────────── MÓDULO 1 ─────────────────────────
     {
@@ -66,6 +78,20 @@ La aprobación «sobre inscriptos» y «sobre los que rindieron» pueden diferir
 ## Menos es más
 
 Un tablero de gestión con **5 a 7 indicadores** bien definidos sirve más que uno con 30. Cada indicador tiene que tener alguien que lo mire y una decisión posible asociada.
+
+:::pasos Abrir tu planilla en Power BI por primera vez
+Antes de armar las fichas, mirá qué datos tenés de verdad para cada indicador.
+1. En la pestaña **Inicio**, elegí **Obtener datos** › **Libro de Excel** y abrí tu planilla.
+2. En la ventana **Navegador**, marcá la hoja o tabla que querés ver. A la derecha aparece una vista previa.
+3. Elegí **Cargar**. Más adelante vas a usar **Transformar datos** para ordenarla (módulo 2).
+4. Abrí la **Vista de tabla** (el ícono de tabla en la barra de la izquierda) y recorré las columnas: ¿está el dato que pide el numerador y el denominador de cada indicador?
+5. Anotá en cada ficha técnica la columna de origen. Si un dato no existe, la ficha lo dice: ese indicador todavía no se puede calcular.
+
+Si no lo encontrás:
+- [Guía oficial: conectarse a datos en Power BI Desktop](https://learn.microsoft.com/es-es/power-bi/connect-data/desktop-quickstart-connect-to-data)
+- Escribí el nombre de la opción (por ejemplo, «Obtener datos») en el cuadro **Buscar** de la parte superior de Power BI Desktop.
+- Pedile a Copilot u otra IA: «¿Dónde está la opción Obtener datos en la versión actual de Power BI Desktop?». Si la respuesta no coincide con lo que ves, la guía oficial manda.
+:::
 
 :::idea Para seguir aprendiendo
 Este curso mira los indicadores desde la gestión institucional. Si te interesa el seguimiento cotidiano dentro de una materia (alertas tempranas, intervenciones y mensajes de contacto), lo trabajamos en el curso **Evaluación y Seguimiento del Estudiante con IA**.
@@ -253,6 +279,36 @@ Conviene separar los datos en **tablas de hechos** (lo que pasa: inscripciones, 
 
 :::atencion Datos personales desde el primer paso
 Quitá en Power Query las columnas que el tablero no necesita: documento, domicilio, teléfono, correo. Reemplazá el nombre por un **código** de estudiante. Un tablero de gestión trabaja con datos agregados. Los datos personales completos quedan en el sistema de origen. La Ley 25.326 exige que los datos se usen para la finalidad para la que fueron recolectados y con medidas de seguridad.
+:::
+
+:::pasos Ordenar la planilla en Power Query
+1. **Inicio** › **Obtener datos** › **Libro de Excel**. En el **Navegador**, elegí la hoja y tocá **Transformar datos** (no Cargar). Se abre el **Editor de Power Query**.
+2. Si los encabezados no están en la primera fila: **Quitar filas** › **Quitar filas superiores** y después **Usar la primera fila como encabezado**.
+3. Seleccioná las columnas que **no** son fechas (código, materia), hacé clic derecho y elegí **Anulación de dinamización de otras columnas** (en algunas versiones figura como «Despivotar otras columnas»). Renombrá las dos columnas nuevas como Fecha y Presente.
+4. Para unificar nombres, clic derecho en la columna › **Reemplazar valores** («Matematica 1» por «Matemática I»).
+5. Revisá el **tipo de dato** de cada columna con el ícono que está a la izquierda del encabezado (fecha, número entero, texto).
+6. Quitá las columnas con datos personales: clic derecho › **Quitar**.
+7. Si tenés una hoja por mes, repetí con cada una y unilas con **Anexar consultas**.
+8. Mirá el panel **Pasos aplicados** a la derecha: ahí queda todo registrado. Terminá con **Cerrar y aplicar**.
+
+Si no lo encontrás:
+- [Guía oficial: despivotar (anular la dinamización de) columnas](https://learn.microsoft.com/es-es/power-query/unpivot-column)
+- [Guía oficial: reemplazar valores](https://learn.microsoft.com/es-es/power-query/replace-values)
+- Escribí el nombre de la transformación en el cuadro **Buscar** de la parte superior, o pedile a Copilot u otra IA: «¿Dónde está Anular dinamización de columnas en la versión actual de Power Query?».
+:::
+
+:::pasos Armar el modelo en estrella
+1. Cargá cada tabla por separado (hechos, estudiantes, materias), ya ordenada con Power Query.
+2. Creá la tabla calendario: pestaña **Modelado** › **Nueva tabla** y escribí, por ejemplo, Calendario = CALENDAR(DATE(2023,1,1), DATE(2026,12,31)). Agregá columnas de año y mes si las necesitás.
+3. Marcala como tabla de fechas: clic derecho sobre la tabla en el panel **Datos** › **Marcar como tabla de fechas** y elegí la columna de fecha.
+4. Abrí la **Vista de modelo** (el ícono de diagrama en la barra de la izquierda).
+5. Arrastrá el identificador de una dimensión (por ejemplo, CodigoMateria de Materias) hasta la misma columna de la tabla de hechos. Se crea la relación: «uno» del lado de la dimensión y «varios» del lado de los hechos.
+6. Para revisar o corregir, doble clic sobre la línea de la relación, o **Modelado** › **Administrar relaciones**.
+
+Si no lo encontrás:
+- [Guía oficial: crear y administrar relaciones](https://learn.microsoft.com/es-es/power-bi/transform-model/desktop-create-and-manage-relationships)
+- [Guía oficial: tablas de fechas](https://learn.microsoft.com/es-es/power-bi/transform-model/desktop-date-tables)
+- Buscá «Administrar relaciones» en el cuadro **Buscar** de la parte superior, o pedile a una IA que te indique dónde está en la versión actual.
 :::
 
 ## Dónde ayuda la IA
@@ -649,6 +705,22 @@ Las tasas y los porcentajes van como **medidas**, no como columnas calculadas. U
 - **Contexto en cada número**: comparalo con el año anterior, la meta o el promedio.
 - **Orden**: barras de mayor a menor, salvo que el orden sea temporal.
 
+:::pasos Crear una medida y mostrarla en un gráfico
+1. En el panel **Datos** (a la derecha), clic derecho sobre la tabla de hechos › **Nueva medida**. También está en la pestaña **Inicio** como **Nueva medida**.
+2. En la barra de fórmulas, arriba del lienzo, reemplazá «Medida =» por la fórmula completa (por ejemplo, la de Tasa de aprobación) y confirmá con Enter. La medida aparece en la lista con un ícono de calculadora.
+3. Con la medida seleccionada, en la cinta de herramientas que aparece arriba, elegí el formato **Porcentaje** y la cantidad de decimales.
+4. Hacé clic en un espacio vacío del lienzo y elegí una visualización en el panel **Visualizaciones** (tarjeta, gráfico de líneas, gráfico de barras, tabla).
+5. Arrastrá los campos a los casilleros del panel: la medida en **Valores** (o **Eje Y**) y la materia o el período en **Eje X** o **Categoría**.
+6. Con la visualización seleccionada, entrá en **Formato** (el ícono de pincel) › **General** › **Título** y escribí el título que dice el mensaje.
+7. Para ordenar las barras: menú **Más opciones** (los tres puntos de la visualización) › **Ordenar eje**.
+8. Para marcar alertas en una tabla: en el panel Visualizaciones, desplegá la flecha junto a la medida › **Formato condicional** › **Color de fondo** o **Iconos**.
+
+Si no lo encontrás:
+- [Guía oficial: crear medidas propias (tutorial)](https://learn.microsoft.com/es-es/power-bi/transform-model/desktop-tutorial-create-measures)
+- [Guía oficial: formato condicional en tablas](https://learn.microsoft.com/es-es/power-bi/create-reports/desktop-conditional-table-formatting)
+- Buscá «Nueva medida» en el cuadro **Buscar** de la parte superior, o pedile a Copilot u otra IA: «¿Dónde creo una medida en la versión actual de Power BI Desktop?».
+:::
+
 ## Dónde ayuda la IA
 
 Copilot en Power BI (según la licencia) y otros asistentes pueden **escribir y explicar medidas DAX** a partir de una descripción en castellano y sugerir visualizaciones. Es una gran ayuda para aprender, pero **verificá siempre el resultado** con un cálculo manual sobre un subconjunto pequeño: una medida que «funciona» puede calcular otra cosa.`,
@@ -825,6 +897,24 @@ Antes de publicar, mostralo a dos o tres personas que lo van a usar y pediles qu
 - Compartí solo con quienes lo necesitan, con sus cuentas institucionales.
 - Si distintas personas deben ver distintos datos (por ejemplo, cada coordinación su carrera), usá **seguridad de nivel de fila**.
 - Mostrá datos agregados. Si un grupo es muy pequeño, un porcentaje puede identificar a una persona.
+:::
+
+:::pasos Armar la página y compartir el tablero
+1. Agregá una **Segmentación** desde el panel **Visualizaciones** y arrastrale el campo de cohorte, carrera o período. Repetí para cada filtro principal.
+2. Ubicá las piezas en Z: filtros y título arriba, tarjetas en la primera fila, tendencias al centro y la tabla de detalle abajo.
+3. Para decidir qué filtra a qué: seleccioná una visualización y elegí **Formato** › **Editar interacciones**. Sobre las demás aparecen íconos para filtrar o no filtrar.
+4. Para el detalle al pasar el cursor: en **Formato** de la visualización, activá **Información sobre herramientas** y sumá campos en su casillero.
+5. Probá el tablero con dos o tres personas antes de compartirlo.
+6. Para publicar con cuenta institucional: **Inicio** › **Publicar** y elegí el **área de trabajo** de la institución. Hace falta una licencia que la institución administra.
+7. Si distintas personas deben ver distintos datos: **Modelado** › **Administrar roles** para definir los filtros. Los usuarios se asignan después, en el servicio web de Power BI.
+8. Sin licencia para publicar: compartí el archivo .pbix con quien tenga Power BI Desktop, o exportalo con **Archivo** › **Exportar** › **Exportar a PDF**.
+
+Si no lo encontrás:
+- [Guía oficial: segmentaciones](https://learn.microsoft.com/es-es/power-bi/visuals/power-bi-visualization-slicers)
+- [Guía oficial: cambiar cómo interactúan las visualizaciones](https://learn.microsoft.com/es-es/power-bi/create-reports/service-reports-visual-interactions)
+- [Guía oficial: seguridad de nivel de fila](https://learn.microsoft.com/es-es/fabric/security/service-admin-row-level-security)
+- [Guía oficial: exportar a PDF](https://learn.microsoft.com/es-es/power-bi/collaborate-share/end-user-pdf)
+- Buscá la opción en el cuadro **Buscar** de la parte superior, o pedile a una IA que te indique dónde está en la versión actual.
 :::
 
 ## La IA como asistente de diseño

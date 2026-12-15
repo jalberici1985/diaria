@@ -107,6 +107,8 @@ export type CourseContent = {
   outcomes: string[];
   /** Herramientas del curso, con su enlace oficial (verificado), para tener a mano desde la presentación */
   herramientas: { name: string; url: string; note: string }[];
+  /** «Primeros pasos» en la presentación del curso: recuadro :::pasos para instalar o abrir la herramienta (markdown de las lecturas) */
+  primerosPasos: string;
   modules: Module[];
   deliverable: {
     title: string;

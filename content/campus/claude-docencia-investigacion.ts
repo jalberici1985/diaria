@@ -15,6 +15,16 @@ const curso: CourseContent = {
     { name: "Claude", url: "https://claude.ai", note: "Donde vas a trabajar todo el curso. Con la cuenta gratuita alcanza para empezar." },
     { name: "Centro de ayuda de Claude", url: "https://support.claude.com", note: "Guías oficiales sobre proyectos, artefactos y planes, en inglés." },
   ],
+  primerosPasos: `:::pasos Crear tu cuenta y dejar Claude listo
+1. Entrá en claude.ai desde la computadora (o instalá la app de Claude en el celular) y creá tu cuenta con tu correo. El plan gratuito alcanza para hacer el curso.
+2. Abrí la **configuración** (desde tu nombre o tu inicial) y revisá el idioma de la aplicación.
+3. En la misma configuración, buscá la sección de **capacidades** y activá la creación de archivos y artefactos. La vas a necesitar desde el módulo 2.
+4. Tené a mano en tu computadora el programa de una materia y una o dos lecturas en PDF. Son el material con el que vas a trabajar todo el curso.
+
+Si no lo encontrás:
+- [Centro de ayuda de Claude](https://support.claude.com) (en inglés: el navegador te ofrece traducirlo)
+- Pedile a Claude mismo: «¿Dónde está la opción X en la versión actual de Claude?». Si su respuesta no coincide con lo que ves, la guía oficial manda.
+:::`,
   modules: [
     // ───────────────────────── MÓDULO 1 ─────────────────────────
     {
@@ -72,7 +82,21 @@ Rara vez el primer resultado es el final. Funciona mejor una conversación en tr
 
 1. **Borrador**: pedí la secuencia completa.
 2. **Crítica**: pedile que revise su propia propuesta con tus criterios ("¿qué clase tiene demasiada carga?, ¿dónde no hay evidencia de aprendizaje?").
-3. **Ajuste**: corregí vos lo que no te convence y pedí la versión final en el formato que vas a usar.`,
+3. **Ajuste**: corregí vos lo que no te convence y pedí la versión final en el formato que vas a usar.
+
+:::pasos Armar el proyecto de tu materia
+1. En la barra lateral de Claude, entrá en **Proyectos** y elegí crear uno nuevo. Ponele el nombre de la materia.
+2. Escribí las **instrucciones del proyecto**: quién sos, la materia, el nivel, el tono y la regla de usar solo la bibliografía adjunta.
+3. Sumá al **conocimiento** del proyecto (botón **+**) el programa y las lecturas en PDF.
+4. Dentro del proyecto, abrí una conversación nueva y hacé tu pedido con las seis partes de esta lectura.
+5. Iterá en la misma conversación: pedí la revisión con criterios y después la versión final.
+
+Si no lo encontrás:
+- [Guía oficial: crear y administrar proyectos](https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects) (en inglés)
+- [Guía oficial: subir archivos a Claude](https://support.claude.com/en/articles/8241126-upload-files-to-claude) (en inglés)
+- Si tu plan no tiene Proyectos, trabajá en una conversación común: adjuntá los archivos con el botón **+** y pegá las instrucciones al comienzo.
+- Pedile a Claude mismo: «¿Dónde está la opción X en la versión actual de Claude?». Si su respuesta no coincide con lo que ves, la guía oficial manda.
+:::`,
         },
         {
           kind: "esquema",
@@ -274,7 +298,21 @@ El pedido sigue la misma lógica de las seis partes del módulo 1, con tres preg
 Un artefacto se prueba **como si fueras estudiante**: recorré todos los caminos, equivocate a propósito y leé cada devolución. Revisá tres cosas: que el contenido sea correcto (los errores conceptuales se cuelan con facilidad), que las explicaciones remitan a tus materiales y que se entienda sin tu ayuda. Pedí cambios concretos hasta que te convenza.
 
 :::atencion Las funciones cambian
-La manera de compartir un artefacto, los formatos y las opciones disponibles dependen del plan y se actualizan seguido. Por eso en este curso no te indicamos botones: describí lo que necesitás y pedile a Claude que te explique cómo compartirlo o descargarlo en tu versión.
+La manera de compartir un artefacto, los formatos y las opciones disponibles dependen del plan y se actualizan seguido. Por eso abajo te indicamos los pasos generales, sin detalles de pantalla, y dónde consultar si algo no coincide en tu versión.
+:::
+
+:::pasos Crear, probar y compartir un artefacto
+1. Verificá que la creación de artefactos esté activada en **Configuración** › **Capacidades**.
+2. En una conversación (mejor dentro del proyecto de tu materia), adjuntá la lectura y hacé el pedido completo con interacción, devolución y condiciones.
+3. El artefacto se abre en un panel al lado del chat. Probalo ahí mismo como si fueras estudiante.
+4. Para corregir, escribí en el chat qué querés cambiar. Cada cambio genera una versión nueva y podés volver a las anteriores.
+5. Cuando te convenza, usá la opción **Compartir** o **Publicar** del artefacto para obtener un enlace. Los artefactos empiezan siendo privados.
+6. Abrí el enlace en otra ventana (o en el celular) para comprobar que se ve bien antes de pasárselo a tus estudiantes.
+
+Si no lo encontrás:
+- [Guía oficial: qué son los artefactos y cómo usarlos](https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them) (en inglés)
+- [Guía oficial: compartir artefactos](https://support.claude.com/en/articles/9547008-share-artifacts) (en inglés)
+- Pedile a Claude mismo: «¿Dónde está la opción X en la versión actual de Claude?». Si su respuesta no coincide con lo que ves, la guía oficial manda.
 :::
 
 :::idea Para seguir aprendiendo
@@ -554,6 +592,18 @@ Ninguna herramienta arregla una rúbrica floja. Antes de automatizar, revisá tr
 - **Descriptores observables**: «cita al menos dos autores de la unidad y los relaciona» en lugar de «usa las fuentes de manera adecuada».
 - **Pesos que reflejan lo central**: lo más importante de la tarea vale más.
 
+:::pasos De la rúbrica a la herramienta que calcula
+1. Abrí una conversación en el proyecto de tu materia y pegá la rúbrica completa (criterios, niveles, descriptores y ponderación).
+2. Pedí el artefacto con las reglas de cálculo escritas, por ejemplo: «cada criterio vale tanto, se redondea así, se aprueba con tanto».
+3. En el panel del artefacto, cargá tres casos de prueba: uno con todo en el nivel más alto, uno con todo en el más bajo y uno mixto. Hacé la cuenta a mano y compará.
+4. Si algo no coincide, describí el error en el chat («con estos niveles debería dar 7 y da 8») y pedí la corrección.
+5. Para guardar las notas, copiá el resultado a tu planilla habitual: el artefacto no reemplaza tu registro.
+
+Si no lo encontrás:
+- [Guía oficial: qué son los artefactos y cómo usarlos](https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them) (en inglés)
+- Pedile a Claude mismo: «¿Dónde está la opción X en la versión actual de Claude?». Si su respuesta no coincide con lo que ves, la guía oficial manda.
+:::
+
 :::idea Para seguir aprendiendo
 Diseñar, alinear y calibrar rúbricas en profundidad es uno de los ejes del curso **Evaluación y Seguimiento del Estudiante con IA**. Acá nos concentramos en lo que Claude permite hacer con una rúbrica ya construida.
 :::
@@ -754,7 +804,22 @@ Avisá a tus estudiantes que el asistente es una herramienta de IA, que puede eq
 
 ## Investigación: Claude como asistente de lectura
 
-Para la tarea de investigación vale el mismo principio. Un proyecto con tus papers de referencia te permite pedir comparaciones entre autores, identificar huecos en una revisión o revisar la coherencia entre objetivos, metodología y conclusiones de tu propio texto. Siempre con **verificación**: cada afirmación que vaya a un texto académico se chequea contra la fuente original.`,
+Para la tarea de investigación vale el mismo principio. Un proyecto con tus papers de referencia te permite pedir comparaciones entre autores, identificar huecos en una revisión o revisar la coherencia entre objetivos, metodología y conclusiones de tu propio texto. Siempre con **verificación**: cada afirmación que vaya a un texto académico se chequea contra la fuente original.
+
+:::pasos Configurar el tutor en un proyecto
+1. Creá un proyecto nuevo solo para el tutor (por ejemplo, «Tutor de lectura · Unidad 2»).
+2. Pegá en las **instrucciones del proyecto** las cinco capas: propósito, fuentes, comportamiento, límites y evaluación.
+3. Subí al **conocimiento** del proyecto únicamente el material cerrado: programa, lecturas y guías de trabajo.
+4. Abrí una conversación dentro del proyecto y hacé las pruebas típicas y difíciles. Anotá cada respuesta.
+5. Ajustá las instrucciones y repetí las pruebas hasta que el tutor responda como esperás.
+6. Para que lo usen tus estudiantes, pedile a Claude que convierta las instrucciones en un artefacto de tutor y compartilo con su enlace. También podés darles las instrucciones para que armen su propio proyecto.
+7. Para el estilo de respuesta que guía con preguntas, buscá el selector de **estilo** o **modo de aprendizaje** debajo del cuadro de texto.
+
+Si no lo encontrás:
+- [Guía oficial: qué son los proyectos](https://support.claude.com/en/articles/9517075-what-are-projects) (en inglés)
+- [Guía oficial: compartir artefactos](https://support.claude.com/en/articles/9547008-share-artifacts) (en inglés)
+- Pedile a Claude mismo: «¿Dónde está la opción X en la versión actual de Claude?». Si su respuesta no coincide con lo que ves, la guía oficial manda.
+:::`,
         },
         {
           kind: "esquema",

@@ -17,6 +17,17 @@ const curso: CourseContent = {
     { name: "Claude", url: "https://claude.ai", note: "Asistente de IA para fichar lecturas y armar apuntes." },
     { name: "Gemini", url: "https://gemini.google.com", note: "Asistente de IA de Google, otra opción para las mismas tareas." },
   ],
+  primerosPasos: `:::pasos Instalar Zotero y su conector
+1. Descargá **Zotero** desde el enlace de «Lo que vas a usar» e instalalo en tu computadora (Windows, Mac o Linux). Es gratuito.
+2. Desde la misma página, instalá el **Zotero Connector** para tu navegador (Chrome, Firefox, Edge o Safari). Aparece como un botón nuevo en la barra del navegador.
+3. Creá una cuenta gratuita en zotero.org y, en la configuración de Zotero, activá la **sincronización** con esa cuenta. Así tu biblioteca queda respaldada.
+4. Si usás Word, cerralo antes de abrir Zotero por primera vez: Zotero instala solo su complemento y aparece una pestaña **Zotero** en Word.
+5. Si Zotero no está en castellano, cambiá el idioma desde su configuración (sección **General**) y reinicialo.
+
+Si no lo encontrás:
+- [Guía oficial: primeros pasos con Zotero](https://www.zotero.org/start) (en inglés: el navegador te ofrece traducirla)
+- Pedile a Claude o a Gemini: «¿Dónde está la opción X en la versión actual de Zotero?». Si la respuesta no coincide con lo que ves, la guía oficial manda.
+:::`,
   modules: [
     // ───────────────────────── MÓDULO 1 ─────────────────────────
     {
@@ -64,6 +75,19 @@ Usá la IA para **ampliar palabras de búsqueda**, traducir conceptos o sugerir 
 
 :::atencion Los metadatos también se verifican
 Zotero guarda lo que encuentra en la página. Revisá autor, año, título y DOI de cada referencia antes de citar: un error en los metadatos se repite en todas las bibliografías.
+:::
+
+:::pasos Guardar referencias y ordenar tu biblioteca
+1. Abrí Zotero (tiene que estar abierto para que el conector guarde).
+2. Creá una **colección** para el curso: clic derecho sobre **Mi biblioteca** › nueva colección.
+3. Buscá en Google Académico o en una revista. En la página del artículo, tocá el botón del **Zotero Connector** en el navegador: se guarda la referencia con sus datos y, si está disponible, el PDF.
+4. Si tenés un DOI, usá el botón de la varita mágica de Zotero (agregar elemento por identificador) y pegalo.
+5. Si arrastrás un PDF suelto, hacé clic derecho sobre él y elegí recuperar los metadatos del PDF.
+6. Revisá en el panel derecho autor, año, título y DOI de cada referencia, y agregá **etiquetas** abajo (por tema o «por leer»).
+
+Si no lo encontrás:
+- [Guía oficial: lo básico de Zotero](https://www.zotero.org/support/quick_start_guide) (en inglés: el navegador te ofrece traducirla)
+- Pedile a Claude o a Gemini: «¿Dónde está la opción X en la versión actual de Zotero?». Si la respuesta no coincide con lo que ves, la guía oficial manda.
 :::`,
         },
         {
@@ -264,6 +288,19 @@ Un resumen generado no reemplaza la lectura: puede omitir matices, aplanar debat
 ## Fichas en Zotero
 
 Podés guardar la ficha como **nota** dentro de la referencia en Zotero. Así queda junto al PDF y sus subrayados. Además, aparece cuando buscás por autor, tema o etiqueta. Las anotaciones hechas en el lector de Zotero pueden convertirse en una nota, con el número de página incluido.
+
+:::pasos Fichar dentro de Zotero
+1. Hacé doble clic sobre el PDF de una referencia: se abre el lector de Zotero.
+2. Subrayá con los colores de la barra superior. Podés usar un color por tipo de idea (tesis, dato, cita textual).
+3. Para comentar un subrayado, escribí en la anotación que aparece en el panel izquierdo.
+4. Para la ficha, creá una **nota** asociada a la referencia (botón de nota en el panel derecho o clic derecho sobre la referencia).
+5. Para llevar tus subrayados a la ficha, usá la opción de agregar nota a partir de las anotaciones: cada fragmento queda con su número de página.
+6. Completá la ficha con las tres voces separadas: lo que dice el autor, la cita textual y tu comentario.
+
+Si no lo encontrás:
+- [Guía oficial: lo básico de Zotero](https://www.zotero.org/support/quick_start_guide) (en inglés: el navegador te ofrece traducirla)
+- Pedile a Claude o a Gemini: «¿Dónde está la opción X en la versión actual de Zotero?». Si la respuesta no coincide con lo que ves, la guía oficial manda.
+:::
 
 :::idea Para seguir aprendiendo
 Acá fichamos texto por texto. Si querés trabajar con varias fuentes a la vez, hacer preguntas que las comparen y verificar cada cita en un mismo cuaderno, ese es el centro del curso **Gemini Notebook en Educación Superior**.
@@ -491,6 +528,19 @@ Cada idea tomada de un autor lleva su cita, aunque la paráfrasis la haya redact
 
 El mismo contenido puede convertirse en una presentación, una guía de estudio, una infografía o un resumen en audio. Conviene producir primero el **apunte** (el texto completo y citado) y derivar los otros formatos desde ahí.
 
+:::pasos Citar y armar la bibliografía en tu apunte
+1. Abrí tu procesador de texto con Zotero abierto. En Word aparece la pestaña **Zotero**. En Google Docs, el menú **Zotero** lo agrega el conector.
+2. Ubicá el cursor donde va la cita y elegí agregar o editar cita. La primera vez, elegí el estilo **APA 7.ª edición**.
+3. En la ventana de búsqueda, escribí el autor o una palabra del título, elegí la referencia y, si hace falta, agregá la página.
+4. Al final del documento, elegí agregar o editar bibliografía: se arma sola con todo lo que citaste y se actualiza si sumás citas.
+5. No edites la bibliografía a mano: si algo está mal, corregilo en Zotero y actualizá el documento desde la misma pestaña.
+
+Si no lo encontrás:
+- [Guía oficial: Zotero con Google Docs](https://www.zotero.org/support/google_docs) (en inglés: el navegador te ofrece traducirla)
+- [Guía oficial: si no aparece la pestaña en Word](https://www.zotero.org/support/word_processor_plugin_troubleshooting) (en inglés: el navegador te ofrece traducirla)
+- Pedile a Claude o a Gemini: «¿Dónde está la opción X en la versión actual de Zotero?». Si la respuesta no coincide con lo que ves, la guía oficial manda.
+:::
+
 :::idea Para seguir aprendiendo
 Guías de estudio, tarjetas y resúmenes en audio generados a partir de tus fuentes se trabajan en profundidad en el curso **Gemini Notebook en Educación Superior**. Este curso se concentra en el apunte propio y su bibliografía.
 :::`,
@@ -674,7 +724,19 @@ Las herramientas de IA no pueden figurar como autoras: no pueden asumir responsa
 - Todas las citas textuales tienen página y fueron comparadas con la fuente.
 - Los datos numéricos tienen fuente.
 - El uso de IA está declarado.
-- La bibliografía y las citas en el texto coinciden (sin referencias huérfanas).`,
+- La bibliografía y las citas en el texto coinciden (sin referencias huérfanas).
+
+:::pasos Verificar una referencia de punta a punta
+1. Copiá el título exacto entre comillas y buscalo en Google Académico. Si no aparece en ninguna parte, desconfiá.
+2. Si tiene DOI, pegalo en el navegador después de https://doi.org/ y comprobá que abra el artículo correcto.
+3. Compará autor, año, título y revista con la referencia que tenés. Corregí en Zotero lo que no coincida.
+4. Abrí el texto y buscá la cita o el dato que vas a usar (en un PDF, con Ctrl+F o Cmd+F). Anotá la página.
+5. En Zotero, marcá la referencia con una etiqueta «verificada».
+
+Si no lo encontrás:
+- [Guía oficial: lo básico de Zotero](https://www.zotero.org/support/quick_start_guide) (en inglés: el navegador te ofrece traducirla)
+- Pedile a Claude o a Gemini: «¿Dónde está la opción X en la versión actual de Zotero?». Si la respuesta no coincide con lo que ves, la guía oficial manda.
+:::`,
         },
         {
           kind: "presentacion",

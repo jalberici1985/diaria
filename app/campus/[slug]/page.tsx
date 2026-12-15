@@ -1,3 +1,4 @@
+import Markdown from "@/components/campus/Markdown";
 import Image from "next/image";
 import Link from "next/link";
 import CampusBar from "@/components/campus/CampusBar";
@@ -118,6 +119,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
                 </ol>
               </div>
             </div>
+            <Markdown source={content.primerosPasos} />
             <div className="rounded-2xl border border-line bg-white p-5">
               <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-slate-500">Tu avance</p>
               <ProgressBar value={pct} />

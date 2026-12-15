@@ -14,6 +14,16 @@ const curso: CourseContent = {
     { name: "Gemini Notebook (ex NotebookLM)", url: "https://notebooklm.google.com", note: "Entrás con tu cuenta de Google. La dirección anterior redirige sola a la herramienta." },
     { name: "Centro de ayuda de Gemini Notebook", url: "https://support.google.com/notebooklm", note: "Ayuda oficial de Google sobre fuentes, cuadernos y resúmenes en audio." },
   ],
+  primerosPasos: `:::pasos Entrar a Gemini Notebook y dejarlo listo
+1. Entrá en notebooklm.google.com con tu cuenta de Google (personal o institucional). En el celular, instalá la app de Gemini Notebook.
+2. Si la página no está en castellano, cambiá el idioma desde la configuración de tu cuenta de Google.
+3. Prepará en una carpeta (o en Google Drive) las fuentes de una unidad de tu materia: programa, dos o tres lecturas en PDF y, si querés, un video público de YouTube con subtítulos.
+4. Revisá que ninguna fuente tenga datos personales de estudiantes.
+
+Si no lo encontrás:
+- [Guía oficial: crear un cuaderno](https://support.google.com/notebooklm/answer/16206563?hl=es-419)
+- Pedile a Gemini: «¿Dónde está la opción X en la versión actual de Gemini Notebook?». Si la respuesta no coincide con lo que ves, la guía oficial manda.
+:::`,
   modules: [
     // ───────────────────────── MÓDULO 1 ─────────────────────────
     {
@@ -61,7 +71,20 @@ Cargá material que tengas derecho a usar con tus estudiantes. No subas planilla
 
 ## Lo que cambió en 2026
 
-En julio de 2026, NotebookLM pasó a llamarse **Gemini Notebook**. Según Google, es el mismo producto: los cuadernos y los enlaces anteriores siguen funcionando. Ahora también se puede llegar a ellos desde la app de Gemini y la Búsqueda, además de ejecutar código para analizar datos. Si encontrás material o tutoriales que dicen «NotebookLM», hablan de esta misma herramienta. Los nombres de menús y los límites de fuentes varían según el plan y la versión, así que en este curso nos concentramos en **criterios** que sirven más allá de dónde esté cada botón.`,
+En julio de 2026, NotebookLM pasó a llamarse **Gemini Notebook**. Según Google, es el mismo producto: los cuadernos y los enlaces anteriores siguen funcionando. Ahora también se puede llegar a ellos desde la app de Gemini y la Búsqueda, además de ejecutar código para analizar datos. Si encontrás material o tutoriales que dicen «NotebookLM», hablan de esta misma herramienta. Los nombres de menús y los límites de fuentes varían según el plan y la versión, así que en este curso nos concentramos en **criterios** que sirven más allá de dónde esté cada botón, y en cada módulo te dejamos los pasos generales con la guía oficial.
+
+:::pasos Crear el cuaderno y cargar las fuentes
+1. En la pantalla de inicio, elegí crear un cuaderno nuevo. Se abre una ventana para subir la primera fuente.
+2. Subí los PDF, elegí documentos de Google Drive, pegá un enlace web o de YouTube, o pegá texto copiado.
+3. Para sumar más, usá **+ Agregar** en el panel **Fuentes**.
+4. Cambiá el título del cuaderno por uno que diga la materia y la unidad (tocá el título arriba a la izquierda).
+5. Abrí cada fuente desde el panel para revisar que se haya leído bien. Si un PDF escaneado aparece vacío o con errores, buscá una versión con texto.
+6. Con las casillas de cada fuente elegís cuáles usa el chat en cada pregunta.
+
+Si no lo encontrás:
+- [Guía oficial: agregar fuentes a tu cuaderno](https://support.google.com/notebooklm/answer/16215270?hl=es-419)
+- Pedile a Gemini: «¿Dónde está la opción X en la versión actual de Gemini Notebook?». Si la respuesta no coincide con lo que ves, la guía oficial manda.
+:::`,
         },
         {
           kind: "esquema",
@@ -235,6 +258,18 @@ Cuando una respuesta te sirve, guardala como **nota** dentro del cuaderno. Las n
 ## Uso con estudiantes
 
 Una actividad muy formativa es darles a tus estudiantes una respuesta del cuaderno **con un error plantado** y pedirles que lo encuentren con las citas. Entrena exactamente la habilidad que más necesitan con estas herramientas: leer críticamente y volver a la fuente.
+
+:::pasos Preguntar, verificar y guardar notas
+1. Marcá en el panel **Fuentes** los documentos que querés cruzar.
+2. Escribí la pregunta en el cuadro del chat, abajo al centro.
+3. En la respuesta, tocá los números de cita: se abre el fragmento exacto de la fuente. Leelo completo antes de dar la afirmación por buena.
+4. Si la respuesta te sirve, guardala como **nota** con la opción que aparece debajo de la respuesta.
+5. Las notas aparecen en el panel de la derecha (**Studio**). Desde ahí podés editarlas y anotar si ya las verificaste.
+
+Si no lo encontrás:
+- [Guía oficial: usar el chat](https://support.google.com/notebooklm/answer/16179559?hl=es-419)
+- Pedile a Gemini: «¿Dónde está la opción X en la versión actual de Gemini Notebook?». Si la respuesta no coincide con lo que ves, la guía oficial manda.
+:::
 
 :::idea Para seguir aprendiendo
 Si querés llevar estas síntesis a fichas de lectura y a un apunte propio citado en APA, con una biblioteca ordenada en Zotero, eso lo trabajamos en el curso **IA para la Elaboración de Apuntes y la Gestión Bibliográfica**.
@@ -602,6 +637,17 @@ Proponé un esquema de práctica distribuida: tarjetas el día de la clase, el c
 
 Según la versión, el cuaderno también ofrece un modo de **guía de aprendizaje** que, en lugar de dar respuestas, hace preguntas abiertas y acompaña paso a paso. Es una buena opción para que tus estudiantes estudien con el cuaderno sin que la herramienta piense por ellos.
 
+:::pasos Generar la guía y los materiales de práctica
+1. En el panel **Studio** (a la derecha), buscá los **informes** y elegí **Guía de estudio**, o la opción de crear un informe propio para escribir tus instrucciones.
+2. Para tarjetas, cuestionarios o mapas mentales, usá los botones del mismo panel. Muchos tienen un ícono de lápiz para personalizar antes de generar: indicá el nivel, el foco y la cantidad.
+3. Abrí lo generado y revisalo con la tabla de esta lectura: corregí preguntas que se respondan copiando una frase o opciones absurdas.
+4. Para usarlo en clase, copiá el texto a tu documento o compartí el cuaderno (botón **Compartir**, arriba a la derecha) con permiso de lectura.
+
+Si no lo encontrás:
+- [Guía oficial: crear un cuaderno y usar sus funciones](https://support.google.com/notebooklm/answer/16206563?hl=es-419)
+- Pedile a Gemini: «¿Dónde está la opción X en la versión actual de Gemini Notebook?». Si la respuesta no coincide con lo que ves, la guía oficial manda.
+:::
+
 :::idea Para seguir aprendiendo
 Una guía de estudio acompaña a un texto, no lo reemplaza. Si lo que necesitás es escribir tu propio apunte de la materia, con tu voz y bibliografía verificada, el curso **IA para la Elaboración de Apuntes y la Gestión Bibliográfica** se dedica a eso.
 :::`,
@@ -811,7 +857,20 @@ Tres usos que funcionan:
 
 - **Antes de la clase**: el audio como anticipación, con dos preguntas para traer respondidas.
 - **Después de la clase**: el audio como repaso, junto con las tarjetas del módulo anterior.
-- **Como objeto de análisis**: pedir a los estudiantes que encuentren una simplificación o un error del audio comparándolo con el texto.`,
+- **Como objeto de análisis**: pedir a los estudiantes que encuentren una simplificación o un error del audio comparándolo con el texto.
+
+:::pasos Personalizar, generar y descargar el resumen en audio
+1. En el panel **Studio**, buscá **Resumen en audio** y tocá el ícono de lápiz para personalizarlo antes de generar.
+2. Elegí el formato (conversación en profundidad, resumen breve, crítica o debate), el idioma y la duración.
+3. Escribí en el cuadro de instrucciones la audiencia, el foco, el tono, qué evitar y el cierre.
+4. Generá y esperá unos minutos. Podés seguir trabajando mientras tanto.
+5. Escuchalo entero con la lista de esta lectura. Si hay que corregir, ajustá las instrucciones y generá de nuevo.
+6. Para compartirlo, usá el menú de tres puntos del audio: ahí está la opción de descarga.
+
+Si no lo encontrás:
+- [Guía oficial: generar un resumen en audio](https://support.google.com/notebooklm/answer/16212820?hl=es-419)
+- Pedile a Gemini: «¿Dónde está la opción X en la versión actual de Gemini Notebook?». Si la respuesta no coincide con lo que ves, la guía oficial manda.
+:::`,
         },
         {
           kind: "esquema",

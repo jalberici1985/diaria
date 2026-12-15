@@ -20,6 +20,7 @@ const course: CourseContent = {
   slug: "x",
   welcome: "",
   outcomes: [],
+  primerosPasos: "",
   herramientas: [],
   modules: [1, 2].map(() => ({
     title: "m",

@@ -16,6 +16,16 @@ const curso: CourseContent = {
     { name: "Gemini", url: "https://gemini.google.com", note: "Asistente de IA de Google, otra opción para las mismas tareas." },
     { name: "Hojas de cálculo de Google", url: "https://sheets.google.com", note: "Para la planilla de seguimiento del avance (también sirve Excel)." },
   ],
+  primerosPasos: `:::pasos Dejar listas las herramientas
+1. Elegí un asistente de IA para el curso: **Claude** (claude.ai) o **Gemini** (gemini.google.com). Creá la cuenta o entrá con tu cuenta de Google. Los planes gratuitos alcanzan.
+2. Entrá en **Hojas de cálculo de Google** (sheets.google.com) con tu cuenta de Google y creá una hoja en blanco para el registro de seguimiento del módulo 4.
+3. Prepará el material de una unidad: objetivo, una consigna que ya uses y, si tenés, respuestas de estudiantes **anonimizadas** («Estudiante 7» en lugar del nombre).
+
+Si no lo encontrás:
+- [Centro de ayuda de Claude](https://support.claude.com) (en inglés: el navegador te ofrece traducirlo)
+- [Guía oficial de Gemini: subir y analizar archivos](https://support.google.com/gemini/answer/14903178?hl=es-419)
+- Pedile a la misma IA: «¿Dónde está la opción X en la versión actual de esta aplicación?». Si la respuesta no coincide con lo que ves, la guía oficial manda.
+:::`,
   modules: [
     // ───────────────────────── MÓDULO 1 ─────────────────────────
     {
@@ -64,7 +74,20 @@ La IA puede redactar, pero el juicio sobre el trabajo es tuyo. Y nunca subas a u
 
 ## Devolución a tiempo
 
-Una devolución sirve si llega **antes** de la próxima tarea. Por eso conviene planificar los momentos formativos en el cronograma, con fechas, igual que los exámenes.`,
+Una devolución sirve si llega **antes** de la próxima tarea. Por eso conviene planificar los momentos formativos en el cronograma, con fechas, igual que los exámenes.
+
+:::pasos Un espacio de trabajo para tus devoluciones
+1. En Claude, creá un **proyecto** para tu materia (en la barra lateral, **Proyectos**). En Gemini, podés trabajar en una conversación nueva.
+2. En las **instrucciones del proyecto** (o al comienzo de la conversación), escribí la materia, el nivel y las tres preguntas de la devolución: hacia dónde va, cómo viene y cuál es el próximo paso.
+3. Subí con el botón **+** la consigna y la rúbrica o los criterios. Nunca trabajos con datos personales.
+4. Para cada devolución, pegá tus anotaciones sobre un trabajo anonimizado y pedí un borrador. Revisalo y ajustalo con tu voz antes de enviarlo.
+5. Para agrupar errores frecuentes, pegá respuestas anónimas a un ticket de salida y pedí que las agrupe por tipo de error, con la cantidad de cada grupo.
+
+Si no lo encontrás:
+- [Guía oficial: proyectos en Claude](https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects) (en inglés)
+- [Guía oficial de Gemini: subir y analizar archivos](https://support.google.com/gemini/answer/14903178?hl=es-419)
+- Pedile a la misma IA: «¿Dónde está la opción X en la versión actual de esta aplicación?». Si la respuesta no coincide con lo que ves, la guía oficial manda.
+:::`,
         },
         {
           kind: "esquema",
@@ -238,7 +261,20 @@ Antes de usar un caso, pedile a una IA que lo resuelva. Si la respuesta obtiene 
 
 ## Evidencias de proceso
 
-Para que la evaluación muestre el aprendizaje del estudiante, sumá **evidencias de proceso**: borradores con fecha, notas de análisis, una breve defensa oral de la decisión, o una reflexión sobre qué cambió entre el borrador y la entrega. Y aclará en la consigna **qué uso de IA está permitido y cómo declararlo**.`,
+Para que la evaluación muestre el aprendizaje del estudiante, sumá **evidencias de proceso**: borradores con fecha, notas de análisis, una breve defensa oral de la decisión, o una reflexión sobre qué cambió entre el borrador y la entrega. Y aclará en la consigna **qué uso de IA está permitido y cómo declararlo**.
+
+:::pasos Diseñar el caso con la IA
+1. Abrí una conversación (en Claude, dentro del proyecto de tu materia) y adjuntá con el botón **+** el programa o la lectura de la unidad.
+2. Pedí tres casos breves con los cinco rasgos de esta lectura e indicá el nivel, el contexto y el producto que tiene que entregar el estudiante.
+3. Elegí uno y pedí que lo ajuste: más datos ambiguos, una decisión real, una evidencia de proceso.
+4. Resolvé vos el caso antes de usarlo. Si te lleva mucho más tiempo del previsto, pedí una versión más acotada.
+5. Copiá la versión final a tu documento de clase y agregá qué uso de IA está permitido y cómo se declara.
+
+Si no lo encontrás:
+- [Guía oficial: subir archivos a Claude](https://support.claude.com/en/articles/8241126-upload-files-to-claude) (en inglés)
+- [Guía oficial de Gemini: subir y analizar archivos](https://support.google.com/gemini/answer/14903178?hl=es-419)
+- Pedile a la misma IA: «¿Dónde está la opción X en la versión actual de esta aplicación?». Si la respuesta no coincide con lo que ves, la guía oficial manda.
+:::`,
         },
         {
           kind: "presentacion",
@@ -613,6 +649,18 @@ Un metaanálisis de 2023 encontró un efecto moderado y positivo de las rúbrica
 Usar la IA para **calificar** trabajos reales exige mucho cuidado: puede ser inconsistente, puede tener sesgos y los datos de estudiantes no deben salir de los sistemas institucionales. En este curso la usamos para **diseñar y calibrar** la rúbrica. La evaluación sigue siendo docente.
 :::
 
+:::pasos De la conversación a una rúbrica en tabla
+1. Pegá en la IA tu objetivo, la consigna y los criterios que ya tenés. Pedí la matriz como **tabla**, con criterios en filas y niveles en columnas.
+2. Pedí una segunda pasada: que marque los descriptores vagos y proponga versiones observables.
+3. Copiá la tabla de la respuesta y pegala en un documento o en Hojas de cálculo de Google: se pega con sus filas y columnas.
+4. Ajustá los descriptores con tu criterio y probá la rúbrica con dos trabajos anonimizados de distinto nivel.
+5. Pedí la versión para estudiantes como lista de autoevaluación y sumala a la consigna.
+
+Si no lo encontrás:
+- [Centro de ayuda de Claude](https://support.claude.com) (en inglés)
+- Pedile a la misma IA: «¿Dónde está la opción X en la versión actual de esta aplicación?». Si la respuesta no coincide con lo que ves, la guía oficial manda.
+:::
+
 :::idea Para seguir aprendiendo
 Una vez que tu rúbrica está calibrada, se puede convertir en una herramienta interactiva que calcula la nota y arma la devolución, o en una autoevaluación para estudiantes. Eso lo trabajamos con artefactos en el curso **Claude para Docencia e Investigación**.
 :::`,
@@ -795,7 +843,21 @@ El registro de seguimiento contiene datos personales y debe quedar en los sistem
 
 Una alerta indica que **algo** está pasando, no **quién es** un estudiante. Evitá rótulos como «estudiante en riesgo» en comunicaciones o reuniones: hablá de situaciones («tiene dos entregas pendientes») y no de personas.
 
-Para quien quiera ir más allá, el curso **Indicadores Académicos y Tableros de Control con Power BI** muestra cómo llevar estos datos a un tablero institucional.`,
+Para quien quiera ir más allá, el curso **Indicadores Académicos y Tableros de Control con Power BI** muestra cómo llevar estos datos a un tablero institucional.
+
+:::pasos Armar el registro con alertas en Hojas de cálculo de Google
+1. En la fila 1, escribí los encabezados: Estudiante (código), Asistencia 1, Asistencia 2, Entrega 1 y las demás columnas que vayas a registrar.
+2. Para cargar siempre igual, seleccioná una columna y elegí **Insertar** › **Desplegable** con las opciones P y A (o Entregó, Tarde, No entregó).
+3. Para marcar alertas, seleccioná las filas de datos y entrá en **Formato** › **Formato condicional**.
+4. En el panel de la derecha, elegí **La fórmula personalizada es** y escribí la regla de tu alerta. Por ejemplo, dos ausencias: =CONTAR.SI($B2:$C2;"A")>=2 (si tu hoja usa coma como separador, reemplazá el punto y coma por coma).
+5. Elegí un color de relleno suave y tocá **Listo**. Probalo con datos inventados antes de cargar los reales.
+6. Si una fórmula no te sale, describí tus columnas a la IA con datos inventados y pedile la regla.
+
+Si no lo encontrás:
+- [Guía oficial: reglas de formato condicional](https://support.google.com/docs/answer/78413?hl=es-419)
+- También podés pedirle ayuda a Gemini desde el panel lateral de Hojas de cálculo, si tu cuenta lo tiene.
+- Pedile a la misma IA: «¿Dónde está la opción X en la versión actual de esta aplicación?». Si la respuesta no coincide con lo que ves, la guía oficial manda.
+:::`,
         },
         {
           kind: "esquema",
