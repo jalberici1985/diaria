@@ -32,8 +32,30 @@ export type Resource = {
   lang?: "en";
 };
 
+/** Diapositiva de una mini presentación (instructivo visual que recorta el texto). */
+export type Slide =
+  | { tipo: "portada"; titulo: string; bajada?: string }
+  | { tipo: "tarjetas"; titulo: string; tarjetas: { icono: string; titulo: string; texto: string }[]; nota?: string }
+  | { tipo: "comparacion"; titulo: string; izq: { titulo: string; items: string[] }; der: { titulo: string; items: string[] } }
+  /** Pedido de ejemplo anotado: cada fragmento con su etiqueta (las etiquetas se pintan de colores distintos) */
+  | { tipo: "pedido"; titulo: string; fragmentos: { texto: string; etiqueta: string }[] }
+  /** Maqueta de una pantalla de celular (ejemplo ilustrativo de cómo se ve un material) */
+  | {
+      tipo: "pantalla";
+      titulo: string;
+      encabezado: string;
+      pregunta: string;
+      opciones: string[];
+      elegida: number;
+      devolucion: string;
+      nota?: string;
+    }
+  | { tipo: "lista"; titulo: string; items: string[]; nota?: string }
+  | { tipo: "cierre"; frase: string; bajada?: string };
+
 export type Step =
   | { kind: "lectura"; title: string; body: string }
+  | { kind: "presentacion"; title: string; intro: string; slides: Slide[] }
   | { kind: "esquema"; title: string; intro: string; diagram: Diagram; caption?: string }
   | {
       /** Video o podcast generado en NotebookLM. El enlace lo carga el administrador desde el campus (tabla module_media);

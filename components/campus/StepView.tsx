@@ -2,6 +2,7 @@ import type { Step } from "@/content/campus/types";
 import { mediaKind } from "@/lib/campus/media";
 import Markdown, { Inline } from "./Markdown";
 import MindMap from "./MindMap";
+import Presentacion from "./Presentacion";
 import MediaAdmin from "./MediaAdmin";
 import EntregaForm from "./EntregaForm";
 import Diagram from "./Diagram";
@@ -101,6 +102,16 @@ export default function StepView({ step, ctx }: { step: Step; ctx: StepContext }
         </div>
       );
     }
+    case "presentacion":
+      return (
+        <div className="space-y-4">
+          <p className="text-slate-700">{step.intro}</p>
+          <Presentacion
+            slides={step.slides}
+            avance={ctx.stepKey ? { slug: ctx.slug, stepKey: ctx.stepKey, done: !!ctx.done } : undefined}
+          />
+        </div>
+      );
     case "infografia":
       return (
         <div className="space-y-4">

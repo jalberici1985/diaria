@@ -15,6 +15,7 @@ import type { Step } from "@/content/campus/types";
 // Cada tipo de sección tiene su ícono y su fondo, para reconocerla de un vistazo.
 const ESTILO: Record<Step["kind"], { icono: string; caja: string }> = {
   lectura: { icono: "📖", caja: "border-line bg-white" },
+  presentacion: { icono: "🖼️", caja: "border-line bg-white" },
   esquema: { icono: "🧩", caja: "border-line bg-surf" },
   audiovisual: { icono: "🎬", caja: "border-line bg-white" },
   infografia: { icono: "🗺️", caja: "border-line bg-surf" },
@@ -73,7 +74,7 @@ export default async function ModulePage({ params }: { params: Promise<{ slug: s
               : c
           }
         />
-        {s.kind !== "practica" && s.kind !== "repaso" && s.kind !== "esquema" && s.kind !== "infografia" && (
+        {s.kind !== "practica" && s.kind !== "repaso" && s.kind !== "esquema" && s.kind !== "infografia" && s.kind !== "presentacion" && (
           <AutoDone
             slug={slug}
             stepKey={key}

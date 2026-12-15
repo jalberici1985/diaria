@@ -282,6 +282,101 @@ Un artefacto es tan bueno como la consigna que lo sostiene. Si querés profundiz
 :::`,
         },
         {
+          kind: "presentacion",
+          title: "Tu material interactivo, paso a paso",
+          intro: "Un recorrido visual por lo que leíste: de la idea al material listo para tus estudiantes.",
+          slides: [
+            {
+              tipo: "portada",
+              titulo: "Tu material interactivo, paso a paso",
+              bajada: "Módulo 2 · Materiales interactivos con artefactos",
+            },
+            {
+              tipo: "comparacion",
+              titulo: "Del texto al recurso",
+              izq: { titulo: "Una respuesta en el chat", items: ["La leés vos", "Queda en la conversación", "No pide nada al estudiante"] },
+              der: {
+                titulo: "Un artefacto",
+                items: ["Lo usa el estudiante", "Se ajusta conversando, sin programar", "Da una devolución inmediata"],
+              },
+            },
+            {
+              tipo: "tarjetas",
+              titulo: "Elegí el material según el momento de la unidad",
+              tarjetas: [
+                { icono: "❓", titulo: "Cuestionario con devolución", texto: "Después de una lectura o de una clase" },
+                { icono: "🧭", titulo: "Simulador de caso", texto: "Para aplicar conceptos a un problema real" },
+                { icono: "🔍", titulo: "Explorador de conceptos", texto: "Para comprender relaciones" },
+                { icono: "🃏", titulo: "Tarjetas de estudio", texto: "Antes de una evaluación" },
+              ],
+            },
+            {
+              tipo: "tarjetas",
+              titulo: "Al pedido del módulo 1, sumale tres preguntas",
+              tarjetas: [
+                {
+                  icono: "👆",
+                  titulo: "Interacción",
+                  texto: "¿Qué hace el estudiante en cada pantalla? Elige, escribe, arrastra o compara.",
+                },
+                {
+                  icono: "💬",
+                  titulo: "Devolución",
+                  texto: "¿Qué ve después de cada acción? Explicaciones, no solo «correcto» o «incorrecto».",
+                },
+                { icono: "📱", titulo: "Condiciones", texto: "En castellano, que se lea bien en el celular y sin pedir datos personales." },
+              ],
+              nota: "Contexto, tarea, insumos, formato, criterios y límites siguen valiendo.",
+            },
+            {
+              tipo: "pedido",
+              titulo: "Un pedido real, parte por parte",
+              fragmentos: [
+                { texto: "Con la lectura adjunta de la unidad 3, ", etiqueta: "Insumos" },
+                { texto: "creá un simulador de caso para estudiantes de 2.º año del profesorado. ", etiqueta: "Tarea y contexto" },
+                {
+                  texto:
+                    "El estudiante es una docente que recibe a un alumno con muchas inasistencias. En cada paso elige entre tres acciones. ",
+                  etiqueta: "Interacción",
+                },
+                {
+                  texto: "Cada elección muestra una consecuencia y una explicación con un concepto de la lectura. ",
+                  etiqueta: "Devolución",
+                },
+                { texto: "Tres decisiones en total, con un cierre que resuma lo aprendido. ", etiqueta: "Formato" },
+                { texto: "En castellano, que funcione en el celular y que no pida ningún dato personal.", etiqueta: "Condiciones" },
+              ],
+            },
+            {
+              tipo: "pantalla",
+              titulo: "Así se ve en el celular del estudiante",
+              nota: "Elige una acción y recibe al instante una consecuencia y una explicación que remite a la lectura.",
+              encabezado: "Decisión 1 de 3",
+              pregunta: "Un alumno faltó a ocho clases seguidas. ¿Qué hacés primero?",
+              opciones: ["Le bajo la nota de concepto", "Hablo con él para entender qué pasa", "Espero a ver si vuelve"],
+              elegida: 1,
+              devolucion:
+                "Buena decisión: escuchar primero te permite conocer la causa antes de intervenir, como plantea la lectura de la unidad.",
+            },
+            {
+              tipo: "lista",
+              titulo: "Probalo como si fueras estudiante",
+              items: [
+                "Recorré todos los caminos y equivocate a propósito",
+                "Revisá que el contenido sea correcto",
+                "Fijate que cada explicación remita a tus materiales",
+                "Comprobá que se entienda sin tu ayuda",
+              ],
+              nota: "Pedí cambios concretos hasta que te convenza.",
+            },
+            {
+              tipo: "cierre",
+              frase: "Vos diseñás y revisás. Claude construye.",
+              bajada: "Seguí con el esquema: las cinco decisiones antes de escribir tu pedido.",
+            },
+          ],
+        },
+        {
           kind: "esquema",
           title: "Cinco decisiones para un material interactivo",
           intro: "Antes de escribir el pedido, respondé estas cinco preguntas. El orden importa.",
