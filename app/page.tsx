@@ -44,16 +44,16 @@ export default function Inicio() {
       <section className="border-t border-line bg-white px-4 py-7">
         <div className="mx-auto grid max-w-4xl grid-cols-2 gap-4 sm:grid-cols-3">
           <div className="rounded-2xl border border-line bg-surf p-4 text-center">
-            <div className="text-2xl font-bold text-brand">100%</div>
+            <div className="flex h-9 items-center justify-center text-2xl font-bold text-brand">100%</div>
             <div className="text-xs font-medium text-slate-600">Con entregable aplicado al aula</div>
           </div>
           <div className="rounded-2xl border border-line bg-surf p-4 text-center">
-            <div className="text-2xl font-bold text-navy">Virtual</div>
+            <div className="flex h-9 items-center justify-center text-2xl font-bold text-navy">Virtual</div>
             <div className="text-xs font-medium text-slate-600">Cursada asincrónica en Campus</div>
           </div>
           <div className="col-span-2 rounded-2xl border border-line bg-surf p-4 text-center sm:col-span-1">
-            <div className="text-2xl font-bold text-brand">📱 💻</div>
-            <div className="text-xs font-medium text-slate-600">Pensados para cursar desde el celular o la computadora</div>
+            <div className="flex h-9 items-center justify-center text-2xl font-bold text-brand">📱 💻</div>
+            <div className="text-xs font-medium text-slate-600">Para cursar desde celular o computadora</div>
           </div>
         </div>
       </section>

@@ -39,8 +39,8 @@ const PASOS = [
 export default function Instituciones() {
   return (
     <section className="px-4 py-8">
-      <div className="mx-auto max-w-5xl space-y-6">
-        <div className="space-y-3 rounded-2xl border border-line bg-white p-6">
+      <div className="mx-auto max-w-6xl space-y-6">
+        <div className="space-y-3">
           <span className="block text-xs font-semibold text-brand">Para instituciones</span>
           <h1 className="text-2xl font-bold text-navy sm:text-3xl">Formación para tu equipo docente</h1>
           <p className="max-w-3xl leading-relaxed text-slate-700">
