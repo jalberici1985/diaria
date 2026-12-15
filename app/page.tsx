@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import Catalog from "@/components/Catalog";
 import Logo from "@/components/Logo";
 import Faq from "@/components/Faq";
@@ -41,7 +42,7 @@ export default function Inicio() {
       <ProximosCursos />
 
       <section className="border-t border-line bg-white px-4 py-7">
-        <div className="mx-auto grid max-w-3xl grid-cols-2 gap-4">
+        <div className="mx-auto grid max-w-4xl grid-cols-2 gap-4 sm:grid-cols-3">
           <div className="rounded-2xl border border-line bg-surf p-4 text-center">
             <div className="text-2xl font-bold text-brand">100%</div>
             <div className="text-xs font-medium text-slate-600">Con entregable aplicado al aula</div>
@@ -50,6 +51,23 @@ export default function Inicio() {
             <div className="text-2xl font-bold text-navy">Virtual</div>
             <div className="text-xs font-medium text-slate-600">Cursada asincrónica en Campus</div>
           </div>
+          <div className="col-span-2 rounded-2xl border border-line bg-surf p-4 text-center sm:col-span-1">
+            <div className="text-2xl font-bold text-brand">📱 💻</div>
+            <div className="text-xs font-medium text-slate-600">Pensados para cursar desde el celular o la computadora</div>
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 pt-8">
+        <div className="flex flex-col items-start justify-between gap-4 rounded-2xl bg-navy p-6 text-white sm:flex-row sm:items-center">
+          <div>
+            <span className="block text-xs font-semibold text-mint/80">Para instituciones</span>
+            <p className="text-lg font-bold">¿Querés capacitar a todo tu equipo docente?</p>
+            <p className="text-sm text-mint">Cursos para equipos, propuestas a medida y cursos en colaboración con tu institución.</p>
+          </div>
+          <Link href="/instituciones" className="shrink-0 rounded-xl bg-white px-5 py-2.5 text-sm font-bold text-navy hover:bg-mint">
+            Conocé las propuestas →
+          </Link>
         </div>
       </section>
 

@@ -25,16 +25,16 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3">
-        <Link href="/" aria-label="DIARIA, ir al inicio" className="min-w-0">
+        <Link href="/" aria-label="DIARIA, ir al inicio" className="min-w-0 lg:shrink-0">
           <Logo />
         </Link>
 
-        <nav className="hidden gap-1 rounded-xl border border-line bg-surf p-1 lg:flex">
+        <nav className="hidden gap-0.5 rounded-xl border border-line bg-surf p-1 lg:flex xl:gap-1">
           {NAV.map((n) => (
             <Link
               key={n.href}
               href={n.href}
-              className={`rounded-lg px-4 py-1.5 text-sm font-semibold ${
+              className={`whitespace-nowrap rounded-lg px-2 py-1.5 text-[13px] font-semibold xl:px-4 xl:text-sm ${
                 active(n.href) ? "bg-white text-navy shadow-sm" : "text-slate-600 hover:text-navy"
               }`}
             >
@@ -62,7 +62,14 @@ export default function Header() {
             href="/campus"
             className="inline-flex items-center gap-1.5 rounded-full bg-navy px-3 py-2 sm:px-4 text-xs font-bold whitespace-nowrap text-white hover:bg-brand sm:text-sm"
           >
-            <svg aria-hidden="true" viewBox="0 0 24 24" className="hidden h-4 w-4 sm:block" fill="none" stroke="currentColor" strokeWidth="2">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              className="hidden h-4 w-4 sm:block"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+            >
               <path d="M14 4h5v16h-5M10 8l4 4-4 4M14 12H4" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
             {/* Texto completo donde entra sin partirse; en celular y con el menú completo apretado, solo "Campus" */}

@@ -23,6 +23,7 @@ const MENU: Opcion[] = [
   { label: "Certificados", ir: "certificados" },
   { label: "Pagos y factura", ir: "pagos" },
   { label: "Cuenta y contraseña", ir: "cuenta" },
+  { label: "Para instituciones", href: "/instituciones" },
   { label: "Enviar un mail", ir: "mail" },
 ];
 const VOLVER: Opcion = { label: "↩ Volver al inicio", ir: "inicio" };
@@ -68,6 +69,9 @@ function Respuesta({ tema, cursos }: { tema: Tema; cursos: { slug: string; title
         <Lista>
           <li>
             <b>A tu ritmo:</b> asincrónica, sin horarios fijos. Empezás cuando quieras.
+          </li>
+          <li>
+            <b>Desde donde quieras:</b> pensados para cursar desde el celular o la computadora.
           </li>
           <li>
             <b>4 módulos</b> con lectura, esquema visual, video o podcast, recursos y una práctica.

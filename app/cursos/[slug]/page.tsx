@@ -134,6 +134,9 @@ export default async function Programa({ params }: Params) {
                     <span className="text-brand">✓</span>Dos videos y dos podcasts del curso, para ver o escuchar cuando quieras.
                   </li>
                   <li className="flex gap-2">
+                    <span className="text-brand">✓</span>Un curso pensado para hacerse completo desde el celular o la computadora.
+                  </li>
+                  <li className="flex gap-2">
                     <span className="text-brand">✓</span>Un certificado digital con código de verificación y código QR.
                   </li>
                   <li className="flex gap-2">

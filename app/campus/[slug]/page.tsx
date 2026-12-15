@@ -164,13 +164,20 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
                     <p className="font-bold text-navy">{m.title}</p>
                     <p className="mt-1 text-sm text-slate-600">{m.goal}</p>
                     <p className="mt-2 text-xs font-semibold text-brand">
-                      {approved ? "Aprobado" : open ? `${k} de ${keys.length} pasos` : `Se habilita al aprobar el módulo ${n - 1}`}
+                      {approved
+                        ? "Aprobado · Repasar"
+                        : open
+                          ? k === 0
+                            ? "Empezar el módulo"
+                            : `${k} de ${keys.length} pasos · Continuar`
+                          : `Se habilita al aprobar el módulo ${n - 1}`}
                     </p>
                   </div>
+                  {open && <Flecha />}
                 </div>
               );
               return open ? (
-                <Link key={n} href={`/campus/${slug}/modulo/${n}`} className="block">
+                <Link key={n} href={`/campus/${slug}/modulo/${n}`} className="group block">
                   {card}
                 </Link>
               ) : (
@@ -187,7 +194,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
                   >
                     {cert ? <Check className="h-5 w-5" /> : finalOpen ? "★" : "🔒"}
                   </span>
-                  <div>
+                  <div className="min-w-0 flex-1">
                     <p className="text-xs font-semibold uppercase tracking-wide text-slate-600">Cierre</p>
                     <p className="font-bold text-navy">Entregable, evaluación final y certificado</p>
                     <p className="mt-1 text-sm text-slate-600">
@@ -196,10 +203,11 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
                         : "Se habilita al aprobar los cuatro módulos."}
                     </p>
                   </div>
+                  {finalOpen && <Flecha />}
                 </div>
               );
               return finalOpen ? (
-                <Link href={`/campus/${slug}/cierre`} className="block">
+                <Link href={`/campus/${slug}/cierre`} className="group block">
                   {card}
                 </Link>
               ) : (
@@ -237,5 +245,17 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
         </div>
       </section>
     </>
+  );
+}
+
+/** Flecha que indica que la tarjeta del módulo se puede tocar para entrar */
+function Flecha() {
+  return (
+    <span
+      aria-hidden
+      className="flex h-9 w-9 shrink-0 self-center items-center justify-center rounded-full bg-mint text-lg font-bold text-brand transition group-hover:translate-x-0.5 group-hover:bg-brand group-hover:text-white"
+    >
+      →
+    </span>
   );
 }

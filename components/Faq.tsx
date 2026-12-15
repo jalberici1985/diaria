@@ -19,8 +19,24 @@ const PREGUNTAS: { q: string; a: React.ReactNode }[] = [
     a: "No. La cursada es asincrónica y autogestionada: empezás cuando quieras y avanzás a tu ritmo. Cada módulo se habilita al aprobar la evaluación del anterior.",
   },
   {
+    q: "¿Puedo hacer el curso desde el celular?",
+    a: "Sí. Los cursos están diseñados para hacerse completos tanto desde el celular como desde la computadora: lecturas, videos, podcasts, actividades interactivas, entregas y evaluaciones. Podés empezar en un dispositivo y seguir en otro, porque tu avance queda guardado.",
+  },
+  {
     q: "¿Cómo obtengo el certificado?",
     a: "Al enviar el entregable final y aprobar la evaluación final descargás un certificado digital en PDF, con código de verificación y código QR. Es formación continua: no conduce a título oficial (Leyes N° 26.206 y 24.521).",
+  },
+  {
+    q: "¿Ofrecen cursos para instituciones o equipos docentes?",
+    a: (
+      <>
+        Sí. Podemos inscribir a todo un equipo, adaptar un curso a la realidad de tu institución o diseñar juntos un curso propio.{" "}
+        <Link href="/instituciones" className="font-semibold text-brand underline">
+          Conocé las propuestas para instituciones
+        </Link>
+        .
+      </>
+    ),
   },
   {
     q: "¿Cuáles son los términos y condiciones?",

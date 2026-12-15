@@ -12,7 +12,12 @@ export default function Contacto() {
           <span className="block text-xs font-semibold text-brand">Contacto</span>
           <h1 className="text-2xl font-bold text-navy sm:text-3xl">Escribinos</h1>
           <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
-            Consultas sobre cursos, inscripciones o capacitaciones para equipos docentes, por correo o por Instagram.
+            Consultas sobre cursos, inscripciones o capacitaciones para equipos docentes, por correo o por Instagram. Si escribís por una
+            institución, mirá las{" "}
+            <Link href="/instituciones" className="font-semibold text-brand underline hover:text-navy">
+              propuestas para instituciones
+            </Link>
+            .
           </p>
         </div>
         <div className="flex items-start gap-3 rounded-2xl border border-brand/20 bg-mint p-4 text-sm leading-relaxed text-slate-700">

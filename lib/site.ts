@@ -11,3 +11,18 @@ export const INSTAGRAM_URL = `https://www.instagram.com/${INSTAGRAM}/`;
 
 // Correo de contacto institucional.
 export const EMAIL = "contacto@diariacapacitacion.com.ar";
+
+/** Pedido de propuesta para instituciones: correo con un borrador listo para completar */
+const PROPUESTA_CUERPO = [
+  "Hola, equipo de DIARIA:",
+  "",
+  "Institución:",
+  "Nivel educativo:",
+  "Cantidad aproximada de docentes:",
+  "Qué nos interesa (equipo, a medida o en colaboración):",
+  "Temas o necesidades:",
+  "Fechas tentativas:",
+  "",
+  "Nombre y cargo de contacto:",
+].join("\n");
+export const PROPUESTA_HREF = `mailto:${EMAIL}?subject=${encodeURIComponent("Propuesta para instituciones")}&body=${encodeURIComponent(PROPUESTA_CUERPO)}`;
