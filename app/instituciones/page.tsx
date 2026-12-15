@@ -11,7 +11,7 @@ const PROPUESTAS = [
     icono: "👥",
     titulo: "Cursos para todo el equipo",
     texto:
-      "Inscribimos a todo tu equipo docente o de gestión en uno o más cursos del catálogo. Cada participante cursa a su ritmo, desde el celular o la computadora, y obtiene su certificado.",
+      "Inscribimos a todo tu equipo docente o de gestión en uno o más cursos del catálogo. Cada participante cursa a su ritmo, desde el celular o la computadora y obtiene su certificado.",
     items: ["Precio especial por cantidad", "Fechas de inicio acordadas", "Seguimiento del avance del grupo"],
   },
   {
@@ -46,7 +46,7 @@ export default function Instituciones() {
           <p className="max-w-3xl leading-relaxed text-slate-700">
             Escuelas, institutos de formación docente y universidades pueden llevar los cursos de DIARIA a todo su equipo, pedir una
             propuesta a medida o diseñar con nosotros un curso propio. Siempre con el mismo enfoque: herramientas aplicadas a tareas reales
-            de enseñanza, evaluación y gestión, y un material concreto al terminar.
+            del aula y la gestión, con un material concreto al terminar.
           </p>
           <a
             href={PROPUESTA_HREF}
@@ -97,7 +97,7 @@ export default function Instituciones() {
           <div>
             <p className="text-lg font-bold">¿Querés llevar DIARIA a tu institución?</p>
             <p className="text-sm text-mint">
-              Escribinos a {EMAIL} y te respondemos con una propuesta. También podés ver{" "}
+              Escribinos a {EMAIL} y te respondemos con una propuesta. Mirá{" "}
               <Link href="/cursos" className="font-semibold underline">
                 el catálogo de cursos
               </Link>

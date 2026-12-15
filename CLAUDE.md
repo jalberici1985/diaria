@@ -22,6 +22,7 @@ Academia de formación docente en línea (Argentina). El sitio es este proyecto 
 - Dirección académica: Prof. Mg. Javier Alberici (UADE, sin negrita; sin mención a UBA; miembro de ATEDU, Asociación de Tecnólogos Educativos de Argentina).
 
 ## Reglas de contenido
+- Redacción: voseo, sin coma antes de «y» (salvo que haga falta para entender) y sin punto y coma.
 - Vocabulario prohibido: "clave" (usar "contraseña", "código de acceso", "central", "fundamental"), "cátedra" (usar "asignatura", "materia", "equipo docente"), "desgranamiento" (usar "abandono temprano" o "retención de matrícula"), "microcredenciales" y "pedagógicas".
 - En el sitio se dice "cursos", no "trayectos" (la sección es `/cursos`; `/trayectos` redirige).
 - Los cursos enseñan secuencias de pasos generales que llevan al entregable, no botones ni menús que cambian con cada actualización.
@@ -74,7 +75,7 @@ Propio, dentro del mismo sitio (no Moodle): páginas internas. Roles: estudiante
 - Voseo en todo el guion. El director escucha cada pieza antes de cargarla.
 
 ## Para instituciones
-- `/instituciones` (en el menú, antes de «Institucional»): cursos para todo un equipo, cursos a medida y propuestas en colaboración con instituciones, con botón «Pedí tu propuesta» (`PROPUESTA_HREF` en `lib/site.ts`, mail con asunto y datos a completar). También se menciona en la portada (franja antes de las preguntas), en preguntas frecuentes, en contacto y en el asistente.
+- `/instituciones` (en el menú, antes de «Nosotros», que es `/institucional`): cursos para todo un equipo, cursos a medida y propuestas en colaboración con instituciones, con botón «Pedí tu propuesta» (`PROPUESTA_HREF` en `lib/site.ts`, mail con asunto y datos a completar). También se menciona en la portada (franja antes de las preguntas), en preguntas frecuentes, en contacto y en el asistente.
 - Diferencial a mencionar: los cursos están pensados para hacerse completos desde el celular o la computadora (portada, preguntas frecuentes, página de cada curso y asistente).
 
 ## Asistente de la página
