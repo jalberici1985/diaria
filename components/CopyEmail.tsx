@@ -13,7 +13,7 @@ export default function CopyEmail({ email }: { email: string }) {
       }}
       className="whitespace-nowrap rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-semibold text-slate-700 hover:border-navy"
     >
-      {done ? "Copiada" : "Copiar dirección"}
+      {done ? "✅ Copiada" : "📋 Copiar dirección"}
     </button>
   );
 }

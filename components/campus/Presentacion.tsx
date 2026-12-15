@@ -169,23 +169,10 @@ function Diapositiva({ s }: { s: Slide }) {
 
 export default function Presentacion({ slides, avance }: { slides: Slide[]; avance?: Avance }) {
   const track = useRef<HTMLDivElement>(null);
-  const caras = useRef<(HTMLDivElement | null)[]>([]);
   const [i, setI] = useState(0);
-  const [alto, setAlto] = useState<number>();
   const { vistas, ver, completo } = useExplorar(slides.length, avance);
 
   useEffect(() => ver(i), [i]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  // el recuadro se adapta a la diapositiva que se está viendo (en el celular, cada una entra en una pantalla)
-  useEffect(() => {
-    const el = caras.current[i];
-    if (!el) return;
-    const medir = () => setAlto(el.offsetHeight);
-    medir();
-    const ro = new ResizeObserver(medir);
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, [i]);
 
   const go = (n: number) => {
     const el = track.current;
@@ -214,8 +201,7 @@ export default function Presentacion({ slides, avance }: { slides: Slide[]; avan
           tabIndex={0}
           aria-roledescription="presentación"
           aria-label="Diapositivas"
-          style={{ height: alto }}
-          className="flex items-start snap-x snap-mandatory overflow-x-auto overflow-y-hidden motion-safe:transition-[height] motion-safe:duration-300 [scrollbar-width:none] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand [&::-webkit-scrollbar]:hidden"
+          className="flex snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand [&::-webkit-scrollbar]:hidden"
         >
           {slides.map((s, k) => (
             <div
@@ -224,12 +210,7 @@ export default function Presentacion({ slides, avance }: { slides: Slide[]; avan
               aria-roledescription="diapositiva"
               aria-label={`Diapositiva ${k + 1} de ${slides.length}`}
             >
-              <div
-                ref={(el) => {
-                  caras.current[k] = el;
-                }}
-                className={`pb-1 sm:min-h-[22rem] ${k === i ? "motion-safe:animate-[aparecer_.4s_ease-out]" : ""}`}
-              >
+              <div className={`h-[30rem] overflow-y-auto sm:h-[23rem] ${k === i ? "motion-safe:animate-[aparecer_.4s_ease-out]" : ""}`}>
                 <Diapositiva s={s} />
               </div>
             </div>

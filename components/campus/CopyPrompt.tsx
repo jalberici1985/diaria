@@ -16,7 +16,7 @@ export default function CopyPrompt({ title, text }: { title: string; text: strin
           }}
           className="rounded-full bg-white/10 px-3 py-1 text-xs font-semibold hover:bg-white/20"
         >
-          {ok ? "Copiada" : "Copiar"}
+          {ok ? "✅ Copiada" : "📋 Copiar"}
         </button>
       </div>
       <pre className="whitespace-pre-wrap px-4 py-3 font-sans text-sm leading-relaxed">{text}</pre>

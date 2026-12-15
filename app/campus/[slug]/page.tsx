@@ -27,8 +27,9 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
         <div className="mx-auto max-w-5xl space-y-6">
           <div className="overflow-hidden rounded-2xl border border-line bg-white">
             {course.banner && (
-              <div className="relative aspect-[16/6]">
-                <Image src={course.banner} alt="" fill priority sizes="(min-width:1024px) 1000px, 100vw" className="object-cover" />
+              <div className="relative aspect-[16/6] md:aspect-[4/1] lg:aspect-[5/1]">
+                {/* alineado abajo: así queda a la vista el logo de la herramienta (abajo a la izquierda en cada banner) */}
+                <Image src={course.banner} alt="" fill priority sizes="(min-width:1024px) 1000px, 100vw" className="object-cover object-bottom" />
               </div>
             )}
             <div className="space-y-4 p-5 sm:p-6">

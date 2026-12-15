@@ -59,7 +59,8 @@ export default function StepView({ step, ctx }: { step: Step; ctx: StepContext }
           </div>
         )
       ) : null;
-      if (!ctx.admin) return player;
+      // con el enlace cargado se ve solo el recurso final (también el administrador)
+      if (!ctx.admin || player) return player;
       const what = step.format === "video" ? "el video" : "el resumen en audio (podcast)";
       return (
         <div className="space-y-4">

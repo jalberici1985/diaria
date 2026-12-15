@@ -52,7 +52,8 @@ export default function Flashcards({
   return (
     <div className="space-y-3">
       <p className="text-sm text-slate-600">
-        Leé la pregunta, intentá responderla de memoria y tocá la ficha para ver la respuesta. Deslizá para pasar a la siguiente.
+        Leé la pregunta, intentá responderla de memoria y tocá la ficha para ver la respuesta. Deslizá o usá las flechas para pasar a la
+        siguiente.
       </p>
       <div
         ref={track}
@@ -103,18 +104,38 @@ export default function Flashcards({
           );
         })}
       </div>
-      <div className="flex items-center justify-center gap-1.5" role="tablist" aria-label="Elegir ficha">
-        {cards.map((_, k) => (
-          <button
-            key={k}
-            type="button"
-            role="tab"
-            aria-selected={k === i}
-            aria-label={`Ir a la ficha ${k + 1}`}
-            onClick={() => go(k)}
-            className={`h-2.5 rounded-full transition-all ${k === i ? "w-6 bg-brand" : flipped.has(k) ? "w-2.5 bg-sage" : "w-2.5 bg-line"}`}
-          />
-        ))}
+      <div className="flex items-center justify-center gap-4">
+        <button
+          type="button"
+          onClick={() => go(Math.max(0, i - 1))}
+          disabled={i === 0}
+          aria-label="Ficha anterior"
+          className="h-10 w-10 rounded-full border border-line bg-white font-bold text-navy disabled:opacity-30"
+        >
+          ←
+        </button>
+        <div className="flex items-center justify-center gap-1.5" role="tablist" aria-label="Elegir ficha">
+          {cards.map((_, k) => (
+            <button
+              key={k}
+              type="button"
+              role="tab"
+              aria-selected={k === i}
+              aria-label={`Ir a la ficha ${k + 1}`}
+              onClick={() => go(k)}
+              className={`h-2.5 rounded-full transition-all ${k === i ? "w-6 bg-brand" : flipped.has(k) ? "w-2.5 bg-sage" : "w-2.5 bg-line"}`}
+            />
+          ))}
+        </div>
+        <button
+          type="button"
+          onClick={() => go(Math.min(cards.length - 1, i + 1))}
+          disabled={i === cards.length - 1}
+          aria-label="Ficha siguiente"
+          className="h-10 w-10 rounded-full bg-brand font-bold text-white disabled:opacity-30"
+        >
+          →
+        </button>
       </div>
       <p className="flex items-center justify-center gap-2 text-xs text-slate-500">
         {ok ? (

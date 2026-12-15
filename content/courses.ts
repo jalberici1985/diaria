@@ -38,7 +38,7 @@ export const SEED_COURSES: SeedCourse[] = [
     title: "Claude para Docencia e Investigación",
     banner: "/banners/claude-docencia-investigacion.jpg",
     purpose:
-      "Un curso centrado en la tarea docente: proyectos por materia, secuencias didácticas, materiales interactivos, rúbricas automáticas con artefactos y asistentes de tutoría, siempre bajo criterio docente. Como complemento, el mismo método aplicado a la lectura de bibliografía para investigar.",
+      "Claude aplicado a la tarea docente: proyectos por materia, secuencias didácticas, materiales interactivos, rúbricas automáticas y asistentes de tutoría, siempre bajo el criterio del docente.",
     deliverable: "Kit de planificación de una unidad: secuencia, material interactivo, rúbrica automática y asistente de tutoría probado.",
     rationale:
       "Las conversaciones aisladas con asistentes de IA producen resultados dispersos. Este curso organiza el trabajo en torno a la planificación, la evaluación y la tutoría de una asignatura concreta. La investigación aparece como una aplicación más de ese método, no como eje del curso.",
@@ -58,13 +58,13 @@ export const SEED_COURSES: SeedCourse[] = [
     title: "Gemini Notebook en Educación Superior",
     banner: "/banners/gemini-notebook-educacion-superior.jpg",
     purpose:
-      "Cuadernos de trabajo por unidad, armados con las fuentes propias de la materia (bibliografía, programas y reglamentos). Sobre ese material cerrado se hacen consultas con citas verificables, notas de síntesis, guías de estudio, mapas mentales, tarjetas, cuestionarios y resúmenes en audio.",
-    deliverable: "Cuaderno de trabajo curado de una unidad temática, con guía de estudio y resumen en audio.",
+      "Cuadernos por unidad con las fuentes propias de la materia. Sobre ese material cerrado se hacen consultas con citas verificables, guías de estudio, mapas mentales, cuestionarios y resúmenes en audio.",
+    deliverable: "Cuaderno de trabajo curado de una unidad temática, con notas de síntesis, guía de estudio y resumen en audio.",
     rationale:
       "Gemini Notebook (ex NotebookLM) limita sus respuestas a las fuentes cargadas por el docente, lo que facilita el control de citas y la producción de material de estudio.",
     audience: "Docentes de nivel superior, coordinadores académicos y equipos de tutoría.",
     objective:
-      "Armar cuadernos de trabajo acotados a bibliografía validada y producir con ellos guías de estudio, mapas mentales, cuestionarios y resúmenes en audio.",
+      "Armar cuadernos de trabajo acotados a bibliografía validada y producir con ellos guías de estudio, mapas mentales, cuestionarios y resúmenes en audio para los estudiantes.",
     modules: [
       ["Curaduría de fuentes propias", "Selección y organización de documentos por unidad."],
       ["Síntesis cruzada de documentos", "Consultas con verificación de citas."],
@@ -78,13 +78,13 @@ export const SEED_COURSES: SeedCourse[] = [
     title: "Indicadores Académicos y Tableros de Control con Power BI",
     banner: "/banners/indicadores-power-bi.jpg",
     purpose:
-      "Organización de planillas de cursada en un tablero visual con indicadores de retención, aprobación y abandono temprano.",
-    deliverable: "Prototipo de tablero en Power BI con indicadores centrales para el seguimiento de cursadas.",
+      "Las planillas de cursada convertidas en un tablero visual con indicadores de retención, aprobación y abandono temprano, para leer el estado de cada cohorte y tomar decisiones a tiempo.",
+    deliverable: "Prototipo de tablero en Power BI con indicadores centrales para el seguimiento de cursadas y cohortes.",
     rationale:
       "Los registros académicos suelen dispersarse en planillas individuales. Power BI permite estructurar tableros para una lectura de conjunto.",
     audience: "Directores de carrera, coordinadores académicos y docentes con funciones de gestión.",
     objective:
-      "Definir indicadores de seguimiento académico y construir un prototipo de tablero interactivo.",
+      "Definir los indicadores de seguimiento académico de una carrera o materia y construir con Power BI un prototipo de tablero interactivo para compartir con el equipo de gestión.",
     modules: [
       ["Indicadores de gestión educativa", "Retención, aprobación, abandono temprano y rendimiento."],
       ["Ordenamiento de planillas", "Limpieza de registros con Power Query."],
@@ -98,13 +98,13 @@ export const SEED_COURSES: SeedCourse[] = [
     title: "IA para la Elaboración de Apuntes y la Gestión Bibliográfica",
     banner: "/banners/redaccion-academica-ia.jpg",
     purpose:
-      "Elaboración de apuntes de clase, fichas de lectura y material didáctico propio para el dictado, con búsqueda y sistematización bibliográfica rigurosa.",
+      "Elaboración de apuntes de clase, fichas de lectura y material didáctico propio para el dictado, con una búsqueda bibliográfica rigurosa y cada referencia verificada contra su fuente original.",
     deliverable: "Juego de apuntes y fichas de lectura de una unidad, con bibliografía sistematizada y verificada.",
     rationale:
       "Preparar clases exige material propio y fuentes controladas. Este curso ordena la búsqueda bibliográfica y la redacción de apuntes.",
     audience: "Docentes universitarios, tesistas y autores de materiales didácticos.",
     objective:
-      "Sistematizar bibliografía y elaborar apuntes, fichas y material didáctico para el dictado de clases.",
+      "Sistematizar la bibliografía de una unidad y elaborar con IA apuntes, fichas de lectura y material didáctico para el dictado de clases, verificando cada fuente y cada cita.",
     modules: [
       ["Búsqueda y sistematización bibliográfica", "Rastreo y organización de antecedentes."],
       ["Fichas de lectura", "Registro analítico de textos y citas."],
@@ -118,13 +118,13 @@ export const SEED_COURSES: SeedCourse[] = [
     title: "Evaluación y Seguimiento del Estudiante con IA",
     banner: "/banners/evaluacion-seguimiento-ia.jpg",
     purpose:
-      "Diseño de evaluaciones formativas y sumativas, rúbricas y seguimiento del avance estudiantil, manteniendo el criterio docente.",
-    deliverable: "Instrumento de evaluación con rúbrica completa y esquema de seguimiento del estudiante.",
+      "Diseño de evaluaciones formativas y sumativas, consignas basadas en casos, rúbricas con criterios observables y seguimiento del avance de cada estudiante, manteniendo siempre el criterio docente.",
+    deliverable: "Instrumento de evaluación con rúbrica completa y esquema de seguimiento del avance de cada estudiante.",
     rationale:
       "La evaluación requiere consignas situadas y criterios explícitos frente a las herramientas digitales disponibles.",
     audience: "Docentes de todos los niveles, coordinadores de carrera y equipos docentes.",
     objective:
-      "Diseñar instrumentos de evaluación formativa y sumativa con matrices de rúbrica y seguimiento del desempeño.",
+      "Diseñar instrumentos de evaluación formativa y sumativa con matrices de rúbrica y un esquema de seguimiento del desempeño que permita detectar dificultades e intervenir a tiempo.",
     modules: [
       ["Evaluación formativa", "Chequeos breves y detección temprana de dificultades."],
       ["Consignas sumativas basadas en casos", "Situaciones problema con fundamentación propia."],

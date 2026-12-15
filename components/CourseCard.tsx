@@ -41,19 +41,11 @@ export default function CourseCard({ c }: { c: CourseWithModules }) {
         </div>
         <div>
           <span className="text-xs font-bold text-brand">Propósito</span>
-          <p className="text-sm leading-relaxed text-slate-600">{c.purpose}</p>
-        </div>
-        <div>
-          <span className="text-xs font-bold text-brand">Contenidos</span>
-          <ul className="mt-1 list-disc space-y-1 pl-4 text-sm text-slate-700">
-            {c.modules.map((m) => (
-              <li key={m.id}>{m.title}</li>
-            ))}
-          </ul>
+          <p className="text-sm leading-relaxed text-slate-600 md:min-h-[4.875em]">{c.purpose}</p>
         </div>
         <div className="rounded-xl bg-mint px-3 py-2.5">
           <span className="text-xs font-bold text-navy">Entregable</span>
-          <p className="text-sm leading-snug text-slate-800">{c.deliverable}</p>
+          <p className="text-sm leading-snug text-slate-800 md:min-h-[2.75em]">{c.deliverable}</p>
         </div>
         <Link
           href={`/cursos/${c.slug}`}
@@ -63,7 +55,7 @@ export default function CourseCard({ c }: { c: CourseWithModules }) {
             <circle cx="11" cy="11" r="6.5" />
             <path d="m16 16 4.5 4.5" strokeLinecap="round" />
           </svg>
-          <span className="underline decoration-brand/30 underline-offset-4 group-hover:decoration-navy">Ver programa completo</span>
+          <span className="underline decoration-brand/30 underline-offset-4 group-hover:decoration-navy">Ver contenidos y programa completo</span>
           <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">
             →
           </span>
