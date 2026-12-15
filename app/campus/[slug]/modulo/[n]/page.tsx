@@ -59,6 +59,9 @@ export default async function ModulePage({ params }: { params: Promise<{ slug: s
   const k = items.filter((i) => done.has(i.key)).length;
   const approved = done.has(quizKey);
   const last = n === content.modules.length;
+  const siguiente = last
+    ? { href: `/campus/${slug}/cierre`, label: "Cierre del curso" }
+    : { href: `/campus/${slug}/modulo/${n + 1}`, label: `Módulo ${n + 1}` };
 
   const paso = (s: Step, num: number) => {
     const key = stepKey(n, s.kind);
@@ -171,6 +174,7 @@ export default async function ModulePage({ params }: { params: Promise<{ slug: s
                   alreadyPassed={approved}
                   revealExplanations="siempre"
                   inmediata
+                  siguiente={siguiente}
                 />
               </article>
 
@@ -194,11 +198,12 @@ export default async function ModulePage({ params }: { params: Promise<{ slug: s
                 )}
               </div>
 
-              <div className="flex flex-wrap justify-between gap-2">
+              {/* navegación: anterior y siguiente siempre en el mismo lugar; el siguiente, con candado hasta aprobar */}
+              <div className="grid grid-cols-2 gap-2 sm:flex sm:items-center sm:justify-between">
                 {n > 1 ? (
                   <Link
                     href={`/campus/${slug}/modulo/${n - 1}`}
-                    className="rounded-full border border-line bg-white px-4 py-2 text-sm font-semibold text-navy"
+                    className="justify-self-start rounded-full border border-line bg-white px-4 py-2 text-sm font-semibold text-navy hover:border-brand"
                   >
                     ← Módulo {n - 1}
                   </Link>
@@ -207,26 +212,27 @@ export default async function ModulePage({ params }: { params: Promise<{ slug: s
                 )}
                 <Link
                   href={`/campus/${slug}`}
-                  className="rounded-full border border-line bg-white px-4 py-2 text-sm font-semibold text-navy hover:border-brand"
+                  className="order-3 col-span-2 justify-self-center rounded-full border border-line bg-white px-4 py-2 text-sm font-semibold text-navy hover:border-brand sm:order-none"
                 >
                   🏠 Volver al curso
                 </Link>
-                {approved &&
-                  (last ? (
-                    <Link
-                      href={`/campus/${slug}/cierre`}
-                      className="rounded-full bg-brand px-5 py-2 text-sm font-bold text-white hover:bg-navy"
-                    >
-                      Ir al cierre del curso →
-                    </Link>
-                  ) : (
-                    <Link
-                      href={`/campus/${slug}/modulo/${n + 1}`}
-                      className="rounded-full bg-brand px-5 py-2 text-sm font-bold text-white hover:bg-navy"
-                    >
-                      Módulo {n + 1} →
-                    </Link>
-                  ))}
+                {approved || admin ? (
+                  <Link
+                    href={siguiente.href}
+                    className="justify-self-end rounded-full bg-brand px-5 py-2 text-sm font-bold text-white hover:bg-navy"
+                  >
+                    {siguiente.label} →
+                  </Link>
+                ) : (
+                  <a
+                    href={`#${quizKey}`}
+                    title="Se habilita al aprobar la evaluación del módulo"
+                    className="justify-self-end rounded-full border border-dashed border-slate-300 bg-white px-4 py-2 text-right text-sm font-semibold leading-tight text-slate-500"
+                  >
+                    🔒 {siguiente.label}
+                    <span className="block text-[11px] font-medium">Aprobá la evaluación</span>
+                  </a>
+                )}
               </div>
             </div>
           </div>

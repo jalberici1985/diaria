@@ -1,5 +1,6 @@
 "use client";
 import { useState, useTransition } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { comprobarRespuesta, responderEvaluacion, type QuizResult } from "@/app/campus/acciones";
 
@@ -15,6 +16,7 @@ export default function QuizCards({
   alreadyPassed,
   revealExplanations,
   inmediata = false,
+  siguiente,
 }: {
   slug: string;
   quizKey: string;
@@ -25,6 +27,8 @@ export default function QuizCards({
   revealExplanations: "siempre" | "al-aprobar";
   /** Devolución pregunta por pregunta (evaluación de cada módulo) */
   inmediata?: boolean;
+  /** Adónde seguir al aprobar (módulo siguiente o cierre del curso) */
+  siguiente?: { href: string; label: string };
 }) {
   const [answers, setAnswers] = useState<number[]>(Array(questions.length).fill(-1));
   const [i, setI] = useState(0);
@@ -91,15 +95,24 @@ export default function QuizCards({
               Volver a intentar
             </button>
           )}
-          {result.passed && (
-            <button
-              type="button"
-              onClick={() => router.refresh()}
-              className="rounded-full bg-brand px-5 py-2 text-sm font-bold text-white hover:bg-navy"
-            >
-              Continuar
-            </button>
-          )}
+          {result.passed &&
+            (siguiente ? (
+              <Link
+                href={siguiente.href}
+                onClick={() => router.refresh()}
+                className="rounded-full bg-brand px-5 py-2 text-sm font-bold text-white hover:bg-navy"
+              >
+                {siguiente.label} →
+              </Link>
+            ) : (
+              <button
+                type="button"
+                onClick={() => router.refresh()}
+                className="rounded-full bg-brand px-5 py-2 text-sm font-bold text-white hover:bg-navy"
+              >
+                Continuar
+              </button>
+            ))}
         </div>
       </div>
     );
@@ -108,9 +121,14 @@ export default function QuizCards({
   return (
     <div className="space-y-4">
       {alreadyPassed && (
-        <p className="rounded-xl bg-mint p-3 text-sm font-semibold text-brand">
-          Ya aprobaste esta evaluación. Podés repetirla para repasar.
-        </p>
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-mint p-3 text-sm font-semibold text-brand">
+          <p>Ya aprobaste esta evaluación. Podés repetirla para repasar.</p>
+          {siguiente && (
+            <Link href={siguiente.href} className="rounded-full bg-brand px-4 py-1.5 font-bold text-white hover:bg-navy">
+              {siguiente.label} →
+            </Link>
+          )}
+        </div>
       )}
       <div className="flex gap-1.5">
         {questions.map((_, j) => (
