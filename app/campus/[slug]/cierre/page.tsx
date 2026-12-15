@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import CampusBar from "@/components/campus/CampusBar";
+import Migas from "@/components/campus/Migas";
 import EntregaForm from "@/components/campus/EntregaForm";
 import QuizCards from "@/components/campus/QuizCards";
 import BannerCampus from "@/components/campus/BannerCampus";
@@ -27,12 +28,7 @@ export default async function Cierre({ params }: { params: Promise<{ slug: strin
       <CampusBar user={user} />
       <section className="px-4 py-6">
         <div className="mx-auto max-w-3xl space-y-5">
-          <nav className="text-sm text-slate-600">
-            <Link href={`/campus/${slug}`} className="font-semibold text-brand hover:underline">
-              {course.title}
-            </Link>{" "}
-            · Cierre
-          </nav>
+          <Migas items={[{ label: course.title, href: `/campus/${slug}` }, { label: "Cierre" }]} />
           <CourseTitle as="h1">{course.title}</CourseTitle>
 
           <article className="rounded-2xl border border-line bg-white p-5 sm:p-6">

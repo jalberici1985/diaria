@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import CampusBar from "@/components/campus/CampusBar";
+import Migas from "@/components/campus/Migas";
 import ProgressBar from "@/components/campus/ProgressBar";
 import { Check } from "@/components/campus/MarkDone";
 import AutoDone from "@/components/campus/AutoDone";
@@ -99,16 +100,16 @@ export default async function ModulePage({ params }: { params: Promise<{ slug: s
             abajo={mod.title}
             className="mb-4"
           />
-          <nav className="mb-3 text-sm text-slate-600">
-            <Link href={`/campus/${slug}`} className="font-semibold text-brand hover:underline">
-              {course.title}
-            </Link>{" "}
-            · Módulo {n}
-          </nav>
+          <div className="mb-4">
+            <Migas items={[{ label: course.title, href: `/campus/${slug}` }, { label: `Módulo ${n}` }]} />
+          </div>
           <div className="grid gap-6 lg:grid-cols-[260px_1fr]">
             {/* índice del módulo */}
             <aside className="lg:sticky lg:top-24 lg:self-start">
               <div className="rounded-2xl border border-line bg-white p-4">
+                <Link href={`/campus/${slug}`} className="mb-3 inline-block text-sm font-semibold text-brand hover:underline">
+                  ← Volver al curso
+                </Link>
                 <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
                   Módulo {n} de {content.modules.length}
                 </p>
@@ -204,6 +205,12 @@ export default async function ModulePage({ params }: { params: Promise<{ slug: s
                 ) : (
                   <span />
                 )}
+                <Link
+                  href={`/campus/${slug}`}
+                  className="rounded-full border border-line bg-white px-4 py-2 text-sm font-semibold text-navy hover:border-brand"
+                >
+                  🏠 Volver al curso
+                </Link>
                 {approved &&
                   (last ? (
                     <Link
