@@ -24,7 +24,7 @@ const PREGUNTAS: { q: string; a: React.ReactNode }[] = [
   },
   {
     q: "¿Los contenidos están actualizados?",
-    a: "Sí. Las herramientas digitales y de inteligencia artificial cambian rápido, por eso los cursos se revisan y actualizan de forma periódica: lecturas, consignas, videos y bibliografía (siempre de 2021 en adelante). Mientras tengas acceso, ves siempre la versión vigente.",
+    a: "Sí. Las herramientas digitales y de inteligencia artificial cambian rápido, por eso los cursos se revisan y actualizan de forma periódica: lecturas, consignas, videos y bibliografía. Mientras tengas acceso, ves siempre la versión vigente.",
   },
   {
     q: "¿Puedo hacer el curso desde el celular?",
