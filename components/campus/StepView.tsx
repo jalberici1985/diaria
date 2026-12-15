@@ -47,6 +47,18 @@ export default function StepView({ step, ctx }: { step: Step; ctx: StepContext }
           <audio controls preload="none" src={m.src} className="w-full">
             Tu navegador no reproduce audio.
           </audio>
+        ) : m.type === "video" ? (
+          <video
+            controls
+            playsInline
+            preload="none"
+            poster={m.poster}
+            src={m.src}
+            className="aspect-video w-full rounded-xl bg-black"
+            controlsList="nodownload"
+          >
+            Tu navegador no reproduce video.
+          </video>
         ) : (
           <div className="aspect-video overflow-hidden rounded-xl bg-black">
             <iframe

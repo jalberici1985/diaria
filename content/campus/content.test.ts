@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { allContent } from "./index";
 import { SEED_COURSES as courses } from "../courses";
@@ -86,7 +87,9 @@ describe("contenido del campus", () => {
 
 describe("orden de las opciones", () => {
   it("la respuesta correcta queda repartida entre las posiciones", () => {
-    const pos = allContent().flatMap((c) => [...c.modules.flatMap((m) => m.quiz), ...c.final]).map((q) => q.correct);
+    const pos = allContent()
+      .flatMap((c) => [...c.modules.flatMap((m) => m.quiz), ...c.final])
+      .map((q) => q.correct);
     const counts = [0, 1, 2, 3].map((p) => pos.filter((x) => x === p).length);
     // 150 preguntas: ninguna posición debería concentrar más del 40 %
     for (const n of counts) expect(n / pos.length).toBeLessThan(0.4);
@@ -101,6 +104,11 @@ describe("enlaces de videos y podcasts cargados en el código", () => {
       for (const [n, url] of Object.entries(mods)) {
         expect(c!.modules[Number(n) - 1], `${slug} módulo ${n}`).toBeTruthy();
         expect(mediaKind(url), url).toBeTruthy();
+        // los archivos propios tienen que estar en public/medios (y el video, con su portada .jpg)
+        if (url.startsWith("/medios/")) {
+          expect(existsSync(`public${url}`), url).toBe(true);
+          if (url.endsWith(".mp4")) expect(existsSync(`public${url.replace(/\.mp4$/, ".jpg")}`), url).toBe(true);
+        }
       }
     }
   });

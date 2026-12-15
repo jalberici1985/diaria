@@ -107,16 +107,22 @@ export async function certificateByCode(code: string) {
 
 // ---------- Videos y podcasts ----------
 
-/** Enlaces de un curso: los de content/campus/medios.ts y, encima, los que cargó el administrador en el campus. */
+/** Archivos propios (public/medios) de content/campus/medios.ts: son la versión final y ganan siempre. */
+function propios(slug: string): MediaMap {
+  return Object.fromEntries(Object.entries(MEDIOS[slug] ?? {}).filter(([, url]) => url.startsWith("/medios/")));
+}
+
+/** Enlaces de un curso: los de content/campus/medios.ts, encima los que cargó el administrador y, sobre todo, los archivos propios. */
 export async function mediaFor(slug: string): Promise<MediaMap> {
   const rows = await db.select().from(moduleMedia).where(eq(moduleMedia.courseSlug, slug));
-  return { ...MEDIOS[slug], ...Object.fromEntries(rows.map((r) => [r.module, r.url])) };
+  return { ...MEDIOS[slug], ...Object.fromEntries(rows.map((r) => [r.module, r.url])), ...propios(slug) };
 }
 
 /** Todos los enlaces, por curso (para los paneles con varios cursos). */
 export async function allMedia(): Promise<Record<string, MediaMap>> {
   const out: Record<string, MediaMap> = Object.fromEntries(Object.entries(MEDIOS).map(([k, v]) => [k, { ...v }]));
   for (const r of await db.select().from(moduleMedia)) (out[r.courseSlug] ??= {})[r.module] = r.url;
+  for (const slug of Object.keys(MEDIOS)) Object.assign(out[slug], propios(slug));
   return out;
 }
 
