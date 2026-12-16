@@ -1,5 +1,5 @@
 import "server-only";
-import { and, asc, desc, eq, inArray } from "drizzle-orm";
+import { and, asc, desc, eq, inArray, isNull } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
 import type { SessionUser } from "@/lib/auth/session";
 import { getContent } from "@/content/campus";
@@ -13,28 +13,33 @@ const { courses, enrollments, progress, certificates, quizAttempts, submissions,
 export async function myCourses(u: SessionUser) {
   if (u.role === "admin") return db.select().from(courses).orderBy(asc(courses.position));
   const rows = await db
-    .select({ c: courses })
+    .select({ c: courses, muestra: enrollments.sampleModule })
     .from(enrollments)
     .innerJoin(courses, eq(enrollments.courseId, courses.id))
     .where(eq(enrollments.userId, u.id))
     .orderBy(asc(courses.position));
-  return rows.map((r) => r.c);
+  return rows.map((r) => ({ ...r.c, muestra: r.muestra }));
 }
 
-/** Curso con su contenido de cursada, solo si el usuario puede verlo. */
+/**
+ * Curso con su contenido de cursada, solo si el usuario puede verlo.
+ * muestra: para un usuario de prueba, el único módulo abierto (null para todos los demás).
+ */
 export async function courseForUser(u: SessionUser, slug: string) {
   const content = getContent(slug);
   if (!content) return null;
   const [course] = await db.select().from(courses).where(eq(courses.slug, slug));
   if (!course) return null;
+  let muestra: number | null = null;
   if (u.role !== "admin") {
     const [e] = await db
-      .select({ id: enrollments.id })
+      .select({ id: enrollments.id, muestra: enrollments.sampleModule })
       .from(enrollments)
       .where(and(eq(enrollments.userId, u.id), eq(enrollments.courseId, course.id)));
     if (!e) return null;
+    muestra = e.muestra;
   }
-  return { course, content };
+  return { course, content, muestra };
 }
 
 export async function doneSet(userId: number, courseId: number) {
@@ -172,6 +177,6 @@ export async function sentSubmissions() {
     .from(submissions)
     .innerJoin(users, eq(submissions.userId, users.id))
     .innerJoin(courses, eq(submissions.courseId, courses.id))
-    .where(and(eq(users.role, "student")))
+    .where(and(eq(users.role, "student"), isNull(users.testUntil)))
     .orderBy(desc(submissions.updatedAt));
 }

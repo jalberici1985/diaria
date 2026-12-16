@@ -1,5 +1,6 @@
 import Markdown from "@/components/campus/Markdown";
 import Image from "next/image";
+import { posicionBanner } from "@/lib/banners";
 import Link from "next/link";
 import CampusBar from "@/components/campus/CampusBar";
 import Migas from "@/components/campus/Migas";
@@ -15,10 +16,10 @@ export const dynamic = "force-dynamic";
 
 export default async function CoursePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const { user, course, content, done, admin, libre, media } = await loadCourse(slug);
+  const { user, course, content, done, admin, libre, media, muestra } = await loadCourse(slug);
   const pct = percent(content, done, admin, media);
   const cert = await certificateFor(user.id, course.id);
-  const finalOpen = finalUnlocked(content, done, libre);
+  const finalOpen = finalUnlocked(content, done, libre, muestra);
   // primer módulo sin aprobar: es donde sigue
   const next = content.modules.findIndex((_, i) => !done.has(stepKey(i + 1, "evaluacion")));
 
@@ -28,17 +29,23 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
       <section className="px-4 py-8">
         <div className="mx-auto max-w-5xl space-y-6">
           <Migas items={[{ label: course.title }]} />
+          {muestra !== null && (
+            <p className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+              <strong>Recorrido de muestra.</strong> Podés ver la portada del curso y el módulo {muestra} completo. Los demás módulos, el
+              entregable final y el certificado se habilitan al inscribirte.
+            </p>
+          )}
           <div className="overflow-hidden rounded-2xl border border-line bg-white">
             {course.banner && (
               <div className="relative aspect-[16/6] md:aspect-[4/1] lg:aspect-[5/1]">
-                {/* alineado abajo: así queda a la vista el logo de la herramienta (abajo a la izquierda en cada banner) */}
+                {/* encuadre según el banner: abajo si tiene logos, al centro si no (lib/banners.ts) */}
                 <Image
                   src={course.banner}
                   alt=""
                   fill
                   priority
                   sizes="(min-width:1024px) 1000px, 100vw"
-                  className="object-cover object-bottom"
+                  className={`object-cover ${posicionBanner(course.banner)}`}
                 />
               </div>
             )}
@@ -124,7 +131,14 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
               <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-slate-500">Tu avance</p>
               <ProgressBar value={pct} />
               <div className="mt-4 flex flex-wrap gap-2">
-                {next >= 0 ? (
+                {muestra !== null ? (
+                  <Link
+                    href={`/campus/${slug}/modulo/${muestra}`}
+                    className="rounded-full bg-brand px-5 py-2.5 text-sm font-bold text-white hover:bg-navy"
+                  >
+                    Ver el módulo {muestra} de muestra
+                  </Link>
+                ) : next >= 0 ? (
                   <Link
                     href={`/campus/${slug}/modulo/${next + 1}`}
                     className="rounded-full bg-brand px-5 py-2.5 text-sm font-bold text-white hover:bg-navy"
@@ -147,7 +161,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
             <h2 className="text-lg font-bold text-navy">Los módulos</h2>
             {content.modules.map((m, i) => {
               const n = i + 1;
-              const open = moduleUnlocked(n, done, libre);
+              const open = moduleUnlocked(n, done, libre, muestra);
               const steps = visibleSteps(m.steps, admin, media[n]);
               const keys = [...steps.map((s) => stepKey(n, s.kind)), stepKey(n, "evaluacion")];
               const k = keys.filter((x) => done.has(x)).length;
@@ -172,7 +186,9 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
                           ? k === 0
                             ? "Empezar el módulo"
                             : `${k} de ${keys.length} pasos · Continuar`
-                          : `Se habilita al aprobar el módulo ${n - 1}`}
+                          : muestra !== null
+                            ? "Disponible al inscribirte"
+                            : `Se habilita al aprobar el módulo ${n - 1}`}
                     </p>
                   </div>
                   {open && <Flecha />}
@@ -202,7 +218,9 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
                     <p className="mt-1 text-sm text-slate-600">
                       {finalOpen
                         ? `${done.has(DELIVERABLE_KEY) ? "✓" : "○"} Entregable · ${done.has(FINAL_KEY) ? "✓" : "○"} Evaluación final · ${cert ? "✓" : "○"} Certificado`
-                        : "Se habilita al aprobar los cuatro módulos."}
+                        : muestra !== null
+                          ? "Disponible al inscribirte."
+                          : "Se habilita al aprobar los cuatro módulos."}
                     </p>
                   </div>
                   {finalOpen && <Flecha />}

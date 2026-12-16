@@ -57,6 +57,8 @@ export const users = pgTable("users", {
   /** scrypt "sal:hash"; vacío hasta que activa la cuenta */
   passwordHash: text("password_hash"),
   role: text("role", { enum: ["student", "admin"] }).notNull().default("student"),
+  /** Solo usuarios de prueba: hasta cuándo pueden ingresar (vacío = estudiante real) */
+  testUntil: timestamp("test_until", { withTimezone: true }),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 }).enableRLS();
 
@@ -74,8 +76,12 @@ export const enrollments = pgTable(
     id: serial("id").primaryKey(),
     userId: integer("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
     courseId: integer("course_id").notNull().references(() => courses.id, { onDelete: "cascade" }),
-    /** Origen de la inscripción: alta manual del administrador o pago confirmado */
-    source: text("source", { enum: ["admin", "pago"] }).notNull().default("admin"),
+    /** Origen: alta manual, pago confirmado, alta en grupo de una institución o usuario de prueba */
+    source: text("source", { enum: ["admin", "pago", "institucional", "prueba"] }).notNull().default("admin"),
+    /** Empresa o institución que contrató (altas en grupo) */
+    organization: text("organization"),
+    /** Usuario de prueba: único módulo abierto */
+    sampleModule: integer("sample_module"),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [uniqueIndex("enrollments_user_course").on(t.userId, t.courseId)],

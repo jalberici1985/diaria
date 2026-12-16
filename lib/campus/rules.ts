@@ -36,11 +36,14 @@ export function percent(c: CourseContent, done: Set<string>, isAdmin = false, me
 }
 
 /** El módulo n (desde 1) se habilita cuando se aprobó la evaluación del anterior. */
-export function moduleUnlocked(n: number, done: Set<string>, isAdmin = false) {
+/** muestra: usuario de prueba, solo ese módulo está abierto (y nunca el cierre). */
+export function moduleUnlocked(n: number, done: Set<string>, isAdmin = false, muestra: number | null = null) {
+  if (muestra !== null) return n === muestra;
   return isAdmin || n === 1 || done.has(stepKey(n - 1, "evaluacion"));
 }
 
-export function finalUnlocked(c: CourseContent, done: Set<string>, isAdmin = false) {
+export function finalUnlocked(c: CourseContent, done: Set<string>, isAdmin = false, muestra: number | null = null) {
+  if (muestra !== null) return false;
   return isAdmin || c.modules.every((_, i) => done.has(stepKey(i + 1, "evaluacion")));
 }
 

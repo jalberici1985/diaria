@@ -1,11 +1,11 @@
-import { asc, desc, eq } from "drizzle-orm";
+import { and, asc, desc, eq, isNull } from "drizzle-orm";
 import CampusBar from "@/components/campus/CampusBar";
 import { db, schema } from "@/lib/db";
 import { requireAdmin } from "@/lib/auth/session";
 import { getContent } from "@/content/campus";
 import { percent } from "@/lib/campus/rules";
 import { allMedia } from "@/lib/campus/data";
-import { fecha, pendingCounts } from "@/lib/campus/admin-data";
+import { fecha, origenInscripcion, pendingCounts } from "@/lib/campus/admin-data";
 import Link from "next/link";
 import AltaForm from "./AltaForm";
 import NuevoEnlace from "./NuevoEnlace";
@@ -16,7 +16,12 @@ export const metadata = { title: "Estudiantes", robots: { index: false } };
 export default async function Admin() {
   const user = await requireAdmin();
   const courses = await db.select().from(schema.courses).orderBy(asc(schema.courses.position));
-  const students = await db.select().from(schema.users).where(eq(schema.users.role, "student")).orderBy(desc(schema.users.createdAt));
+  // los usuarios de prueba tienen su propia página
+  const students = await db
+    .select()
+    .from(schema.users)
+    .where(and(eq(schema.users.role, "student"), isNull(schema.users.testUntil)))
+    .orderBy(desc(schema.users.createdAt));
   const enr = await db.select().from(schema.enrollments);
   const prog = await db.select().from(schema.progress);
   const certs = await db.select().from(schema.certificates);
@@ -46,7 +51,12 @@ export default async function Admin() {
             </Link>
           )}
           <div className="rounded-2xl border border-line bg-white p-5">
-            <h2 className="mb-3 font-bold text-navy">Nueva inscripción</h2>
+            <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+              <h2 className="font-bold text-navy">Nueva inscripción</h2>
+              <Link href="/campus/admin/grupo" className="text-sm font-semibold text-brand underline">
+                ¿Es un grupo de una empresa o institución? Alta en grupo →
+              </Link>
+            </div>
             <AltaForm courses={courses.map((c) => ({ id: c.id, title: c.title }))} />
           </div>
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -117,7 +127,7 @@ export default async function Admin() {
                                   </span>
                                 )}
                                 <span className="block text-slate-500">
-                                  Inscripción: {fecha(e.createdAt)} · Finalización: {cert ? fecha(cert.issuedAt) : "en curso"}
+                                  {origenInscripcion(e.source, e.organization)} · Inscripción: {fecha(e.createdAt)} · Finalización: {cert ? fecha(cert.issuedAt) : "en curso"}
                                 </span>
                               </li>
                             );

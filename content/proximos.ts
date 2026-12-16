@@ -5,10 +5,10 @@ export type ProximoCurso = { title: string; category: string; summary: string; d
 
 export const PROXIMOS: ProximoCurso[] = [
   {
-    title: "Producción Audiovisual e Interactiva con IA para el Aula",
+    title: "Herramientas de IA para la Producción de Video, Audio y Recursos Interactivos",
     category: "IA en Docencia y Contenidos",
     summary:
-      "Diseño y producción de videos, audios, animaciones y actividades interactivas para clases presenciales y virtuales.",
+      "Herramientas de IA específicas para crear videos, audios, animaciones y actividades interactivas para clases presenciales y virtuales.",
     deliverable: "Microclase en video, audio y animación, integrados en una actividad interactiva.",
   },
   {
@@ -19,21 +19,21 @@ export const PROXIMOS: ProximoCurso[] = [
     deliverable: "Asistente virtual configurado para una materia, con instrucciones, fuentes y reglas de uso.",
   },
   {
-    title: "IA para la Corrección y las Devoluciones Personalizadas",
+    title: "IA para Agilizar la Corrección y las Devoluciones Personalizadas",
     category: "Evaluación y Seguimiento",
     summary:
       "Organización de la corrección de muchos trabajos, bancos de comentarios y devoluciones que orientan la próxima entrega, con resguardo de los datos de los estudiantes.",
     deliverable: "Sistema de corrección y banco de devoluciones para una asignatura.",
   },
   {
-    title: "Liderazgo de Proyectos de Innovación en Instituciones Educativas",
+    title: "Gestión de Proyectos de Innovación en Instituciones Educativas",
     category: "Gestión y Analítica",
     summary:
       "Para equipos directivos y de gestión: diagnóstico institucional, diseño y planificación de proyectos de innovación, conducción del cambio con los equipos docentes y seguimiento con indicadores, con apoyo de IA.",
     deliverable: "Proyecto de innovación institucional con plan de implementación, indicadores y estrategia de comunicación.",
   },
   {
-    title: "Pacientes Virtuales, Juegos Serios y Entornos Inmersivos con IA en Salud",
+    title: "Creación con IA de Pacientes Virtuales, Gamificación y Entornos Inmersivos en Salud",
     category: "Educación en Salud",
     summary:
       "Creación de pacientes virtuales conversacionales con IA, casos clínicos ramificados, gamificación y recursos inmersivos para practicar el razonamiento clínico y la comunicación.",

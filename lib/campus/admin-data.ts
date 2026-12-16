@@ -1,5 +1,5 @@
 // Consultas del panel de administración: registro de certificados, estudiantes y solicitudes.
-import { asc, desc, eq, ilike, isNull, or } from "drizzle-orm";
+import { and, asc, desc, eq, ilike, isNull, or } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
 
 /** Todos los certificados emitidos, del más reciente al más antiguo. `q` filtra por código, nombre, correo o curso. */
@@ -36,17 +36,32 @@ export type StudentRow = {
   email: string;
   createdAt: Date;
   active: boolean;
-  courses: { title: string; enrolledAt: Date; certificate: string | null; completedAt: Date | null }[];
+  courses: { title: string; enrolledAt: Date; origin: string; certificate: string | null; completedAt: Date | null }[];
 };
+
+/** Origen de una inscripción, para el panel y la planilla. */
+export function origenInscripcion(source: string, organization: string | null) {
+  if (source === "pago") return "Pago en línea";
+  if (source === "institucional") return `Institucional${organization ? `: ${organization}` : ""}`;
+  if (source === "prueba") return "Usuario de prueba";
+  return "Alta manual";
+}
 
 /** Estudiantes con sus cursos y certificados (para la planilla). */
 export async function studentRegistry(): Promise<StudentRow[]> {
-  const users = await db.select().from(schema.users).where(eq(schema.users.role, "student")).orderBy(asc(schema.users.name));
+  // los usuarios de prueba no son estudiantes: no van a la planilla
+  const users = await db
+    .select()
+    .from(schema.users)
+    .where(and(eq(schema.users.role, "student"), isNull(schema.users.testUntil)))
+    .orderBy(asc(schema.users.name));
   const enr = await db
     .select({
       userId: schema.enrollments.userId,
       courseId: schema.enrollments.courseId,
       createdAt: schema.enrollments.createdAt,
+      source: schema.enrollments.source,
+      organization: schema.enrollments.organization,
       title: schema.courses.title,
     })
     .from(schema.enrollments)
@@ -61,7 +76,7 @@ export async function studentRegistry(): Promise<StudentRow[]> {
       .filter((e) => e.userId === u.id)
       .map((e) => {
         const c = certs.find((c) => c.userId === u.id && c.courseId === e.courseId);
-        return { title: e.title, enrolledAt: e.createdAt, certificate: c?.code ?? null, completedAt: c?.issuedAt ?? null };
+        return { title: e.title, enrolledAt: e.createdAt, origin: origenInscripcion(e.source, e.organization), certificate: c?.code ?? null, completedAt: c?.issuedAt ?? null };
       }),
   }));
 }

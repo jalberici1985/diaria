@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { posicionBanner } from "@/lib/banners";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import AddToCart from "@/components/AddToCart";
@@ -13,7 +14,6 @@ export const dynamic = "force-dynamic";
 type Params = { params: Promise<{ slug: string }> };
 
 // Banners con el logo de la herramienta abajo a la izquierda: la tira se recorta desde abajo para que se vea.
-const conLogo = (banner: string) => /claude|gemini|power-bi/.test(banner);
 
 export async function generateMetadata({ params }: Params) {
   const c = await getCourseBySlug((await params).slug);
@@ -52,7 +52,7 @@ export default async function Programa({ params }: Params) {
                     fill
                     priority
                     sizes="(min-width:1024px) 830px, 100vw"
-                    className={`object-cover ${conLogo(c.banner) ? "object-bottom" : "object-center"}`}
+                    className={`object-cover ${posicionBanner(c.banner)}`}
                   />
                 </div>
               )}

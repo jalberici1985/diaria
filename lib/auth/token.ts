@@ -65,3 +65,10 @@ export function readableCode(prefix: string) {
 
 /** Código de certificado: DIA-XXXX-XXXX. */
 export const certificateCode = () => readableCode("DIA");
+
+/** Usuario y contraseña de un usuario de prueba (minúsculas y números, sin caracteres ambiguos). */
+export function testCredentials() {
+  const abc = "abcdefghjkmnpqrstuvwxyz23456789";
+  const pick = (n: number) => Array.from(randomBytes(n), (x) => abc[x % abc.length]).join("");
+  return { usuario: `prueba-${pick(4)}`, contrasena: `${pick(4)}-${pick(4)}-${pick(4)}` };
+}

@@ -31,7 +31,7 @@ const PROPUESTAS = [
 ];
 
 const PASOS = [
-  { n: "1", t: "Nos contás qué necesitan", d: "Por correo: institución, equipo, temas y fechas." },
+  { n: "1", t: "Nos contás qué necesitan", d: "Por correo o por WhatsApp: institución, equipo, temas y fechas." },
   { n: "2", t: "Te enviamos una propuesta", d: "Contenidos, modalidad, plazos y presupuesto." },
   { n: "3", t: "Ajustamos y empezamos", d: "Afinamos los detalles con tu equipo y arrancamos." },
 ];

@@ -19,5 +19,5 @@ export async function loadCourse(slug: string) {
     submissionsFor(user.id, data.course.id),
   ]);
   const esAdmin = user.role === "admin";
-  return { user, ...data, done, media, subs, admin: esAdmin && !(await vistaEstudiante()), libre: esAdmin };
+  return { user, ...data, done, media, subs, admin: esAdmin && !(await vistaEstudiante()), libre: esAdmin, muestra: data.muestra };
 }

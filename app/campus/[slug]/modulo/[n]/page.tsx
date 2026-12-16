@@ -32,10 +32,10 @@ export const dynamic = "force-dynamic";
 export default async function ModulePage({ params }: { params: Promise<{ slug: string; n: string }> }) {
   const { slug, n: raw } = await params;
   const n = Number(raw);
-  const { user, course, content, done, admin, libre, media, subs } = await loadCourse(slug);
+  const { user, course, content, done, admin, libre, media, subs, muestra } = await loadCourse(slug);
   const mod = content.modules[n - 1];
   if (!Number.isInteger(n) || !mod) notFound();
-  if (!moduleUnlocked(n, done, libre)) redirect(`/campus/${slug}`);
+  if (!moduleUnlocked(n, done, libre, muestra)) redirect(`/campus/${slug}`);
 
   const todos = ordenPasos(visibleSteps(mod.steps, admin, media[n]));
   // «Para profundizar» va después de la evaluación, antes de la bibliografía
@@ -174,7 +174,7 @@ export default async function ModulePage({ params }: { params: Promise<{ slug: s
                   alreadyPassed={approved}
                   revealExplanations="siempre"
                   inmediata
-                  siguiente={siguiente}
+                  siguiente={muestra === null ? siguiente : undefined}
                 />
               </article>
 
@@ -200,7 +200,7 @@ export default async function ModulePage({ params }: { params: Promise<{ slug: s
 
               {/* navegación: anterior y siguiente siempre en el mismo lugar; el siguiente, con candado hasta aprobar */}
               <div className="grid grid-cols-2 gap-2 sm:flex sm:items-center sm:justify-between">
-                {n > 1 ? (
+                {n > 1 && muestra === null ? (
                   <Link
                     href={`/campus/${slug}/modulo/${n - 1}`}
                     className="justify-self-start rounded-full border border-line bg-white px-4 py-2 text-sm font-semibold text-navy hover:border-brand"
@@ -216,7 +216,12 @@ export default async function ModulePage({ params }: { params: Promise<{ slug: s
                 >
                   🏠 Volver al curso
                 </Link>
-                {approved || admin ? (
+                {muestra !== null ? (
+                  <span className="justify-self-end rounded-full border border-dashed border-slate-300 bg-white px-4 py-2 text-right text-sm font-semibold leading-tight text-slate-500">
+                    🔒 {siguiente.label}
+                    <span className="block text-[11px] font-medium">Disponible al inscribirte</span>
+                  </span>
+                ) : approved || admin ? (
                   <Link
                     href={siguiente.href}
                     className="justify-self-end rounded-full bg-brand px-5 py-2 text-sm font-bold text-white hover:bg-navy"

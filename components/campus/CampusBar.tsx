@@ -38,6 +38,16 @@ export default async function CampusBar({ user }: { user: SessionUser }) {
               </Link>
             )}
             {gestion && (
+              <Link href="/campus/admin/grupo" className="text-slate-600 hover:text-navy">
+                Alta en grupo
+              </Link>
+            )}
+            {gestion && (
+              <Link href="/campus/admin/prueba" className="text-slate-600 hover:text-navy">
+                Usuarios de prueba
+              </Link>
+            )}
+            {gestion && (
               <Link href="/campus/admin/ventas" className="text-slate-600 hover:text-navy">
                 Ventas
               </Link>

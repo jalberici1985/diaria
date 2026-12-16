@@ -2,10 +2,13 @@
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
-import { and, eq, gt, isNull } from "drizzle-orm";
+import { and, eq, gt, isNotNull, isNull } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
 import { endSession, login, requireAdmin, requireUser, startSession } from "@/lib/auth/session";
-import { certificateCode, hashPassword, hashToken, newAccessToken } from "@/lib/auth/token";
+import { certificateCode, hashPassword, hashToken, newAccessToken, testCredentials } from "@/lib/auth/token";
+import { getContent } from "@/content/campus";
+import { leerGrupo } from "@/lib/campus/grupo";
+import { toCsv } from "@/lib/campus/admin-data";
 import {
   bestFinalScore,
   certificateFor,
@@ -107,12 +110,12 @@ async function load(slug: string) {
  * ni la práctica ni el entregable (se marcan al enviar la entrega).
  */
 export async function completarPaso(slug: string, key: string) {
-  const { u, course, content, done, admin } = await load(slug);
+  const { u, course, content, done, admin, muestra } = await load(slug);
   const m = key.match(/^m(\d+)\.(\w+)$/);
   if (!m || m[2] === "practica" || m[2] === "evaluacion") return;
   const n = Number(m[1]);
   const mod = content.modules[n - 1];
-  if (!mod || !moduleUnlocked(n, done, admin)) return;
+  if (!mod || !moduleUnlocked(n, done, admin, muestra)) return;
   const media = await mediaFor(slug);
   if (!visibleSteps(mod.steps, admin, media[n]).some((s) => stepKey(n, s.kind) === key)) return;
   await markDone(u.id, course.id, key);
@@ -127,7 +130,7 @@ export type EntregaResult = { ok: true; sent: boolean } | { ok: false; error: st
  * Mientras el entregable final no esté enviado, se puede corregir y volver a enviar.
  */
 export async function guardarEntrega(slug: string, module: number, body: string, submit: boolean): Promise<EntregaResult> {
-  const { u, course, content, done, admin } = await load(slug);
+  const { u, course, content, done, admin, muestra } = await load(slug);
   if (admin) return { ok: false, error: "Como administrador ves la consigna. Las entregas las hacen los estudiantes." };
   if (done.has(DELIVERABLE_KEY)) return { ok: false, error: "Ya enviaste el entregable final: tus entregas quedaron cerradas." };
   const text = String(body ?? "")
@@ -135,12 +138,12 @@ export async function guardarEntrega(slug: string, module: number, body: string,
     .trim();
   let max: number;
   if (module === 0) {
-    if (!finalUnlocked(content, done, false)) return { ok: false, error: "Primero aprobá los cuatro módulos." };
+    if (!finalUnlocked(content, done, false, muestra)) return { ok: false, error: "Primero aprobá los cuatro módulos." };
     max = content.deliverable.integracion.maxWords;
   } else {
     const mod = content.modules[module - 1];
     const p = mod?.steps.find((s) => s.kind === "practica");
-    if (!mod || !p || p.kind !== "practica" || !moduleUnlocked(module, done, false))
+    if (!mod || !p || p.kind !== "practica" || !moduleUnlocked(module, done, false, muestra))
       return { ok: false, error: "Este módulo todavía no está habilitado." };
     max = p.entrega.maxWords;
   }
@@ -174,12 +177,12 @@ export async function guardarMedio(slug: string, module: number, url: string): P
 export type QuizResult = { score: number; total: number; passed: boolean; results: boolean[]; explanations?: string[] };
 
 export async function responderEvaluacion(slug: string, quizKey: string, answers: number[]): Promise<QuizResult | { error: string }> {
-  const { u, course, content, done, admin } = await load(slug);
+  const { u, course, content, done, admin, muestra } = await load(slug);
   let questions;
   let threshold;
   let isFinal = false;
   if (quizKey === FINAL_KEY) {
-    if (!finalUnlocked(content, done, admin)) return { error: "Primero aprobá las evaluaciones de los cuatro módulos." };
+    if (!finalUnlocked(content, done, admin, muestra)) return { error: "Primero aprobá las evaluaciones de los cuatro módulos." };
     questions = content.final;
     threshold = FINAL_PASS;
     isFinal = true;
@@ -187,7 +190,7 @@ export async function responderEvaluacion(slug: string, quizKey: string, answers
     const m = quizKey.match(/^m(\d+)\.evaluacion$/);
     const n = m ? Number(m[1]) : 0;
     const mod = content.modules[n - 1];
-    if (!mod || !moduleUnlocked(n, done, admin)) return { error: "Este módulo todavía no está habilitado." };
+    if (!mod || !moduleUnlocked(n, done, admin, muestra)) return { error: "Este módulo todavía no está habilitado." };
     questions = mod.quiz;
     threshold = MODULE_PASS;
   }
@@ -214,11 +217,11 @@ export async function comprobarRespuesta(
   index: number,
   answer: number,
 ): Promise<{ correct: boolean; explanation: string } | { error: string }> {
-  const { content, done, admin } = await load(slug);
+  const { content, done, admin, muestra } = await load(slug);
   const m = quizKey.match(/^m(\d+)\.evaluacion$/);
   const n = m ? Number(m[1]) : 0;
   const mod = content.modules[n - 1];
-  if (!mod || !moduleUnlocked(n, done, admin)) return { error: "Este módulo todavía no está habilitado." };
+  if (!mod || !moduleUnlocked(n, done, admin, muestra)) return { error: "Este módulo todavía no está habilitado." };
   const q = mod.quiz[index];
   if (!q || !Number.isInteger(answer) || answer < 0 || answer >= q.options.length) return { error: "Respuesta inválida." };
   return { correct: q.correct === answer, explanation: q.explanation };
@@ -340,4 +343,93 @@ export async function resolverPedidoAcceso(id: number) {
   await requireAdmin();
   await db.update(schema.accessRequests).set({ resolvedAt: new Date() }).where(eq(schema.accessRequests.id, id));
   revalidatePath("/campus/admin/solicitudes");
+}
+
+// ---------- Alta en grupo (empresas e instituciones) ----------
+
+export type GrupoFila = { name: string; email: string; link: string | null; estado: string };
+export type GrupoResult = { ok: true; organization: string; courses: string[]; filas: GrupoFila[]; csv: string } | { ok: false; error: string } | null;
+
+/**
+ * Inscribe a una lista de personas sin pago (lo contrató su empresa o institución).
+ * A quien todavía no tiene contraseña le genera su enlace de activación; quien ya tenía cuenta suma el curso.
+ */
+export async function altaGrupo(_prev: GrupoResult, form: FormData): Promise<GrupoResult> {
+  await requireAdmin();
+  const organization = String(form.get("institucion") ?? "")
+    .replace(/\s+/g, " ")
+    .trim();
+  const courseIds = form.getAll("cursos").map(Number).filter(Number.isInteger);
+  if (organization.length < 2) return { ok: false, error: "Escribí el nombre de la empresa o institución." };
+  if (!courseIds.length) return { ok: false, error: "Elegí al menos un curso." };
+  const { filas, errores } = leerGrupo(String(form.get("lista") ?? ""));
+  if (errores.length) return { ok: false, error: errores.slice(0, 8).join(" ") + (errores.length > 8 ? ` (y ${errores.length - 8} más)` : "") };
+  if (!filas.length) return { ok: false, error: "Pegá la lista: una persona por renglón, con nombre y correo." };
+  const cursos = (await db.select({ id: schema.courses.id, title: schema.courses.title }).from(schema.courses)).filter((c) =>
+    courseIds.includes(c.id),
+  );
+  if (cursos.length !== courseIds.length) return { ok: false, error: "Curso inexistente." };
+  const out: GrupoFila[] = [];
+  for (const f of filas) {
+    const [existing] = await db.select().from(schema.users).where(eq(schema.users.email, f.email));
+    if (existing && (existing.role !== "student" || existing.testUntil)) {
+      out.push({ ...f, link: null, estado: "No inscripto: ese correo no se puede usar" });
+      continue;
+    }
+    const userId =
+      existing?.id ??
+      (await db.insert(schema.users).values({ email: f.email, name: f.name, role: "student" }).returning({ id: schema.users.id }))[0].id;
+    for (const courseId of courseIds) {
+      await db.insert(schema.enrollments).values({ userId, courseId, source: "institucional", organization }).onConflictDoNothing();
+    }
+    if (existing?.passwordHash) out.push({ name: existing.name, email: f.email, link: null, estado: "Ya tenía cuenta: ingresa con su contraseña" });
+    else out.push({ ...f, link: await newLink(userId), estado: "Enlace de activación (vence en 14 días)" });
+  }
+  revalidatePath("/campus/admin");
+  const titulos = cursos.map((c) => c.title);
+  const csv = toCsv([
+    ["Nombre", "Correo", "Institución", "Cursos", "Estado", "Enlace de activación"],
+    ...out.map((f) => [f.name, f.email, organization, titulos.join(" + "), f.estado, f.link ?? ""]),
+  ]);
+  return { ok: true, organization, courses: titulos, filas: out, csv };
+}
+
+// ---------- Usuario de prueba (vista previa de un curso) ----------
+
+export type PruebaResult = { ok: true; usuario: string; contrasena: string; curso: string; modulo: number; vence: string } | { ok: false; error: string } | null;
+
+/** Crea un usuario de prueba con un solo curso y un solo módulo abierto, que vence solo. */
+export async function crearUsuarioPrueba(_prev: PruebaResult, form: FormData): Promise<PruebaResult> {
+  await requireAdmin();
+  const courseId = Number(form.get("curso"));
+  const modulo = Number(form.get("modulo"));
+  const dias = Number(form.get("dias"));
+  const para = String(form.get("para") ?? "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 80);
+  const [course] = await db.select().from(schema.courses).where(eq(schema.courses.id, courseId));
+  const content = course && getContent(course.slug);
+  if (!course || !content) return { ok: false, error: "Elegí un curso." };
+  if (!Number.isInteger(modulo) || modulo < 1 || modulo > content.modules.length) return { ok: false, error: "Elegí el módulo de muestra." };
+  if (![1, 3, 7, 14, 30].includes(dias)) return { ok: false, error: "Elegí la duración." };
+  const { usuario, contrasena } = testCredentials();
+  const testUntil = new Date(Date.now() + dias * 24 * 3600 * 1000);
+  const [u] = await db
+    .insert(schema.users)
+    .values({ email: usuario, name: para ? `Prueba · ${para}` : "Usuario de prueba", role: "student", passwordHash: hashPassword(contrasena), testUntil })
+    .returning({ id: schema.users.id });
+  await db.insert(schema.enrollments).values({ userId: u.id, courseId, source: "prueba", sampleModule: modulo });
+  revalidatePath("/campus/admin/prueba");
+  return { ok: true, usuario, contrasena, curso: course.title, modulo, vence: testUntil.toISOString() };
+}
+
+/** Termina el acceso de un usuario de prueba antes de que venza. */
+export async function desactivarPrueba(userId: number) {
+  await requireAdmin();
+  await db
+    .update(schema.users)
+    .set({ testUntil: new Date() })
+    .where(and(eq(schema.users.id, userId), isNotNull(schema.users.testUntil)));
+  revalidatePath("/campus/admin/prueba");
 }

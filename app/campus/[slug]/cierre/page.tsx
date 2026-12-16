@@ -18,8 +18,8 @@ export const dynamic = "force-dynamic";
 
 export default async function Cierre({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const { user, course, content, done, admin, libre, subs } = await loadCourse(slug);
-  if (!finalUnlocked(content, done, libre)) redirect(`/campus/${slug}`);
+  const { user, course, content, done, admin, libre, subs, muestra } = await loadCourse(slug);
+  if (!finalUnlocked(content, done, libre, muestra)) redirect(`/campus/${slug}`);
   const cert = await certificateFor(user.id, course.id);
   const encuesta = cert ? await surveyFor(user.id, course.id) : null;
   const d = content.deliverable;

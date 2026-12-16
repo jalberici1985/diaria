@@ -137,9 +137,30 @@ export const SEED_COURSES: SeedCourse[] = [
     ],
   },
   {
+    slug: "simulacion-clinica-salud",
+    category: "Educación en Salud",
+    title: "Simulación Clínica en la Formación en Salud",
+    banner: "/banners/simulacion-clinica-salud.jpg",
+    purpose:
+      "Las bases y los estándares internacionales de la simulación clínica y cada una de sus etapas: diseño del escenario, prebriefing, conducción, debriefing estructurado y evaluación, con la IA como apoyo para preparar materiales.",
+    deliverable: "Escenario de simulación completo, con guía de briefing y de debriefing.",
+    rationale:
+      "La simulación permite practicar sin riesgo para los pacientes, pero solo enseña cuando se diseña, se conduce y se analiza siguiendo estándares.",
+    audience: "Docentes de carreras de salud, instructores de centros de simulación y equipos de formación en servicio.",
+    objective:
+      "Diseñar y planificar un escenario de simulación clínica fundamentado en la teoría y en los estándares internacionales, con su prebriefing, su debriefing y su evaluación.",
+    modules: [
+      ["Bases, estándares y referentes de la simulación clínica", "Aprendizaje experiencial, modalidades, realismo, estándares y referentes."],
+      ["Diseño del escenario de simulación", "Objetivos, caso, progresión, roles y prueba piloto."],
+      ["Prebriefing y desarrollo del escenario", "Contrato de ficción, seguridad psicológica y conducción."],
+      ["Debriefing y evaluación", "Fases, PEARLS, buen juicio y evaluación del desempeño."],
+    ],
+    borrador: false,
+  },
+  {
     slug: "diseno-cursos-virtuales-ia",
     category: "Educación Virtual",
-    title: "Diseño de Cursos Virtuales con IA",
+    title: "Diseño de Cursos Virtuales (Diseño Instruccional) con IA",
     banner: "/banners/diseno-cursos-virtuales-ia.jpg",
     purpose:
       "Diseño instruccional de punta a punta: el curso como proyecto, plataformas, objetivos, estrategias y recursos en línea, evaluación con devolución, accesibilidad y revisión de calidad, con apoyo de IA en cada etapa.",
@@ -160,7 +181,7 @@ export const SEED_COURSES: SeedCourse[] = [
   {
     slug: "tesis-trabajos-finales-ia",
     category: "Investigación Académica",
-    title: "Escritura de Tesis y Trabajos Finales con IA",
+    title: "Armado y Redacción de Tesis y Trabajos Finales con Soporte de IA",
     banner: "/banners/tesis-trabajos-finales-ia.jpg",
     purpose:
       "Del tema al primer capítulo: tipos de tesis, pregunta con criterios FINER, estado del arte con matriz de antecedentes, diseño metodológico con sus cuidados éticos y escritura con voz propia, con la IA como copiloto.",
@@ -175,27 +196,6 @@ export const SEED_COURSES: SeedCourse[] = [
       ["Estado del arte y matriz de antecedentes", "Búsqueda registrada y escritura por ejes."],
       ["Diseño metodológico y ética de la investigación", "Enfoque, instrumentos y consentimiento informado."],
       ["Escritura del primer capítulo con integridad", "La IA como revisora y la declaración de uso."],
-    ],
-    borrador: false,
-  },
-  {
-    slug: "simulacion-clinica-salud",
-    category: "Educación en Salud",
-    title: "Simulación Clínica en la Formación en Salud",
-    banner: "/banners/simulacion-clinica-salud.jpg",
-    purpose:
-      "Teoría y estándares internacionales de la simulación clínica y cada una de sus etapas: diseño del escenario, prebriefing, conducción, debriefing estructurado y evaluación, con la IA como apoyo para preparar materiales.",
-    deliverable: "Escenario de simulación completo, con guía de briefing y de debriefing.",
-    rationale:
-      "La simulación permite practicar sin riesgo para los pacientes, pero solo enseña cuando se diseña, se conduce y se analiza siguiendo estándares.",
-    audience: "Docentes de carreras de salud, instructores de centros de simulación y equipos de formación en servicio.",
-    objective:
-      "Diseñar y planificar un escenario de simulación clínica fundamentado en la teoría y en los estándares internacionales, con su prebriefing, su debriefing y su evaluación.",
-    modules: [
-      ["Fundamentos, teoría y estándares de la simulación", "Aprendizaje experiencial, modalidades, realismo y estándares."],
-      ["Diseño del escenario de simulación", "Objetivos, caso, progresión, roles y prueba piloto."],
-      ["Prebriefing y desarrollo del escenario", "Contrato de ficción, seguridad psicológica y conducción."],
-      ["Debriefing y evaluación", "Fases, PEARLS, buen juicio y evaluación del desempeño."],
     ],
     borrador: false,
   },

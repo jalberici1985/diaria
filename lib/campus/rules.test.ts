@@ -61,6 +61,12 @@ describe("reglas del campus", () => {
     expect(finalUnlocked(course, new Set(["m1.evaluacion"]))).toBe(false);
     expect(finalUnlocked(course, new Set(["m1.evaluacion", "m2.evaluacion"]))).toBe(true);
   });
+  it("usuario de prueba: solo el módulo de muestra, nunca el cierre", () => {
+    const todo = new Set(["m1.evaluacion", "m2.evaluacion"]);
+    expect(moduleUnlocked(2, new Set(), false, 2)).toBe(true);
+    expect(moduleUnlocked(1, todo, false, 2)).toBe(false);
+    expect(finalUnlocked(course, todo, false, 2)).toBe(false);
+  });
   it("certificado: evaluación final y entregable", () => {
     expect(canCertify(new Set(["final.evaluacion"]))).toBe(false);
     expect(canCertify(new Set(["final.evaluacion", "final.entregable"]))).toBe(true);

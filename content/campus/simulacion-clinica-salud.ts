@@ -10,7 +10,7 @@ const FORMS_AYUDA = "https://support.google.com/docs/answer/6281888?hl=es-419";
 const curso: CourseContent = {
   slug: "simulacion-clinica-salud",
   welcome:
-    "La simulación clínica permite practicar lo que en la atención real no se puede ensayar: decidir con un paciente que empeora, comunicar una mala noticia, coordinar un equipo en una emergencia. Pero una simulación no enseña sola: lo que la vuelve formativa es su diseño, el modo de conducirla y, sobre todo, la conversación posterior. En este curso vas a recorrer la teoría y los estándares internacionales y después cada etapa de una simulación, hasta dejar listo un escenario completo para tu materia o tu servicio.",
+    "La simulación clínica permite practicar lo que en la atención real no se puede ensayar: decidir con un paciente que empeora, comunicar una mala noticia, coordinar un equipo en una emergencia. Pero una simulación no enseña sola: lo que la vuelve formativa es su diseño, el modo de conducirla y, sobre todo, la conversación posterior. En este curso vas a recorrer las bases, los referentes y los estándares internacionales y después cada etapa de una simulación, hasta dejar listo un escenario completo para tu materia o tu servicio.",
   outcomes: [
     "Fundamentar el uso de la simulación con la teoría y los estándares internacionales vigentes.",
     "Diseñar un escenario de simulación con objetivos, caso, roles, progresión y criterios de evaluación.",
@@ -38,7 +38,7 @@ Si no lo encontrás:
   modules: [
     // ───────────────────────── MÓDULO 1 ─────────────────────────
     {
-      title: "Fundamentos, teoría y estándares de la simulación",
+      title: "Bases, estándares y referentes de la simulación clínica",
       goal: "Fundamentar el uso de la simulación clínica con sus teorías de referencia, sus modalidades y los estándares internacionales que la orientan.",
       steps: [
         {

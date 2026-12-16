@@ -45,6 +45,8 @@ export async function getSessionUser(): Promise<SessionUser | null> {
   if (!p) return null;
   const [u] = await db.select().from(schema.users).where(eq(schema.users.id, p.uid));
   if (!u || u.role !== p.role) return null;
+  // usuario de prueba vencido o desactivado: la sesión termina
+  if (u.testUntil && u.testUntil < new Date()) return null;
   return { id: u.id, name: u.name, email: u.email, role: u.role };
 }
 
@@ -103,6 +105,7 @@ export async function login(identifier: string, password: string): Promise<boole
   // se calcula el hash aunque el usuario no exista, para no revelar qué correos están registrados
   const ok = checkPassword(password, u?.passwordHash ?? "00:00");
   if (!u || u.role !== "student" || !u.passwordHash || !ok) return false;
+  if (u.testUntil && u.testUntil < new Date()) return false;
   await startSession(u.id, "student");
   return true;
 }
