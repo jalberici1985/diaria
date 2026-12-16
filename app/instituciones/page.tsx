@@ -104,8 +104,7 @@ export default function Instituciones() {
               ))}
             </ol>
             <p className="mt-4 text-sm leading-relaxed text-slate-700">
-              En el video, así se ve la cursada desde el celular. Si querés recorrer un curso por tu cuenta antes de decidir, te damos un
-              usuario de prueba con un módulo abierto.
+              ¿Querés conocer el campus antes de decidir? Te damos un usuario de prueba para recorrer un módulo completo.
             </p>
           </div>
           <VideoRecorrido className="w-full" />
