@@ -13,7 +13,7 @@ export default function PruebaForm({ courses }: { courses: { id: number; title: 
         <div className="grid gap-3 sm:grid-cols-2">
           <label className="block space-y-1 sm:col-span-2">
             <span className="text-xs font-semibold text-slate-600">Curso</span>
-            <select name="curso" required className={field} defaultValue={courses.find((c) => /power bi/i.test(c.title))?.id}>
+            <select name="curso" required className={field} defaultValue={courses.find((c) => /^claude/i.test(c.title))?.id}>
               {courses.map((c) => (
                 <option key={c.id} value={c.id}>
                   {c.title}

@@ -45,32 +45,25 @@ def pantalla():
     d.text((X,900),'Semana 2 · Análisis de casos  ·  se habilita el lunes',font=f('Regular',28),fill=MU,anchor='lm')
     d.text((32,H-60),'Consultas: respuesta en 48 h',font=f('Regular',24),fill=MU,anchor='lm')
     return s
-paste_quad(im,pantalla(),[(1652,717),(2040,798),(1976,1087),(1574,994)],soften=0.7)
+# esquinas del vidrio medidas en el original (dentro del marco negro, sin tapar el borde inferior)
+paste_quad(im,pantalla(),[(1652,717),(2035,800),(1969,1091),(1586,1001)],soften=0.7)
 
 # recorte sin el rostro de perfil de la izquierda
 im=im.crop((721,406,2576,1449)).resize((1600,900),Image.LANCZOS)
 
-# logos de Moodle y Google Classroom abajo a la izquierda, como en los banners de Claude, Gemini y Power BI:
-# texto blanco con sombra suave (como Power BI) para que se lea sobre la silla oscura.
-# Un poco más arriba del borde: en las franjas anchas del campus el banner se encuadra al 76 % (lib/banners.ts)
-# y así se ven los logos y más de la pantalla.
+# logos de Moodle y Google Classroom abajo a la izquierda, con el margen y el tamaño de Power BI
+# (ícono de unos 84 px y texto blanco con sombra suave), en dos renglones para no tapar la imagen.
 from PIL import ImageFilter
-Y,H=700,64
-fz=font('SemiBold',int(H*0.72))
+H=84; X=56; FILAS=[('moodle','Moodle',672),('googleclassroom','Google Classroom',776)]
+fz=font('SemiBold',66)
 sombra=Image.new('L',im.size,0); ds=ImageDraw.Draw(sombra)
-def logo(nombre,texto,x,dibujar):
-    if dibujar:
-        ic=Image.open(R+f'logo_{nombre}.png').resize((H,H),Image.LANCZOS)
-        im.paste(ic,(x,Y),ic)
-        ImageDraw.Draw(im).text((x+H+16,Y+H/2),texto,font=fz,fill='white',anchor='lm')
-    else:
-        ds.rounded_rectangle((x+4,Y+6,x+H+4,Y+H+6),14,fill=150)
-        ds.text((x+H+18,Y+H/2+3),texto,font=fz,fill=190,anchor='lm')
-    return x+H+16+fz.getlength(texto)
-for dibujar in (False,True):
-    if dibujar:
-        sombra=sombra.filter(ImageFilter.GaussianBlur(7))
-        im.paste(Image.new('RGB',im.size,(10,14,12)),(0,0),sombra)
-    x=logo('moodle','Moodle',56,dibujar)
-    logo('googleclassroom','Google Classroom',int(x)+52,dibujar)
+for _,texto,y in FILAS:
+    ds.rounded_rectangle((X+3,y+5,X+H+3,y+H+5),16,fill=140)
+    ds.text((X+H+22,y+H/2+3),texto,font=fz,fill=200,anchor='lm')
+im.paste(Image.new('RGB',im.size,(10,14,12)),(0,0),sombra.filter(ImageFilter.GaussianBlur(8)))
+d=ImageDraw.Draw(im)
+for nombre,texto,y in FILAS:
+    ic=Image.open(R+f'logo_{nombre}.png').resize((H,H),Image.LANCZOS)
+    im.paste(ic,(X,y),ic)
+    d.text((X+H+20,y+H/2),texto,font=fz,fill='white',anchor='lm')
 im.save(sys.argv[1],quality=88)
