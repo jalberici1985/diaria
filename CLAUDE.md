@@ -40,7 +40,7 @@ Tarjeta: imagen superior, título, duración y modalidad, propósito (unos 3 ren
 4. IA para la Elaboración de Apuntes y la Gestión Bibliográfica
 5. Evaluación y Seguimiento del Estudiante con IA
 6. Diseño de Cursos Virtuales (Diseño Instruccional) con IA (Educación Virtual: el curso como proyecto, plataformas, estrategias y recursos, evaluación en línea, accesibilidad; en el módulo 2 el alumno analiza el diseño del propio curso de DIARIA)
-7. Armado y Redacción de Tesis y Trabajos Finales con Soporte de IA (Investigación Académica: tipos de tesis, criterios FINER, la IA como copiloto)
+7. Desarrollo de Tesis y Trabajos Finales con Soporte de IA (Investigación Académica: tipos de tesis, criterios FINER, la IA como copiloto)
 8. Simulación Clínica en la Formación en Salud (Educación en Salud: módulo 1 bases, estándares y referentes; módulos 2 a 4 las etapas: diseño, prebriefing y escenario, debriefing y evaluación)
 Los cursos 6 a 8 se publicaron en diciembre 2026 (antes de abrir la inscripción). Falta producir sus videos y podcasts. Campo `borrador` en `content/courses.ts`: `true` carga el curso oculto al público (el administrador lo ve en el campus), `false` lo muestra. El catálogo solo muestra categorías con cursos visibles (`components/Catalog.tsx`). «Próximamente» en `content/proximos.ts`.
 (Orden del catálogo = orden en `content/courses.ts`: de a pares con nombres de largo parecido, para que las tarjetas queden alineadas.)

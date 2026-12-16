@@ -181,7 +181,7 @@ export const SEED_COURSES: SeedCourse[] = [
   {
     slug: "tesis-trabajos-finales-ia",
     category: "Investigación Académica",
-    title: "Armado y Redacción de Tesis y Trabajos Finales con Soporte de IA",
+    title: "Desarrollo de Tesis y Trabajos Finales con Soporte de IA",
     banner: "/banners/tesis-trabajos-finales-ia.jpg",
     purpose:
       "Del tema al primer capítulo: tipos de tesis, pregunta con criterios FINER, estado del arte con matriz de antecedentes, diseño metodológico con sus cuidados éticos y escritura con voz propia, con la IA como copiloto.",
