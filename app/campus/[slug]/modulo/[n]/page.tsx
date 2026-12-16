@@ -199,11 +199,11 @@ export default async function ModulePage({ params }: { params: Promise<{ slug: s
               </div>
 
               {/* navegación: anterior y siguiente siempre en el mismo lugar; el siguiente, con candado hasta aprobar */}
-              <div className="grid grid-cols-2 gap-2 sm:flex sm:items-center sm:justify-between">
+              <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:flex sm:justify-between">
                 {n > 1 && muestra === null ? (
                   <Link
                     href={`/campus/${slug}/modulo/${n - 1}`}
-                    className="justify-self-start rounded-full border border-line bg-white px-4 py-2 text-sm font-semibold text-navy hover:border-brand"
+                    className="justify-self-start whitespace-nowrap rounded-full border border-line bg-white px-4 py-2 text-sm font-semibold text-navy hover:border-brand max-[370px]:px-3"
                   >
                     ← Módulo {n - 1}
                   </Link>
@@ -212,9 +212,12 @@ export default async function ModulePage({ params }: { params: Promise<{ slug: s
                 )}
                 <Link
                   href={`/campus/${slug}`}
-                  className="order-3 col-span-2 justify-self-center rounded-full border border-line bg-white px-4 py-2 text-sm font-semibold text-navy hover:border-brand sm:order-none"
+                  aria-label="Volver al curso"
+                  title="Volver al curso"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-white text-base hover:border-brand sm:h-auto sm:w-auto sm:px-4 sm:py-2 sm:text-sm sm:font-semibold sm:text-navy"
                 >
-                  🏠 Volver al curso
+                  <span aria-hidden>🏠</span>
+                  <span className="ml-1 hidden sm:inline">Volver al curso</span>
                 </Link>
                 {muestra !== null ? (
                   <span className="justify-self-end rounded-full border border-dashed border-slate-300 bg-white px-4 py-2 text-right text-sm font-semibold leading-tight text-slate-500">
@@ -224,9 +227,9 @@ export default async function ModulePage({ params }: { params: Promise<{ slug: s
                 ) : approved || admin ? (
                   <Link
                     href={siguiente.href}
-                    className="justify-self-end rounded-full bg-brand px-5 py-2 text-sm font-bold text-white hover:bg-navy"
+                    className="justify-self-end rounded-full bg-brand px-5 py-2 text-center text-sm font-bold leading-tight text-white hover:bg-navy max-[370px]:px-3"
                   >
-                    {siguiente.label} →
+                    {siguiente.label.replace(/ (\d)$/, "\u00a0$1")}&nbsp;→
                   </Link>
                 ) : (
                   <a
