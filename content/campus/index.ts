@@ -6,6 +6,7 @@ import powerbi from "./indicadores-power-bi";
 import apuntes from "./redaccion-academica-ia";
 import diseno from "./diseno-cursos-virtuales-ia";
 import tesis from "./tesis-trabajos-finales-ia";
+import simulacion from "./simulacion-clinica-salud";
 
 // Las opciones se escriben con la correcta en cualquier lugar; acá se reordenan con una
 // permutación fija por pregunta, para que la posición de la respuesta no sea predecible.
@@ -33,7 +34,7 @@ const shuffleCourse = (c: CourseContent): CourseContent => ({
   final: c.final.map((q, i) => shuffleQuestion(q, `${c.slug}|final|${i}|${q.prompt}`)),
 });
 
-const ALL: CourseContent[] = [claude, gemini, evaluacion, powerbi, apuntes, diseno, tesis].map(shuffleCourse);
+const ALL: CourseContent[] = [claude, gemini, evaluacion, powerbi, apuntes, diseno, tesis, simulacion].map(shuffleCourse);
 const BY_SLUG = new Map(ALL.map((c) => [c.slug, c]));
 
 export const getContent = (slug: string) => BY_SLUG.get(slug) ?? null;

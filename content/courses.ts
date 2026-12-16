@@ -178,4 +178,25 @@ export const SEED_COURSES: SeedCourse[] = [
     ],
     borrador: true,
   },
+  {
+    slug: "simulacion-clinica-salud",
+    category: "Educación en Salud",
+    title: "Simulación Clínica en la Formación en Salud",
+    banner: "/banners/simulacion-clinica-salud.jpg",
+    purpose:
+      "Teoría y estándares internacionales de la simulación clínica y cada una de sus etapas: diseño del escenario, prebriefing, conducción, debriefing estructurado y evaluación, con la IA como apoyo para preparar materiales.",
+    deliverable: "Escenario de simulación completo, con guía de briefing y de debriefing.",
+    rationale:
+      "La simulación permite practicar sin riesgo para los pacientes, pero solo enseña cuando se diseña, se conduce y se analiza siguiendo estándares.",
+    audience: "Docentes de carreras de salud, instructores de centros de simulación y equipos de formación en servicio.",
+    objective:
+      "Diseñar y planificar un escenario de simulación clínica fundamentado en la teoría y en los estándares internacionales, con su prebriefing, su debriefing y su evaluación.",
+    modules: [
+      ["Fundamentos, teoría y estándares de la simulación", "Aprendizaje experiencial, modalidades, realismo y estándares."],
+      ["Diseño del escenario de simulación", "Objetivos, caso, progresión, roles y prueba piloto."],
+      ["Prebriefing y desarrollo del escenario", "Contrato de ficción, seguridad psicológica y conducción."],
+      ["Debriefing y evaluación", "Fases, PEARLS, buen juicio y evaluación del desempeño."],
+    ],
+    borrador: true,
+  },
 ];
