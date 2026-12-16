@@ -12,5 +12,18 @@ export const MEDIOS: Record<string, Record<number, string>> = {
     1: "/medios/gemini-notebook-educacion-superior-m1.mp4",
     2: "/medios/gemini-notebook-educacion-superior-m2.mp3",
     3: "/medios/gemini-notebook-educacion-superior-m3.mp4",
+    4: "/medios/gemini-notebook-educacion-superior-m4.mp3",
+  },
+  "indicadores-power-bi": {
+    1: "/medios/indicadores-power-bi-m1.mp4",
+    2: "/medios/indicadores-power-bi-m2.mp3",
+    3: "/medios/indicadores-power-bi-m3.mp4",
+    4: "/medios/indicadores-power-bi-m4.mp3",
+  },
+  "redaccion-academica-ia": {
+    1: "/medios/redaccion-academica-ia-m1.mp4",
+    2: "/medios/redaccion-academica-ia-m2.mp3",
+    3: "/medios/redaccion-academica-ia-m3.mp4",
+    4: "/medios/redaccion-academica-ia-m4.mp3",
   },
 };

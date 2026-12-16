@@ -1,0 +1,262 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:03.971
+Hola, te damos la bienvenida al módulo tres:
+
+2
+00:00:03.971 --> 00:00:05.545
+tarjetas y gráficos.
+
+3
+00:00:05.545 --> 00:00:10.157
+Ya tenés tus indicadores definidos y un modelo de datos ordenado.
+
+4
+00:00:10.157 --> 00:00:13.382
+Ahora vas a convertirlos en números y gráficos.
+
+5
+00:00:13.382 --> 00:00:14.684
+Vamos paso a paso.
+
+6
+00:00:16.084 --> 00:00:20.387
+En este módulo vas a seguir un recorrido completo con un ejemplo:
+
+7
+00:00:20.387 --> 00:00:23.699
+la tasa de aprobación, desde la fórmula hasta el gráfico.
+
+8
+00:00:23.699 --> 00:00:27.140
+Al final vas a tener las medidas de tus indicadores ya
+
+9
+00:00:27.140 --> 00:00:30.939
+verificadas y una visualización elegida para cada pregunta.
+
+10
+00:00:30.939 --> 00:00:35.140
+Es el momento en que las fichas técnicas del módulo uno se vuelven números.
+
+11
+00:00:36.540 --> 00:00:43.419
+En Power BI, los indicadores se calculan con medidas escritas en un lenguaje de fórmulas llamado DAX,
+
+12
+00:00:43.419 --> 00:00:44.621
+parecido al de Excel.
+
+13
+00:00:44.621 --> 00:00:49.348
+La diferencia central es que una medida se recalcula según el contexto,
+
+14
+00:00:49.348 --> 00:00:52.206
+es decir, según los filtros que elige el usuario.
+
+15
+00:00:52.206 --> 00:00:57.516
+La misma medida muestra el total, el valor de una materia o el de una cohorte.
+
+16
+00:00:58.916 --> 00:01:02.297
+Para la tasa de aprobación hacen falta tres medidas.
+
+17
+00:01:02.297 --> 00:01:05.213
+Inscriptos cuenta los estudiantes únicos, así
+
+18
+00:01:05.213 --> 00:01:07.759
+quien está en dos comisiones cuenta una vez.
+
+19
+00:01:07.759 --> 00:01:13.311
+Aprobados cuenta los inscriptos, pero solo los que tienen la condición aprobado.
+
+20
+00:01:13.311 --> 00:01:17.092
+Y la tasa divide aprobados por inscriptos, con una
+
+21
+00:01:17.092 --> 00:01:20.708
+función que evita errores cuando el denominador es cero.
+
+22
+00:01:22.108 --> 00:01:26.975
+Con tres funciones resolvés buena parte de los indicadores académicos.
+
+23
+00:01:26.975 --> 00:01:28.629
+DIVIDE divide sin errores.
+
+24
+00:01:28.629 --> 00:01:32.123
+CALCULATE cambia el contexto, por ejemplo,
+
+25
+00:01:32.123 --> 00:01:34.349
+contá los inscriptos pero solo los aprobados.
+
+26
+00:01:34.349 --> 00:01:37.639
+Y DISTINCTCOUNT cuenta valores únicos.
+
+27
+00:01:37.639 --> 00:01:41.956
+En la lectura tenés las fórmulas listas para copiar y adaptar a tu modelo.
+
+28
+00:01:43.356 --> 00:01:46.419
+Ahora, un hábito indispensable:
+
+29
+00:01:46.419 --> 00:01:49.629
+verificar cada medida con un cálculo manual.
+
+30
+00:01:49.629 --> 00:01:52.606
+Elegí una materia o una cohorte chica,
+
+31
+00:01:52.606 --> 00:01:56.895
+contá a mano inscriptos y aprobados y compará con lo que muestra Power BI.
+
+32
+00:01:56.895 --> 00:02:01.918
+Una medida que funciona, sin errores, puede estar calculando otra cosa.
+
+33
+00:02:01.918 --> 00:02:04.278
+Ese control lleva cinco minutos y evita que el
+
+34
+00:02:04.278 --> 00:02:07.284
+tablero muestre un dato equivocado durante meses.
+
+35
+00:02:08.684 --> 00:02:12.855
+Un error frecuente es calcular las tasas como columnas calculadas.
+
+36
+00:02:12.855 --> 00:02:17.147
+Una columna guarda un valor fijo por fila y no se ajusta bien a los filtros.
+
+37
+00:02:17.147 --> 00:02:20.454
+Las tasas y los porcentajes van siempre como medidas.
+
+38
+00:02:20.454 --> 00:02:25.004
+Y leelas por materia o por cohorte, porque en el total general la pregunta cambia.
+
+39
+00:02:26.404 --> 00:02:28.348
+El gráfico se elige según la pregunta.
+
+40
+00:02:28.348 --> 00:02:31.664
+Para saber cuánto es hoy, una tarjeta con su referencia.
+
+41
+00:02:31.664 --> 00:02:35.816
+Para ver cómo evolucionó, líneas por período o cohorte.
+
+42
+00:02:35.816 --> 00:02:39.089
+Para comparar, barras horizontales ordenadas.
+
+43
+00:02:39.089 --> 00:02:43.755
+Para la composición, barras apiladas al cien por ciento con pocas categorías.
+
+44
+00:02:43.755 --> 00:02:47.716
+Y para saber quién necesita atención, una tabla con formato condicional.
+
+45
+00:02:49.116 --> 00:02:50.763
+Y cuatro principios de diseño.
+
+46
+00:02:50.763 --> 00:02:52.498
+Un mensaje por gráfico.
+
+47
+00:02:52.498 --> 00:02:54.237
+Colores con significado:
+
+48
+00:02:54.237 --> 00:02:57.690
+uno neutro para todo y uno de acento para lo que importa.
+
+49
+00:02:57.690 --> 00:03:02.748
+Contexto en cada número, comparado con el año anterior, la meta o el promedio.
+
+50
+00:03:02.748 --> 00:03:03.862
+Y orden:
+
+51
+00:03:03.862 --> 00:03:06.717
+las barras de mayor a menor, salvo que el orden sea temporal.
+
+52
+00:03:06.717 --> 00:03:10.596
+Evitá los velocímetros decorativos y los gráficos en tres dimensiones.
+
+53
+00:03:11.996 --> 00:03:13.536
+Detengámonos en los títulos.
+
+54
+00:03:13.536 --> 00:03:17.453
+En lugar de aprobación por materia, escribí lo que el gráfico muestra:
+
+55
+00:03:17.453 --> 00:03:20.725
+la aprobación de Matemática uno bajó doce puntos.
+
+56
+00:03:20.725 --> 00:03:24.241
+Y para las fórmulas, la inteligencia artificial es una gran ayuda:
+
+57
+00:03:24.241 --> 00:03:27.865
+escribe y explica medidas a partir de una descripción en castellano.
+
+58
+00:03:27.865 --> 00:03:28.964
+Vos las verificás.
+
+59
+00:03:30.364 --> 00:03:34.855
+Tu práctica de este módulo es crear las medidas de al menos tres de tus indicadores,
+
+60
+00:03:34.855 --> 00:03:39.163
+verificarlas con un cálculo manual y elegir una visualización para cada pregunta,
+
+61
+00:03:39.163 --> 00:03:41.120
+con un título que diga el mensaje.
+
+62
+00:03:41.120 --> 00:03:43.204
+Es la tercera pieza de tu tablero.
+
+63
+00:03:44.604 --> 00:03:48.277
+Ahora seguí con la lectura del módulo, que trae las fórmulas para copiar,
+
+64
+00:03:48.277 --> 00:03:53.070
+la tabla completa de gráficos y lo que conviene evitar en cada caso.
+
+65
+00:03:53.070 --> 00:03:54.036
+¡Manos a la obra!
+

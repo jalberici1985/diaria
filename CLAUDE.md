@@ -80,7 +80,7 @@ Propio, dentro del mismo sitio (no Moodle): páginas internas. Roles: estudiante
 - Un pedido de voz por pieza (todo el guion junto) para cuidar el cupo; el video se corta por diapositiva en las pausas más cercanas a los cortes previstos.
 - Voseo en todo el guion. El director escucha cada pieza antes de cargarla.
 - Cada video lleva subtítulos optativos (`<slug>-m<N>.vtt` junto al .mp4; se activan con el botón CC del reproductor, no aparecen fijos). Se generan con `python3 scripts/medios/subtitulos.py video.json carpeta salida.vtt` a partir del json de diapositivas y los audios por diapositiva (`--unir N` si el corte entre N y N+1 es dudoso). Cada podcast lleva su transcripción en `content/campus/transcripciones.ts` (se despliega con «📄 Leer la transcripción»). `npm test` exige ambos.
-- Gemini m3: el corte entre las diapositivas 4 y 5 quedó dudoso (la 4 tiene 2,3 s de voz para 101 caracteres); confirmarlo con transcripción.
+- Cortes por diapositiva: el reparto automático puede adelantar cortes varios segundos (pasó en Gemini m1 y m3, ya corregidos). Para cada video, una transcripción con tiempos del audio completo y cortar en la pausa más larga cerca del comienzo de la primera frase de cada diapositiva. Si `gemini-3.8-flash` da 503 o 429, probar con 3.7 o 3.6.
 
 ## Para instituciones
 - `/instituciones` (en el menú, antes de «Sobre DIARIA», que es `/institucional`): cursos para todo un equipo, cursos a medida y propuestas en colaboración con instituciones, con botón «Pedí tu propuesta» (`PROPUESTA_HREF` en `lib/site.ts`, mail con asunto y datos a completar) y, como complemento, «💬 WhatsApp» (`WHATSAPP_INSTITUCIONES`, por ahora el celular del director; WhatsApp solo en esta sección). También se menciona en la portada (franja antes de las preguntas), en preguntas frecuentes, en contacto y en el asistente.
@@ -107,7 +107,7 @@ Propio, dentro del mismo sitio (no Moodle): páginas internas. Roles: estudiante
 3. ~~Integrar Mercado Pago con confirmación por webhook; inscripción automática al pagar.~~ Hecho (falta cargar las credenciales en Vercel y probar con una compra real). Sigue: pagos desde el exterior.
 4. Panel de administración real (cursos, ocultar o mostrar, precios, alumnos). Ya hecho: acceso de administrador al campus con credenciales en variables de entorno; se quitó el acceso de prueba del prototipo.
 5. Envío del acceso al campus por correo (Resend; plantilla lista), correos transaccionales y facturación. Hecho: términos y condiciones, privacidad y botón de arrepentimiento (revisión legal pendiente; completar titular y CUIT en privacidad).
-8. Producir los 2 videos y 2 podcasts de cada curso (hechos y cargados: Claude completo y Gemini módulos 1 a 3).
+8. Producir los 2 videos y 2 podcasts de cada curso (hechos y cargados: Claude, Gemini, Power BI y Apuntes completos; faltan Evaluación, Diseño, Tesis y Simulación).
 6. ~~Incorporar los 6 banners y el logo definitivo.~~ Hecho. Banners retocados (sin rostros, pantallas en castellano, logos de Claude, Gemini Notebook y Power BI). La portada es la imagen completa, con rostros, y es la única excepción. Todo se regenera con `python3 scripts/retoque/build.py` (pantallas de Claude y Gemini realineadas al marco). El logo de la portada va sin recuadro blanco. Pendiente: revisión final en celular.
 7. Antes de lanzar: verificar la marca DIARIA en el INPI (clase 41). Trámite guardado; al firmar dio error de CUIT de titulares (pendiente).
 9. DMARC y confirmar la reclasificación de Fortinet (ver «Dominio y correo»).

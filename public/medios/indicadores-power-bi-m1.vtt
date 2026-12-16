@@ -1,0 +1,266 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:04.331
+Hola, te damos la bienvenida a Indicadores Académicos
+
+2
+00:00:04.331 --> 00:00:08.574
+y Tableros de Control con Power BI, un curso de DIARIA.
+
+3
+00:00:08.574 --> 00:00:11.670
+En cuatro módulos vas a pasar de las planillas de
+
+4
+00:00:11.670 --> 00:00:14.468
+tu institución a un tablero que ayude a decidir.
+
+5
+00:00:15.868 --> 00:00:18.282
+Las instituciones educativas tienen muchos
+
+6
+00:00:18.282 --> 00:00:21.375
+datos y pocos tableros que ayuden a decidir.
+
+7
+00:00:21.375 --> 00:00:23.923
+En este curso empezamos por las preguntas,
+
+8
+00:00:23.923 --> 00:00:28.873
+seguimos con indicadores bien definidos y terminamos con un tablero que se entiende.
+
+9
+00:00:28.873 --> 00:00:32.004
+No hace falta experiencia previa en Power BI:
+
+10
+00:00:32.004 --> 00:00:35.908
+empezamos desde cero y usamos la inteligencia artificial como asistente.
+
+11
+00:00:37.308 --> 00:00:39.342
+El curso tiene cuatro módulos.
+
+12
+00:00:39.342 --> 00:00:42.821
+En el primero definís tus indicadores con su ficha técnica.
+
+13
+00:00:42.821 --> 00:00:46.279
+En el segundo ordenás las planillas con Power Query.
+
+14
+00:00:46.279 --> 00:00:49.755
+En el tercero calculás las medidas y elegís los gráficos.
+
+15
+00:00:49.755 --> 00:00:54.300
+Y en el cuarto armás el prototipo de tablero y lo probás con un usuario.
+
+16
+00:00:55.700 --> 00:00:57.055
+En cada módulo leés,
+
+17
+00:00:57.055 --> 00:00:59.604
+practicás con datos de tu institución o con la
+
+18
+00:00:59.604 --> 00:01:03.284
+planilla de ejemplo de DIARIA y enviás una pieza real.
+
+19
+00:01:03.284 --> 00:01:07.423
+Respondés una evaluación breve y se habilita el módulo siguiente.
+
+20
+00:01:07.423 --> 00:01:11.420
+Al final, las cuatro piezas forman tu prototipo de tablero.
+
+21
+00:01:12.820 --> 00:01:15.527
+Antes de empezar, recorré la portada del curso.
+
+22
+00:01:15.527 --> 00:01:19.233
+Ahí encontrás los enlaces a las herramientas, los pasos para aprobar,
+
+23
+00:01:19.233 --> 00:01:23.738
+el recorrido de los módulos y lecturas optativas para profundizar.
+
+24
+00:01:23.738 --> 00:01:25.468
+Podés volver a ella cuando quieras.
+
+25
+00:01:26.868 --> 00:01:28.746
+Empecemos con el módulo uno.
+
+26
+00:01:28.746 --> 00:01:31.754
+Vas a definir cinco indicadores para tu institución
+
+27
+00:01:31.754 --> 00:01:35.062
+o tu carrera, cada uno con su ficha técnica.
+
+28
+00:01:35.062 --> 00:01:38.447
+Un indicador es un dato que resume algo importante
+
+29
+00:01:38.447 --> 00:01:40.970
+y se sigue en el tiempo para tomar decisiones.
+
+30
+00:01:40.970 --> 00:01:42.935
+No es cualquier número:
+
+31
+00:01:42.935 --> 00:01:45.924
+es uno que alguien mira y que puede cambiar lo que hacemos.
+
+32
+00:01:47.571 --> 00:01:51.849
+El error más común al armar un tablero es empezar por los datos disponibles.
+
+33
+00:01:51.849 --> 00:01:54.917
+Tenemos esta planilla, hagamos gráficos.
+
+34
+00:01:54.917 --> 00:01:57.424
+Así nacen los tableros que nadie mira.
+
+35
+00:01:57.424 --> 00:01:59.142
+El camino es el inverso:
+
+36
+00:01:59.142 --> 00:02:03.610
+primero las preguntas que la institución necesita responder y después los datos.
+
+37
+00:02:03.610 --> 00:02:08.444
+Una buena pregunta ya sugiere qué medir y qué decisión podría tomarse con ese dato.
+
+38
+00:02:09.844 --> 00:02:11.215
+Veamos tres ejemplos.
+
+39
+00:02:11.215 --> 00:02:15.065
+Si la pregunta es si estamos perdiendo estudiantes en primer año,
+
+40
+00:02:15.065 --> 00:02:18.508
+el indicador es la retención de primer a segundo año.
+
+41
+00:02:18.508 --> 00:02:23.008
+Si es qué materias traban el avance, la aprobación por materia.
+
+42
+00:02:23.008 --> 00:02:26.196
+Y si es si detectamos a tiempo el abandono,
+
+43
+00:02:26.196 --> 00:02:30.484
+el porcentaje de estudiantes con alerta de asistencia en las primeras seis semanas.
+
+44
+00:02:31.884 --> 00:02:34.880
+Un detalle que cambia todo es el denominador.
+
+45
+00:02:34.880 --> 00:02:37.491
+La tasa de aprobación puede calcularse sobre
+
+46
+00:02:37.491 --> 00:02:39.821
+los inscriptos o sobre los que rindieron.
+
+47
+00:02:39.821 --> 00:02:42.320
+Los dos números pueden diferir mucho.
+
+48
+00:02:42.320 --> 00:02:44.548
+Si el tablero no lo aclara, dos personas
+
+49
+00:02:44.548 --> 00:02:47.124
+van a leer cosas distintas en el mismo número.
+
+50
+00:02:48.524 --> 00:02:51.343
+Por eso cada indicador necesita una ficha técnica
+
+51
+00:02:51.343 --> 00:02:54.547
+acordada por el equipo, para que todos lo calculen igual.
+
+52
+00:02:54.547 --> 00:03:00.465
+Lleva el nombre y la definición en una oración, la fórmula exacta, la fuente de los datos,
+
+53
+00:03:00.465 --> 00:03:01.996
+la frecuencia de actualización,
+
+54
+00:03:01.996 --> 00:03:06.572
+la persona responsable de la carga y una meta o referencia para interpretarlo.
+
+55
+00:03:07.972 --> 00:03:10.038
+Un tablero con cinco a siete indicadores
+
+56
+00:03:10.038 --> 00:03:12.302
+bien definidos sirve más que uno con treinta.
+
+57
+00:03:12.302 --> 00:03:16.913
+Cada indicador tiene que tener alguien que lo mire y una decisión posible asociada.
+
+58
+00:03:16.913 --> 00:03:22.174
+La inteligencia artificial puede proponerte indicadores y redactar el borrador de las fichas,
+
+59
+00:03:22.174 --> 00:03:24.604
+pero el equipo revisa cada fórmula y cada fuente.
+
+60
+00:03:26.004 --> 00:03:32.844
+Tu práctica de este módulo es escribir tres preguntas de gestión, pedirle a la inteligencia artificial una propuesta de indicadores,
+
+61
+00:03:32.844 --> 00:03:37.284
+revisar cada fórmula y quedarte con cinco, con su ficha técnica completa.
+
+62
+00:03:37.284 --> 00:03:39.084
+Es la primera pieza de tu tablero.
+
+63
+00:03:40.484 --> 00:03:42.425
+Ahora seguí con la lectura del módulo,
+
+64
+00:03:42.425 --> 00:03:45.367
+que trae la tabla de indicadores académicos frecuentes
+
+65
+00:03:45.367 --> 00:03:48.086
+con sus fórmulas y la pregunta que responde cada uno.
+
+66
+00:03:48.086 --> 00:03:49.268
+¡Empecemos!
+
