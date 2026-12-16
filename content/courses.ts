@@ -157,4 +157,25 @@ export const SEED_COURSES: SeedCourse[] = [
     ],
     borrador: true,
   },
+  {
+    slug: "tesis-trabajos-finales-ia",
+    category: "Investigación Académica",
+    title: "Escritura de Tesis y Trabajos Finales con IA",
+    banner: "/banners/tesis-trabajos-finales-ia.jpg",
+    purpose:
+      "Del tema al primer capítulo: problema y objetivos, estado del arte con matriz de antecedentes, diseño metodológico con sus cuidados éticos y escritura con voz propia, con la IA como apoyo y no como autora.",
+    deliverable: "Proyecto de tesis o trabajo final y borrador del primer capítulo, con declaración de uso de IA.",
+    rationale:
+      "Muchas tesis se demoran o se abandonan en el paso del tema al proyecto: un método claro y un uso íntegro de la IA ayudan a avanzar.",
+    audience: "Tesistas de grado y posgrado, docentes que escriben su tesis y directores que acompañan trabajos finales.",
+    objective:
+      "Elaborar un proyecto de investigación coherente y el borrador de su primer capítulo, usando la IA como interlocutora y revisora con integridad académica.",
+    modules: [
+      ["Del tema al problema de investigación", "Delimitación, pregunta, objetivos y justificación."],
+      ["Estado del arte y matriz de antecedentes", "Búsqueda registrada y escritura por ejes."],
+      ["Diseño metodológico y ética de la investigación", "Enfoque, instrumentos y consentimiento informado."],
+      ["Escritura del primer capítulo con integridad", "La IA como revisora y la declaración de uso."],
+    ],
+    borrador: true,
+  },
 ];
