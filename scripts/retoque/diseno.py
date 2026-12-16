@@ -45,8 +45,13 @@ def pantalla():
     d.text((X,900),'Semana 2 · Análisis de casos  ·  se habilita el lunes',font=f('Regular',28),fill=MU,anchor='lm')
     d.text((32,H-60),'Consultas: respuesta en 48 h',font=f('Regular',24),fill=MU,anchor='lm')
     return s
-# esquinas del vidrio medidas en el original (dentro del marco negro, sin tapar el borde inferior)
-paste_quad(im,pantalla(),[(1652,717),(2035,800),(1969,1091),(1586,1001)],soften=0.7)
+# esquinas del área clara de la pantalla original, detectadas por brillo (scripts: se deja el marco negro completo a la vista)
+# la barra de íconos de la foto (con logos de programas) pasa a ser marco negro, como el borde inferior de la notebook
+marco=Image.new('L',im.size,0)
+ImageDraw.Draw(marco).polygon([(1592,962),(1982,1052),(1971,1095),(1583,1004)],fill=255)
+im.paste(Image.new('RGB',im.size,(18,18,20)),(0,0),marco.filter(ImageFilter.GaussianBlur(1.2)))
+# borde inferior paralelo al superior: deja un marco negro parejo abajo
+paste_quad(im,pantalla(),[(1652,717),(2037,803),(1976,1061),(1593,971)],soften=0.6)
 
 # recorte sin el rostro de perfil de la izquierda
 im=im.crop((721,406,2576,1449)).resize((1600,900),Image.LANCZOS)
