@@ -5,6 +5,13 @@ import Logo from "@/components/Logo";
 import Faq from "@/components/Faq";
 import HeroCarousel from "@/components/HeroCarousel";
 import ProximosCursos from "@/components/ProximosCursos";
+import VideoRecorrido from "@/components/VideoRecorrido";
+
+const ASI_SE_CURSA = [
+  { icono: "📱", t: "Desde el celular o la computadora", d: "El curso se hace entero en cualquiera de los dos y retomás donde lo dejaste." },
+  { icono: "⏱️", t: "A tu ritmo", d: "Sin horarios fijos: avanzás módulo por módulo cuando te queda cómodo." },
+  { icono: "🎓", t: "Con certificado verificable", d: "Al terminar descargás tu certificado con código QR y lo sumás a tu perfil." },
+];
 
 export const dynamic = "force-dynamic";
 
@@ -68,6 +75,29 @@ export default function Inicio() {
           <Link href="/instituciones" className="shrink-0 rounded-xl bg-white px-5 py-2.5 text-sm font-bold text-navy hover:bg-mint">
             Conocé las propuestas →
           </Link>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 pt-8">
+        <div className="grid items-center gap-6 rounded-2xl border border-line bg-white p-5 sm:p-8 md:grid-cols-[minmax(0,20rem)_1fr] md:gap-10">
+          <div className="md:order-2">
+            <span className="block text-xs font-semibold text-brand">Recorrido por el campus</span>
+            <h2 className="mb-5 text-xl font-bold text-navy sm:text-2xl">Así se cursa en DIARIA</h2>
+            <ul className="space-y-4">
+              {ASI_SE_CURSA.map((f) => (
+                <li key={f.t} className="flex gap-3">
+                  <span aria-hidden className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-mint text-lg">
+                    {f.icono}
+                  </span>
+                  <div>
+                    <p className="font-bold text-navy">{f.t}</p>
+                    <p className="text-sm text-slate-600">{f.d}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <VideoRecorrido className="w-full md:order-1" />
         </div>
       </section>
 

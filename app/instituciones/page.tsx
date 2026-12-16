@@ -1,4 +1,5 @@
 import Link from "next/link";
+import VideoRecorrido from "@/components/VideoRecorrido";
 import { EMAIL, PROPUESTA_HREF, WHATSAPP_INSTITUCIONES } from "@/lib/site";
 
 export const metadata = {
@@ -86,21 +87,28 @@ export default function Instituciones() {
           ))}
         </div>
 
-        <div className="rounded-2xl border border-line bg-white p-6">
-          <h2 className="mb-4 text-lg font-bold text-navy">Cómo trabajamos</h2>
-          <ol className="grid gap-3 sm:grid-cols-3">
-            {PASOS.map((p) => (
-              <li key={p.n} className="flex gap-3 rounded-xl bg-surf p-4">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand text-sm font-bold text-white">
-                  {p.n}
-                </span>
-                <div>
-                  <p className="font-bold text-navy">{p.t}</p>
-                  <p className="text-sm text-slate-600">{p.d}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
+        <div className="grid items-center gap-6 rounded-2xl border border-line bg-white p-5 sm:p-6 md:grid-cols-[1fr_minmax(0,17rem)] md:gap-10">
+          <div>
+            <h2 className="mb-4 text-lg font-bold text-navy">Cómo trabajamos</h2>
+            <ol className="grid gap-3">
+              {PASOS.map((p) => (
+                <li key={p.n} className="flex gap-3 rounded-xl bg-surf p-4">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand text-sm font-bold text-white">
+                    {p.n}
+                  </span>
+                  <div>
+                    <p className="font-bold text-navy">{p.t}</p>
+                    <p className="text-sm text-slate-600">{p.d}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <p className="mt-4 text-sm leading-relaxed text-slate-700">
+              En el video, así se ve la cursada desde el celular. Si querés recorrer un curso por tu cuenta antes de decidir, te damos un
+              usuario de prueba con un módulo abierto.
+            </p>
+          </div>
+          <VideoRecorrido className="w-full" />
         </div>
 
         <div className="flex flex-col items-start justify-between gap-4 rounded-2xl bg-navy p-6 text-white sm:flex-row sm:items-center">
