@@ -25,6 +25,8 @@ export async function cargarCursos(db: Db) {
       priceArs: DEFAULTS.priceArs,
       priceUsd: DEFAULTS.priceUsd,
       position: i,
+      // borrador: oculto al público; sin el campo, se respeta lo que haya en la base (cursos ocultos a mano)
+      ...(c.borrador === undefined ? {} : { hidden: c.borrador }),
     };
     const [row] = await db
       .insert(schema.courses)
@@ -32,14 +34,11 @@ export async function cargarCursos(db: Db) {
       .onConflictDoUpdate({ target: schema.courses.slug, set: { ...values, updatedAt: new Date() } })
       .returning({ id: schema.courses.id });
     await db.delete(schema.courseModules).where(eq(schema.courseModules.courseId, row.id));
-    await db.insert(schema.courseModules).values(
-      c.modules.map(([title, summary], position) => ({ courseId: row.id, position, title, summary })),
-    );
+    await db
+      .insert(schema.courseModules)
+      .values(c.modules.map(([title, summary], position) => ({ courseId: row.id, position, title, summary })));
   }
-  await db
-    .insert(schema.promoCodes)
-    .values({ code: "BIENVENIDA10", rate: "0.10" })
-    .onConflictDoNothing();
+  await db.insert(schema.promoCodes).values({ code: "BIENVENIDA10", rate: "0.10" }).onConflictDoNothing();
   console.log(`Cargados ${SEED_COURSES.length} cursos.`);
 }
 

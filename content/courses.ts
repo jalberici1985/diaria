@@ -6,6 +6,8 @@ export const CATEGORIES = [
   "Investigación Académica",
   "Gestión y Analítica",
   "Evaluación y Seguimiento",
+  "Educación Virtual",
+  "Educación en Salud",
 ] as const;
 
 export const ACCREDITATION =
@@ -22,6 +24,8 @@ export type SeedCourse = {
   audience: string;
   objective: string;
   modules: [string, string][];
+  /** true: curso en preparación, oculto al público (el administrador lo ve en el campus). Para lanzarlo, poner false. */
+  borrador?: boolean;
 };
 
 export const DEFAULTS = {
@@ -131,5 +135,26 @@ export const SEED_COURSES: SeedCourse[] = [
       ["Matrices de rúbricas", "Criterios observables por nivel de logro."],
       ["Seguimiento del avance", "Esquema de registro y retroalimentación."],
     ],
+  },
+  {
+    slug: "diseno-cursos-virtuales-ia",
+    category: "Educación Virtual",
+    title: "Diseño de Cursos Virtuales con IA",
+    banner: "/banners/diseno-cursos-virtuales-ia.jpg",
+    purpose:
+      "Diseño instruccional de una unidad virtual de punta a punta: análisis de destinatarios, objetivos, secuencia de actividades en línea, evaluación con devolución, accesibilidad y revisión de calidad, con apoyo de IA en cada etapa.",
+    deliverable: "Unidad virtual completa, montada en Moodle o Google Classroom y revisada antes de abrirla.",
+    rationale:
+      "Un aula virtual que solo reúne archivos no sostiene el aprendizaje: la enseñanza en línea necesita un diseño explícito, accesible y revisado.",
+    audience: "Docentes de todos los niveles, equipos de educación a distancia y coordinadores de carrera.",
+    objective:
+      "Diseñar y montar una unidad virtual con objetivos observables, actividades que generen interacción, evaluación con devolución y criterios de accesibilidad y calidad.",
+    modules: [
+      ["Análisis y objetivos del curso virtual", "Destinatarios, contexto y objetivos observables."],
+      ["Secuencia y actividades en línea", "Semanas, tipos de actividad y foros con consigna."],
+      ["Evaluación y devolución en el aula virtual", "Plan de evaluación y cuestionarios que enseñan."],
+      ["Accesibilidad, montaje y revisión de calidad", "Diseño universal, montaje del aula y prueba piloto."],
+    ],
+    borrador: true,
   },
 ];

@@ -11,5 +11,7 @@ export default async function Catalog() {
     text: [c.title, c.category, c.purpose, c.deliverable, ...c.modules.map((m) => m.title)].join(" ").toLowerCase(),
     card: <CourseCard c={c} />,
   }));
-  return <CourseGrid entries={entries} categories={CATEGORIES} />;
+  // solo las categorías que tienen algún curso visible
+  const categories = CATEGORIES.filter((cat) => courses.some((c) => c.category === cat));
+  return <CourseGrid entries={entries} categories={categories} />;
 }
