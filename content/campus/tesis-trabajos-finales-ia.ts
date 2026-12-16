@@ -8,9 +8,10 @@ const DOCS_SUGERIR = "https://support.google.com/docs/answer/6033474?hl=es-419";
 const curso: CourseContent = {
   slug: "tesis-trabajos-finales-ia",
   welcome:
-    "Una tesis o un trabajo final no empiezan con la escritura: empiezan con una pregunta bien formulada. En este curso vas a recorrer el camino que va del tema al primer capítulo (problema, objetivos, estado del arte, diseño metodológico y escritura) con la IA como apoyo para ordenar, discutir y revisar, nunca como autora. Sirve tanto para tu propia tesis como para acompañar a estudiantes que escriben la suya.",
+    "Una tesis o un trabajo final no empiezan con la escritura: empiezan con una pregunta bien formulada. En este curso vas a recorrer el camino que va del tema al primer capítulo (problema, objetivos, estado del arte, diseño metodológico y escritura) con la IA como copiloto: ayuda a ordenar, discutir y revisar, pero el rumbo y las decisiones son tuyos. Sirve tanto para tu propia tesis como para acompañar a estudiantes que escriben la suya.",
   outcomes: [
-    "Pasar de un tema amplio a un problema de investigación con pregunta y objetivos coherentes.",
+    "Elegir el tipo de trabajo y pasar de un tema amplio a una pregunta que cumpla los criterios FINER, con objetivos coherentes.",
+    "Usar la IA como copiloto en todo el proceso, con el rumbo y las decisiones en tus manos.",
     "Construir un estado del arte organizado en una matriz de antecedentes, con fuentes verificadas.",
     "Elegir un diseño metodológico justificado, con sus cuidados éticos.",
     "Escribir el borrador del primer capítulo con la IA como revisora, no como autora.",
@@ -44,6 +45,27 @@ Si no lo encontrás:
           title: "Un tema no es un problema",
           body: `La dificultad más frecuente al comenzar una tesis no es escribir: es que el **tema** todavía no se convirtió en un **problema**. «La IA en la educación» es un tema. «¿Cómo usan los docentes de primer año de una facultad los asistentes de IA para preparar sus clases?» empieza a ser un problema investigable.
 
+## Tipos de tesis y trabajos finales
+
+Antes de delimitar, conviene saber qué tipo de trabajo te piden. El reglamento de tu carrera define el formato, pero hay una distinción general por **nivel**:
+
+| Nivel | Qué se espera |
+|---|---|
+| Trabajo final de grado o tesina | Aplicar con rigor lo aprendido a un problema acotado |
+| Trabajo final integrador de especialización | Integrar la formación en un problema de la práctica profesional |
+| Tesis de maestría | Un aporte original y fundamentado, académico o profesional según la maestría |
+| Tesis doctoral | Un aporte original al conocimiento de la disciplina |
+
+Y otra por **tipo de trabajo**:
+
+- **Empírico**: se recogen y analizan datos propios (encuestas, entrevistas, observaciones, registros).
+- **De revisión**: se analiza de manera sistemática lo publicado sobre un tema.
+- **Teórico o ensayo**: se discuten conceptos y posiciones a partir de la bibliografía.
+- **Estudio de caso**: se analiza en profundidad una institución, un programa o una experiencia.
+- **Proyecto de intervención o innovación**: se diseña, aplica y evalúa una propuesta en un contexto real.
+
+El tipo de trabajo cambia el capítulo metodológico y la escritura, así que definilo desde el principio con tu director.
+
 ## Del tema a la pregunta
 
 Delimitar es decidir **qué**, **quiénes**, **dónde** y **cuándo**. Cada recorte vuelve la investigación más chica y más posible:
@@ -56,15 +78,19 @@ Delimitar es decidir **qué**, **quiénes**, **dónde** y **cuándo**. Cada reco
 | Recorte de lugar y tiempo | Una facultad, durante 2026 |
 | Pregunta | ¿Cómo usan los docentes de primer año de la facultad X los asistentes de IA para preparar sus clases? |
 
-## Una buena pregunta
+## Los criterios FINER
 
-Una pregunta de investigación sirve si es:
+Para evaluar una pregunta de investigación se usan mucho los **criterios FINER**, difundidos en la investigación clínica y hoy aplicados en todas las disciplinas. Su nombre reúne las iniciales en inglés de cinco condiciones:
 
-- **Investigable**: se puede responder con datos que es posible conseguir.
-- **Delimitada**: tiene sujetos, lugar y tiempo definidos.
-- **Relevante**: su respuesta aporta algo a la disciplina o a la práctica.
-- **Viable**: se puede responder con el tiempo, el acceso y los recursos disponibles.
-- **Abierta**: no se responde con sí o no, salvo que el diseño lo requiera.
+| Criterio | Pregunta para hacerte |
+|---|---|
+| **F**actible | ¿Tengo el tiempo, el acceso a los datos, los recursos y la formación para responderla? |
+| **I**nteresante | ¿Me interesa a mí, a mi director y a mi campo lo suficiente para sostener el trabajo? |
+| **N**ovedosa | ¿Aporta algo nuevo: confirma, amplía o discute lo que ya se sabe? |
+| **É**tica | ¿Se puede investigar sin riesgos indebidos para las personas y con su consentimiento? |
+| **R**elevante | ¿Su respuesta importa para la disciplina, la práctica o las políticas? |
+
+A los cinco criterios sumale uno de forma: la pregunta tiene que estar **delimitada** (sujetos, lugar y tiempo) y, en general, ser **abierta**, es decir, no responderse con un sí o un no.
 
 :::atencion La trampa de la pregunta enorme
 Las preguntas que parecen más interesantes suelen ser las menos viables. Una tesis de maestría no resuelve un problema nacional: aporta una respuesta precisa a una pregunta acotada. Achicar no es empobrecer.
@@ -83,13 +109,24 @@ El problema, la pregunta, el objetivo general y los objetivos específicos tiene
 **Específicos**: describir qué tareas de preparación delegan en la IA, identificar qué criterios usan para revisar lo que produce y comparar los usos entre áreas disciplinares.
 :::
 
+## La IA como copiloto
+
+En todo el curso vamos a usar la IA como un **copiloto**: acompaña, sugiere, revisa y avisa, pero el piloto sos vos. Vos elegís el rumbo (el tema y la pregunta), tomás las decisiones (el método, las fuentes, lo que se afirma) y respondés por el resultado. El copiloto nunca toma el volante: no escribe la tesis, no elige las fuentes por vos y no decide qué es relevante.
+
+| La IA como copiloto | La IA como piloto (lo que no hay que hacer) |
+|---|---|
+| Te hace preguntas para delimitar el tema | Elige el tema por vos |
+| Revisa la coherencia entre pregunta y objetivos | Escribe los objetivos |
+| Ordena tu matriz de antecedentes | Inventa o elige las fuentes |
+| Da devoluciones sobre tu borrador | Redacta el capítulo |
+
 ## Dónde ayuda la IA
 
-La IA puede ser un buen **interlocutor** para pensar el problema, siempre que el tema y las decisiones sean tuyas:
+En esta etapa, el copiloto puede ser un buen **interlocutor** para pensar el problema:
 
 - **Hacer preguntas** sobre tu tema para ayudarte a delimitarlo.
 - **Señalar incoherencias** entre la pregunta y los objetivos.
-- **Detectar problemas de viabilidad** (acceso a los datos, tiempo, tamaño).
+- **Revisar la pregunta con los criterios FINER**, uno por uno.
 
 :::atencion Lo que la IA no puede decidir
 La IA no conoce tu campo, tu institución ni el estado actual de tu tema. Puede sugerir preguntas muy parecidas a las que ya se respondieron o inventar que algo «no fue estudiado». La relevancia de una pregunta se decide con la bibliografía, no con la IA.
@@ -97,7 +134,7 @@ La IA no conoce tu campo, tu institución ni el estado actual de tu tema. Puede 
 
 :::pasos Un proyecto de tesis en tu asistente de IA
 1. En Claude, creá un **proyecto** para tu tesis (en la barra lateral, **Proyectos**). En Gemini, abrí una conversación nueva y usala solo para la tesis.
-2. En las **instrucciones del proyecto** escribí tu carrera, tu tema y que querés un interlocutor crítico que te haga preguntas, no que escriba por vos.
+2. En las **instrucciones del proyecto** escribí tu carrera, el tipo de trabajo que te piden, tu tema y que querés un copiloto crítico que te haga preguntas, no que escriba por vos.
 3. Subí con el botón **+** el reglamento de tesis de tu institución.
 4. Contá tu tema y pedí que te ayude a delimitarlo con preguntas sobre qué, quiénes, dónde y cuándo.
 5. Cuando tengas pregunta y objetivos, pegalos y pedí que señale incoherencias.
@@ -117,7 +154,7 @@ Si no lo encontrás:
             steps: [
               { title: "Tema", text: "El área amplia que te interesa." },
               { title: "Recorte", text: "Qué, quiénes, dónde y cuándo." },
-              { title: "Pregunta", text: "Investigable, delimitada, relevante y viable." },
+              { title: "Pregunta", text: "Revisada con los criterios FINER." },
               { title: "Objetivo general", text: "Responde a la pregunta principal." },
               { title: "Objetivos específicos", text: "Los pasos necesarios para lograr el general." },
             ],
@@ -132,9 +169,9 @@ Si no lo encontrás:
             "Bienvenida al curso: qué vas a construir (el proyecto y el primer capítulo) y cómo está organizado el campus.",
             "La diferencia entre un tema y un problema de investigación, con un ejemplo.",
             "Cómo delimitar: qué, quiénes, dónde y cuándo.",
-            "Qué hace buena a una pregunta: investigable, delimitada, relevante, viable y abierta.",
+            "Los tipos de tesis y trabajos finales y los criterios FINER para evaluar una pregunta.",
             "La coherencia entre pregunta, objetivo general y objetivos específicos.",
-            "La IA como interlocutor crítico y lo que no puede decidir por vos.",
+            "La IA como copiloto: acompaña y revisa, pero el rumbo y las decisiones son tuyos.",
           ],
         },
         {
@@ -164,31 +201,32 @@ Si no lo encontrás:
           title: "El problema y los objetivos de tu investigación",
           intro: "Primera pieza del entregable: el problema delimitado, la pregunta, los objetivos y una justificación breve.",
           steps: [
-            "Escribí tu tema en una línea.",
+            "Escribí tu tema en una línea y el tipo de trabajo que te pide tu carrera.",
             "Recortalo en qué, quiénes, dónde y cuándo hasta llegar a una pregunta.",
             "Redactá el objetivo general y tres o cuatro objetivos específicos.",
-            "Usá la consigna de abajo para revisar la coherencia y la viabilidad.",
+            "Usá la consigna de abajo para revisar la pregunta con los criterios FINER y la coherencia con los objetivos.",
             "Escribí una justificación breve: por qué vale la pena responder esta pregunta y para quién.",
           ],
           prompt: `Estoy por hacer una tesis (o trabajo final) de [carrera y nivel].
 Mi tema es: [tema].
 Mi pregunta de investigación es: [pregunta].
 Mis objetivos son: [objetivo general y específicos].
-Actuá como un director de tesis exigente:
-1. Decime si la pregunta es investigable, delimitada y viable, y por qué.
+Tipo de trabajo: [tesina, trabajo final integrador, tesis de maestría o doctoral; empírico, de revisión, estudio de caso, intervención].
+Actuá como copiloto y director de tesis exigente:
+1. Evaluá la pregunta con cada uno de los criterios FINER (factible, interesante, novedosa, ética y relevante) y decime si está delimitada.
 2. Señalá incoherencias entre la pregunta y los objetivos.
 3. Indicá qué información me falta para decidir si la pregunta es relevante.
 No reescribas por mí: hacéme preguntas y marcá los problemas.`,
           checklist: [
             "La pregunta tiene sujetos, lugar y tiempo definidos.",
-            "Se puede responder con datos que es posible conseguir.",
+            "La pregunta cumple los criterios FINER, en especial el de factibilidad.",
             "El objetivo general responde a la pregunta principal.",
             "Si se cumplen los objetivos específicos, queda cumplido el general.",
             "La justificación dice para quién es relevante la respuesta.",
           ],
           entrega: {
             title: "El problema y los objetivos de tu investigación",
-            ask: "Presentá el recorrido del tema a la pregunta (qué, quiénes, dónde y cuándo), la pregunta de investigación, el objetivo general, los objetivos específicos y una justificación breve. Indicá qué cambiaste a partir de la revisión con IA y qué observación descartaste y por qué.",
+            ask: "Presentá el tipo de trabajo, el recorrido del tema a la pregunta (qué, quiénes, dónde y cuándo), la pregunta de investigación con su revisión según los criterios FINER, el objetivo general, los objetivos específicos y una justificación breve. Indicá qué cambiaste a partir de la revisión con IA y qué observación descartaste y por qué.",
             maxWords: 500,
           },
         },
@@ -198,13 +236,16 @@ No reescribas por mí: hacéme preguntas y marcá los problemas.`,
           cards: [
             { front: "¿Cuál es la diferencia entre un tema y un problema?", back: "El tema es un área amplia. El problema es una pregunta delimitada que se puede investigar." },
             { front: "¿Qué cuatro recortes delimitan una pregunta?", back: "Qué, quiénes, dónde y cuándo." },
-            { front: "¿Qué cinco rasgos tiene una buena pregunta?", back: "Es investigable, delimitada, relevante, viable y abierta." },
+            { front: "¿Qué significan las letras FINER?", back: "Factible, interesante, novedosa, ética y relevante." },
+            { front: "¿Qué distingue a la IA como copiloto?", back: "Acompaña, sugiere y revisa, pero el rumbo, las decisiones y la responsabilidad son tuyos." },
+            { front: "¿Qué tipos de trabajo final hay según su enfoque?", back: "Empírico, de revisión, teórico o ensayo, estudio de caso y proyecto de intervención o innovación." },
             { front: "¿Qué relación hay entre los objetivos específicos y el general?", back: "Los específicos son los pasos necesarios: si se cumplen todos, queda cumplido el general." },
             { front: "¿Por qué la IA no puede decidir si una pregunta es relevante?", back: "Porque no conoce el estado actual del campo: la relevancia se decide con la bibliografía." },
           ],
         },
       ],
       bibliografia: [
+        "Browner, W. S., Newman, T. B., Cummings, S. R., Grady, D. G., Huang, A. J., Kanaya, A. M., & Pletcher, M. J. (2022). *Designing clinical research* (5.ª ed.). Wolters Kluwer.",
         "Creswell, J. W., & Creswell, J. D. (2022). *Research design: Qualitative, quantitative, and mixed methods approaches* (6.ª ed.). SAGE.",
         "Kasneci, E., Seßler, K., Küchemann, S., Bannert, M., Dementieva, D., Fischer, F., Gasser, U., Groh, G., Günnemann, S., Hüllermeier, E., Krusche, S., Kutyniok, G., Michaeli, T., Nerdel, C., Pfeffer, J., Poquet, O., Sailer, M., Schmidt, A., Seidel, T., … Kasneci, G. (2023). ChatGPT for good? On opportunities and challenges of large language models for education. *Learning and Individual Differences, 103*, 102274. [https://doi.org/10.1016/j.lindif.2023.102274](https://doi.org/10.1016/j.lindif.2023.102274)",
       ],
@@ -221,10 +262,10 @@ No reescribas por mí: hacéme preguntas y marcá los problemas.`,
           explanation: "Tiene objeto, sujetos, lugar y tiempo: es una pregunta delimitada.",
         },
         {
-          prompt: "Tu pregunta requiere entrevistar a todos los rectores del país en tres meses. ¿Qué falla?",
-          options: ["La relevancia", "La viabilidad", "La apertura", "La justificación"],
+          prompt: "Tu pregunta requiere entrevistar a todos los rectores del país en tres meses. ¿Qué criterio FINER falla?",
+          options: ["Interesante", "Factible", "Novedosa", "Relevante"],
           correct: 1,
-          explanation: "Con el tiempo y el acceso disponibles, no se puede responder.",
+          explanation: "Con el tiempo y el acceso disponibles, no se puede responder: no es factible.",
         },
         {
           prompt: "¿Qué relación tienen que tener los objetivos específicos con el general?",
@@ -249,7 +290,7 @@ No reescribas por mí: hacéme preguntas y marcá los problemas.`,
           explanation: "La IA no conoce el estado actual del campo: eso se decide con la bibliografía.",
         },
         {
-          prompt: "¿Cuál es el mejor uso de la IA en esta etapa?",
+          prompt: "¿Cuál es el mejor uso de la IA como copiloto en esta etapa?",
           options: [
             "Que elija el tema más original para tu carrera",
             "Que escriba la justificación con datos estadísticos",
@@ -257,7 +298,7 @@ No reescribas por mí: hacéme preguntas y marcá los problemas.`,
             "Que redacte los objetivos sin que tengas que pensarlos",
           ],
           correct: 2,
-          explanation: "La IA funciona como interlocutor crítico, con las decisiones en tus manos.",
+          explanation: "El copiloto pregunta y revisa: el rumbo y las decisiones quedan en tus manos.",
         },
       ],
     },
@@ -1039,10 +1080,10 @@ Actuá como lector crítico y dame devoluciones, sin reescribir el texto:
       explanation: "La delimitación lo vuelve investigable.",
     },
     {
-      prompt: "¿Qué rasgo falta en una pregunta que no se puede responder con el tiempo y el acceso disponibles?",
-      options: ["La apertura", "La viabilidad", "La relevancia", "La claridad"],
+      prompt: "¿Qué criterio FINER pregunta si la investigación se puede hacer sin riesgos indebidos para las personas?",
+      options: ["Factible", "Ética", "Novedosa", "Interesante"],
       correct: 1,
-      explanation: "Una pregunta viable se puede responder con los recursos que hay.",
+      explanation: "El criterio ético pide proteger a los participantes y contar con su consentimiento.",
     },
     {
       prompt: "¿Qué muestra al final un buen estado del arte?",
@@ -1101,7 +1142,7 @@ Actuá como lector crítico y dame devoluciones, sin reescribir el texto:
       explanation: "Pedir devoluciones sobre un texto propio es usar la IA como revisora.",
     },
     {
-      prompt: "¿Quién responde por el contenido de una tesis escrita con apoyo de IA?",
+      prompt: "Si la IA es tu copiloto, ¿quién responde por el contenido de la tesis?",
       options: ["La herramienta de IA", "El director de tesis", "Quien la escribe", "La institución"],
       correct: 2,
       explanation: "Quien escribe asume la responsabilidad por todo el contenido.",

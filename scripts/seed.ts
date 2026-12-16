@@ -1,4 +1,4 @@
-// Carga inicial: los 5 cursos y el código de prueba. Se puede correr más de una vez.
+// Carga inicial: los cursos y el código de prueba. Se puede correr más de una vez.
 import { drizzle } from "drizzle-orm/postgres-js";
 import { eq } from "drizzle-orm";
 import postgres from "postgres";

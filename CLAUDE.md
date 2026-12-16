@@ -29,22 +29,21 @@ Academia de formación docente en línea (Argentina). El sitio es este proyecto 
 - Paso a paso en la herramienta (diciembre 2026): cada curso tiene «Primeros pasos» (`primerosPasos`, en «Antes de empezar») y cada lectura de módulo un recuadro `:::pasos Título` con pasos numerados (nombres generales de opciones que casi no cambian), un párrafo «Si no lo encontrás:» con la guía oficial (enlace verificado), el buscador de la herramienta o un pedido a la IA. La leyenda al pie es fija y sin fecha (`LEYENDA_PASOS` en `components/campus/Markdown.tsx`). `npm test` lo exige. learn.microsoft.com no se puede abrir desde la sesión: los enlaces se verifican con la búsqueda web.
 - Los cursos no se superponen: cada uno muestra lo mejor de su herramienta; donde se tocan, un recuadro "Para seguir aprendiendo" recomienda el otro curso.
 - Bibliografía: al menos una referencia por módulo, en APA 7, verificada y con enlace si está en la web. Nunca inventar direcciones.
-- Imágenes: sin rostros visibles (única excepción: la portada), sin representación afrodescendiente, mesas únicas y computadoras de oficina comunes, estética sobria (nada de cerebros digitales ni neones). 6 banners: portada 21:9 y uno 16:9 por curso, en `public/banners/`.
+- Imágenes: sin rostros visibles (única excepción: la portada), sin representación afrodescendiente, mesas únicas y computadoras de oficina comunes, estética sobria (nada de cerebros digitales ni neones). Banners: portada 21:9 y uno 16:9 por curso, en `public/banners/` (originales de Gemini retocados con `scripts/retoque/`).
 - Los certificados NO conducen a título oficial (Leyes 26.206 y 24.521). Mantener el aviso legal.
 
-## Cursos (5 publicados y 3 en preparación, todos con la misma estructura)
+## Cursos (8, todos con la misma estructura)
 Tarjeta: imagen superior, título, duración y modalidad, propósito (unos 3 renglones), «Lo que vas a construir» (el entregable; no usar la palabra «Entregable» como rótulo para el público, parece tarea), enlace «Ver contenidos y programa completo», precio ARS + USD y botón "Agregar al carrito".
 1. Claude para Docencia e Investigación
 2. Gemini Notebook en Educación Superior (ex NotebookLM)
 3. Indicadores Académicos y Tableros de Control con Power BI
 4. IA para la Elaboración de Apuntes y la Gestión Bibliográfica
 5. Evaluación y Seguimiento del Estudiante con IA
+6. Diseño de Cursos Virtuales con IA (Educación Virtual: el curso como proyecto, plataformas, estrategias y recursos, evaluación en línea, accesibilidad; en el módulo 2 el alumno analiza el diseño del propio curso de DIARIA)
+7. Escritura de Tesis y Trabajos Finales con IA (Investigación Académica: tipos de tesis, criterios FINER, la IA como copiloto)
+8. Simulación Clínica en la Formación en Salud (Educación en Salud: módulo 1 teoría, estándares y referentes; módulos 2 a 4 las etapas: diseño, prebriefing y escenario, debriefing y evaluación)
+Los cursos 6 a 8 se publicaron en diciembre 2026 (antes de abrir la inscripción). Falta producir sus videos y podcasts. Campo `borrador` en `content/courses.ts`: `true` carga el curso oculto al público (el administrador lo ve en el campus), `false` lo muestra. El catálogo solo muestra categorías con cursos visibles (`components/Catalog.tsx`). «Próximamente» en `content/proximos.ts`.
 (Orden del catálogo = orden en `content/courses.ts`: de a pares con nombres de largo parecido, para que las tarjetas queden alineadas.)
-En preparación (diciembre 2026, `borrador: true` en `content/courses.ts`: se cargan ocultos al público y el administrador los ve en el campus; para lanzarlos, poner `false` y sacarlos de `content/proximos.ts`):
-6. Diseño de Cursos Virtuales con IA (categoría Educación Virtual; módulo 2 con presentación y el análisis del propio curso de DIARIA como caso)
-7. Escritura de Tesis y Trabajos Finales con IA (Investigación Académica; módulo 2 con presentación)
-8. Simulación Clínica en la Formación en Salud (Educación en Salud; módulo 1 teoría, estándares y referentes, módulos 2 a 4 las etapas: diseño, prebriefing y escenario, debriefing y evaluación; módulo 2 con presentación)
-Falta: banners de Gemini (hoy hay uno verde provisorio en `public/banners/`), videos y podcasts. El catálogo solo muestra categorías con cursos visibles (`components/Catalog.tsx`).
 
 ## Comercio
 - $25.000 ARS por curso; desde el exterior, precio fijo US$ 15 por curso (aprox. ARS 25.000 ÷ 1.630; no se actualiza solo con el tipo de cambio).

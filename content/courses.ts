@@ -24,7 +24,7 @@ export type SeedCourse = {
   audience: string;
   objective: string;
   modules: [string, string][];
-  /** true: curso en preparación, oculto al público (el administrador lo ve en el campus). Para lanzarlo, poner false. */
+  /** true: curso en preparación, oculto al público (el administrador lo ve en el campus). false: visible (lanzado). Sin el campo, se respeta lo que haya en la base. */
   borrador?: boolean;
 };
 
@@ -142,7 +142,7 @@ export const SEED_COURSES: SeedCourse[] = [
     title: "Diseño de Cursos Virtuales con IA",
     banner: "/banners/diseno-cursos-virtuales-ia.jpg",
     purpose:
-      "Diseño instruccional de una unidad virtual de punta a punta: análisis de destinatarios, objetivos, secuencia de actividades en línea, evaluación con devolución, accesibilidad y revisión de calidad, con apoyo de IA en cada etapa.",
+      "Diseño instruccional de punta a punta: el curso como proyecto, plataformas, objetivos, estrategias y recursos en línea, evaluación con devolución, accesibilidad y revisión de calidad, con apoyo de IA en cada etapa.",
     deliverable: "Unidad virtual completa, montada en Moodle o Google Classroom y revisada antes de abrirla.",
     rationale:
       "Un aula virtual que solo reúne archivos no sostiene el aprendizaje: la enseñanza en línea necesita un diseño explícito, accesible y revisado.",
@@ -150,12 +150,12 @@ export const SEED_COURSES: SeedCourse[] = [
     objective:
       "Diseñar y montar una unidad virtual con objetivos observables, actividades que generen interacción, evaluación con devolución y criterios de accesibilidad y calidad.",
     modules: [
-      ["Análisis y objetivos del curso virtual", "Destinatarios, contexto y objetivos observables."],
-      ["Secuencia y actividades en línea", "Semanas, tipos de actividad y foros con consigna."],
-      ["Evaluación y devolución en el aula virtual", "Plan de evaluación y cuestionarios que enseñan."],
+      ["Proyecto, plataforma y objetivos del curso virtual", "Gestión del proyecto, plataformas, destinatarios y objetivos."],
+      ["Secuencia y actividades en línea", "Estrategias, recursos, tipos de actividad y foros con consigna."],
+      ["Evaluación y devolución en el aula virtual", "Instrumentos de evaluación en línea y cuestionarios que enseñan."],
       ["Accesibilidad, montaje y revisión de calidad", "Diseño universal, montaje del aula y prueba piloto."],
     ],
-    borrador: true,
+    borrador: false,
   },
   {
     slug: "tesis-trabajos-finales-ia",
@@ -163,7 +163,7 @@ export const SEED_COURSES: SeedCourse[] = [
     title: "Escritura de Tesis y Trabajos Finales con IA",
     banner: "/banners/tesis-trabajos-finales-ia.jpg",
     purpose:
-      "Del tema al primer capítulo: problema y objetivos, estado del arte con matriz de antecedentes, diseño metodológico con sus cuidados éticos y escritura con voz propia, con la IA como apoyo y no como autora.",
+      "Del tema al primer capítulo: tipos de tesis, pregunta con criterios FINER, estado del arte con matriz de antecedentes, diseño metodológico con sus cuidados éticos y escritura con voz propia, con la IA como copiloto.",
     deliverable: "Proyecto de tesis o trabajo final y borrador del primer capítulo, con declaración de uso de IA.",
     rationale:
       "Muchas tesis se demoran o se abandonan en el paso del tema al proyecto: un método claro y un uso íntegro de la IA ayudan a avanzar.",
@@ -171,12 +171,12 @@ export const SEED_COURSES: SeedCourse[] = [
     objective:
       "Elaborar un proyecto de investigación coherente y el borrador de su primer capítulo, usando la IA como interlocutora y revisora con integridad académica.",
     modules: [
-      ["Del tema al problema de investigación", "Delimitación, pregunta, objetivos y justificación."],
+      ["Del tema al problema de investigación", "Tipos de tesis, criterios FINER, objetivos y la IA como copiloto."],
       ["Estado del arte y matriz de antecedentes", "Búsqueda registrada y escritura por ejes."],
       ["Diseño metodológico y ética de la investigación", "Enfoque, instrumentos y consentimiento informado."],
       ["Escritura del primer capítulo con integridad", "La IA como revisora y la declaración de uso."],
     ],
-    borrador: true,
+    borrador: false,
   },
   {
     slug: "simulacion-clinica-salud",
@@ -197,6 +197,6 @@ export const SEED_COURSES: SeedCourse[] = [
       ["Prebriefing y desarrollo del escenario", "Contrato de ficción, seguridad psicológica y conducción."],
       ["Debriefing y evaluación", "Fases, PEARLS, buen juicio y evaluación del desempeño."],
     ],
-    borrador: true,
+    borrador: false,
   },
 ];

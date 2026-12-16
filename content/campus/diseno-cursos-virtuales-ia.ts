@@ -8,8 +8,8 @@ const curso: CourseContent = {
   welcome:
     "Un curso virtual no es una carpeta de archivos: es una experiencia que alguien recorre sin tenerte al lado. En este curso vas a diseñar una unidad virtual completa con apoyo de IA en cada etapa (análisis, objetivos, secuencia, actividades, evaluación y accesibilidad) y vas a dejarla montada en tu aula, lista para usar. En el camino, vas a mirar con ojos de diseñador este mismo curso que estás haciendo.",
   outcomes: [
-    "Analizar destinatarios y contexto antes de diseñar, y escribir objetivos observables.",
-    "Organizar una secuencia semanal con actividades en línea que generen interacción.",
+    "Planificar el curso virtual como un proyecto, elegir la plataforma, analizar a los destinatarios y escribir objetivos observables.",
+    "Elegir estrategias y recursos y organizar una secuencia semanal con actividades que generen interacción.",
     "Planificar la evaluación de la unidad, con cuestionarios que devuelven información útil.",
     "Montar la unidad en Moodle o Google Classroom con criterios de accesibilidad.",
     "Revisar la calidad del diseño con una lista de control antes de abrir el aula.",
@@ -34,8 +34,8 @@ Si no lo encontrás:
   modules: [
     // ───────────────────────── MÓDULO 1 ─────────────────────────
     {
-      title: "Análisis y objetivos del curso virtual",
-      goal: "Analizar a los destinatarios y el contexto de la unidad y escribir objetivos observables que guíen todas las decisiones de diseño.",
+      title: "Proyecto, plataforma y objetivos del curso virtual",
+      goal: "Planificar el curso virtual como un proyecto educativo, elegir la plataforma, analizar a los destinatarios y escribir objetivos observables.",
       steps: [
         {
           kind: "lectura",
@@ -53,6 +53,36 @@ El modelo más difundido se conoce por sus iniciales en inglés, **ADDIE**: aná
 | Desarrollo | ¿Con qué materiales y actividades? | Recursos y consignas listos |
 | Implementación | ¿Cómo se pone en marcha? | El aula abierta y acompañada |
 | Evaluación | ¿Funcionó? ¿Qué cambiamos? | Mejoras para la próxima edición |
+
+## El curso virtual como proyecto educativo
+
+Virtualizar una materia o crear un curso en línea es un **proyecto**: tiene un propósito, un equipo, plazos, recursos y riesgos. Pensarlo así desde el comienzo evita los problemas más comunes, como materiales que no llegan a tiempo o un aula que se abre sin probar.
+
+| Pieza del proyecto | Qué definir |
+|---|---|
+| Alcance | Qué incluye (unidades, horas, modalidad) y qué no |
+| Equipo y roles | Experto en contenidos, diseñador instruccional, productor de materiales, administrador de la plataforma y tutor (a veces, la misma persona) |
+| Cronograma | Hitos de análisis, diseño, desarrollo, prueba piloto y apertura |
+| Recursos | Horas de trabajo, equipamiento, licencias y derechos de los materiales |
+| Riesgos | Retrasos, problemas técnicos, sobrecarga docente, baja participación, y qué hacer si ocurren |
+| Comunicación | A quién se informa (autoridades, equipo, estudiantes) y en qué momentos |
+
+:::idea Un proyecto chico también es un proyecto
+Aunque lo hagas sola o solo para una sola unidad, escribir el alcance, un cronograma con fechas y dos o tres riesgos te ahorra improvisaciones. En instituciones, ese documento es además el que se presenta para pedir aprobación y recursos.
+:::
+
+## Elegir la plataforma
+
+La plataforma (o entorno virtual de aprendizaje) es el lugar donde vive el curso. Casi siempre la define la institución, pero conviene conocer las opciones y sus diferencias:
+
+| Plataforma | Rasgos principales |
+|---|---|
+| Moodle | De código abierto, muy usada en universidades. Gran variedad de actividades, cuestionarios avanzados e informes |
+| Google Classroom | Simple y gratuita con cuenta de Google. Integrada con Documentos, Formularios y Drive |
+| Canvas | Interfaz moderna, buena experiencia en el celular, usada por universidades de varios países |
+| Microsoft Teams para Educación | Integrada con Microsoft 365: tareas, reuniones y archivos en un mismo lugar |
+
+Para decidir (o para aprovechar la que ya tenés), mirá cinco criterios: qué ofrece y sostiene la institución, cómo se ve desde el **celular**, qué herramientas de **evaluación e informes** trae, su **accesibilidad** y quién da **soporte** cuando algo falla.
 
 ## Empezar por el final
 
@@ -82,6 +112,7 @@ Cada objetivo tiene que tener al menos una actividad que lo practique y una eval
 
 ## Dónde ayuda la IA
 
+- **Armar el plan del proyecto**: alcance, cronograma con hitos y lista de riesgos, que después ajustás.
 - **Ordenar el análisis**: le describís el grupo y te devuelve las preguntas que te faltan responder.
 - **Revisar objetivos**: detecta verbos vagos («conocer», «comprender») y propone versiones observables.
 - **Anticipar dificultades**: sugiere errores frecuentes de un tema para tenerlos en cuenta al diseñar.
@@ -109,7 +140,7 @@ Si no lo encontrás:
             type: "ciclo",
             center: "Unidad virtual",
             steps: [
-              { title: "Análisis", text: "Destinatarios, tiempo, dispositivos y contexto." },
+              { title: "Análisis", text: "Destinatarios, contexto, plataforma y plan del proyecto." },
               { title: "Diseño", text: "Objetivos, secuencia y evaluación alineados." },
               { title: "Desarrollo", text: "Materiales y consignas listos para usar." },
               { title: "Implementación", text: "El aula abierta y acompañada." },
@@ -125,7 +156,8 @@ Si no lo encontrás:
           minutes: 5,
           script: [
             "Bienvenida al curso: qué vas a construir (una unidad virtual completa) y cómo está organizado el campus.",
-            "Qué es el diseño instruccional y por qué en la virtualidad cada hueco del diseño se vuelve una duda sin respuesta.",
+            "Qué es el diseño instruccional y por qué un curso virtual se gestiona como un proyecto: alcance, equipo, cronograma y riesgos.",
+            "Las plataformas más usadas y cinco criterios para elegir o aprovechar la que ya tenés.",
             "El ciclo ADDIE: análisis, diseño, desarrollo, implementación y evaluación.",
             "El diseño inverso: primero lo que tienen que lograr, después la evidencia y al final las actividades.",
             "Cómo analizar a los destinatarios: tiempo real, dispositivos, conectividad y experiencia previa.",
@@ -156,10 +188,11 @@ Si no lo encontrás:
         },
         {
           kind: "practica",
-          title: "El análisis y los objetivos de tu unidad",
-          intro: "Primera pieza del entregable: el perfil de tus destinatarios y los objetivos de la unidad virtual.",
+          title: "El proyecto, el análisis y los objetivos de tu unidad",
+          intro: "Primera pieza del entregable: el plan del proyecto, la plataforma, el perfil de tus destinatarios y los objetivos de la unidad virtual.",
           steps: [
             "Elegí la unidad que vas a virtualizar y el grupo real para el que la diseñás.",
+            "Escribí el plan breve del proyecto: alcance, roles, cronograma con hitos y dos o tres riesgos, y la plataforma que vas a usar.",
             "Respondé las cinco preguntas del análisis: conocimientos previos, tiempo, dispositivos, experiencia y contexto.",
             "Escribí tres o cuatro objetivos observables para la unidad.",
             "Usá la consigna de abajo para revisar el análisis y los objetivos.",
@@ -179,15 +212,17 @@ No decidas por mí: dame opciones y explicá cada una.`,
             "Cada objetivo tiene una evidencia prevista.",
           ],
           entrega: {
-            title: "El análisis y los objetivos de tu unidad",
-            ask: "Presentá el perfil de tus destinatarios (conocimientos previos, tiempo, dispositivos, experiencia y contexto) y los objetivos de la unidad. Para cada objetivo, indicá qué evidencia va a mostrar que se logró y qué cambiaste a partir de la revisión con IA.",
-            maxWords: 500,
+            title: "El proyecto, el análisis y los objetivos de tu unidad",
+            ask: "Presentá el plan breve del proyecto (alcance, roles, cronograma, riesgos y plataforma elegida), el perfil de tus destinatarios (conocimientos previos, tiempo, dispositivos, experiencia y contexto) y los objetivos de la unidad. Para cada objetivo, indicá qué evidencia va a mostrar que se logró y qué cambiaste a partir de la revisión con IA.",
+            maxWords: 650,
           },
         },
         {
           kind: "repaso",
           title: "Fichas para repasar lo central",
           cards: [
+            { front: "¿Qué piezas tiene el plan de un proyecto de curso virtual?", back: "Alcance, equipo y roles, cronograma, recursos, riesgos y comunicación." },
+            { front: "¿Qué cinco criterios ayudan a elegir una plataforma?", back: "Lo que sostiene la institución, la experiencia en el celular, la evaluación e informes, la accesibilidad y el soporte." },
             { front: "¿Qué significan las letras de ADDIE?", back: "Análisis, diseño, desarrollo, implementación y evaluación." },
             { front: "¿Por qué conviene leer ADDIE como un ciclo?", back: "Porque lo que se aprende al implementar y evaluar vuelve al análisis de la próxima edición." },
             { front: "¿Cuál es el orden del diseño inverso?", back: "Primero lo que tienen que lograr, después la evidencia y al final las actividades." },
@@ -235,15 +270,15 @@ No decidas por mí: dame opciones y explicá cada una.`,
           explanation: "El análisis de dispositivos y conectividad cambia el formato de todo el diseño.",
         },
         {
-          prompt: "Un objetivo de tu unidad no tiene ninguna evaluación asociada. ¿Qué indica?",
+          prompt: "Al planificar el proyecto del curso, ¿qué conviene definir antes de producir materiales?",
           options: [
-            "Que el objetivo es demasiado ambicioso para la unidad",
-            "Que falta alineación: sobra el objetivo o falta una actividad",
-            "Que conviene evaluarlo recién en la unidad siguiente",
-            "Nada: no todos los objetivos necesitan evidencia",
+            "Solo la fecha de apertura del aula",
+            "Alcance, roles, cronograma con hitos y riesgos",
+            "La cantidad de videos que se van a grabar",
+            "El color y la imagen de la portada del aula",
           ],
           correct: 1,
-          explanation: "Cada objetivo tiene que practicarse y mostrarse en alguna evidencia.",
+          explanation: "El plan del proyecto ordena el trabajo y anticipa problemas.",
         },
         {
           prompt: "¿Qué uso de la IA es el más adecuado en la etapa de análisis?",
@@ -292,6 +327,33 @@ Una revisión sistemática de estudios sobre presencia cognitiva en cursos en l�
 
 Una semana bien diseñada **alterna** tipos. Una unidad que solo tiene «recibir» es un repositorio, no un curso.
 
+## Estrategias para enseñar en línea
+
+Los tipos de actividad se combinan dentro de una **estrategia**: la lógica que organiza la unidad. Algunas de las más usadas en la virtualidad:
+
+| Estrategia | Cómo funciona en línea |
+|---|---|
+| Aprendizaje basado en problemas | Un problema abierto guía la unidad: los estudiantes investigan, discuten en grupo y proponen soluciones |
+| Aprendizaje basado en proyectos | Un producto real se construye por etapas, con entregas parciales y devoluciones |
+| Estudio de casos | Situaciones reales o verosímiles para analizar, decidir y fundamentar |
+| Aula invertida | Los materiales se ven antes y el encuentro (sincrónico o en foro) se usa para aplicar y resolver dudas |
+| Aprendizaje colaborativo | Tareas que solo se resuelven con aportes de todos: documentos compartidos, debates con roles |
+| Gamificación | Desafíos, niveles e insignias para sostener la motivación, siempre al servicio de los objetivos |
+
+No hay una estrategia mejor que otra: se elige según los objetivos, el tiempo del grupo y el tipo de contenido.
+
+## Recursos: qué usar y de dónde sacarlos
+
+Cada recurso tiene una función. Algunos criterios para elegir:
+
+- **Texto breve** para presentar ideas y dar consignas, con títulos y párrafos cortos.
+- **Video corto** (menos de diez minutos) para mostrar, demostrar o explicar algo visual.
+- **Podcast o audio** para quien cursa en traslados o prefiere escuchar.
+- **Infografía o esquema** para relaciones entre conceptos.
+- **Simulación o actividad interactiva** para practicar con respuesta inmediata.
+
+Antes de producir, buscá **recursos educativos abiertos**: materiales con licencias Creative Commons que permiten usarlos y adaptarlos citando la fuente. Y verificá siempre los derechos de lo que subís al aula.
+
 ## La semana como unidad de diseño
 
 Para cada semana, escribí: el propósito, las actividades en orden, el tiempo estimado de cada una y la fecha de entrega si la hay. Sumá los tiempos: si superan las horas que tu grupo tiene de verdad, recortá. La carga de trabajo realista es una decisión de diseño, no un detalle.
@@ -307,7 +369,7 @@ Estás haciendo un curso virtual diseñado con estos mismos criterios, así que 
 
 ## Dónde ayuda la IA
 
-- **Proponer secuencias alternativas** para la misma unidad, con distintos equilibrios entre tipos de actividad.
+- **Proponer secuencias alternativas** para la misma unidad, con distintas estrategias (casos, problemas, aula invertida) y equilibrios entre tipos de actividad.
 - **Estimar tiempos** de lectura y de tarea, que después ajustás con tu experiencia.
 - **Reescribir consignas** para que digan qué hacer, cómo, para cuándo y con qué criterios.
 - **Diseñar consignas de foro** que pidan tomar posición y responder a otros con un propósito.
@@ -408,6 +470,7 @@ Si no lo encontrás:
             "Apertura: por qué en la virtualidad la secuencia tiene que estar escrita en el aula.",
             "Las tres presencias de la comunidad de indagación: docente, social y cognitiva.",
             "Los cuatro tipos de actividad y por qué una semana tiene que alternarlos.",
+            "Estrategias para enseñar en línea (problemas, proyectos, casos, aula invertida) y cómo elegir los recursos.",
             "La carga de trabajo como decisión de diseño: sumar los tiempos y recortar.",
             "Un foro débil y un foro con consigna, comparados.",
             "Analizar este mismo curso como caso: qué tomar y qué cambiar.",
@@ -422,6 +485,7 @@ Si no lo encontrás:
             branches: [
               { title: "Tres presencias", items: ["Docente: organización y acompañamiento", "Social: estar con otros", "Cognitiva: de la pregunta a la resolución"] },
               { title: "Tipos de actividad", items: ["Recibir", "Interactuar", "Producir", "Practicar"] },
+              { title: "Estrategias y recursos", items: ["Problemas, proyectos y casos", "Aula invertida y colaboración", "Recursos abiertos con licencia"] },
               { title: "La semana", items: ["Propósito y orden", "Tiempo estimado", "Fecha de entrega"] },
               { title: "Mirada de diseño", items: ["Analizar un curso real", "Qué tomar", "Qué cambiar"] },
             ],
@@ -455,6 +519,7 @@ Si no lo encontrás:
           title: "La secuencia de tu unidad",
           intro: "Segunda pieza del entregable: la unidad organizada semana a semana, con una mirada de diseño sobre este curso.",
           steps: [
+            "Elegí la estrategia que organiza la unidad (casos, problemas, proyectos, aula invertida u otra) y justificala.",
             "Dividí la unidad en semanas y escribí el propósito de cada una.",
             "Ubicá las actividades en orden, con su tipo y su tiempo estimado.",
             "Sumá los tiempos de cada semana y ajustá si superan lo que el grupo puede dedicar.",
@@ -477,7 +542,7 @@ No cambies los objetivos: decime qué ajustarías y por qué.`,
           ],
           entrega: {
             title: "La secuencia de tu unidad",
-            ask: "Presentá la secuencia semana a semana (propósito, actividades con su tipo y tiempo, fechas) y la consigna de foro reescrita. Cerrá con un análisis breve de este curso de DIARIA: una decisión de diseño que tomarías para tu unidad y una que cambiarías, con su porqué.",
+            ask: "Presentá la estrategia elegida con su justificación, la secuencia semana a semana (propósito, actividades con su tipo y tiempo, fechas) y la consigna de foro reescrita. Cerrá con un análisis breve de este curso de DIARIA: una decisión de diseño que tomarías para tu unidad y una que cambiarías, con su porqué.",
             maxWords: 600,
           },
         },
@@ -487,6 +552,8 @@ No cambies los objetivos: decime qué ajustarías y por qué.`,
           cards: [
             { front: "¿Cuáles son las tres presencias de la comunidad de indagación?", back: "Docente, social y cognitiva." },
             { front: "¿Cuáles son los cuatro tipos de actividad en línea?", back: "Recibir, interactuar, producir y practicar." },
+            { front: "¿Cómo funciona el aula invertida en línea?", back: "Los materiales se ven antes y el encuentro se usa para aplicar y resolver dudas." },
+            { front: "¿Qué son los recursos educativos abiertos?", back: "Materiales con licencias abiertas, como Creative Commons, que permiten usarlos y adaptarlos citando la fuente." },
             { front: "¿Qué tiene que estar escrito para cada semana?", back: "El propósito, las actividades en orden, el tiempo estimado y la fecha de entrega." },
             { front: "¿Qué hace que un foro tenga sentido?", back: "Una consigna que pide tomar posición, fundamentar y responder a otros con un propósito." },
             { front: "¿Qué suele perder un curso autogestionado?", back: "Presencia social: hay que compensarla con el diseño." },
@@ -571,6 +638,20 @@ Volvé a los objetivos del módulo 1. Para cada uno, decidí:
 | Aplicar a un caso | Tarea con rúbrica | Producción | Docente, con criterios |
 | Fundamentar una decisión | Foro evaluado | Interacción | Docente, al cierre |
 
+## Instrumentos de evaluación en línea
+
+Las plataformas ofrecen más instrumentos que el cuestionario. Cada uno sirve para mostrar algo distinto:
+
+| Instrumento | Qué muestra mejor |
+|---|---|
+| Cuestionario autocorregible | Conceptos, procedimientos y comprensión de casos breves |
+| Tarea con rúbrica | Aplicación, análisis y producción propia |
+| Foro evaluado | Argumentación e intercambio con otros |
+| Portafolio digital | El proceso a lo largo del tiempo, con reflexión sobre lo aprendido |
+| Autoevaluación y evaluación entre pares | Capacidad de valorar con criterios el trabajo propio y ajeno (en Moodle, la actividad Taller) |
+| Presentación oral por videollamada | Comprensión, fundamentación y autoría del trabajo |
+| Proyecto con entregas parciales | Integración de contenidos en un producto real |
+
 ## Cuestionarios que enseñan
 
 Un cuestionario en línea puede ser mucho más que una nota. Su valor está en la **devolución**: cuando cada opción incorrecta tiene una explicación que dice por qué no es correcta y qué revisar, el cuestionario se convierte en práctica de recuperación, una de las técnicas de estudio con más respaldo.
@@ -643,7 +724,7 @@ Si no lo encontrás:
           minutes: 5,
           script: [
             "Apertura: las dos funciones de la evaluación en el aula virtual, mostrar y orientar.",
-            "Un plan de evaluación por objetivo: cuestionarios, tareas con rúbrica y foros evaluados.",
+            "Un plan de evaluación por objetivo y los instrumentos en línea: cuestionarios, tareas, foros, portafolios, pares y orales.",
             "Por qué la devolución de cada opción convierte un cuestionario en práctica de recuperación.",
             "Tres decisiones de configuración: intentos, momento de la devolución y banco de preguntas.",
             "Consignas que no se resuelven solas con IA: casos situados, proceso e instancias orales.",
@@ -713,6 +794,7 @@ Indicá en qué parte del material de la unidad se trabaja cada pregunta.`,
           title: "Fichas para repasar lo central",
           cards: [
             { front: "¿Cuáles son las dos funciones de la evaluación en el aula virtual?", back: "Mostrar lo logrado y orientar mientras se avanza." },
+            { front: "¿Qué instrumento muestra mejor el proceso a lo largo del tiempo?", back: "El portafolio digital, con reflexión sobre lo aprendido." },
             { front: "¿Qué convierte un cuestionario en práctica de recuperación?", back: "La devolución de cada opción, que dice por qué y qué revisar." },
             { front: "¿Qué configuración conviene para practicar?", back: "Varios intentos, devolución inmediata y preguntas al azar de un banco." },
             { front: "¿Por qué publicar la rúbrica desde el inicio?", back: "Porque le dice al estudiante qué se espera antes de empezar y ordena tu corrección." },

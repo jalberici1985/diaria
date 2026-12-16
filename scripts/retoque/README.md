@@ -1,6 +1,6 @@
 # Retoque de banners
 
-Genera los 6 banners de `public/banners/` a partir de los originales en `assets/banners-originales/`.
+Genera los 9 banners de `public/banners/` a partir de los originales en `assets/banners-originales/`.
 
     python3 scripts/retoque/build.py
 
@@ -15,6 +15,9 @@ Qué hace cada uno:
 - Evaluación: rúbrica, hoja de criterios, nota adhesiva y tablet en castellano; avatar con iniciales.
 - Power BI (`powerbi.py`, original `powerbi-v2.jpg` con el logo): tablero completo en castellano pegado en perspectiva; la mano que señala queda por delante.
 - Redacción: página del monitor en castellano con bibliografía real.
+- Diseño de Cursos Virtuales (`diseno.py`): recorte sin el rostro de perfil; página del documento de la laptop con una secuencia semanal en castellano.
+- Tesis (`tesis.py`): recorte sin rostros, sin la pizarra ni la pantalla con texto ilegible.
+- Simulación (`simulacion.py`): recorte sin rostros; quedan el maniquí, las manos y los guardapolvos.
 
 ## Banners del campus
 

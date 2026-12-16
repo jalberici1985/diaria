@@ -1,6 +1,6 @@
 // Se ejecuta en cada publicación de Vercel, antes de armar el sitio:
 // 1) aplica las migraciones pendientes de drizzle/ (las ya aplicadas se saltean);
-// 2) sincroniza el catálogo de los 5 cursos con content/courses.ts (textos, módulos y precios) y el código de prueba.
+// 2) sincroniza el catálogo de los cursos con content/courses.ts (textos, módulos y precios) y el código de prueba.
 // Nunca borra datos de alumnos, avances ni certificados.
 import { drizzle } from "drizzle-orm/postgres-js";
 import { migrate } from "drizzle-orm/postgres-js/migrator";

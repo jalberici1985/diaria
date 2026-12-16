@@ -26,24 +26,17 @@ export const PROXIMOS: ProximoCurso[] = [
     deliverable: "Sistema de corrección y banco de devoluciones para una asignatura.",
   },
   {
-    title: "Diseño de Cursos Virtuales con IA (Diseño Instruccional)",
-    category: "Educación Virtual",
+    title: "Liderazgo de Proyectos de Innovación en Instituciones Educativas",
+    category: "Gestión y Analítica",
     summary:
-      "Planificación de cursos en línea con apoyo de IA en cada etapa: objetivos, secuencia, actividades, evaluación y accesibilidad.",
-    deliverable: "Unidad virtual completa, lista para cargar en el aula.",
+      "Para equipos directivos y de gestión: diagnóstico institucional, diseño y planificación de proyectos de innovación, conducción del cambio con los equipos docentes y seguimiento con indicadores, con apoyo de IA.",
+    deliverable: "Proyecto de innovación institucional con plan de implementación, indicadores y estrategia de comunicación.",
   },
   {
-    title: "Escritura de Tesis y Trabajos Finales con IA",
-    category: "Investigación Académica",
-    summary:
-      "Del proyecto al primer capítulo: problema, objetivos, estado del arte y diseño metodológico, con la IA como apoyo y no como autora.",
-    deliverable: "Proyecto de tesis o trabajo final y borrador del primer capítulo.",
-  },
-  {
-    title: "Simulación Clínica en la Formación en Salud",
+    title: "Pacientes Virtuales, Juegos Serios y Entornos Inmersivos con IA en Salud",
     category: "Educación en Salud",
     summary:
-      "Diseño de escenarios de simulación para carreras y equipos de salud: briefing, desarrollo del caso y debriefing estructurado.",
-    deliverable: "Escenario de simulación completo, con guía de briefing y de debriefing.",
+      "Creación de pacientes virtuales conversacionales con IA, casos clínicos ramificados, gamificación y recursos inmersivos para practicar el razonamiento clínico y la comunicación.",
+    deliverable: "Paciente virtual interactivo con un caso ramificado y una actividad gamificada para tu materia o servicio.",
   },
 ];
