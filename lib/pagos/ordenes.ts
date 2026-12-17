@@ -1,4 +1,5 @@
 import "server-only";
+import { nuevoVencimiento, renovarAcceso } from "@/lib/campus/inscripcion";
 import { and, eq, ne } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
 import { getActivePromos, getCoursesBySlugs } from "@/lib/catalog";
@@ -77,7 +78,10 @@ export async function confirmarPago(paymentId: string) {
       existe?.id ??
       (await tx.insert(schema.users).values({ email, name: o.name, role: "student" }).returning({ id: schema.users.id }))[0].id;
     for (const it of o.items as ItemOrden[]) {
-      await tx.insert(schema.enrollments).values({ userId, courseId: it.id, source: "pago" }).onConflictDoNothing();
+      await tx
+        .insert(schema.enrollments)
+        .values({ userId, courseId: it.id, source: "pago", accessUntil: nuevoVencimiento() })
+        .onConflictDoUpdate(renovarAcceso);
     }
     const [final] = await tx.update(schema.orders).set({ userId }).where(eq(schema.orders.id, o.id)).returning();
     return final;

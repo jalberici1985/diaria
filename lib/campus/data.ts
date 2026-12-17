@@ -1,4 +1,5 @@
 import "server-only";
+import { accesoHasta, estadoAcceso, type EstadoAcceso } from "./vigencia";
 import { and, asc, desc, eq, inArray, isNull } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
 import type { SessionUser } from "@/lib/auth/session";
@@ -11,14 +12,20 @@ const { courses, enrollments, progress, certificates, quizAttempts, submissions,
 
 /** Cursos del usuario: el administrador ve todos (también los ocultos), el estudiante, los que tiene inscriptos. */
 export async function myCourses(u: SessionUser) {
-  if (u.role === "admin") return db.select().from(courses).orderBy(asc(courses.position));
+  if (u.role === "admin") {
+    const all = await db.select().from(courses).orderBy(asc(courses.position));
+    return all.map((c) => ({ ...c, muestra: null as number | null, hasta: null as Date | null, acceso: "vigente" as EstadoAcceso }));
+  }
   const rows = await db
-    .select({ c: courses, muestra: enrollments.sampleModule })
+    .select({ c: courses, muestra: enrollments.sampleModule, createdAt: enrollments.createdAt, accessUntil: enrollments.accessUntil })
     .from(enrollments)
     .innerJoin(courses, eq(enrollments.courseId, courses.id))
     .where(eq(enrollments.userId, u.id))
     .orderBy(asc(courses.position));
-  return rows.map((r) => ({ ...r.c, muestra: r.muestra }));
+  return rows.map((r) => {
+    const hasta = accesoHasta(r.createdAt, r.accessUntil);
+    return { ...r.c, muestra: r.muestra, hasta: hasta as Date | null, acceso: estadoAcceso(hasta) };
+  });
 }
 
 /**
@@ -31,15 +38,19 @@ export async function courseForUser(u: SessionUser, slug: string) {
   const [course] = await db.select().from(courses).where(eq(courses.slug, slug));
   if (!course) return null;
   let muestra: number | null = null;
+  // vigencia del acceso (el administrador no vence; el usuario de prueba vence por su cuenta)
+  let hasta: Date | null = null;
   if (u.role !== "admin") {
     const [e] = await db
-      .select({ id: enrollments.id, muestra: enrollments.sampleModule })
+      .select({ id: enrollments.id, muestra: enrollments.sampleModule, createdAt: enrollments.createdAt, accessUntil: enrollments.accessUntil })
       .from(enrollments)
       .where(and(eq(enrollments.userId, u.id), eq(enrollments.courseId, course.id)));
     if (!e) return null;
     muestra = e.muestra;
+    if (muestra === null) hasta = accesoHasta(e.createdAt, e.accessUntil);
   }
-  return { course, content, muestra };
+  const acceso = hasta ? estadoAcceso(hasta) : ("vigente" as const);
+  return { course, content, muestra, hasta, acceso, vencido: acceso === "vencido" };
 }
 
 export async function doneSet(userId: number, courseId: number) {

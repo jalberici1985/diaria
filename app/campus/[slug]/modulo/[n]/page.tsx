@@ -32,10 +32,10 @@ export const dynamic = "force-dynamic";
 export default async function ModulePage({ params }: { params: Promise<{ slug: string; n: string }> }) {
   const { slug, n: raw } = await params;
   const n = Number(raw);
-  const { user, course, content, done, admin, libre, media, subs, muestra } = await loadCourse(slug);
+  const { user, course, content, done, admin, libre, media, subs, muestra, vencido } = await loadCourse(slug);
   const mod = content.modules[n - 1];
   if (!Number.isInteger(n) || !mod) notFound();
-  if (!moduleUnlocked(n, done, libre, muestra)) redirect(`/campus/${slug}`);
+  if (vencido || !moduleUnlocked(n, done, libre, muestra)) redirect(`/campus/${slug}`);
 
   const todos = ordenPasos(visibleSteps(mod.steps, admin, media[n]));
   // «Para profundizar» va después de la evaluación, antes de la bibliografía

@@ -90,7 +90,7 @@ Propio, dentro del mismo sitio (no Moodle): páginas internas. Roles: estudiante
 - Diferencial a mencionar: los cursos están pensados para hacerse completos desde el celular o la computadora (portada, preguntas frecuentes, página de cada curso y asistente).
 
 ## Acceso y vigencia
-- Acceso al campus: 6 meses desde la inscripción (preguntas frecuentes, página de cada curso, términos y asistente). Todavía no se corta solo: falta implementarlo en el campus.
+- Acceso al campus: 6 meses desde la inscripción (preguntas frecuentes, página de cada curso, términos y asistente). Implementado (diciembre 2026): `enrollments.access_until` (reglas en `lib/campus/vigencia.ts`, `MESES_ACCESO`). Los 30 días previos, aviso en la página del curso y en «Mis cursos»; vencido, la página del curso muestra «Tu acceso venció», con «Volver a inscribirme» y la descarga del certificado si lo tiene (el avance y las entregas quedan guardados), y los módulos, el cierre y las acciones quedan bloqueados. Volver a pagar o darlo de alta otra vez renueva 6 meses desde el vencimiento o desde hoy si ya venció (`lib/campus/inscripcion.ts`). En `/campus/admin` se ve «Acceso hasta» de cada curso con «Extender 6 meses»; la planilla de estudiantes tiene la columna. El administrador y los usuarios de prueba no vencen por esta regla.
 - Contenidos «vigentes, revisados y actualizados de forma periódica» (sin fecha): preguntas frecuentes, página de cada curso, Sobre DIARIA y asistente.
 
 ## Asistente de la página

@@ -11,14 +11,18 @@ import { loadCourse } from "@/lib/campus/page-data";
 import { RECURSOS_GENERALES } from "@/content/campus/recursos-generales";
 import { DELIVERABLE_KEY, FINAL_KEY, finalUnlocked, moduleUnlocked, percent, stepKey, visibleSteps } from "@/lib/campus/rules";
 import { certificateFor } from "@/lib/campus/data";
+import { fechaLarga } from "@/lib/campus/vigencia";
+import { EMAIL } from "@/lib/site";
+import type { SessionUser } from "@/lib/auth/session";
 
 export const dynamic = "force-dynamic";
 
 export default async function CoursePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const { user, course, content, done, admin, libre, media, muestra } = await loadCourse(slug);
+  const { user, course, content, done, admin, libre, media, muestra, hasta, acceso } = await loadCourse(slug);
   const pct = percent(content, done, admin, media);
   const cert = await certificateFor(user.id, course.id);
+  if (acceso === "vencido" && hasta) return <AccesoVencido user={user} slug={slug} course={course} hasta={hasta} cert={!!cert} />;
   const finalOpen = finalUnlocked(content, done, libre, muestra);
   // primer módulo sin aprobar: es donde sigue
   const next = content.modules.findIndex((_, i) => !done.has(stepKey(i + 1, "evaluacion")));
@@ -29,6 +33,12 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
       <section className="px-4 py-8">
         <div className="mx-auto max-w-5xl space-y-6">
           <Migas items={[{ label: course.title }]} />
+          {acceso === "por-vencer" && hasta && (
+            <p className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+              <strong>⏳ Tu acceso a este curso vence el {fechaLarga(hasta)}.</strong> Aprovechá estos días para terminarlo y descargar tu
+              certificado.
+            </p>
+          )}
           {muestra !== null && (
             <p className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
               <strong>Recorrido de muestra.</strong> Podés ver la portada del curso y el módulo {muestra} completo. Los demás módulos, el
@@ -130,6 +140,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
             <div className="rounded-2xl border border-line bg-white p-5">
               <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-slate-500">Tu avance</p>
               <ProgressBar value={pct} />
+              {hasta && <p className="mt-2 text-xs text-slate-500">Acceso al curso hasta el {fechaLarga(hasta)}.</p>}
               <div className="mt-4 flex flex-wrap gap-2">
                 {muestra !== null ? (
                   <Link
@@ -277,5 +288,74 @@ function Flecha() {
     >
       →
     </span>
+  );
+}
+
+/** Curso con el acceso vencido: el avance queda guardado y el certificado se puede seguir descargando. */
+function AccesoVencido({
+  user,
+  slug,
+  course,
+  hasta,
+  cert,
+}: {
+  user: SessionUser;
+  slug: string;
+  course: { title: string; banner: string | null };
+  hasta: Date;
+  cert: boolean;
+}) {
+  return (
+    <>
+      <CampusBar user={user} />
+      <section className="px-4 py-8">
+        <div className="mx-auto max-w-5xl space-y-6">
+          <Migas items={[{ label: course.title }]} />
+          <div className="overflow-hidden rounded-2xl border border-line bg-white">
+            {course.banner && (
+              <div className="relative aspect-[16/6] md:aspect-[4/1] lg:aspect-[5/1]">
+                <Image src={course.banner} alt="" fill sizes="(min-width:1024px) 1000px, 100vw" className={`object-cover ${posicionBanner(course.banner)}`} />
+              </div>
+            )}
+            <div className="space-y-4 p-5 sm:p-6">
+              <CourseTitle as="h1" size="lg">
+                {course.title}
+              </CourseTitle>
+              <div className="rounded-xl border border-line bg-surf p-4 sm:p-5">
+                <p className="mb-1 text-lg font-bold text-navy">⏳ Tu acceso a este curso venció el {fechaLarga(hasta)}</p>
+                <p className="text-sm leading-relaxed text-slate-700">
+                  El acceso dura 6 meses desde la inscripción. Tu avance y tus entregas quedan guardados: si volvés a inscribirte, retomás
+                  donde lo dejaste.
+                  {cert ? " Tu certificado sigue disponible para descargar y verificar." : ""}
+                </p>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {cert && (
+                    <a
+                      href={`/campus/${slug}/certificado`}
+                      className="rounded-full bg-brand px-5 py-2.5 text-sm font-bold text-white hover:bg-navy"
+                    >
+                      🎓 Descargar mi certificado
+                    </a>
+                  )}
+                  <Link
+                    href={`/cursos/${slug}`}
+                    className={`rounded-full px-5 py-2.5 text-sm font-bold ${cert ? "border border-line bg-white text-navy hover:border-brand" : "bg-brand text-white hover:bg-navy"}`}
+                  >
+                    Volver a inscribirme
+                  </Link>
+                </div>
+                <p className="mt-4 text-xs text-slate-500">
+                  ¿Dudas? Escribinos a{" "}
+                  <a href={`mailto:${EMAIL}`} className="font-semibold text-brand underline">
+                    {EMAIL}
+                  </a>
+                  .
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }

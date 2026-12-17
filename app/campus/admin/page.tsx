@@ -9,6 +9,8 @@ import { fecha, origenInscripcion, pendingCounts } from "@/lib/campus/admin-data
 import Link from "next/link";
 import AltaForm from "./AltaForm";
 import NuevoEnlace from "./NuevoEnlace";
+import ExtenderAcceso from "./ExtenderAcceso";
+import { accesoHasta, estadoAcceso } from "@/lib/campus/vigencia";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Estudiantes", robots: { index: false } };
@@ -129,6 +131,16 @@ export default async function Admin() {
                                 <span className="block text-slate-500">
                                   {origenInscripcion(e.source, e.organization)} · Inscripción: {fecha(e.createdAt)} · Finalización: {cert ? fecha(cert.issuedAt) : "en curso"}
                                 </span>
+                                {(() => {
+                                  const hasta = accesoHasta(e.createdAt, e.accessUntil);
+                                  const est = estadoAcceso(hasta);
+                                  return (
+                                    <span className={`block ${est === "vencido" ? "font-semibold text-red-700" : est === "por-vencer" ? "font-semibold text-amber-700" : "text-slate-500"}`}>
+                                      {est === "vencido" ? "Acceso vencido el" : "Acceso hasta el"} {fecha(hasta)}
+                                      <ExtenderAcceso enrollmentId={e.id} />
+                                    </span>
+                                  );
+                                })()}
                               </li>
                             );
                           })}

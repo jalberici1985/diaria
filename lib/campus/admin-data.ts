@@ -1,4 +1,5 @@
 // Consultas del panel de administración: registro de certificados, estudiantes y solicitudes.
+import { accesoHasta } from "./vigencia";
 import { and, asc, desc, eq, ilike, isNull, or } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
 
@@ -36,7 +37,7 @@ export type StudentRow = {
   email: string;
   createdAt: Date;
   active: boolean;
-  courses: { title: string; enrolledAt: Date; origin: string; certificate: string | null; completedAt: Date | null }[];
+  courses: { title: string; enrolledAt: Date; accessUntil: Date; origin: string; certificate: string | null; completedAt: Date | null }[];
 };
 
 /** Origen de una inscripción, para el panel y la planilla. */
@@ -62,6 +63,7 @@ export async function studentRegistry(): Promise<StudentRow[]> {
       createdAt: schema.enrollments.createdAt,
       source: schema.enrollments.source,
       organization: schema.enrollments.organization,
+      accessUntil: schema.enrollments.accessUntil,
       title: schema.courses.title,
     })
     .from(schema.enrollments)
@@ -76,7 +78,7 @@ export async function studentRegistry(): Promise<StudentRow[]> {
       .filter((e) => e.userId === u.id)
       .map((e) => {
         const c = certs.find((c) => c.userId === u.id && c.courseId === e.courseId);
-        return { title: e.title, enrolledAt: e.createdAt, origin: origenInscripcion(e.source, e.organization), certificate: c?.code ?? null, completedAt: c?.issuedAt ?? null };
+        return { title: e.title, enrolledAt: e.createdAt, accessUntil: accesoHasta(e.createdAt, e.accessUntil), origin: origenInscripcion(e.source, e.organization), certificate: c?.code ?? null, completedAt: c?.issuedAt ?? null };
       }),
   }));
 }

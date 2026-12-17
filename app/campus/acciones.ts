@@ -1,4 +1,5 @@
 "use server";
+import { nuevoVencimiento, renovarAcceso } from "@/lib/campus/inscripcion";
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
@@ -101,6 +102,7 @@ async function load(slug: string) {
   const u = await requireUser();
   const data = await courseForUser(u, slug);
   if (!data) throw new Error("Curso no disponible");
+  if (data.vencido) throw new Error("Tu acceso a este curso venció.");
   const done = await doneSet(u.id, data.course.id);
   return { u, ...data, done, admin: u.role === "admin" };
 }
@@ -307,7 +309,10 @@ export async function crearAlumno(_prev: AltaResult, form: FormData): Promise<Al
   const userId =
     existing?.id ?? (await db.insert(schema.users).values({ email, name, role: "student" }).returning({ id: schema.users.id }))[0].id;
   for (const courseId of courseIds) {
-    await db.insert(schema.enrollments).values({ userId, courseId, source: "admin" }).onConflictDoNothing();
+    await db
+      .insert(schema.enrollments)
+      .values({ userId, courseId, source: "admin", accessUntil: nuevoVencimiento() })
+      .onConflictDoUpdate(renovarAcceso);
   }
   const link = await newLink(userId);
   const titles = (await db.select({ id: schema.courses.id, title: schema.courses.title }).from(schema.courses))
@@ -380,7 +385,10 @@ export async function altaGrupo(_prev: GrupoResult, form: FormData): Promise<Gru
       existing?.id ??
       (await db.insert(schema.users).values({ email: f.email, name: f.name, role: "student" }).returning({ id: schema.users.id }))[0].id;
     for (const courseId of courseIds) {
-      await db.insert(schema.enrollments).values({ userId, courseId, source: "institucional", organization }).onConflictDoNothing();
+      await db
+        .insert(schema.enrollments)
+        .values({ userId, courseId, source: "institucional", organization, accessUntil: nuevoVencimiento() })
+        .onConflictDoUpdate(renovarAcceso);
     }
     if (existing?.passwordHash) out.push({ name: existing.name, email: f.email, link: null, estado: "Ya tenía cuenta: ingresa con su contraseña" });
     else out.push({ ...f, link: await newLink(userId), estado: "Enlace de activación (vence en 14 días)" });
@@ -432,4 +440,14 @@ export async function desactivarPrueba(userId: number) {
     .set({ testUntil: new Date() })
     .where(and(eq(schema.users.id, userId), isNotNull(schema.users.testUntil)));
   revalidatePath("/campus/admin/prueba");
+}
+
+/** El administrador extiende 6 meses el acceso a un curso (desde el vencimiento actual, o desde hoy si ya venció). */
+export async function extenderAcceso(enrollmentId: number) {
+  await requireAdmin();
+  await db
+    .update(schema.enrollments)
+    .set(renovarAcceso.set)
+    .where(eq(schema.enrollments.id, enrollmentId));
+  revalidatePath("/campus/admin");
 }

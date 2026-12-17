@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { fechaLarga } from "@/lib/campus/vigencia";
 import Link from "next/link";
 import CampusBar from "@/components/campus/CampusBar";
 import ProgressBar from "@/components/campus/ProgressBar";
@@ -66,9 +67,23 @@ export default async function Campus() {
                   <div className="space-y-3 p-4">
                     <CourseTitle>{c.title}</CourseTitle>
                     {c.hidden && <span className="inline-block rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-800">Oculto en el sitio público</span>}
+                    {c.hasta && c.muestra === null && c.acceso !== "vigente" && (
+                      <span
+                        className={`inline-block rounded-full px-3 py-1 text-xs font-semibold ${c.acceso === "vencido" ? "bg-slate-200 text-slate-700" : "bg-amber-100 text-amber-800"}`}
+                      >
+                        {c.acceso === "vencido" ? `Acceso vencido el ${fechaLarga(c.hasta)}` : `Tu acceso vence el ${fechaLarga(c.hasta)}`}
+                      </span>
+                    )}
                     <ProgressBar value={pct} />
                     <span className="inline-block text-sm font-bold text-brand group-hover:underline">
-                      {pct === 0 ? "Empezar" : pct === 100 ? "Ver certificado" : "Continuar"} →
+                      {c.muestra === null && c.acceso === "vencido"
+                        ? "Ver opciones"
+                        : pct === 0
+                          ? "Empezar"
+                          : pct === 100
+                            ? "Ver certificado"
+                            : "Continuar"}{" "}
+                      →
                     </span>
                   </div>
                 </Link>

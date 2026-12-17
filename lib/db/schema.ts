@@ -82,6 +82,10 @@ export const enrollments = pgTable(
     organization: text("organization"),
     /** Usuario de prueba: único módulo abierto */
     sampleModule: integer("sample_module"),
+    /** Fin del acceso al curso: 6 meses desde la inscripción o la última renovación (lib/campus/vigencia.ts) */
+    accessUntil: timestamp("access_until", { withTimezone: true }),
+    /** Cuándo se le mandó el aviso de vencimiento por correo (para no repetirlo) */
+    expiryNoticeAt: timestamp("expiry_notice_at", { withTimezone: true }),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [uniqueIndex("enrollments_user_course").on(t.userId, t.courseId)],
