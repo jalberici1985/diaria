@@ -34,10 +34,17 @@ export default function AltaForm({ courses }: { courses: { id: number; title: st
       </form>
       {res?.ok && (
         <div className="space-y-2 rounded-xl bg-mint p-4">
-          <p className="text-sm font-semibold text-navy">
-            Listo: {res.name} quedó inscripto. Mientras no esté el envío automático, copiá este correo de bienvenida y mandáselo desde contacto@diariacapacitacion.com.ar.
-            Incluye el enlace para crear su contraseña (vence en 14 días y sirve una sola vez).
-          </p>
+          {res.enviado ? (
+            <p className="text-sm font-semibold text-navy">
+              Listo: {res.name} quedó inscripto y le mandamos el correo de bienvenida a {res.email}. Abajo queda una copia por si hace falta
+              reenviarlo.
+            </p>
+          ) : (
+            <p className="text-sm font-semibold text-navy">
+              Listo: {res.name} quedó inscripto. Mientras no esté el envío automático, copiá este correo de bienvenida y mandáselo desde contacto@diariacapacitacion.com.ar.
+              Incluye el enlace para crear su contraseña (vence en 14 días y sirve una sola vez).
+            </p>
+          )}
           <CopyPrompt title="Asunto" text={res.subject} />
           <CopyPrompt title="Correo de bienvenida" text={res.mail} />
           <CopyPrompt title="Solo el enlace de activación" text={res.link} />

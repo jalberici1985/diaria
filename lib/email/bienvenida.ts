@@ -2,7 +2,8 @@
 // el panel de administración lo muestra listo para copiar. Nunca incluye contraseñas: el estudiante crea la suya con el enlace.
 import { EMAIL } from "../site";
 
-export type Bienvenida = { name: string; email: string; courses: string[]; activationLink: string; siteUrl: string };
+/** activationLink null: ya tenía cuenta (entra con su contraseña). nota: un renglón extra (por ejemplo, los datos de la compra). */
+export type Bienvenida = { name: string; email: string; courses: string[]; activationLink: string | null; siteUrl: string; nota?: string };
 
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
 
@@ -16,15 +17,21 @@ export function bienvenidaTexto(d: Bienvenida) {
   return `Hola, ${d.name}:
 
 Confirmamos tu inscripción ${cursos}.
+${d.nota ? `
+${d.nota}
+` : ""}
+El curso es asincrónico y autogestionado: podés empezar cuando quieras y avanzar a tu ritmo desde el campus virtual. Tenés acceso durante 6 meses.
 
-El curso es asincrónico y autogestionado: podés empezar cuando quieras y avanzar a tu ritmo desde el campus virtual.
-
-Para ingresar por primera vez, creá tu contraseña con este enlace personal (vence en 14 días y sirve una sola vez):
+${
+  d.activationLink
+    ? `Para ingresar por primera vez, creá tu contraseña con este enlace personal (vence en 14 días y sirve una sola vez):
 ${d.activationLink}
 
 Después vas a ingresar siempre desde ${d.siteUrl}/campus con estos datos:
   · Correo electrónico: ${d.email}
-  · Contraseña: la que crees con el enlace anterior
+  · Contraseña: la que crees con el enlace anterior`
+    : `Ya tenés cuenta en el campus: ingresá desde ${d.siteUrl}/campus con tu correo (${d.email}) y tu contraseña de siempre.`
+}
 
 Si el enlace venció o olvidaste tu contraseña, respondé este correo y te enviamos uno nuevo.
 
@@ -46,12 +53,18 @@ export function bienvenidaHtml(d: Bienvenida) {
 <p style="font-size:16px;margin:0 0 12px">Hola, ${esc(d.name)}:</p>
 <p style="margin:0 0 8px">Confirmamos tu inscripción ${d.courses.length === 1 ? "al curso" : "a los cursos"}:</p>
 <ul style="margin:0 0 16px;padding-left:20px">${lista}</ul>
-<p style="margin:0 0 16px">El curso es asincrónico y autogestionado: podés empezar cuando quieras y avanzar a tu ritmo desde el campus virtual.</p>
-<p style="margin:0 0 12px">Para ingresar por primera vez, creá tu contraseña:</p>
+${d.nota ? `<p style="margin:0 0 16px">${esc(d.nota)}</p>` : ""}
+<p style="margin:0 0 16px">El curso es asincrónico y autogestionado: podés empezar cuando quieras y avanzar a tu ritmo desde el campus virtual. Tenés acceso durante 6 meses.</p>
+${
+  d.activationLink
+    ? `<p style="margin:0 0 12px">Para ingresar por primera vez, creá tu contraseña:</p>
 <p style="margin:0 0 8px"><a href="${esc(d.activationLink)}" style="display:inline-block;background:#3B5948;color:#fff;text-decoration:none;font-weight:bold;padding:12px 22px;border-radius:999px">Crear mi contraseña</a></p>
-<p style="margin:0 0 20px;font-size:12px;color:#5b6b63">El enlace es personal, vence en 14 días y sirve una sola vez.</p>
+<p style="margin:0 0 20px;font-size:12px;color:#5b6b63">El enlace es personal, vence en 14 días y sirve una sola vez.</p>`
+    : `<p style="margin:0 0 8px"><a href="${esc(d.siteUrl)}/campus" style="display:inline-block;background:#3B5948;color:#fff;text-decoration:none;font-weight:bold;padding:12px 22px;border-radius:999px">Ir al campus</a></p>
+<p style="margin:0 0 20px;font-size:12px;color:#5b6b63">Ya tenés cuenta: ingresá con tu correo y tu contraseña de siempre.</p>`
+}
 <table role="presentation" cellpadding="0" cellspacing="0" style="background:#E6EFEA;border-radius:8px;width:100%"><tr><td style="padding:14px 16px;font-size:14px">
-<strong>Tus datos de acceso</strong><br>Campus: <a href="${esc(d.siteUrl)}/campus" style="color:#3B5948">${esc(d.siteUrl.replace(/^https?:\/\//, ""))}/campus</a><br>Correo electrónico: ${esc(d.email)}<br>Contraseña: la que crees con el botón anterior
+<strong>Tus datos de acceso</strong><br>Campus: <a href="${esc(d.siteUrl)}/campus" style="color:#3B5948">${esc(d.siteUrl.replace(/^https?:\/\//, ""))}/campus</a><br>Correo electrónico: ${esc(d.email)}<br>Contraseña: ${d.activationLink ? "la que crees con el botón anterior" : "la de siempre"}
 </td></tr></table>
 <p style="margin:20px 0 8px;font-size:14px">¿Venció el enlace u olvidaste tu contraseña? Respondé este correo y te enviamos uno nuevo.</p>
 <p style="margin:0 0 20px;font-size:14px">Si necesitás la factura a nombre de una empresa o institución, escribinos a <a href="mailto:${EMAIL}" style="color:#3B5948">${EMAIL}</a>.</p>

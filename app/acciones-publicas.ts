@@ -1,5 +1,9 @@
 "use server";
 // Formularios públicos (sin cuenta): botón de arrepentimiento y pedido de contraseña nueva.
+import { correoAutomatico, enviarCorreo } from "@/lib/email/enviar";
+import { correoEnlaceNuevo } from "@/lib/email/plantillas";
+import { enlaceDeActivacion } from "@/lib/pagos/ordenes";
+import { SITE_URL } from "@/lib/site";
 import { headers } from "next/headers";
 import { and, eq, gt, isNull } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
@@ -51,8 +55,20 @@ export async function pedirAcceso(_prev: string | null, form: FormData): Promise
   const respuesta =
     "Listo. Si el correo está registrado en el campus, te enviaremos un enlace para crear una contraseña nueva. Revisá también la carpeta de correo no deseado.";
   if (await limitado("acceso")) return respuesta;
-  const [u] = await db.select({ id: schema.users.id, role: schema.users.role }).from(schema.users).where(eq(schema.users.email, email));
-  if (!u || u.role !== "student") return respuesta; // misma respuesta: no revela qué correos existen
+  const [u] = await db
+    .select({ id: schema.users.id, role: schema.users.role, name: schema.users.name, testUntil: schema.users.testUntil })
+    .from(schema.users)
+    .where(eq(schema.users.email, email));
+  if (!u || u.role !== "student" || u.testUntil) return respuesta; // misma respuesta: no revela qué correos existen
+  // con el envío automático activo, el enlace sale solo y el pedido queda registrado como resuelto
+  if (correoAutomatico()) {
+    const link = await enlaceDeActivacion(u.id, SITE_URL);
+    const ok = await enviarCorreo({ to: email, ...correoEnlaceNuevo({ name: u.name, link, siteUrl: SITE_URL }) });
+    if (ok) {
+      await db.insert(schema.accessRequests).values({ email, resolvedAt: new Date() });
+      return respuesta;
+    }
+  }
   const desde = new Date(Date.now() - 24 * 60 * 60 * 1000);
   const [pendiente] = await db
     .select({ id: schema.accessRequests.id })

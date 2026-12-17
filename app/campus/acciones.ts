@@ -41,6 +41,9 @@ import { SITE_URL } from "@/lib/site";
 import { leerEncuesta } from "@/lib/campus/encuesta";
 import { VISTA_COOKIE } from "@/lib/campus/vista";
 import { bienvenidaAsunto, bienvenidaTexto } from "@/lib/email/bienvenida";
+import { enviarCorreo } from "@/lib/email/enviar";
+import { enviarBienvenida } from "@/lib/email/bienvenida-envio";
+import { correoEnlaceNuevo } from "@/lib/email/plantillas";
 
 // ---------- Ingreso ----------
 
@@ -290,7 +293,7 @@ async function newLink(userId: number) {
   return `${await origin()}/campus/activar/${token}`;
 }
 
-export type AltaResult = { ok: true; link: string; name: string; subject: string; mail: string } | { ok: false; error: string } | null;
+export type AltaResult = { ok: true; link: string; name: string; email: string; subject: string; mail: string; enviado: boolean } | { ok: false; error: string } | null;
 
 export async function crearAlumno(_prev: AltaResult, form: FormData): Promise<AltaResult> {
   await requireAdmin();
@@ -319,21 +322,24 @@ export async function crearAlumno(_prev: AltaResult, form: FormData): Promise<Al
     .filter((c) => courseIds.includes(c.id))
     .map((c) => c.title);
   const mailData = { name: existing?.name ?? name, email, courses: titles, activationLink: link, siteUrl: await origin() };
+  // con Resend activo, el correo sale solo (a quien ya tenía contraseña, sin enlace de activación)
+  const enviado = await enviarBienvenida({ ...mailData, activationLink: existing?.passwordHash ? null : link });
   revalidatePath("/campus/admin");
-  return { ok: true, link, name, subject: bienvenidaAsunto(mailData), mail: bienvenidaTexto(mailData) };
+  return { ok: true, link, name, email, subject: bienvenidaAsunto(mailData), mail: bienvenidaTexto(mailData), enviado };
 }
 
-export async function generarEnlace(userId: number): Promise<string> {
+export async function generarEnlace(userId: number): Promise<{ link: string; enviado: boolean; email: string }> {
   await requireAdmin();
   const [u] = await db.select().from(schema.users).where(eq(schema.users.id, userId));
   if (!u || u.role !== "student") throw new Error("Estudiante no encontrado");
   const link = await newLink(userId);
+  const enviado = await enviarCorreo({ to: u.email, ...correoEnlaceNuevo({ name: u.name, link, siteUrl: await origin() }) });
   // un enlace nuevo resuelve los pedidos de contraseña pendientes de ese estudiante
   await db
     .update(schema.accessRequests)
     .set({ resolvedAt: new Date() })
     .where(and(eq(schema.accessRequests.email, u.email), isNull(schema.accessRequests.resolvedAt)));
-  return link;
+  return { link, enviado, email: u.email };
 }
 
 // ---------- Solicitudes (administración) ----------
@@ -390,8 +396,12 @@ export async function altaGrupo(_prev: GrupoResult, form: FormData): Promise<Gru
         .values({ userId, courseId, source: "institucional", organization, accessUntil: nuevoVencimiento() })
         .onConflictDoUpdate(renovarAcceso);
     }
-    if (existing?.passwordHash) out.push({ name: existing.name, email: f.email, link: null, estado: "Ya tenía cuenta: ingresa con su contraseña" });
-    else out.push({ ...f, link: await newLink(userId), estado: "Enlace de activación (vence en 14 días)" });
+    const nombre = existing?.name ?? f.name;
+    const link = existing?.passwordHash ? null : await newLink(userId);
+    const enviado = await enviarBienvenida({ name: nombre, email: f.email, courses: cursos.map((c) => c.title), activationLink: link, siteUrl: await origin() });
+    const correo = enviado ? " · correo enviado" : "";
+    if (!link) out.push({ name: nombre, email: f.email, link: null, estado: `Ya tenía cuenta: ingresa con su contraseña${correo}` });
+    else out.push({ ...f, link, estado: `Enlace de activación (vence en 14 días)${correo}` });
   }
   revalidatePath("/campus/admin");
   const titulos = cursos.map((c) => c.title);

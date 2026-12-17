@@ -1,4 +1,7 @@
 import "server-only";
+import { correoAutomatico } from "@/lib/email/enviar";
+import { enviarBienvenida } from "@/lib/email/bienvenida-envio";
+import { SITE_URL } from "@/lib/site";
 import { nuevoVencimiento, renovarAcceso } from "@/lib/campus/inscripcion";
 import { and, eq, ne } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
@@ -62,7 +65,8 @@ export async function confirmarPago(paymentId: string) {
         .where(eq(schema.orders.id, o.id));
     return o;
   }
-  return db.transaction(async (tx) => {
+  let aviso: { userId: number; name: string; email: string; conCuenta: boolean } | null = null;
+  const res = await db.transaction(async (tx) => {
     // solo el primer aviso que llega marca la orden; los siguientes no hacen nada
     const [marcada] = await tx
       .update(schema.orders)
@@ -84,8 +88,24 @@ export async function confirmarPago(paymentId: string) {
         .onConflictDoUpdate(renovarAcceso);
     }
     const [final] = await tx.update(schema.orders).set({ userId }).where(eq(schema.orders.id, o.id)).returning();
+    aviso = { userId, name: existe?.name ?? o.name, email, conCuenta: !!existe?.passwordHash };
     return final;
   });
+  // correo de bienvenida con los datos de la compra (solo la primera vez y si el envío automático está activo)
+  const a = aviso as { userId: number; name: string; email: string; conCuenta: boolean } | null;
+  if (a && correoAutomatico()) {
+    const items = o.items as ItemOrden[];
+    const total = Number(o.total).toLocaleString("es-AR");
+    await enviarBienvenida({
+      name: a.name,
+      email: a.email,
+      courses: items.map((i) => i.title),
+      activationLink: a.conCuenta ? null : await enlaceDeActivacion(a.userId, SITE_URL),
+      siteUrl: SITE_URL,
+      nota: `Recibimos tu pago de $${total} (código de compra ${o.code}).`,
+    });
+  }
+  return res;
 }
 
 /** Enlace de activación para quien acaba de pagar (vence en 14 días, sirve una vez). */

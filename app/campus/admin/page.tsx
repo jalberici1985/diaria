@@ -10,6 +10,7 @@ import Link from "next/link";
 import AltaForm from "./AltaForm";
 import NuevoEnlace from "./NuevoEnlace";
 import ExtenderAcceso from "./ExtenderAcceso";
+import { correoAutomatico } from "@/lib/email/enviar";
 import { accesoHasta, estadoAcceso } from "@/lib/campus/vigencia";
 
 export const dynamic = "force-dynamic";
@@ -39,9 +40,10 @@ export default async function Admin() {
           <div>
             <h1 className="text-2xl font-bold text-navy">Estudiantes</h1>
             <p className="text-sm text-slate-600">
-              Alta manual mientras el pago en línea no está habilitado. Al dar de alta se genera un enlace para que el estudiante cree su
-              contraseña. Por ahora lo enviás vos por correo (el panel te da el correo de bienvenida listo para copiar). Cuando se conecten
-              los pagos y los correos, esto será automático.
+              Alta manual de estudiantes. Al dar de alta se genera un enlace para que el estudiante cree su contraseña.{" "}
+              {correoAutomatico()
+                ? "El correo de bienvenida con el enlace sale solo."
+                : "Por ahora lo enviás vos por correo (el panel te da el correo de bienvenida listo para copiar). Con Resend activo, sale solo."}
             </p>
           </div>
           {(pend.revocations > 0 || pend.access > 0) && (
