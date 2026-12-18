@@ -16,8 +16,8 @@ const PREGUNTAS: { q: string; a: React.ReactNode }[] = [
       <>
         Desde Argentina pagás en pesos con Mercado Pago, desde el carrito: tarjeta de crédito o débito, dinero en cuenta y los demás medios
         que ofrece Mercado Pago. La inscripción es automática cuando se confirma el pago y la factura electrónica te llega por correo. Si
-        la necesitás a nombre de una empresa o institución, escribinos a {EMAIL}. Desde el exterior el precio es en dólares: por ahora
-        escribinos a {EMAIL} y te enviamos cómo abonar.
+        la necesitás a nombre de una empresa o institución, escribinos a {EMAIL}. Si pagás desde el exterior, escribinos a {EMAIL} y te
+        indicamos cómo hacerlo.
       </>
     ),
   },

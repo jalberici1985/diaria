@@ -157,7 +157,7 @@ export default function Carrito() {
             </dl>
             <PagoCarrito slugs={slugs} promo={applied} activo={!!q.pagoArs} />
             <p className="text-xs leading-relaxed text-slate-600">
-              ¿Pagás desde el exterior? Escribinos a {EMAIL} y te enviamos cómo abonar en dólares.
+              ¿Pagás desde el exterior? Escribinos a {EMAIL} y te indicamos cómo hacerlo.
             </p>
             <p className="text-xs leading-relaxed text-slate-600">
               La factura electrónica te llega por correo después del pago. Si la necesitás a nombre de una empresa o institución, escribinos a {EMAIL}.

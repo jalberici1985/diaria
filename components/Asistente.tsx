@@ -99,7 +99,7 @@ function Respuesta({ tema, cursos }: { tema: Tema; cursos: { slug: string; title
       return (
         <>
           En pesos pagás desde el carrito con <b>Mercado Pago</b> (tarjeta, dinero en cuenta u otros medios). Con el pago confirmado, la
-          inscripción es automática y creás tu contraseña del campus. Desde el exterior, escribinos y te pasamos cómo pagar en dólares. La
+          inscripción es automática y creás tu contraseña del campus. Desde el exterior, escribinos y te indicamos cómo pagar. La
           factura electrónica te llega por correo después del pago. Si la necesitás a nombre de una empresa o institución, escribinos.
         </>
       );
