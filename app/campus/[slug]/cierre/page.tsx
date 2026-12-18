@@ -147,42 +147,7 @@ export default async function Cierre({ params }: { params: Promise<{ slug: strin
                     Página de verificación
                   </Link>
                 </div>
-                <div className="space-y-2 rounded-xl bg-surf p-4">
-                  <p className="flex items-center gap-2 text-sm font-semibold text-navy">
-                    <IconoLinkedIn className="h-4 w-4 text-[#0A66C2]" /> Sumalo a tu perfil de LinkedIn
-                  </p>
-                  <p className="text-xs text-slate-600">
-                    Se carga solo en «Licencias y certificaciones», con el código y el enlace de verificación. También podés contarlo en una
-                    publicación: copiá el texto sugerido y, para etiquetar a DIARIA, escribí @DIARIA y elegí «{LINKEDIN_NOMBRE}» en la lista.
-                  </p>
-                  <CopyPrompt title="Texto para la publicación" text={textoPublicacion(course.title)} />
-                  <div className="flex flex-wrap gap-2">
-                    <a
-                      href={linkedinAgregar(course.title, cert.code, cert.issuedAt)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="rounded-full bg-[#0A66C2] px-4 py-2 text-sm font-bold text-white hover:bg-[#004182]"
-                    >
-                      ➕ Agregar a mi perfil
-                    </a>
-                    <a
-                      href={linkedinCompartir(cert.code)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="rounded-full border border-[#0A66C2] bg-white px-4 py-2 text-sm font-semibold text-[#0A66C2] hover:bg-[#0A66C2]/5"
-                    >
-                      Compartir en una publicación
-                    </a>
-                    <a
-                      href={LINKEDIN_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="rounded-full border border-line bg-white px-4 py-2 text-sm font-semibold text-navy hover:border-[#0A66C2]"
-                    >
-                      Seguir a DIARIA
-                    </a>
-                  </div>
-                </div>
+                <BloqueLinkedIn curso={course.title} codigo={cert.code} emitido={cert.issuedAt} />
               </div>
             ) : admin ? (
               <div className="space-y-3">
@@ -195,6 +160,7 @@ export default async function Cierre({ params }: { params: Promise<{ slug: strin
                 >
                   Ver vista previa (PDF)
                 </a>
+                <BloqueLinkedIn curso={course.title} codigo="DIA-EJEM-PL00" emitido={new Date()} muestra />
               </div>
             ) : ready ? (
               <CertForm slug={slug} defaultName={user.name} />
@@ -231,5 +197,53 @@ export default async function Cierre({ params }: { params: Promise<{ slug: strin
         </div>
       </section>
     </>
+  );
+}
+
+/** «Sumalo a tu perfil de LinkedIn». Con `muestra` (administrador) usa un código de ejemplo para ver la ventana de LinkedIn. */
+function BloqueLinkedIn({ curso, codigo, emitido, muestra = false }: { curso: string; codigo: string; emitido: Date; muestra?: boolean }) {
+  return (
+        <div className="space-y-2 rounded-xl bg-surf p-4">
+          <p className="flex items-center gap-2 text-sm font-semibold text-navy">
+            <IconoLinkedIn className="h-4 w-4 text-[#0A66C2]" /> Sumalo a tu perfil de LinkedIn
+          </p>
+          {muestra && (
+            <p className="rounded-lg bg-white px-3 py-2 text-xs text-slate-600">
+              Vista previa del administrador, con un código de ejemplo: podés abrir los botones para ver cómo se completa LinkedIn, pero no
+              guardes nada.
+            </p>
+          )}
+          <p className="text-xs text-slate-600">
+            Se carga solo en «Licencias y certificaciones», con el código y el enlace de verificación. También podés contarlo en una
+            publicación: copiá el texto sugerido y, para etiquetar a DIARIA, escribí @DIARIA y elegí «{LINKEDIN_NOMBRE}» en la lista.
+          </p>
+          <CopyPrompt title="Texto para la publicación" text={textoPublicacion(curso)} />
+          <div className="flex flex-wrap gap-2">
+            <a
+              href={linkedinAgregar(curso, codigo, emitido)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-full bg-[#0A66C2] px-4 py-2 text-sm font-bold text-white hover:bg-[#004182]"
+            >
+              ➕ Agregar a mi perfil
+            </a>
+            <a
+              href={linkedinCompartir(codigo)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-full border border-[#0A66C2] bg-white px-4 py-2 text-sm font-semibold text-[#0A66C2] hover:bg-[#0A66C2]/5"
+            >
+              Compartir en una publicación
+            </a>
+            <a
+              href={LINKEDIN_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-full border border-line bg-white px-4 py-2 text-sm font-semibold text-navy hover:border-[#0A66C2]"
+            >
+              Seguir a DIARIA
+            </a>
+          </div>
+        </div>
   );
 }
