@@ -1,12 +1,22 @@
 import { PDFDocument, StandardFonts, rgb, type PDFFont, degrees } from "pdf-lib";
 import QRCode from "qrcode";
 import { FIRMA_PNG_BASE64 } from "./firma";
+import { INSTAGRAM, LINKEDIN_NOMBRE } from "../site";
 
 const NAVY = rgb(0x1f / 255, 0x3a / 255, 0x2e / 255);
 const BRAND = rgb(0x3b / 255, 0x59 / 255, 0x48 / 255);
 const TITULO = rgb(0x31 / 255, 0x52 / 255, 0x42 / 255);
 const SAGE = rgb(0x8d / 255, 0xb0 / 255, 0x9c / 255);
-const GREY = rgb(0.38, 0.42, 0.45);
+const MINT = rgb(0xe6 / 255, 0xef / 255, 0xea / 255);
+// texto secundario oscuro: el gris claro se pierde al imprimir
+const TEXTO = rgb(0.2, 0.23, 0.25);
+
+// íconos (trazados de 24 × 24, como en el pie del sitio)
+const ICONO_LINKEDIN =
+  "M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z";
+const ICONO_INSTAGRAM = "M8 3h8a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8a5 5 0 0 1 5-5ZM12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8Z";
+const ICONO_CORREO = "M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM3 7l9 6 9-6";
+const ICONO_WEB = "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18ZM3 12h18M12 3c2.5 2.6 3.5 5.6 3.5 9s-1 6.4-3.5 9M12 3c-2.5 2.6-3.5 5.6-3.5 9s1 6.4 3.5 9";
 
 export type CertData = {
   fullName: string;
@@ -104,42 +114,62 @@ export async function certificatePdf(c: CertData) {
   page.drawText("DIAR", { x: lx + 2 * s + g + 12, y: ly + 15, size: 22, font: sansB, color: NAVY });
   const wDiar = sansB.widthOfTextAtSize("DIAR", 22);
   page.drawText("IA", { x: lx + 2 * s + g + 12 + wDiar, y: ly + 15, size: 22, font: sansB, color: BRAND });
-  page.drawText("CAPACITACIÓN DOCENTE", { x: lx + 2 * s + g + 12, y: ly + 1, size: 7.5, font: sans, color: GREY });
+  page.drawText("CAPACITACIÓN DOCENTE", { x: lx + 2 * s + g + 12, y: ly + 1, size: 7.5, font: sans, color: TEXTO });
 
-  center("CERTIFICADO DE APROBACIÓN", H - 150, sansB, 13, BRAND, 2.2);
-  center("Se certifica que", H - 190, sans, 12, GREY);
+  // bloques de la marca, arriba a la derecha
+  const bx = W - 74 - 2 * s - g, by = ly;
+  page.drawRectangle({ x: bx, y: by + s + g, width: s, height: s, color: MINT });
+  page.drawRectangle({ x: bx + s + g, y: by + s + g, width: s, height: s, color: SAGE });
+  page.drawRectangle({ x: bx, y: by, width: s, height: s, color: SAGE });
+  page.drawRectangle({ x: bx + s + g, y: by, width: s, height: s, color: MINT });
+
+  center("CERTIFICADO DE APROBACIÓN", H - 140, sansB, 13, BRAND, 2.2);
+  center("Se certifica que", H - 176, sans, 12, TEXTO);
 
   // nombre
   let nameSize = 34;
   const name = safe(sansB, c.fullName);
   while (sansB.widthOfTextAtSize(name, nameSize) > W - 200 && nameSize > 20) nameSize -= 1;
-  center(name, H - 236, sansB, nameSize, NAVY);
-  page.drawLine({ start: { x: W / 2 - 170, y: H - 248 }, end: { x: W / 2 + 170, y: H - 248 }, thickness: 0.8, color: SAGE });
+  center(name, H - 220, sansB, nameSize, NAVY);
+  page.drawLine({ start: { x: W / 2 - 170, y: H - 232 }, end: { x: W / 2 + 170, y: H - 232 }, thickness: 0.8, color: SAGE });
 
-  center("aprobó el curso de formación continua", H - 276, sans, 12, GREY);
+  center("aprobó el curso de formación continua", H - 258, sans, 12, TEXTO);
 
   // nombre del curso dentro del recuadro verde (regla de identidad)
-  const tSize = 17;
+  const tSize = 20;
   const tLines = wrap(serifB, safe(serifB, c.courseTitle), tSize, W - 260);
-  const boxH = tLines.length * 22 + 20;
-  const boxTop = H - 292;
+  const boxH = tLines.length * 26 + 22;
+  const boxTop = H - 272;
   page.drawRectangle({ x: 110, y: boxTop - boxH, width: W - 220, height: boxH, color: TITULO });
-  tLines.forEach((l, i) => center(l, boxTop - 27 - i * 22, serifB, tSize, rgb(1, 1, 1)));
+  tLines.forEach((l, i) => center(l, boxTop - 30 - i * 26, serifB, tSize, rgb(1, 1, 1)));
 
-  const detail = `con una carga horaria de ${c.duration} en modalidad ${c.modality.toLowerCase()} y evaluación final aprobada con ${c.finalScore}%.`;
-  wrap(sans, safe(sans, detail), 11, W - 240).forEach((l, i) => center(l, boxTop - boxH - 26 - i * 15, sans, 11, GREY));
+  // datos del curso en tres columnas (sin la nota: alcanza con que la evaluación final esté aprobada)
+  const datos: [string, string][] = [
+    ["CARGA HORARIA", c.duration],
+    ["MODALIDAD", c.modality],
+    ["EVALUACIÓN FINAL", "Aprobada"],
+  ];
+  const colW = (W - 220) / 3;
+  const dy = boxTop - boxH - 24;
+  datos.forEach(([rotulo, valor], i) => {
+    const cx = 110 + colW * i + colW / 2;
+    const r = safe(sansB, rotulo), v = safe(sans, valor);
+    page.drawText(r, { x: cx - sansB.widthOfTextAtSize(r, 8) / 2, y: dy, size: 8, font: sansB, color: BRAND });
+    page.drawText(v, { x: cx - sans.widthOfTextAtSize(v, 11.5) / 2, y: dy - 16, size: 11.5, font: sans, color: NAVY });
+    if (i) page.drawLine({ start: { x: 110 + colW * i, y: dy - 20 }, end: { x: 110 + colW * i, y: dy + 9 }, thickness: 0.8, color: SAGE });
+  });
 
   // firma (imagen del trazo) y puesto
   const fy = 124;
   const firma = await pdf.embedPng(Buffer.from(FIRMA_PNG_BASE64, "base64"));
-  const fh = 90;
+  const fh = 80;
   const fw = (firma.width / firma.height) * fh;
   page.drawImage(firma, { x: 225 - fw / 2, y: fy + 2, width: fw, height: fh });
   page.drawLine({ start: { x: 120, y: fy }, end: { x: 330, y: fy }, thickness: 0.8, color: NAVY });
   const firmante = "Prof. Mg. Javier Alberici";
   page.drawText(firmante, { x: 225 - sansB.widthOfTextAtSize(firmante, 11) / 2, y: fy - 15, size: 11, font: sansB, color: NAVY });
   const puesto = safe(sans, "Director académico");
-  page.drawText(puesto, { x: 225 - sans.widthOfTextAtSize(puesto, 9.5) / 2, y: fy - 29, size: 9.5, font: sans, color: GREY });
+  page.drawText(puesto, { x: 225 - sans.widthOfTextAtSize(puesto, 9.5) / 2, y: fy - 29, size: 9.5, font: sans, color: TEXTO });
 
   // verificación: fecha, código, dirección y código QR
   const qr = QRCode.create(c.verifyUrl, { errorCorrectionLevel: "M" });
@@ -158,15 +188,38 @@ export async function certificatePdf(c: CertData) {
   };
   right(`Emitido el ${fechaLarga(c.issuedAt)}`, fy + 12, sans, 10.5);
   right(`Código de verificación: ${c.code}`, fy - 3, sansB, 9.5, BRAND);
-  right("Verificalo escaneando el código QR o en", fy - 17, sans, 8, GREY);
-  right(c.verifyUrl.replace(/^https?:\/\//, ""), fy - 28, sans, 8, GREY);
+  right("Verificalo escaneando el código QR o en", fy - 17, sans, 8, TEXTO);
+  right(c.verifyUrl.replace(/^https?:\/\//, ""), fy - 28, sans, 8, TEXTO);
 
   // datos de DIARIA y aviso legal (una sola línea), dentro del marco
-  center(`${c.site.replace(/^https?:\/\//, "")}  ·  ${c.email}`, 52, sansB, 8.5, BRAND);
+  const pie: [string, string, boolean][] = [
+    [ICONO_WEB, c.site.replace(/^https?:\/\//, ""), false],
+    [ICONO_CORREO, c.email, false],
+    [ICONO_INSTAGRAM, INSTAGRAM, false],
+    [ICONO_LINKEDIN, LINKEDIN_NOMBRE, true],
+  ];
+  const ps = 8.5, ic = 9.5, sep = 16;
+  const textos = pie.map(([, t]) => safe(sansB, t));
+  const anchoPie = textos.reduce((a, t) => a + ic + 4 + sansB.widthOfTextAtSize(t, ps), 0) + sep * (pie.length - 1);
+  let px = (W - anchoPie) / 2;
+  pie.forEach(([icono, , relleno], i) => {
+    const esc = ic / 24;
+    page.drawSvgPath(icono, {
+      x: px,
+      y: 52 + ic - 1.5,
+      scale: esc,
+      ...(relleno ? { color: BRAND } : { borderColor: BRAND, borderWidth: 2.2 }),
+    });
+    // punto del ícono de Instagram
+    if (icono === ICONO_INSTAGRAM) page.drawCircle({ x: px + 17.5 * esc, y: 52 + ic - 1.5 - 6.5 * esc, size: 1.3 * esc, color: BRAND });
+    px += ic + 4;
+    page.drawText(textos[i], { x: px, y: 52, size: ps, font: sansB, color: NAVY });
+    px += sansB.widthOfTextAtSize(textos[i], ps) + sep;
+  });
   const legal = "Formación continua. No conduce a título de grado ni de posgrado oficial (Leyes N° 26.206 y 24.521).";
   let ls = 7;
   while (sans.widthOfTextAtSize(legal, ls) > W - 140 && ls > 5) ls -= 0.25;
-  center(legal, 40, sans, ls, GREY);
+  center(legal, 40, sans, ls, TEXTO);
 
   if (c.preview) {
     page.drawText("VISTA PREVIA", { x: 230, y: 170, size: 80, font: sansB, color: rgb(0.85, 0.2, 0.2), opacity: 0.13, rotate: degrees(22) });

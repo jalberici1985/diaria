@@ -59,7 +59,7 @@ export default async function Verificar({ params }: { params: Promise<{ codigo: 
               </div>
               <div>
                 <dt className="text-slate-500">Evaluación final</dt>
-                <dd className="font-semibold text-navy">{row.cert.finalScore}%</dd>
+                <dd className="font-semibold text-navy">Aprobada</dd>
               </div>
               <div>
                 <dt className="text-slate-500">Código</dt>
