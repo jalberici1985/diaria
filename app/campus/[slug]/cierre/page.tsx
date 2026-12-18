@@ -11,7 +11,9 @@ import { DELIVERABLE_KEY, FINAL_KEY, canCertify, finalUnlocked } from "@/lib/cam
 import { certificateFor, surveyFor } from "@/lib/campus/data";
 import CertForm from "./CertForm";
 import IconoLinkedIn from "@/components/IconoLinkedIn";
-import { linkedinAgregar, linkedinCompartir } from "@/lib/campus/linkedin";
+import CopyPrompt from "@/components/campus/CopyPrompt";
+import { linkedinAgregar, linkedinCompartir, textoPublicacion } from "@/lib/campus/linkedin";
+import { LINKEDIN_NOMBRE, LINKEDIN_URL } from "@/lib/site";
 import Encuesta from "./Encuesta";
 
 export const dynamic = "force-dynamic";
@@ -151,8 +153,9 @@ export default async function Cierre({ params }: { params: Promise<{ slug: strin
                   </p>
                   <p className="text-xs text-slate-600">
                     Se carga solo en «Licencias y certificaciones», con el código y el enlace de verificación. También podés contarlo en una
-                    publicación.
+                    publicación: copiá el texto sugerido y, para etiquetar a DIARIA, escribí @DIARIA y elegí «{LINKEDIN_NOMBRE}» en la lista.
                   </p>
+                  <CopyPrompt title="Texto para la publicación" text={textoPublicacion(course.title)} />
                   <div className="flex flex-wrap gap-2">
                     <a
                       href={linkedinAgregar(course.title, cert.code, cert.issuedAt)}
@@ -169,6 +172,14 @@ export default async function Cierre({ params }: { params: Promise<{ slug: strin
                       className="rounded-full border border-[#0A66C2] bg-white px-4 py-2 text-sm font-semibold text-[#0A66C2] hover:bg-[#0A66C2]/5"
                     >
                       Compartir en una publicación
+                    </a>
+                    <a
+                      href={LINKEDIN_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="rounded-full border border-line bg-white px-4 py-2 text-sm font-semibold text-navy hover:border-[#0A66C2]"
+                    >
+                      Seguir a DIARIA
                     </a>
                   </div>
                 </div>

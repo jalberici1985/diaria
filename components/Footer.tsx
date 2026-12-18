@@ -1,7 +1,8 @@
 import Link from "next/link";
 import Logo from "./Logo";
 import { NAV } from "@/lib/nav";
-import { EMAIL, INSTAGRAM, INSTAGRAM_URL } from "@/lib/site";
+import IconoLinkedIn from "@/components/IconoLinkedIn";
+import { EMAIL, INSTAGRAM, INSTAGRAM_URL, LINKEDIN_URL } from "@/lib/site";
 
 export default function Footer() {
   return (
@@ -38,6 +39,10 @@ export default function Footer() {
                 <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
               </svg>
               {INSTAGRAM}
+            </a>
+            <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:text-white">
+              <IconoLinkedIn className="h-3.5 w-3.5" />
+              LinkedIn
             </a>
           </nav>
         </div>

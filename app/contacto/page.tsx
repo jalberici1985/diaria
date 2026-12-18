@@ -1,6 +1,7 @@
 import Link from "next/link";
 import CopyEmail from "@/components/CopyEmail";
-import { EMAIL, INSTAGRAM, INSTAGRAM_URL } from "@/lib/site";
+import IconoLinkedIn from "@/components/IconoLinkedIn";
+import { EMAIL, INSTAGRAM, INSTAGRAM_URL, LINKEDIN_NOMBRE, LINKEDIN_URL } from "@/lib/site";
 
 export const metadata = { title: "Contacto" };
 
@@ -12,7 +13,7 @@ export default function Contacto() {
           <span className="block text-xs font-semibold text-brand">Contacto</span>
           <h1 className="text-2xl font-bold text-navy sm:text-3xl">Escribinos</h1>
           <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
-            Consultas sobre cursos, inscripciones o capacitaciones para equipos docentes, por correo o por Instagram. Si escribís por una
+            Consultas sobre cursos, inscripciones o capacitaciones para equipos docentes, por correo, Instagram o LinkedIn. Si escribís por una
             institución, mirá las{" "}
             <Link href="/instituciones" className="font-semibold text-brand underline hover:text-navy">
               propuestas para instituciones
@@ -78,6 +79,21 @@ export default function Contacto() {
                 <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
               </svg>
               Abrir perfil
+            </a>
+          </div>
+          <div className="flex flex-col justify-between gap-3 rounded-2xl border border-line bg-surf p-4 sm:flex-row sm:items-center">
+            <div>
+              <span className="block text-xs font-semibold text-slate-600">Seguinos en LinkedIn</span>
+              <span className="text-base font-semibold text-navy">{LINKEDIN_NOMBRE}</span>
+            </div>
+            <a
+              href={LINKEDIN_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-navy px-4 py-2 text-center text-sm font-bold text-navy hover:bg-navy hover:text-white"
+            >
+              <IconoLinkedIn />
+              Abrir página
             </a>
           </div>
         </div>

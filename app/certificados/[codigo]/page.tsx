@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import CourseTitle from "@/components/CourseTitle";
 import { certificateByCode } from "@/lib/campus/data";
+import IconoLinkedIn from "@/components/IconoLinkedIn";
 import { fechaLarga } from "@/lib/campus/certificate-pdf";
+import { LINKEDIN_URL } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 
@@ -68,6 +70,15 @@ export default async function Verificar({ params }: { params: Promise<{ codigo: 
               Capacitación y actualización profesional continua. No conduce a título de grado ni de posgrado oficial (Leyes 26.206 y
               24.521).
             </p>
+            <a
+              href={LINKEDIN_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-brand hover:text-navy"
+            >
+              <IconoLinkedIn className="h-4 w-4 text-[#0A66C2]" />
+              DIARIA en LinkedIn
+            </a>
           </>
         ) : (
           <>
