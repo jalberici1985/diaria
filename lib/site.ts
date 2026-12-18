@@ -11,9 +11,9 @@ export const INSTAGRAM_URL = `https://www.instagram.com/${INSTAGRAM}/`;
 
 // Página de empresa en LinkedIn. LINKEDIN_ORG_ID es el número que aparece en la dirección del panel de administración
 // de la página (linkedin.com/company/<número>/admin/): con él, el certificado agregado al perfil muestra el logo de DIARIA.
-export const LINKEDIN_URL = "https://www.linkedin.com/company/diaria-capacitaci%C3%B3n/";
+export const LINKEDIN_URL = "https://www.linkedin.com/company/diaria-capacitacion/";
 export const LINKEDIN_NOMBRE = "DIARIA Capacitación";
-export const LINKEDIN_ORG_ID = "";
+export const LINKEDIN_ORG_ID = "145624029";
 
 // Correo de contacto institucional.
 export const EMAIL = "contacto@diariacapacitacion.com.ar";
