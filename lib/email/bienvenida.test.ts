@@ -9,7 +9,7 @@ describe("correo de bienvenida", () => {
     expect(t).toContain("«Curso A»");
     expect(t).toContain(d.activationLink);
     expect(t).toContain("ana@example.com");
-    expect(t).toContain("24 horas");
+    expect(t).toContain("factura a nombre de una empresa o institución");
     expect(bienvenidaAsunto(d)).toBe("Bienvenida al curso Curso A · DIARIA");
   });
   it("escapa el HTML", () => {

@@ -160,7 +160,7 @@ export default function Carrito() {
               ¿Pagás desde el exterior? Escribinos a {EMAIL} y te enviamos cómo abonar en dólares.
             </p>
             <p className="text-xs leading-relaxed text-slate-600">
-              Para solicitar factura, escribir por mail dentro de las 24 horas de realizado el pago.
+              La factura electrónica te llega por correo después del pago. Si la necesitás a nombre de una empresa o institución, escribinos a {EMAIL}.
             </p>
           </>
         )}

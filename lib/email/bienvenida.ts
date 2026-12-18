@@ -28,7 +28,7 @@ Después vas a ingresar siempre desde ${d.siteUrl}/campus con estos datos:
 
 Si el enlace venció o olvidaste tu contraseña, respondé este correo y te enviamos uno nuevo.
 
-Si necesitás factura, escribinos a ${EMAIL} dentro de las 24 horas de realizado el pago.
+Si necesitás la factura a nombre de una empresa o institución, escribinos a ${EMAIL}.
 
 Saludos cordiales,
 Equipo de DIARIA · Capacitación docente
@@ -54,7 +54,7 @@ export function bienvenidaHtml(d: Bienvenida) {
 <strong>Tus datos de acceso</strong><br>Campus: <a href="${esc(d.siteUrl)}/campus" style="color:#3B5948">${esc(d.siteUrl.replace(/^https?:\/\//, ""))}/campus</a><br>Correo electrónico: ${esc(d.email)}<br>Contraseña: la que crees con el botón anterior
 </td></tr></table>
 <p style="margin:20px 0 8px;font-size:14px">¿Venció el enlace u olvidaste tu contraseña? Respondé este correo y te enviamos uno nuevo.</p>
-<p style="margin:0 0 20px;font-size:14px">Si necesitás factura, escribinos a <a href="mailto:${EMAIL}" style="color:#3B5948">${EMAIL}</a> dentro de las 24 horas de realizado el pago.</p>
+<p style="margin:0 0 20px;font-size:14px">Si necesitás la factura a nombre de una empresa o institución, escribinos a <a href="mailto:${EMAIL}" style="color:#3B5948">${EMAIL}</a>.</p>
 <p style="margin:0">Saludos cordiales,<br><strong>Equipo de DIARIA</strong></p>
 </td></tr>
 <tr><td style="border-top:1px solid #E2E6E4;padding:14px 28px;font-size:11px;color:#5b6b63">Formación docente continua. Los certificados no conducen a título oficial (Leyes 26.206 y 24.521).</td></tr>

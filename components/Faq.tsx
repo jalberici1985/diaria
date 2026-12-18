@@ -11,6 +11,17 @@ const PREGUNTAS: { q: string; a: React.ReactNode }[] = [
     a: "Elegís uno o más cursos, los agregás al carrito y completás el pago. Después recibís un correo de bienvenida con un enlace para crear tu contraseña e ingresar al campus.",
   },
   {
+    q: "¿Cómo puedo pagar?",
+    a: (
+      <>
+        Desde Argentina pagás en pesos con Mercado Pago, desde el carrito: tarjeta de crédito o débito, dinero en cuenta y los demás medios
+        que ofrece Mercado Pago. La inscripción es automática cuando se confirma el pago y la factura electrónica te llega por correo. Si
+        la necesitás a nombre de una empresa o institución, escribinos a {EMAIL}. Desde el exterior el precio es en dólares: por ahora
+        escribinos a {EMAIL} y te enviamos cómo abonar.
+      </>
+    ),
+  },
+  {
     q: "¿Qué contenidos tiene cada curso?",
     a: "Cuatro módulos. Cada uno incluye lectura, esquema visual, video o podcast con mapa ilustrado, una práctica con entrega, autoevaluación, evaluación del módulo, recursos para profundizar y bibliografía actualizada.",
   },
@@ -51,7 +62,7 @@ const PREGUNTAS: { q: string; a: React.ReactNode }[] = [
     a: (
       <>
         El acceso es personal e intransferible y el material es para uso propio. Podés arrepentirte de la compra dentro de los 10 días
-        corridos (Ley 24.240). Si necesitás factura, escribí a {EMAIL} dentro de las 24 horas de realizado el pago.{" "}
+        corridos (Ley 24.240). La factura electrónica te llega por correo después del pago.{" "}
         <Link href="/terminos" className="font-semibold text-brand underline">
           Leer los términos completos
         </Link>

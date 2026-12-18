@@ -14,7 +14,7 @@ const SECCIONES: { t: string; p: string }[] = [
   },
   {
     t: "3. Precios, pagos y facturación",
-    p: `Los precios se informan en pesos argentinos y, para pagos desde el exterior, en dólares estadounidenses. El total se calcula al finalizar la compra. Los descuentos no se acumulan: se aplica el mayor. La factura se solicita por correo a ${EMAIL} dentro de las 24 horas de realizado el pago, indicando nombre o razón social, CUIT o documento y condición frente al IVA.`,
+    p: `Los precios se informan en pesos argentinos y, para pagos desde el exterior, en dólares estadounidenses. El total se calcula al finalizar la compra. Los descuentos no se acumulan: se aplica el mayor. Por cada compra pagada en el sitio se emite una factura electrónica, que se envía al correo indicado en la compra. Para facturar a nombre de una empresa o institución, escribí a ${EMAIL} indicando razón social, CUIT y condición frente al IVA.`,
   },
   {
     t: "4. Derecho de arrepentimiento",
