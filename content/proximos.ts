@@ -5,18 +5,25 @@ export type ProximoCurso = { title: string; category: string; summary: string; d
 
 export const PROXIMOS: ProximoCurso[] = [
   {
-    title: "Herramientas de IA para la Producción de Video, Audio y Recursos Interactivos",
+    title: "Tutores Socráticos con IA para Enseñar a Pensar",
     category: "IA en Docencia y Contenidos",
     summary:
-      "Herramientas de IA específicas para crear videos, audios, animaciones y actividades interactivas para clases presenciales y virtuales.",
-    deliverable: "Microclase en video, audio y animación, integrados en una actividad interactiva.",
+      "Asistentes que no dan la respuesta: preguntan, piden justificar y ofrecen pistas graduadas. Se arman en la herramienta que tenga tu institución, con GPT personalizados de ChatGPT, proyectos de Claude, Gems de Gemini, agentes de Copilot o NotebookLM.",
+    deliverable: "Tutor socrático para un tema de tu materia, probado con estudiantes y con su guía de uso.",
   },
   {
-    title: "Asistentes Virtuales para el Aula: Agentes de IA con Copilot",
+    title: "Clases Accesibles con Diseño Universal para el Aprendizaje (DUA) e IA",
     category: "IA en Docencia y Contenidos",
     summary:
-      "Configuración de agentes en Microsoft Copilot que trabajan con los materiales de la materia: responden consultas frecuentes, guían la práctica y agilizan tareas repetitivas. Recomendado con cuenta institucional de Microsoft 365.",
-    deliverable: "Asistente virtual configurado para una materia, con instrucciones, fuentes y reglas de uso.",
+      "Clases pensadas desde el inicio para la diversidad del aula: el contenido en varios formatos, distintas formas de participar y de mostrar lo aprendido, con materiales adaptados con IA.",
+    deliverable: "Clase rediseñada con las pautas del DUA, con sus materiales en varios formatos.",
+  },
+  {
+    title: "Integración de la IA con los Modelos TPACK y SAMR",
+    category: "IA en Docencia y Contenidos",
+    summary:
+      "TPACK ayuda a decidir qué tecnología conviene según el contenido y la didáctica. SAMR muestra si la IA solo reemplaza una tarea o la transforma. Juntos sirven para planificar y fundamentar el uso de la IA en la enseñanza.",
+    deliverable: "Unidad planificada y fundamentada con los modelos TPACK y SAMR.",
   },
   {
     title: "IA para Agilizar la Corrección y las Devoluciones Personalizadas",
@@ -26,17 +33,17 @@ export const PROXIMOS: ProximoCurso[] = [
     deliverable: "Sistema de corrección y banco de devoluciones para una asignatura.",
   },
   {
+    title: "Investigar en el Aula con Apoyo de IA para Mejorar la Enseñanza",
+    category: "Investigación Académica",
+    summary:
+      "Investigación-acción sobre la propia práctica: de una inquietud del aula a una pregunta investigable, instrumentos y consentimiento, análisis de datos con IA verificado y escritura de un relato de experiencia o ponencia.",
+    deliverable: "Proyecto de investigación en el aula con su análisis y un resumen listo para presentar en jornadas o congresos.",
+  },
+  {
     title: "Gestión de Proyectos de Innovación en Instituciones Educativas",
     category: "Gestión y Analítica",
     summary:
       "Para equipos directivos y de gestión: diagnóstico institucional, diseño y planificación de proyectos de innovación, conducción del cambio con los equipos docentes y seguimiento con indicadores, con apoyo de IA.",
     deliverable: "Proyecto de innovación institucional con plan de implementación, indicadores y estrategia de comunicación.",
-  },
-  {
-    title: "Creación con IA de Pacientes Virtuales, Gamificación y Entornos Inmersivos en Salud",
-    category: "Educación en Salud",
-    summary:
-      "Creación de pacientes virtuales conversacionales con IA, casos clínicos ramificados, gamificación y recursos inmersivos para practicar el razonamiento clínico y la comunicación.",
-    deliverable: "Paciente virtual interactivo con un caso ramificado y una actividad gamificada para tu materia o servicio.",
   },
 ];
