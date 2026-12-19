@@ -26,4 +26,28 @@ export const MEDIOS: Record<string, Record<number, string>> = {
     3: "/medios/redaccion-academica-ia-m3.mp4",
     4: "/medios/redaccion-academica-ia-m4.mp3",
   },
+  "evaluacion-seguimiento-ia": {
+    1: "/medios/evaluacion-seguimiento-ia-m1.mp4",
+    2: "/medios/evaluacion-seguimiento-ia-m2.mp3",
+    3: "/medios/evaluacion-seguimiento-ia-m3.mp4",
+    4: "/medios/evaluacion-seguimiento-ia-m4.mp3",
+  },
+  "diseno-cursos-virtuales-ia": {
+    1: "/medios/diseno-cursos-virtuales-ia-m1.mp4",
+    2: "/medios/diseno-cursos-virtuales-ia-m2.mp3",
+    3: "/medios/diseno-cursos-virtuales-ia-m3.mp4",
+    4: "/medios/diseno-cursos-virtuales-ia-m4.mp3",
+  },
+  "tesis-trabajos-finales-ia": {
+    1: "/medios/tesis-trabajos-finales-ia-m1.mp4",
+    2: "/medios/tesis-trabajos-finales-ia-m2.mp3",
+    3: "/medios/tesis-trabajos-finales-ia-m3.mp4",
+    4: "/medios/tesis-trabajos-finales-ia-m4.mp3",
+  },
+  "simulacion-clinica-salud": {
+    1: "/medios/simulacion-clinica-salud-m1.mp4",
+    2: "/medios/simulacion-clinica-salud-m2.mp3",
+    3: "/medios/simulacion-clinica-salud-m3.mp4",
+    4: "/medios/simulacion-clinica-salud-m4.mp3",
+  },
 };
