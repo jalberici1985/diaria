@@ -33,7 +33,7 @@ export default async function Ventas() {
           <p className="text-sm text-slate-600">
             Cada pago confirmado por Mercado Pago (pesos) o PayPal (dólares) inscribe solo al estudiante. Mientras no esté el envío
             automático de correos, mandale el enlace para crear la contraseña con «Nuevo enlace» (quien paga también lo ve en pantalla al
-            volver del pago). Las ventas por PayPal no se facturan solas: llevan factura E (exportación de servicios).
+            volver del pago).
           </p>
           <p className="rounded-xl bg-surf p-3 text-sm text-navy">
             <strong>{pagadas.length}</strong> compras pagadas · <strong>{totalUsd > 0 && !totalArs ? formatUsd(totalUsd) : formatArs(totalArs)}</strong>

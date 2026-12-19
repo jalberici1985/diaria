@@ -162,7 +162,8 @@ export default function Carrito() {
               </p>
             )}
             <p className="text-xs leading-relaxed text-slate-600">
-              La factura electrónica te llega por correo después del pago. Si la necesitás a nombre de una empresa o institución, escribinos a {EMAIL}.
+              Pagos desde Argentina: recibís por correo la factura C, a nombre del titular de la cuenta de Mercado Pago con la que pagás. Si la
+              necesitás a nombre de una empresa o institución, escribinos a {EMAIL}.
             </p>
           </>
         )}

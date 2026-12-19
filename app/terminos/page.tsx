@@ -14,7 +14,7 @@ const SECCIONES: { t: string; p: string }[] = [
   },
   {
     t: "3. Precios, pagos y facturación",
-    p: `Los precios se informan en pesos argentinos y, para pagos desde el exterior, en dólares estadounidenses. El total se calcula al finalizar la compra. Los descuentos no se acumulan: se aplica el mayor. Por cada compra pagada en el sitio se emite una factura electrónica, que se envía al correo indicado en la compra. Para facturar a nombre de una empresa o institución, escribí a ${EMAIL} indicando razón social, CUIT y condición frente al IVA.`,
+    p: `Los precios se informan en pesos argentinos y, para pagos desde el exterior, en dólares estadounidenses. El total se calcula al finalizar la compra. Los descuentos no se acumulan: se aplica el mayor. Los pagos desde Argentina se realizan en pesos con Mercado Pago y los pagos desde el exterior, en dólares con PayPal. Por cada compra pagada con Mercado Pago se emite una factura C a nombre del titular de la cuenta con la que se realizó el pago, que se envía por correo. Para facturar a nombre de una empresa o institución, escribí a ${EMAIL} indicando razón social, CUIT y condición frente al IVA.`,
   },
   {
     t: "4. Derecho de arrepentimiento",
