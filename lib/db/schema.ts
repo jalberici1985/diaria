@@ -223,7 +223,7 @@ export const orders = pgTable(
     discount: numeric("discount", { precision: 12, scale: 2 }).notNull(),
     total: numeric("total", { precision: 12, scale: 2 }).notNull(),
     promoCode: text("promo_code"),
-    provider: text("provider", { enum: ["mercadopago"] }).notNull(),
+    provider: text("provider", { enum: ["mercadopago", "paypal"] }).notNull(),
     status: text("status", { enum: ["pendiente", "pagada", "rechazada"] }).notNull().default("pendiente"),
     /** Identificador del pago en la pasarela */
     paymentId: text("payment_id"),

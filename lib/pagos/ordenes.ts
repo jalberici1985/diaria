@@ -6,11 +6,25 @@ import { getActivePromos, getCoursesBySlugs } from "@/lib/catalog";
 import { quote } from "@/lib/pricing";
 import { hashToken, newAccessToken, readableCode } from "@/lib/auth/token";
 import { consultarPago, pagoConfirmaOrden } from "./mercadopago";
+import {
+  capturarOrdenPayPal,
+  codigoDeLaOrden,
+  consultarOrdenPayPal,
+  pagoPayPalConfirmaOrden,
+  pagoPayPalRechazado,
+  type OrdenPayPal,
+} from "./paypal";
 
 export type ItemOrden = { id: number; slug: string; title: string; price: number };
 
-/** Crea la orden en pesos con el total calculado en el servidor. Devuelve el código y el secreto para el navegador. */
-export async function crearOrden(d: { slugs: string[]; promo: string | null; name: string; email: string }) {
+export type Moneda = "ARS" | "USD";
+
+/**
+ * Crea la orden con el total calculado en el servidor: en pesos (Mercado Pago) o en dólares (PayPal).
+ * Devuelve el código y el secreto para el navegador.
+ */
+export async function crearOrden(d: { slugs: string[]; promo: string | null; name: string; email: string; moneda?: Moneda }) {
+  const usd = d.moneda === "USD";
   const [rows, promos] = await Promise.all([getCoursesBySlugs(d.slugs), getActivePromos()]);
   if (!rows.length) throw new Error("El carrito está vacío.");
   const q = quote(
@@ -18,7 +32,7 @@ export async function crearOrden(d: { slugs: string[]; promo: string | null; nam
     d.promo,
     promos,
   );
-  const items: ItemOrden[] = rows.map((c) => ({ id: c.id, slug: c.slug, title: c.title, price: c.priceArs }));
+  const items: ItemOrden[] = rows.map((c) => ({ id: c.id, slug: c.slug, title: c.title, price: usd ? c.priceUsd : c.priceArs }));
   const code = readableCode("COM");
   const { token, hash } = newAccessToken();
   await db.insert(schema.orders).values({
@@ -26,15 +40,20 @@ export async function crearOrden(d: { slugs: string[]; promo: string | null; nam
     email: d.email,
     name: d.name,
     items,
-    currency: "ARS",
-    subtotal: String(q.subtotalArs),
-    discount: String(q.discountArs),
-    total: String(q.totalArs),
+    currency: usd ? "USD" : "ARS",
+    subtotal: String(usd ? q.subtotalUsd : q.subtotalArs),
+    discount: String(usd ? q.discountUsd : q.discountArs),
+    total: String(usd ? q.totalUsd : q.totalArs),
     promoCode: q.promoCode,
-    provider: "mercadopago",
+    provider: usd ? "paypal" : "mercadopago",
     browserHash: hash,
   });
-  return { code, token, items, total: q.totalArs };
+  return { code, token, items, total: usd ? q.totalUsd : q.totalArs };
+}
+
+/** Guarda el identificador de la orden de PayPal (para cobrarla al regreso del comprador). */
+export async function guardarIdPayPal(code: string, id: string) {
+  await db.update(schema.orders).set({ paymentId: id }).where(eq(schema.orders.code, code));
 }
 
 export async function ordenPorCodigo(code: string) {
@@ -52,7 +71,7 @@ export async function confirmarPago(paymentId: string) {
   const p = await consultarPago(paymentId);
   if (!p.external_reference) return null;
   const o = await ordenPorCodigo(p.external_reference);
-  if (!o) return null;
+  if (!o || o.provider !== "mercadopago") return null;
   if (o.status === "pagada") return o;
   if (!pagoConfirmaOrden(p, { code: o.code, total: Number(o.total) })) {
     if (p.status === "rejected" || p.status === "cancelled")
@@ -62,11 +81,40 @@ export async function confirmarPago(paymentId: string) {
         .where(eq(schema.orders.id, o.id));
     return o;
   }
+  return marcarPagadaEInscribir(o, String(p.id));
+}
+
+/**
+ * Cobra (si el comprador ya la aprobó) y verifica una orden de PayPal. Si corresponde, marca pagada nuestra orden e inscribe.
+ * Idempotente: se llama desde el regreso del comprador y desde los avisos de PayPal.
+ */
+export async function confirmarPagoPayPal(paypalOrderId: string) {
+  let p: OrdenPayPal = await consultarOrdenPayPal(paypalOrderId);
+  const code = codigoDeLaOrden(p);
+  if (!code) return null;
+  const o = await ordenPorCodigo(code);
+  if (!o || o.provider !== "paypal") return null;
+  if (o.status === "pagada") return o;
+  // se cobra solo si la orden de PayPal es por el total exacto en dólares
+  const monto = p.purchase_units?.[0]?.amount;
+  const montoOk = monto?.currency_code === "USD" && Math.abs(Number(monto.value) - Number(o.total)) < 0.005;
+  if (p.status === "APPROVED" && montoOk) p = await capturarOrdenPayPal(paypalOrderId);
+  if (!pagoPayPalConfirmaOrden(p, { code: o.code, total: Number(o.total) })) {
+    if (pagoPayPalRechazado(p)) await db.update(schema.orders).set({ status: "rechazada" }).where(eq(schema.orders.id, o.id));
+    return o;
+  }
+  return marcarPagadaEInscribir(o, paypalOrderId);
+}
+
+type Orden = NonNullable<Awaited<ReturnType<typeof ordenPorCodigo>>>;
+
+/** Marca la orden pagada, crea la cuenta del estudiante (si no existe) y lo inscribe. Solo el primer aviso hace algo. */
+async function marcarPagadaEInscribir(o: Orden, paymentId: string) {
   return db.transaction(async (tx) => {
     // solo el primer aviso que llega marca la orden; los siguientes no hacen nada
     const [marcada] = await tx
       .update(schema.orders)
-      .set({ status: "pagada", paymentId: String(p.id), paidAt: new Date() })
+      .set({ status: "pagada", paymentId, paidAt: new Date() })
       .where(and(eq(schema.orders.id, o.id), ne(schema.orders.status, "pagada")))
       .returning();
     if (!marcada) return o;

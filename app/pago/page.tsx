@@ -3,7 +3,7 @@ import { cookies, headers } from "next/headers";
 import { eq } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
 import { EMAIL, SITE_URL } from "@/lib/site";
-import { confirmarPago, enlaceDeActivacion, navegadorDeLaOrden, ordenPorCodigo, type ItemOrden } from "@/lib/pagos/ordenes";
+import { confirmarPago, confirmarPagoPayPal, enlaceDeActivacion, navegadorDeLaOrden, ordenPorCodigo, type ItemOrden } from "@/lib/pagos/ordenes";
 import VaciarCarrito from "./VaciarCarrito";
 
 export const dynamic = "force-dynamic";
@@ -11,15 +11,21 @@ export const metadata = { title: "Tu compra", robots: { index: false } };
 
 type Props = { searchParams: Promise<Record<string, string | undefined>> };
 
-// Regreso desde Mercado Pago. Si el aviso automático todavía no llegó, se consulta el pago acá mismo.
+// Regreso desde Mercado Pago o PayPal. Si el aviso automático todavía no llegó, se consulta (y en PayPal se cobra) acá mismo.
 export default async function Pago({ searchParams }: Props) {
   const sp = await searchParams;
   const code = /^COM-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(sp.orden ?? "") ? sp.orden! : null;
   let o = code ? await ordenPorCodigo(code) : null;
   const paymentId = sp.payment_id ?? sp.collection_id;
-  if (o && o.status === "pendiente" && paymentId && /^\d+$/.test(paymentId)) {
+  if (o && o.status === "pendiente" && o.provider === "mercadopago" && paymentId && /^\d+$/.test(paymentId)) {
     o = (await confirmarPago(paymentId).catch(() => null)) ?? o;
   }
+  // PayPal: el comprador aprobó el pago y vuelve. La orden de PayPal es la que guardamos al crearla, no la de la dirección.
+  if (o && o.status === "pendiente" && o.provider === "paypal" && o.paymentId) {
+    const id = o.paymentId;
+    o = (await confirmarPagoPayPal(id).catch((e) => (console.error("PayPal al regresar:", e), null))) ?? o;
+  }
+  const pasarela = o?.provider === "paypal" ? "PayPal" : "Mercado Pago";
   const propia = !!o && navegadorDeLaOrden(o, (await cookies()).get(`compra_${o.code}`)?.value);
 
   let enlace: string | null = null;
@@ -88,8 +94,8 @@ export default async function Pago({ searchParams }: Props) {
           <>
             <h1 className="text-2xl font-bold text-navy">Tu pago está en proceso</h1>
             <p className="text-sm text-slate-600">
-              Mercado Pago todavía no lo confirmó (pasa con algunos medios, como el pago en efectivo). Apenas se acredite, quedás con la
-              inscripción hecha y te escribimos a tu correo. Podés volver a esta página más tarde.
+              {pasarela} todavía no lo confirmó (pasa con algunos medios de pago). Apenas se acredite, quedás con la inscripción hecha y te
+              escribimos a tu correo. Podés volver a esta página más tarde.
             </p>
           </>
         )}
