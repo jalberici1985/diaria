@@ -58,8 +58,8 @@ export default function GrupoForm({ courses }: { courses: { id: number; title: s
       {res?.ok && (
         <div className="space-y-3 rounded-xl bg-mint p-4">
           <p className="text-sm font-semibold text-navy">
-            Listo: {res.filas.length} {res.filas.length === 1 ? "persona" : "personas"} de {res.organization} en {res.courses.join(" y ")}. Descargá la
-            planilla con los enlaces para mandárselos (o pasársela al referente de la institución).
+            Listo: {res.filas.length} {res.filas.length === 1 ? "persona" : "personas"} de {res.organization} en {res.courses.join(" y ")}. Cada persona
+            recibió su correo (mirá la columna «Estado»). La planilla tiene los enlaces por si alguien no lo recibió o para el referente de la institución.
           </p>
           <button type="button" onClick={descargar} className="rounded-full bg-brand px-5 py-2 text-sm font-bold text-white hover:bg-navy">
             ⬇️ Descargar planilla con los enlaces (Excel)

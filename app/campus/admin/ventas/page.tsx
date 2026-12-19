@@ -3,7 +3,9 @@ import CampusBar from "@/components/campus/CampusBar";
 import { requireAdmin } from "@/lib/auth/session";
 import { db, schema } from "@/lib/db";
 import { fecha } from "@/lib/campus/admin-data";
-import { formatArs } from "@/lib/pricing";
+import { formatArs, formatUsd } from "@/lib/pricing";
+
+const monto = (o: { currency: string }, n: number) => (o.currency === "USD" ? formatUsd(n) : formatArs(n));
 import type { ItemOrden } from "@/lib/pagos/ordenes";
 import NuevoEnlace from "../NuevoEnlace";
 
@@ -20,7 +22,8 @@ export default async function Ventas() {
   const user = await requireAdmin();
   const lista = await db.select().from(schema.orders).orderBy(desc(schema.orders.createdAt)).limit(300);
   const pagadas = lista.filter((o) => o.status === "pagada");
-  const total = pagadas.reduce((a, o) => a + Number(o.total), 0);
+  const totalArs = pagadas.filter((o) => o.currency === "ARS").reduce((a, o) => a + Number(o.total), 0);
+  const totalUsd = pagadas.filter((o) => o.currency === "USD").reduce((a, o) => a + Number(o.total), 0);
   return (
     <>
       <CampusBar user={user} />
@@ -28,11 +31,19 @@ export default async function Ventas() {
         <div className="mx-auto max-w-5xl space-y-4">
           <h1 className="text-2xl font-bold text-navy">Ventas</h1>
           <p className="text-sm text-slate-600">
-            Cada pago confirmado por Mercado Pago inscribe solo al estudiante. Mientras no esté el envío automático de correos, mandale el
-            enlace para crear la contraseña con «Nuevo enlace» (quien paga también lo ve en pantalla al volver de Mercado Pago).
+            Cada pago confirmado por Mercado Pago (pesos) o PayPal (dólares) inscribe solo al estudiante y le envía el correo de bienvenida
+            con el enlace para crear la contraseña (quien paga también lo ve en pantalla al volver del pago). Si alguien no lo recibió, usá
+            «Nuevo enlace» y mandáselo a mano.
           </p>
           <p className="rounded-xl bg-surf p-3 text-sm text-navy">
-            <strong>{pagadas.length}</strong> compras pagadas · <strong>{formatArs(total)}</strong> en total (últimas 300 compras)
+            <strong>{pagadas.length}</strong> compras pagadas · <strong>{totalUsd > 0 && !totalArs ? formatUsd(totalUsd) : formatArs(totalArs)}</strong>
+            {totalUsd > 0 && totalArs > 0 && (
+              <>
+                {" "}
+                y <strong>{formatUsd(totalUsd)}</strong>
+              </>
+            )}{" "}
+            en total (últimas 300 compras)
           </p>
           {!lista.length && <p className="rounded-xl border border-line bg-white p-4 text-sm text-slate-500">Todavía no hay compras.</p>}
           {lista.map((o) => (
@@ -48,8 +59,9 @@ export default async function Ventas() {
                 </span>
               </div>
               <p>
-                <strong className="text-navy">{o.name}</strong> · {o.email} · {fecha(o.createdAt)} · {formatArs(Number(o.total))}
-                {Number(o.discount) > 0 && <span className="text-slate-500"> (descuento {formatArs(Number(o.discount))})</span>}
+                <strong className="text-navy">{o.name}</strong> · {o.email} · {fecha(o.createdAt)} · {monto(o, Number(o.total))}
+                {Number(o.discount) > 0 && <span className="text-slate-500"> (descuento {monto(o, Number(o.discount))})</span>}
+                <span className="text-slate-500"> · {o.provider === "paypal" ? "PayPal" : "Mercado Pago"}</span>
                 {o.paymentId && <span className="text-slate-500"> · pago N° {o.paymentId}</span>}
               </p>
               <p className="text-slate-700">{(o.items as ItemOrden[]).map((i) => i.title).join(" · ")}</p>

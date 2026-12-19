@@ -14,10 +14,10 @@ const PREGUNTAS: { q: string; a: React.ReactNode }[] = [
     q: "¿Cómo puedo pagar?",
     a: (
       <>
-        Desde Argentina pagás en pesos con Mercado Pago, desde el carrito: tarjeta de crédito o débito, dinero en cuenta y los demás medios
-        que ofrece Mercado Pago. La inscripción es automática cuando se confirma el pago y la factura electrónica te llega por correo. Si
-        la necesitás a nombre de una empresa o institución, escribinos a {EMAIL}. Si pagás desde el exterior, escribinos a {EMAIL} y te
-        indicamos cómo hacerlo.
+        <strong>Desde Argentina</strong>, en pesos con Mercado Pago: tarjeta de crédito o débito, dinero en cuenta y los demás medios que
+        ofrece Mercado Pago. Recibís por correo la factura C, a nombre del titular de la cuenta de Mercado Pago con la que pagás. Si la
+        necesitás a nombre de una empresa o institución, escribinos a {EMAIL}. <strong>Desde el exterior</strong>, en dólares con PayPal,
+        con tu cuenta o con tarjeta. En los dos casos pagás desde el carrito y la inscripción es automática cuando se confirma el pago.
       </>
     ),
   },
@@ -62,7 +62,7 @@ const PREGUNTAS: { q: string; a: React.ReactNode }[] = [
     a: (
       <>
         El acceso es personal e intransferible y el material es para uso propio. Podés arrepentirte de la compra dentro de los 10 días
-        corridos (Ley 24.240). La factura electrónica te llega por correo después del pago.{" "}
+        corridos (Ley 24.240).{" "}
         <Link href="/terminos" className="font-semibold text-brand underline">
           Leer los términos completos
         </Link>

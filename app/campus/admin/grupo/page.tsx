@@ -18,7 +18,7 @@ export default async function AltaGrupo() {
           <div>
             <h1 className="text-2xl font-bold text-navy">Alta en grupo</h1>
             <p className="text-sm text-slate-600">
-              Para equipos que contrata una empresa o institución: se inscriben sin pasar por el pago. Cada persona recibe su enlace para crear
+              Para equipos que contrata una empresa o institución: se inscriben sin pasar por el pago. Cada persona recibe por correo su enlace para crear
               la contraseña (vence en 14 días). Quien ya tenía cuenta suma el curso y entra con su contraseña de siempre. Las inscripciones
               quedan marcadas como «Institucional» en la base de estudiantes y en la planilla.
             </p>

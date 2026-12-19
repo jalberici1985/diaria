@@ -12,7 +12,7 @@ export default function Carrito() {
   const { slugs, remove } = useCart();
   const [code, setCode] = useState("");
   const [applied, setApplied] = useState("");
-  const [q, setQ] = useState<(Quote & { pagoArs?: boolean }) | null>(null);
+  const [q, setQ] = useState<(Quote & { pagoArs?: boolean; pagoUsd?: boolean }) | null>(null);
 
   useEffect(() => {
     let live = true;
@@ -155,12 +155,15 @@ export default function Carrito() {
               </div>
               <p className="text-right text-xs text-slate-500">{formatUsd(q.totalUsd)} · pago desde el exterior</p>
             </dl>
-            <PagoCarrito slugs={slugs} promo={applied} activo={!!q.pagoArs} />
+            <PagoCarrito slugs={slugs} promo={applied} activo={!!q.pagoArs} activoUsd={!!q.pagoUsd} totalUsd={q.totalUsd} />
+            {!q.pagoUsd && (
+              <p className="text-xs leading-relaxed text-slate-600">
+                ¿Pagás desde el exterior? Escribinos a {EMAIL} y te indicamos cómo hacerlo.
+              </p>
+            )}
             <p className="text-xs leading-relaxed text-slate-600">
-              ¿Pagás desde el exterior? Escribinos a {EMAIL} y te indicamos cómo hacerlo.
-            </p>
-            <p className="text-xs leading-relaxed text-slate-600">
-              La factura electrónica te llega por correo después del pago. Si la necesitás a nombre de una empresa o institución, escribinos a {EMAIL}.
+              Pagos desde Argentina: recibís por correo la factura C, a nombre del titular de la cuenta de Mercado Pago con la que pagás. Si la
+              necesitás a nombre de una empresa o institución, escribinos a {EMAIL}.
             </p>
           </>
         )}

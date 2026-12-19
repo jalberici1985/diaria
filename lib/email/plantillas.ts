@@ -1,0 +1,80 @@
+// Marco común de los correos (mismo diseño que el de bienvenida) y los correos de cursos nuevos y contraseña nueva.
+// Nunca incluyen contraseñas: los enlaces son personales, vencen y sirven una sola vez.
+import { EMAIL } from "../site";
+
+export const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
+
+export const boton = (href: string, texto: string) =>
+  `<p style="margin:0 0 8px"><a href="${esc(href)}" style="display:inline-block;background:#3B5948;color:#fff;text-decoration:none;font-weight:bold;padding:12px 22px;border-radius:999px">${esc(texto)}</a></p>`;
+
+export const firmaTexto = (siteUrl: string) => `Saludos cordiales,
+Equipo de DIARIA · Capacitación docente
+${siteUrl}`;
+
+/** Encabezado verde, cuerpo blanco y pie con el aviso legal. */
+export function marco(cuerpo: string) {
+  return `<!doctype html><html lang="es"><body style="margin:0;background:#F5F6F5;font-family:Helvetica,Arial,sans-serif;color:#1F3A2E">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F5F6F5;padding:24px 0"><tr><td align="center">
+<table role="presentation" width="560" cellpadding="0" cellspacing="0" style="max-width:560px;width:100%;background:#fff;border:1px solid #E2E6E4;border-radius:12px;overflow:hidden">
+<tr><td style="background:#1F3A2E;padding:20px 28px;color:#fff"><div style="font-size:22px;font-weight:bold;letter-spacing:1px">DIARIA</div><div style="font-size:11px;letter-spacing:2px;color:#cfe0d6">CAPACITACIÓN DOCENTE</div></td></tr>
+<tr><td style="padding:28px">
+${cuerpo}
+<p style="margin:20px 0 0">Saludos cordiales,<br><strong>Equipo de DIARIA</strong></p>
+</td></tr>
+<tr><td style="border-top:1px solid #E2E6E4;padding:14px 28px;font-size:11px;color:#5b6b63">Formación docente continua. Los certificados no conducen a título oficial (Leyes 26.206 y 24.521). Si tenés dudas, respondé este correo o escribinos a ${EMAIL}.</td></tr>
+</table></td></tr></table></body></html>`;
+}
+
+// ---------- Cursos nuevos (quien ya tenía cuenta y contraseña) ----------
+
+export type CursosNuevos = { name: string; email: string; courses: string[]; siteUrl: string };
+
+export function cursosNuevosAsunto(d: CursosNuevos) {
+  return d.courses.length === 1 ? `Ya tenés el curso ${d.courses[0]} en tu campus · DIARIA` : `Ya tenés tus cursos nuevos en el campus · DIARIA`;
+}
+
+export function cursosNuevosTexto(d: CursosNuevos) {
+  const cursos = d.courses.length === 1 ? `el curso «${d.courses[0]}»` : `los cursos:\n${d.courses.map((c) => `  · ${c}`).join("\n")}`;
+  return `Hola, ${d.name}:
+
+Confirmamos tu inscripción. Ya tenés en tu campus ${cursos}.
+
+Ingresá como siempre desde ${d.siteUrl}/campus con tu correo (${d.email}) y tu contraseña. Si no la recordás, pedí una nueva desde ${d.siteUrl}/campus/recuperar.
+
+${firmaTexto(d.siteUrl)}`;
+}
+
+export function cursosNuevosHtml(d: CursosNuevos) {
+  const lista = d.courses.map((c) => `<li style="margin:4px 0"><strong>${esc(c)}</strong></li>`).join("");
+  return marco(`<p style="font-size:16px;margin:0 0 12px">Hola, ${esc(d.name)}:</p>
+<p style="margin:0 0 8px">Confirmamos tu inscripción. Ya tenés en tu campus ${d.courses.length === 1 ? "el curso" : "los cursos"}:</p>
+<ul style="margin:0 0 16px;padding-left:20px">${lista}</ul>
+<p style="margin:0 0 12px">Ingresá como siempre con tu correo (${esc(d.email)}) y tu contraseña.</p>
+${boton(`${d.siteUrl}/campus`, "Ir al campus")}
+<p style="margin:12px 0 0;font-size:14px">¿No recordás tu contraseña? <a href="${esc(d.siteUrl)}/campus/recuperar" style="color:#3B5948">Pedí una nueva</a>.</p>`);
+}
+
+// ---------- Contraseña nueva ----------
+
+export type NuevaContrasena = { name: string; link: string; siteUrl: string };
+
+export const nuevaContrasenaAsunto = () => "Creá tu contraseña nueva del campus · DIARIA";
+
+export function nuevaContrasenaTexto(d: NuevaContrasena) {
+  return `Hola, ${d.name}:
+
+Recibimos un pedido para crear una contraseña nueva en el campus de DIARIA. Usá este enlace personal (vence en 14 días y sirve una sola vez):
+${d.link}
+
+Si no lo pediste, ignorá este correo: tu contraseña actual sigue funcionando.
+
+${firmaTexto(d.siteUrl)}`;
+}
+
+export function nuevaContrasenaHtml(d: NuevaContrasena) {
+  return marco(`<p style="font-size:16px;margin:0 0 12px">Hola, ${esc(d.name)}:</p>
+<p style="margin:0 0 12px">Recibimos un pedido para crear una contraseña nueva en el campus de DIARIA.</p>
+${boton(d.link, "Crear mi contraseña")}
+<p style="margin:0 0 16px;font-size:12px;color:#5b6b63">El enlace es personal, vence en 14 días y sirve una sola vez.</p>
+<p style="margin:0;font-size:14px">Si no lo pediste, ignorá este correo: tu contraseña actual sigue funcionando.</p>`);
+}

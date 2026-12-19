@@ -39,9 +39,8 @@ export default async function Admin() {
           <div>
             <h1 className="text-2xl font-bold text-navy">Estudiantes</h1>
             <p className="text-sm text-slate-600">
-              Alta manual mientras el pago en línea no está habilitado. Al dar de alta se genera un enlace para que el estudiante cree su
-              contraseña. Por ahora lo enviás vos por correo (el panel te da el correo de bienvenida listo para copiar). Cuando se conecten
-              los pagos y los correos, esto será automático.
+              Alta manual (quien paga en línea se inscribe solo). Al dar de alta, el estudiante recibe un correo de bienvenida con el enlace
+              para crear su contraseña. El panel también te muestra ese correo listo para copiar, por si no le llega.
             </p>
           </div>
           {(pend.revocations > 0 || pend.access > 0) && (

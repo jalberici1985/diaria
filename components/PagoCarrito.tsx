@@ -1,28 +1,34 @@
 "use client";
 import Link from "next/link";
 import { useState, useTransition } from "react";
-import { iniciarPagoMP } from "@/app/carrito/acciones";
+import { iniciarPagoMP, iniciarPagoPayPal, type InicioPago } from "@/app/carrito/acciones";
+import { formatUsd } from "@/lib/pricing";
 import { EMAIL } from "@/lib/site";
 
-// Datos de quien compra y botón de Mercado Pago. Con el pago todavía no habilitado, muestra el aviso.
-export default function PagoCarrito({ slugs, promo, activo }: { slugs: string[]; promo: string; activo: boolean }) {
+type Props = { slugs: string[]; promo: string; activo: boolean; activoUsd: boolean; totalUsd: number };
+
+// Datos de quien compra y botones de pago: Mercado Pago (pesos) y PayPal (dólares, desde el exterior).
+// Con ningún pago habilitado, muestra el aviso.
+export default function PagoCarrito({ slugs, promo, activo, activoUsd, totalUsd }: Props) {
   const [nombre, setNombre] = useState("");
   const [correo, setCorreo] = useState("");
   const [acepto, setAcepto] = useState(false);
   const [error, setError] = useState("");
   const [pending, start] = useTransition();
+  const [via, setVia] = useState<"mp" | "pp">("mp");
 
-  if (!activo)
+  if (!activo && !activoUsd)
     return (
       <p className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
         El pago en línea se habilita en los próximos días. Mientras tanto, escribinos a {EMAIL} y te inscribimos.
       </p>
     );
 
-  const pagar = () =>
+  const pagar = (con: "mp" | "pp") =>
     start(async () => {
       setError("");
-      const r = await iniciarPagoMP(slugs, promo, nombre, correo);
+      setVia(con);
+      const r: InicioPago = await (con === "pp" ? iniciarPagoPayPal : iniciarPagoMP)(slugs, promo, nombre, correo);
       if (r.ok) window.location.href = r.url;
       else setError(r.error);
     });
@@ -32,7 +38,7 @@ export default function PagoCarrito({ slugs, promo, activo }: { slugs: string[];
       className="space-y-3"
       onSubmit={(e) => {
         e.preventDefault();
-        pagar();
+        pagar(activo ? "mp" : "pp");
       }}
     >
       <p className="text-sm font-semibold text-navy">Tus datos</p>
@@ -68,20 +74,38 @@ export default function PagoCarrito({ slugs, promo, activo }: { slugs: string[];
           .
         </span>
       </label>
-      <button
-        disabled={pending || !acepto}
-        className="w-full rounded-full bg-brand py-3 font-bold text-white hover:bg-navy disabled:cursor-not-allowed disabled:opacity-50"
-      >
-        {pending ? "Conectando con Mercado Pago…" : "Pagar con Mercado Pago"}
-      </button>
+      {activo && (
+        <button
+          disabled={pending || !acepto}
+          className="w-full rounded-full bg-brand py-3 font-bold text-white hover:bg-navy disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          {pending && via === "mp" ? "Conectando con Mercado Pago…" : "Pagar con Mercado Pago"}
+        </button>
+      )}
+      {activoUsd && (
+        <div className="space-y-1.5">
+          {activo && <p className="pt-1 text-center text-xs font-semibold text-slate-600">¿Pagás desde el exterior?</p>}
+          <button
+            type="button"
+            onClick={(e) => {
+              if (e.currentTarget.form?.reportValidity()) pagar("pp");
+            }}
+            disabled={pending || !acepto}
+            className="w-full rounded-full border-2 border-[#003087] bg-white py-2.5 font-bold text-[#003087] hover:bg-[#003087]/5 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            {pending && via === "pp" ? "Conectando con PayPal…" : `Pagar ${formatUsd(totalUsd)} con PayPal`}
+          </button>
+        </div>
+      )}
       {error && (
         <p className="text-sm font-semibold text-rose-700" role="alert">
           {error}
         </p>
       )}
       <p className="text-xs leading-relaxed text-slate-500">
-        Pagás en Mercado Pago con tarjeta, dinero en cuenta u otros medios. Con el pago confirmado, la inscripción queda hecha y creás tu
-        contraseña del campus.
+        {activo && "Desde Argentina pagás en pesos con Mercado Pago (tarjeta, dinero en cuenta u otros medios). "}
+        {activoUsd && "Desde el exterior pagás en dólares con PayPal, con tu cuenta o con tarjeta. "}
+        Con el pago confirmado, la inscripción queda hecha y creás tu contraseña del campus.
       </p>
     </form>
   );

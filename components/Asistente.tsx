@@ -98,9 +98,10 @@ function Respuesta({ tema, cursos }: { tema: Tema; cursos: { slug: string; title
     case "pagos":
       return (
         <>
-          En pesos pagás desde el carrito con <b>Mercado Pago</b> (tarjeta, dinero en cuenta u otros medios). Con el pago confirmado, la
-          inscripción es automática y creás tu contraseña del campus. Desde el exterior, escribinos y te indicamos cómo pagar. La
-          factura electrónica te llega por correo después del pago. Si la necesitás a nombre de una empresa o institución, escribinos.
+          Desde Argentina pagás en pesos desde el carrito con <b>Mercado Pago</b> (tarjeta, dinero en cuenta u otros medios). Con el pago confirmado, la
+          inscripción es automática y creás tu contraseña del campus. Recibís por correo la factura C, a nombre del titular de la cuenta de
+          Mercado Pago (si la necesitás a nombre de una empresa o institución, escribinos). Desde el exterior pagás en dólares con{" "}
+          <b>PayPal</b>, con tu cuenta o con tarjeta, también desde el carrito.
         </>
       );
     case "cuenta":
