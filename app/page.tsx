@@ -21,14 +21,14 @@ export default function Inicio() {
       <HeroCarousel />
 
       <div className="mx-auto max-w-6xl px-4 pt-6">
-        <div className="relative aspect-[21/9] overflow-hidden rounded-2xl border border-line bg-mint">
+        <div className="relative aspect-[21/9] overflow-hidden rounded-2xl border border-line bg-mint lg:aspect-[4/1]">
           <Image
             src="/banners/portada.jpg"
             alt="Docentes trabajando alrededor de una mesa en una sala de profesores"
             fill
             priority
             sizes="(min-width:1152px) 1120px, 100vw"
-            className="object-cover"
+            className="object-cover lg:object-[50%_33%]"
           />
           <div
             aria-hidden="true"

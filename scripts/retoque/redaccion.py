@@ -34,7 +34,7 @@ y=ref([('Litwin, E. (2008).',f),('El oficio de enseñar: condiciones y contextos
 y+=14; d.text((10,y),'Lecturas complementarias',font=fb,fill=ink); y+=58
 y=ref([('Sautu, R. (2005).',f),('Todo es teoría: objetivos y métodos de investigación.',fi),('Lumiere.',f)],y)
 y=ref([('Anijovich, R. y González, C. (2011).',f),('Evaluar para aprender: conceptos e instrumentos.',fi),('Aique.',f)],y)
-quad=[(1352,-14),(1934,-6),(1902,512),(1352,452)]
+quad=[(1352,-14),(1934,-8),(1883,549),(1329,452)]  # esquinas alineadas con la perspectiva de la pantalla (diciembre 2026)
 c=coeffs(quad,[(0,0),(W,0),(W,H),(0,H)])
 warped=L.transform(im.size,Image.PERSPECTIVE,c,Image.BICUBIC).filter(ImageFilter.GaussianBlur(0.6))
 im=Image.alpha_composite(im.convert('RGBA'),warped).convert('RGB')
