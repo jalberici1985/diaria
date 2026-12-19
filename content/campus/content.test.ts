@@ -4,6 +4,7 @@ import { allContent } from "./index";
 import { SEED_COURSES as courses } from "../courses";
 import { parse } from "../../lib/campus/markdown";
 import { MEDIOS } from "./medios";
+import { LAMINAS, lamina } from "./laminas";
 import { TRANSCRIPCIONES } from "./transcripciones";
 import { mediaKind } from "../../lib/campus/media";
 
@@ -130,6 +131,20 @@ describe("enlaces de videos y podcasts cargados en el código", () => {
           if (url.endsWith(".mp3")) expect(TRANSCRIPCIONES[url]?.length, url).toBeGreaterThan(0);
         }
       }
+    }
+  });
+});
+
+describe("láminas de repaso", () => {
+  it("cada módulo de cada curso tiene su lámina, en alta resolución y en versión web", () => {
+    for (const c of allContent()) {
+      expect(LAMINAS[c.slug], c.slug).toBeTruthy();
+      c.modules.forEach((_, i) => {
+        const l = lamina(c.slug, i + 1);
+        expect(l, `${c.slug} módulo ${i + 1}`).toBeTruthy();
+        expect(existsSync(`public${l!.web}`), l!.web).toBe(true);
+        expect(existsSync(`public${l!.grande}`), l!.grande).toBe(true);
+      });
     }
   });
 });

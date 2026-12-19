@@ -10,6 +10,8 @@ import StepView from "@/components/campus/StepView";
 import BannerCampus, { bannerModulo } from "@/components/campus/BannerCampus";
 import { loadCourse } from "@/lib/campus/page-data";
 import Markdown from "@/components/campus/Markdown";
+import Lamina from "@/components/campus/Lamina";
+import { lamina } from "@/content/campus/laminas";
 import { DELIVERABLE_KEY, moduleUnlocked, ordenPasos, stepKey, stepLabel, visibleSteps } from "@/lib/campus/rules";
 import type { Step } from "@/content/campus/types";
 
@@ -63,6 +65,8 @@ export default async function ModulePage({ params }: { params: Promise<{ slug: s
     ? { href: `/campus/${slug}/cierre`, label: "Cierre del curso" }
     : { href: `/campus/${slug}/modulo/${n + 1}`, label: `Módulo ${n + 1}` };
 
+  const lam = lamina(slug, n);
+
   const paso = (s: Step, num: number) => {
     const key = stepKey(n, s.kind);
     const c = { ...ctx, stepKey: key, done: done.has(key) };
@@ -78,6 +82,8 @@ export default async function ModulePage({ params }: { params: Promise<{ slug: s
               : c
           }
         />
+        {/* la lámina de repaso cierra la lectura: lo central del módulo en una sola imagen */}
+        {s.kind === "lectura" && lam && <Lamina {...lam} curso={course.title} modulo={n} />}
         {s.kind !== "practica" && s.kind !== "repaso" && s.kind !== "esquema" && s.kind !== "infografia" && s.kind !== "presentacion" && (
           <AutoDone
             slug={slug}
