@@ -14,6 +14,7 @@ describe("correos del campus", () => {
     const d = { name: "Ana <Pérez>", link: "https://x.test/campus/activar/abc", siteUrl: "https://x.test" };
     expect(nuevaContrasenaTexto(d)).toContain(d.link);
     expect(nuevaContrasenaHtml(d)).toContain("Ana &lt;Pérez&gt;");
-    expect(nuevaContrasenaHtml(d)).toContain("Leyes 26.206 y 24.521");
+    expect(nuevaContrasenaHtml(d)).toContain("https://www.diariacapacitacion.com.ar/brand/logo-diaria-sobre-verde.png");
+    expect(nuevaContrasenaHtml(d)).not.toContain("Leyes");
   });
 });

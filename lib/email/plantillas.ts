@@ -1,6 +1,9 @@
 // Marco común de los correos (mismo diseño que el de bienvenida) y los correos de cursos nuevos y contraseña nueva.
 // Nunca incluyen contraseñas: los enlaces son personales, vencen y sirven una sola vez.
-import { EMAIL } from "../site";
+import { EMAIL, PUBLIC_URL } from "../site";
+
+// Logo sobre el mismo verde del encabezado (PNG: los programas de correo no muestran SVG).
+const LOGO = `${PUBLIC_URL}/brand/logo-diaria-sobre-verde.png`;
 
 export const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
 
@@ -16,12 +19,12 @@ export function marco(cuerpo: string) {
   return `<!doctype html><html lang="es"><body style="margin:0;background:#F5F6F5;font-family:Helvetica,Arial,sans-serif;color:#1F3A2E">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F5F6F5;padding:24px 0"><tr><td align="center">
 <table role="presentation" width="560" cellpadding="0" cellspacing="0" style="max-width:560px;width:100%;background:#fff;border:1px solid #E2E6E4;border-radius:12px;overflow:hidden">
-<tr><td style="background:#1F3A2E;padding:20px 28px;color:#fff"><div style="font-size:22px;font-weight:bold;letter-spacing:1px">DIARIA</div><div style="font-size:11px;letter-spacing:2px;color:#cfe0d6">CAPACITACIÓN DOCENTE</div></td></tr>
+<tr><td style="background:#1F3A2E;padding:20px 28px;color:#fff"><img src="${LOGO}" width="195" height="45" alt="DIARIA · Capacitación docente" style="display:block;border:0;width:195px;height:45px;color:#fff;font-size:18px;font-weight:bold"></td></tr>
 <tr><td style="padding:28px">
 ${cuerpo}
 <p style="margin:20px 0 0">Saludos cordiales,<br><strong>Equipo de DIARIA</strong></p>
 </td></tr>
-<tr><td style="border-top:1px solid #E2E6E4;padding:14px 28px;font-size:11px;color:#5b6b63">Formación docente continua. Los certificados no conducen a título oficial (Leyes 26.206 y 24.521). Si tenés dudas, respondé este correo o escribinos a ${EMAIL}.</td></tr>
+<tr><td style="border-top:1px solid #E2E6E4;padding:14px 28px;font-size:11px;color:#5b6b63">Si tenés dudas, respondé este correo o escribinos a ${EMAIL}.</td></tr>
 </table></td></tr></table></body></html>`;
 }
 
