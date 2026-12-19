@@ -1,4 +1,4 @@
-# Banners de los cursos 9 y 10 (provisorios, originales de Gemini sin retoques de contenido).
+# Banners de los cursos 9 y 10 (Herramientas definitivo del 19/12/2026, Pacientes provisorio).
 # Herramientas: se suaviza la pantalla de la notebook, que tiene letras inventadas por Gemini.
 import os
 from PIL import Image, ImageFilter, ImageDraw
@@ -17,7 +17,7 @@ def a169(im):
     return im.crop((x, 0, x + nw, h))
 
 im = Image.open(U + 'herramientas-gemini.jpg').convert('RGB')
-caja = (930, 470, 1440, 1010)  # pantalla de la notebook (sobre 2576 px de ancho)
+caja = (985, 490, 1300, 1030)  # pantalla de la notebook entre los paneles (sobre 2576 px de ancho)
 mask = Image.new('L', im.size, 0)
 ImageDraw.Draw(mask).rectangle(caja, fill=255)
 mask = mask.filter(ImageFilter.GaussianBlur(14))
