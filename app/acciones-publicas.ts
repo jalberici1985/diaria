@@ -1,9 +1,11 @@
 "use server";
 // Formularios públicos (sin cuenta): botón de arrepentimiento y pedido de contraseña nueva.
 import { headers } from "next/headers";
-import { and, eq, gt, isNull } from "drizzle-orm";
+import { and, eq, gt } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
 import { readableCode } from "@/lib/auth/token";
+import { enviarContrasenaNueva } from "@/lib/email/avisos";
+import { SITE_URL } from "@/lib/site";
 
 // Límite simple por dirección IP para evitar envíos masivos (en memoria).
 const hits = new Map<string, { n: number; until: number }>();
@@ -51,13 +53,19 @@ export async function pedirAcceso(_prev: string | null, form: FormData): Promise
   const respuesta =
     "Listo. Si el correo está registrado en el campus, te enviaremos un enlace para crear una contraseña nueva. Revisá también la carpeta de correo no deseado.";
   if (await limitado("acceso")) return respuesta;
-  const [u] = await db.select({ id: schema.users.id, role: schema.users.role }).from(schema.users).where(eq(schema.users.email, email));
-  if (!u || u.role !== "student") return respuesta; // misma respuesta: no revela qué correos existen
+  const [u] = await db
+    .select({ id: schema.users.id, name: schema.users.name, email: schema.users.email, role: schema.users.role, testUntil: schema.users.testUntil })
+    .from(schema.users)
+    .where(eq(schema.users.email, email));
+  if (!u || u.role !== "student" || u.testUntil) return respuesta; // misma respuesta: no revela qué correos existen
   const desde = new Date(Date.now() - 24 * 60 * 60 * 1000);
-  const [pendiente] = await db
-    .select({ id: schema.accessRequests.id })
+  const recientes = await db
+    .select({ id: schema.accessRequests.id, resolvedAt: schema.accessRequests.resolvedAt })
     .from(schema.accessRequests)
-    .where(and(eq(schema.accessRequests.email, email), isNull(schema.accessRequests.resolvedAt), gt(schema.accessRequests.createdAt, desde)));
-  if (!pendiente) await db.insert(schema.accessRequests).values({ email });
+    .where(and(eq(schema.accessRequests.email, email), gt(schema.accessRequests.createdAt, desde)));
+  // hasta 3 pedidos por día y por correo; si el envío automático falla, el pedido queda para el administrador
+  if (recientes.length >= 3 || recientes.some((r) => !r.resolvedAt)) return respuesta;
+  const enviado = await enviarContrasenaNueva(u, SITE_URL);
+  await db.insert(schema.accessRequests).values({ email, resolvedAt: enviado ? new Date() : null });
   return respuesta;
 }

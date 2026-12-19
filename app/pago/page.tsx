@@ -5,6 +5,7 @@ import { db, schema } from "@/lib/db";
 import { EMAIL, SITE_URL } from "@/lib/site";
 import { confirmarPago, confirmarPagoPayPal, enlaceDeActivacion, navegadorDeLaOrden, ordenPorCodigo, type ItemOrden } from "@/lib/pagos/ordenes";
 import VaciarCarrito from "./VaciarCarrito";
+import { correoActivo } from "@/lib/email/enviar";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Tu compra", robots: { index: false } };
@@ -68,7 +69,8 @@ export default async function Pago({ searchParams }: Props) {
                   Crear mi contraseña
                 </a>
                 <p className="text-xs text-slate-500">
-                  Hacelo ahora: el enlace es personal y sirve una sola vez. Si se te pasa, escribinos a {EMAIL} y te mandamos otro.
+                  El enlace es personal y sirve una sola vez.{" "}
+                  {correoActivo() ? "También te enviamos un correo de bienvenida con un enlace propio, por si lo hacés más tarde." : `Si se te pasa, escribinos a ${EMAIL} y te mandamos otro.`}
                 </p>
               </>
             ) : yaTieneCuenta ? (

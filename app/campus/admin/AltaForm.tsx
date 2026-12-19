@@ -35,7 +35,9 @@ export default function AltaForm({ courses }: { courses: { id: number; title: st
       {res?.ok && (
         <div className="space-y-2 rounded-xl bg-mint p-4">
           <p className="text-sm font-semibold text-navy">
-            Listo: {res.name} quedó inscripto. Mientras no esté el envío automático, copiá este correo de bienvenida y mandáselo desde contacto@diariacapacitacion.com.ar.
+            {res.enviado
+              ? `Listo: ${res.name} quedó inscripto y le enviamos el correo de bienvenida a ${res.email}. Si no le llega (que revise el correo no deseado), copiá el correo de abajo y mandáselo desde contacto@diariacapacitacion.com.ar.`
+              : `Listo: ${res.name} quedó inscripto. El correo automático no salió: copiá este correo de bienvenida y mandáselo desde contacto@diariacapacitacion.com.ar.`}{" "}
             Incluye el enlace para crear su contraseña (vence en 14 días y sirve una sola vez).
           </p>
           <CopyPrompt title="Asunto" text={res.subject} />

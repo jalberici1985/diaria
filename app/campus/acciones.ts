@@ -40,7 +40,9 @@ import {
 import { SITE_URL } from "@/lib/site";
 import { leerEncuesta } from "@/lib/campus/encuesta";
 import { VISTA_COOKIE } from "@/lib/campus/vista";
-import { bienvenidaAsunto, bienvenidaTexto } from "@/lib/email/bienvenida";
+import { bienvenidaAsunto, bienvenidaHtml, bienvenidaTexto } from "@/lib/email/bienvenida";
+import { enviarCorreo } from "@/lib/email/enviar";
+import { cursosNuevosAsunto, cursosNuevosHtml, cursosNuevosTexto } from "@/lib/email/plantillas";
 
 // ---------- Ingreso ----------
 
@@ -290,7 +292,7 @@ async function newLink(userId: number) {
   return `${await origin()}/campus/activar/${token}`;
 }
 
-export type AltaResult = { ok: true; link: string; name: string; subject: string; mail: string } | { ok: false; error: string } | null;
+export type AltaResult = { ok: true; link: string; name: string; email: string; subject: string; mail: string; enviado: boolean } | { ok: false; error: string } | null;
 
 export async function crearAlumno(_prev: AltaResult, form: FormData): Promise<AltaResult> {
   await requireAdmin();
@@ -320,7 +322,8 @@ export async function crearAlumno(_prev: AltaResult, form: FormData): Promise<Al
     .map((c) => c.title);
   const mailData = { name: existing?.name ?? name, email, courses: titles, activationLink: link, siteUrl: await origin() };
   revalidatePath("/campus/admin");
-  return { ok: true, link, name, subject: bienvenidaAsunto(mailData), mail: bienvenidaTexto(mailData) };
+  const enviado = await enviarCorreo({ to: email, subject: bienvenidaAsunto(mailData), text: bienvenidaTexto(mailData), html: bienvenidaHtml(mailData) });
+  return { ok: true, link, name, email, subject: bienvenidaAsunto(mailData), mail: bienvenidaTexto(mailData), enviado };
 }
 
 export async function generarEnlace(userId: number): Promise<string> {
@@ -374,6 +377,8 @@ export async function altaGrupo(_prev: GrupoResult, form: FormData): Promise<Gru
     courseIds.includes(c.id),
   );
   if (cursos.length !== courseIds.length) return { ok: false, error: "Curso inexistente." };
+  const titulos = cursos.map((c) => c.title);
+  const base = await origin();
   const out: GrupoFila[] = [];
   for (const f of filas) {
     const [existing] = await db.select().from(schema.users).where(eq(schema.users.email, f.email));
@@ -390,11 +395,20 @@ export async function altaGrupo(_prev: GrupoResult, form: FormData): Promise<Gru
         .values({ userId, courseId, source: "institucional", organization, accessUntil: nuevoVencimiento() })
         .onConflictDoUpdate(renovarAcceso);
     }
-    if (existing?.passwordHash) out.push({ name: existing.name, email: f.email, link: null, estado: "Ya tenía cuenta: ingresa con su contraseña" });
-    else out.push({ ...f, link: await newLink(userId), estado: "Enlace de activación (vence en 14 días)" });
+    if (existing?.passwordHash) {
+      const d = { name: existing.name, email: f.email, courses: titulos, siteUrl: base };
+      const ok = await enviarCorreo({ to: f.email, subject: cursosNuevosAsunto(d), text: cursosNuevosTexto(d), html: cursosNuevosHtml(d) });
+      out.push({ name: existing.name, email: f.email, link: null, estado: `Ya tenía cuenta: ingresa con su contraseña${ok ? " (aviso enviado)" : ""}` });
+    } else {
+      const link = await newLink(userId);
+      const d = { name: existing?.name ?? f.name, email: f.email, courses: titulos, activationLink: link, siteUrl: base };
+      const ok = await enviarCorreo({ to: f.email, subject: bienvenidaAsunto(d), text: bienvenidaTexto(d), html: bienvenidaHtml(d) });
+      out.push({ ...f, link, estado: ok ? "Correo de bienvenida enviado (enlace válido 14 días)" : "Enlace de activación (vence en 14 días): enviarlo a mano" });
+    }
+    // Resend admite pocos envíos por segundo
+    await new Promise((ok) => setTimeout(ok, 600));
   }
   revalidatePath("/campus/admin");
-  const titulos = cursos.map((c) => c.title);
   const csv = toCsv([
     ["Nombre", "Correo", "Institución", "Cursos", "Estado", "Enlace de activación"],
     ...out.map((f) => [f.name, f.email, organization, titulos.join(" + "), f.estado, f.link ?? ""]),

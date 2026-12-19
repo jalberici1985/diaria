@@ -5,6 +5,8 @@ import { db, schema } from "@/lib/db";
 import { getActivePromos, getCoursesBySlugs } from "@/lib/catalog";
 import { quote } from "@/lib/pricing";
 import { hashToken, newAccessToken, readableCode } from "@/lib/auth/token";
+import { avisarInscripcion } from "@/lib/email/avisos";
+import { SITE_URL } from "@/lib/site";
 import { consultarPago, pagoConfirmaOrden } from "./mercadopago";
 import {
   capturarOrdenPayPal,
@@ -110,7 +112,8 @@ type Orden = NonNullable<Awaited<ReturnType<typeof ordenPorCodigo>>>;
 
 /** Marca la orden pagada, crea la cuenta del estudiante (si no existe) y lo inscribe. Solo el primer aviso hace algo. */
 async function marcarPagadaEInscribir(o: Orden, paymentId: string) {
-  return db.transaction(async (tx) => {
+  let inscripto: number | null = null;
+  const res = await db.transaction(async (tx) => {
     // solo el primer aviso que llega marca la orden; los siguientes no hacen nada
     const [marcada] = await tx
       .update(schema.orders)
@@ -132,8 +135,15 @@ async function marcarPagadaEInscribir(o: Orden, paymentId: string) {
         .onConflictDoUpdate(renovarAcceso);
     }
     const [final] = await tx.update(schema.orders).set({ userId }).where(eq(schema.orders.id, o.id)).returning();
+    inscripto = userId;
     return final;
   });
+  // correo de bienvenida (o de cursos nuevos) una sola vez, cuando el pago recién se confirmó
+  if (inscripto !== null) {
+    const cursos = (o.items as ItemOrden[]).map((it) => it.title);
+    await avisarInscripcion(inscripto, cursos, SITE_URL, `orden-${o.code}`).catch((e) => console.error("Correo de inscripción:", e));
+  }
+  return res;
 }
 
 /** Enlace de activación para quien acaba de pagar (vence en 14 días, sirve una vez). */

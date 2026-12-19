@@ -58,8 +58,8 @@ export default async function Solicitudes() {
             <div>
               <h2 className="font-bold text-navy">Pedidos de contraseña nueva</h2>
               <p className="text-sm text-slate-600">
-                Llegan desde «¿Olvidaste tu contraseña?». Solo se registran los correos de estudiantes inscriptos. Generá un enlace nuevo, copialo y mandalo
-                por correo: el pedido se marca como resuelto solo.
+                Llegan desde «¿Olvidaste tu contraseña?». Solo se registran los correos de estudiantes inscriptos. El enlace nuevo se envía solo por correo y
+                el pedido queda resuelto. Si el envío falla, queda pendiente: generá un enlace, copialo y mandalo vos (el pedido se resuelve solo).
               </p>
             </div>
             {!reqs.length && <p className="rounded-xl border border-line bg-white p-4 text-sm text-slate-500">No hay pedidos.</p>}

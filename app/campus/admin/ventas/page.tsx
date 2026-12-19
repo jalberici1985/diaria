@@ -31,9 +31,9 @@ export default async function Ventas() {
         <div className="mx-auto max-w-5xl space-y-4">
           <h1 className="text-2xl font-bold text-navy">Ventas</h1>
           <p className="text-sm text-slate-600">
-            Cada pago confirmado por Mercado Pago (pesos) o PayPal (dólares) inscribe solo al estudiante. Mientras no esté el envío
-            automático de correos, mandale el enlace para crear la contraseña con «Nuevo enlace» (quien paga también lo ve en pantalla al
-            volver del pago).
+            Cada pago confirmado por Mercado Pago (pesos) o PayPal (dólares) inscribe solo al estudiante y le envía el correo de bienvenida
+            con el enlace para crear la contraseña (quien paga también lo ve en pantalla al volver del pago). Si alguien no lo recibió, usá
+            «Nuevo enlace» y mandáselo a mano.
           </p>
           <p className="rounded-xl bg-surf p-3 text-sm text-navy">
             <strong>{pagadas.length}</strong> compras pagadas · <strong>{totalUsd > 0 && !totalArs ? formatUsd(totalUsd) : formatArs(totalArs)}</strong>
