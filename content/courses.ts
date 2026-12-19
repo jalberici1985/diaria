@@ -199,4 +199,46 @@ export const SEED_COURSES: SeedCourse[] = [
     ],
     borrador: false,
   },
+  {
+    slug: "herramientas-ia-video-audio-interactivos",
+    category: "IA en Docencia y Contenidos",
+    title: "Herramientas de IA para la Producción de Video, Audio y Recursos Interactivos",
+    banner: "/banners/herramientas-ia-video-audio-interactivos.jpg",
+    purpose:
+      "Las mejores herramientas de IA para producir materiales de clase, un tipo de recurso por módulo: imágenes e infografías, audio con voz y música, video con avatares y actividades interactivas, con sus planes gratuitos y un paso a paso en cada una.",
+    deliverable: "Kit de recursos para una clase: lámina, audio narrado, video corto y actividad interactiva.",
+    rationale:
+      "Hay herramientas nuevas cada mes y es fácil perderse probando: el curso las ordena por tipo de recurso y propone un método que sirve aunque cambien.",
+    audience: "Docentes de todos los niveles que producen sus propios materiales para clases presenciales o virtuales.",
+    objective:
+      "Producir con IA los cuatro tipos de recurso de una clase, eligiendo la herramienta según el propósito y cuidando derechos, accesibilidad y calidad.",
+    modules: [
+      ["Imágenes, ilustraciones e infografías", "Gemini, ChatGPT, Ideogram, Napkin, Canva y Firefly."],
+      ["Audio: narración, voces, podcasts y música", "ElevenLabs, voces de Gemini, NotebookLM, Suno y Audacity."],
+      ["Video y avatares", "Veo, Kling, HeyGen, Synthesia, CapCut y Descript."],
+      ["Recursos interactivos", "Artefactos de Claude, Canvas de Gemini, Genially y H5P."],
+    ],
+    borrador: true,
+  },
+  {
+    slug: "pacientes-virtuales-gamificacion-salud",
+    category: "Educación en Salud",
+    title: "Creación con IA de Pacientes Virtuales, Gamificación y Entornos Inmersivos en Salud",
+    banner: "/banners/pacientes-virtuales-gamificacion-salud.jpg",
+    purpose:
+      "Crear con Claude y Claude Code los recursos de práctica que antes requerían programadores: juegos con historia y misiones, pacientes virtuales que conversan, simuladores y escenas de realidad virtual, sin saber programar.",
+    deliverable: "Recurso de práctica clínica funcionando, con su guía de uso y su evaluación.",
+    rationale:
+      "Los simuladores comerciales son caros y poco adaptables: con IA, cada docente puede construir recursos a medida de su materia, probarlos y mejorarlos.",
+    audience: "Docentes de carreras de salud, instructores de centros de simulación y equipos de formación en servicio. No hace falta saber programar.",
+    objective:
+      "Diseñar, construir y probar con Claude y Claude Code recursos de práctica clínica interactivos, con objetivos claros y contenido clínico revisado.",
+    modules: [
+      ["Gamificación y juegos serios en salud", "Viaje del héroe, misiones, recompensas y juego con artefactos de Claude."],
+      ["Pacientes virtuales", "Ficha del caso, instrucciones del personaje y devolución final."],
+      ["Simuladores y aplicaciones con Claude Code", "De la descripción en castellano a un simulador publicado."],
+      ["Entornos inmersivos", "Realidad virtual, aumentada y 360° con escenas 3D en el navegador."],
+    ],
+    borrador: true,
+  },
 ];
