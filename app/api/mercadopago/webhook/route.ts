@@ -11,13 +11,16 @@ export async function POST(req: Request) {
   const dataId = url.searchParams.get("data.id") ?? (body?.data?.id != null ? String(body.data.id) : null);
   if (tipo !== "payment" || !dataId) return NextResponse.json({ ok: true });
 
-  const secret = process.env.MP_WEBHOOK_SECRET;
+  // sin espacios ni saltos de línea sobrantes al copiar y pegar la clave en Vercel
+  const secret = process.env.MP_WEBHOOK_SECRET?.trim();
   if (secret && !firmaValida(req.headers.get("x-signature"), req.headers.get("x-request-id"), dataId, secret))
     return NextResponse.json({ error: "firma inválida" }, { status: 401 });
 
   try {
     await confirmarPago(dataId);
   } catch (e) {
+    // pago inexistente (por ejemplo, la notificación de prueba del panel, con id 123456): no tiene sentido reintentar
+    if (e instanceof Error && e.message.includes("respondió 404")) return NextResponse.json({ ok: true, aviso: "pago inexistente" });
     console.error("Webhook de Mercado Pago:", e);
     // 500 hace que Mercado Pago reintente más tarde
     return NextResponse.json({ error: "reintentar" }, { status: 500 });
