@@ -78,6 +78,13 @@
       "when": 1797759953705,
       "tag": "0010_repesca_ordenes",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1797763799407,
+      "tag": "0011_cursos_panel_admin",
+      "breakpoints": true
     }
   ]
 }

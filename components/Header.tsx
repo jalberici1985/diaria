@@ -20,6 +20,11 @@ export default function Header() {
     const t = setTimeout(() => setSaltando(false), 900);
     return () => clearTimeout(t);
   }, [bump]);
+  // Sesión de administrador: el botón del campus pasa a «Modo Administrador» en celeste (cookie de aviso que pone el ingreso)
+  const [admin, setAdmin] = useState(false);
+  useEffect(() => {
+    setAdmin(/(?:^|;\s*)diaria_modo=admin(?:;|$)/.test(document.cookie));
+  }, [path]);
   const active = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
 
   return (
@@ -60,7 +65,9 @@ export default function Header() {
           </Link>
           <Link
             href="/campus"
-            className="inline-flex items-center gap-1.5 rounded-full bg-navy px-3 py-2 sm:px-4 text-xs font-bold whitespace-nowrap text-white hover:bg-brand sm:text-sm"
+            className={`inline-flex items-center gap-1.5 rounded-full px-3 py-2 sm:px-4 text-xs font-bold whitespace-nowrap text-white sm:text-sm ${
+              admin ? "bg-sky-500 hover:bg-sky-600" : "bg-navy hover:bg-brand"
+            }`}
           >
             <svg
               aria-hidden="true"
@@ -73,8 +80,17 @@ export default function Header() {
               <path d="M14 4h5v16h-5M10 8l4 4-4 4M14 12H4" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
             {/* Texto completo donde entra sin partirse; en celular y con el menú completo apretado, solo "Campus" */}
-            <span className="sm:hidden lg:inline xl:hidden">Campus</span>
-            <span className="hidden sm:inline lg:hidden xl:inline">Ingresar al campus</span>
+            {admin ? (
+              <>
+                <span className="sm:hidden lg:inline xl:hidden">Admin</span>
+                <span className="hidden sm:inline lg:hidden xl:inline">Modo Administrador</span>
+              </>
+            ) : (
+              <>
+                <span className="sm:hidden lg:inline xl:hidden">Campus</span>
+                <span className="hidden sm:inline lg:hidden xl:inline">Ingresar al campus</span>
+              </>
+            )}
           </Link>
           <button
             onClick={() => setOpen(!open)}

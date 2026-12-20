@@ -7,6 +7,8 @@ import { db, schema } from "@/lib/db";
 import { checkPassword, createToken, readToken, safeEqual, type Role } from "./token";
 
 const COOKIE = "diaria_sesion";
+/** Aviso visible para el encabezado (no da permisos: los permisos salen siempre de la sesión firmada). */
+export const MODO_COOKIE = "diaria_modo";
 const TTL = 60 * 60 * 12; // 12 horas
 
 function secret() {
@@ -73,10 +75,16 @@ export async function startSession(uid: number, role: Role) {
     path: "/",
     maxAge: TTL,
   });
+  const jar = await cookies();
+  if (role === "admin")
+    jar.set(MODO_COOKIE, "admin", { httpOnly: false, secure: process.env.NODE_ENV === "production", sameSite: "lax", path: "/", maxAge: TTL });
+  else jar.delete(MODO_COOKIE);
 }
 
 export async function endSession() {
-  (await cookies()).delete(COOKIE);
+  const jar = await cookies();
+  jar.delete(COOKIE);
+  jar.delete(MODO_COOKIE);
 }
 
 /**

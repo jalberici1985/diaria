@@ -57,7 +57,8 @@ export default async function Ventas({ searchParams }: { searchParams: Promise<R
             Cada pago confirmado por Mercado Pago (pesos) o PayPal (dólares) inscribe solo al estudiante y le envía el correo de bienvenida
             con el enlace para crear la contraseña (quien paga también lo ve en pantalla al volver del pago). Si alguien no lo recibió, usá
             «Nuevo enlace» y mandáselo a mano. «Enviar repesca» le manda a quien dejó una compra sin pagar un correo con un enlace que vuelve a
-            cargar los cursos en el carrito (solo a quien todavía no tiene esos cursos). El tacho borra la compra del registro, sin tocar la
+            cargar los cursos en el carrito y recuerda el 10% de descuento desde 3 cursos (solo a quien todavía no tiene esos cursos). Además sale
+            sola una vez por día a las compras pendientes de hace más de 24 horas (y menos de 7 días) que todavía no la recibieron. El tacho borra la compra del registro, sin tocar la
             inscripción.
           </p>
           <p className="rounded-xl bg-surf p-3 text-sm text-navy">

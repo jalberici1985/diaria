@@ -1,6 +1,6 @@
 // Carga inicial: los cursos y el código de prueba. Se puede correr más de una vez.
 import { drizzle } from "drizzle-orm/postgres-js";
-import { eq } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import postgres from "postgres";
 import * as schema from "../lib/db/schema";
 import { ACCREDITATION, DEFAULTS, SEED_COURSES } from "../content/courses";
@@ -31,7 +31,21 @@ export async function cargarCursos(db: Db) {
     const [row] = await db
       .insert(schema.courses)
       .values(values)
-      .onConflictDoUpdate({ target: schema.courses.slug, set: { ...values, updatedAt: new Date() } })
+      .onConflictDoUpdate({
+        target: schema.courses.slug,
+        set: {
+          ...values,
+          // lo cambiado desde el panel de administración tiene prioridad sobre content/courses.ts
+          priceArs: sql`coalesce(${schema.courses.adminPriceArs}, excluded.price_ars)`,
+          priceUsd: sql`coalesce(${schema.courses.adminPriceUsd}, excluded.price_usd)`,
+          // sin «borrador» en content/courses.ts se mantiene la visibilidad que ya tenía
+          hidden:
+            c.borrador === undefined
+              ? sql`coalesce(${schema.courses.adminHidden}, ${schema.courses.hidden})`
+              : sql`coalesce(${schema.courses.adminHidden}, excluded.hidden)`,
+          updatedAt: new Date(),
+        },
+      })
       .returning({ id: schema.courses.id });
     await db.delete(schema.courseModules).where(eq(schema.courseModules.courseId, row.id));
     await db

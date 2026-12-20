@@ -18,3 +18,15 @@ describe("correos del campus", () => {
     expect(nuevaContrasenaHtml(d)).not.toContain("Leyes");
   });
 });
+
+import { repescaDescuento, repescaTexto } from "./plantillas";
+
+describe("repesca", () => {
+  it("menciona el descuento desde 3 cursos", () => {
+    expect(repescaDescuento(1)).toContain("3 cursos o más tenés un 10% de descuento");
+    expect(repescaDescuento(3)).toContain("ya tenés aplicado el 10%");
+    const t = repescaTexto({ name: "Ana", courses: ["Claude"], link: "https://x/carrito?cursos=claude", siteUrl: "https://x" });
+    expect(t).toContain("al curso «Claude» pero");
+    expect(t).toContain("10% de descuento");
+  });
+});

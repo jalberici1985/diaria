@@ -1,6 +1,7 @@
 // Marco común de los correos (mismo diseño que el de bienvenida) y los correos de cursos nuevos y contraseña nueva.
 // Nunca incluyen contraseñas: los enlaces son personales, vencen y sirven una sola vez.
 import { EMAIL, PUBLIC_URL } from "../site";
+import { BULK_MIN_ITEMS, BULK_RATE } from "../pricing";
 
 // Logo sobre el mismo verde del encabezado (PNG: los programas de correo no muestran SVG).
 const LOGO = `${PUBLIC_URL}/brand/logo-diaria-sobre-verde.png`;
@@ -90,12 +91,22 @@ export function repescaAsunto(d: Repesca) {
   return d.courses.length === 1 ? `Tu inscripción a ${d.courses[0]} quedó pendiente · DIARIA` : `Tu inscripción quedó pendiente · DIARIA`;
 }
 
+/** Recordatorio del descuento por cantidad (lo calcula el carrito, no hace falta código). */
+export function repescaDescuento(n: number) {
+  const pct = `${Math.round(BULK_RATE * 100)}%`;
+  return n >= BULK_MIN_ITEMS
+    ? `Como son ${n} cursos, en el carrito ya tenés aplicado el ${pct} de descuento.`
+    : `Recordá que inscribiéndote en ${BULK_MIN_ITEMS} cursos o más tenés un ${pct} de descuento automático sobre el total.`;
+}
+
 export function repescaTexto(d: Repesca) {
   const cursos = d.courses.length === 1 ? `al curso «${d.courses[0]}»` : `a los cursos:\n${d.courses.map((c) => `  · ${c}`).join("\n")}\n`;
   return `Hola, ${d.name}:
 
 Vimos que empezaste la inscripción ${cursos} pero el pago no llegó a completarse. Si tuviste algún inconveniente, podés retomarla desde este enlace, con los cursos ya cargados en el carrito:
 ${d.link}
+
+${repescaDescuento(d.courses.length)}
 
 Si preferís otro medio de pago o tenés alguna duda, respondé este correo y te ayudamos.
 
@@ -109,5 +120,6 @@ export function repescaHtml(d: Repesca) {
 <ul style="margin:0 0 16px;padding-left:20px">${lista}</ul>
 <p style="margin:0 0 12px">Si tuviste algún inconveniente, podés retomarla con los cursos ya cargados en el carrito.</p>
 ${boton(d.link, "Retomar mi inscripción")}
+<p style="margin:12px 0 0;padding:10px 14px;background:#E6EFEA;border-radius:8px;font-size:14px">🏷️ ${esc(repescaDescuento(d.courses.length))}</p>
 <p style="margin:12px 0 0;font-size:14px">Si preferís otro medio de pago o tenés alguna duda, respondé este correo y te ayudamos.</p>`);
 }

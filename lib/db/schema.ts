@@ -23,6 +23,13 @@ export const courses = pgTable("courses", {
   /** Precio fijo en dólares, con centavos */
   priceUsd: numeric("price_usd", { precision: 10, scale: 2, mode: "number" }).notNull(),
   hidden: boolean("hidden").notNull().default(false),
+  /**
+   * Cambios hechos desde el panel de administración (null: rige content/courses.ts).
+   * La sincronización de cada publicación los respeta: precio y visibilidad efectivos = este valor si existe.
+   */
+  adminPriceArs: integer("admin_price_ars"),
+  adminPriceUsd: numeric("admin_price_usd", { precision: 10, scale: 2, mode: "number" }),
+  adminHidden: boolean("admin_hidden"),
   position: integer("position").notNull().default(0),
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
 }).enableRLS();
