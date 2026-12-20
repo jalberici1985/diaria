@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCart } from "./CartProvider";
+import { pixel } from "@/lib/pixel";
 
 // "chico" para las tarjetas del catálogo, "grande" para la ficha del curso.
 export default function AddToCart({ slug, size = "chico" }: { slug: string; size?: "chico" | "grande" }) {
@@ -21,7 +22,10 @@ export default function AddToCart({ slug, size = "chico" }: { slug: string; size
     );
   return (
     <button
-      onClick={() => add(slug)}
+      onClick={() => {
+        add(slug);
+        pixel("AddToCart", { content_ids: [slug], content_type: "product" });
+      }}
       className={`${base} ${grande ? "bg-[#2E7D4F] text-white hover:-translate-y-0.5 hover:bg-navy hover:shadow-lg" : "bg-brand text-white hover:bg-navy"}`}
     >
       {grande && (

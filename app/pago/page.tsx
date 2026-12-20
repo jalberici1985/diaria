@@ -5,6 +5,7 @@ import { db, schema } from "@/lib/db";
 import { EMAIL, SITE_URL } from "@/lib/site";
 import { confirmarPago, confirmarPagoPayPal, enlaceDeActivacion, navegadorDeLaOrden, ordenPorCodigo, type ItemOrden } from "@/lib/pagos/ordenes";
 import VaciarCarrito from "./VaciarCarrito";
+import PixelCompra from "./PixelCompra";
 import { correoActivo } from "@/lib/email/enviar";
 
 export const dynamic = "force-dynamic";
@@ -53,6 +54,14 @@ export default async function Pago({ searchParams }: Props) {
         ) : o.status === "pagada" ? (
           <>
             {propia && <VaciarCarrito />}
+            {propia && (
+              <PixelCompra
+                code={o.code}
+                value={Number(o.total)}
+                currency={o.currency}
+                ids={(o.items as ItemOrden[]).map((i) => i.slug)}
+              />
+            )}
             <p className="inline-flex items-center gap-2 rounded-full bg-mint px-3 py-1 text-sm font-bold text-brand">✓ Pago confirmado</p>
             <h1 className="text-2xl font-bold text-navy">¡Te damos la bienvenida a DIARIA!</h1>
             {propia ? (

@@ -4,12 +4,13 @@ import { useState, useTransition } from "react";
 import { iniciarPagoMP, iniciarPagoPayPal, type InicioPago } from "@/app/carrito/acciones";
 import { formatUsd } from "@/lib/pricing";
 import { EMAIL } from "@/lib/site";
+import { pixel } from "@/lib/pixel";
 
-type Props = { slugs: string[]; promo: string; activo: boolean; activoUsd: boolean; totalUsd: number };
+type Props = { slugs: string[]; promo: string; activo: boolean; activoUsd: boolean; totalUsd: number; totalArs: number };
 
 // Datos de quien compra y botones de pago: Mercado Pago (pesos) y PayPal (dólares, desde el exterior).
 // Con ningún pago habilitado, muestra el aviso.
-export default function PagoCarrito({ slugs, promo, activo, activoUsd, totalUsd }: Props) {
+export default function PagoCarrito({ slugs, promo, activo, activoUsd, totalUsd, totalArs }: Props) {
   const [nombre, setNombre] = useState("");
   const [correo, setCorreo] = useState("");
   const [acepto, setAcepto] = useState(false);
@@ -29,7 +30,16 @@ export default function PagoCarrito({ slugs, promo, activo, activoUsd, totalUsd 
       setError("");
       setVia(con);
       const r: InicioPago = await (con === "pp" ? iniciarPagoPayPal : iniciarPagoMP)(slugs, promo, nombre, correo);
-      if (r.ok) window.location.href = r.url;
+      if (r.ok) {
+        pixel("InitiateCheckout", {
+          value: con === "pp" ? totalUsd : totalArs,
+          currency: con === "pp" ? "USD" : "ARS",
+          num_items: slugs.length,
+          content_ids: slugs,
+          content_type: "product",
+        });
+        window.location.href = r.url;
+      }
       else setError(r.error);
     });
 

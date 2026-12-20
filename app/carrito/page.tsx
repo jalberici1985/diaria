@@ -155,7 +155,7 @@ export default function Carrito() {
               </div>
               <p className="text-right text-xs text-slate-500">{formatUsd(q.totalUsd)} · pago desde el exterior</p>
             </dl>
-            <PagoCarrito slugs={slugs} promo={applied} activo={!!q.pagoArs} activoUsd={!!q.pagoUsd} totalUsd={q.totalUsd} />
+            <PagoCarrito slugs={slugs} promo={applied} activo={!!q.pagoArs} activoUsd={!!q.pagoUsd} totalUsd={q.totalUsd} totalArs={q.totalArs} />
             {!q.pagoUsd && (
               <p className="text-xs leading-relaxed text-slate-600">
                 ¿Pagás desde el exterior? Escribinos a {EMAIL} y te indicamos cómo hacerlo.
