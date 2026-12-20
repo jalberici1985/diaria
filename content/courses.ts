@@ -42,7 +42,7 @@ export const SEED_COURSES: SeedCourse[] = [
   {
     slug: "claude-docencia-investigacion",
     // Precio de prueba para la compra real en Mercado Pago y PayPal (diciembre 2026). Quitar estas dos líneas para volver al precio común.
-    priceArs: 10,
+    priceArs: 150, // por encima del mínimo de Mercado Pago en Argentina ($100)
     priceUsd: 0.3,
     category: "IA en Docencia y Contenidos",
     title: "Claude para Docencia e Investigación",
