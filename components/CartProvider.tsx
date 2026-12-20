@@ -20,10 +20,23 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const [bump, setBump] = useState(0);
 
   useEffect(() => {
+    let next: string[] = [];
     try {
       const saved = JSON.parse(localStorage.getItem(KEY) || "[]");
-      if (Array.isArray(saved)) setSlugs(saved.filter((s) => typeof s === "string"));
+      if (Array.isArray(saved)) next = saved.filter((s) => typeof s === "string");
     } catch {}
+    // Enlace del correo de repesca: /carrito?cursos=slug1,slug2 vuelve a cargar los cursos (el servidor valida cuáles existen)
+    const url = new URL(window.location.href);
+    const pedidos = (url.searchParams.get("cursos") || "").split(",").filter((s) => /^[a-z0-9-]{1,80}$/.test(s));
+    if (pedidos.length) {
+      next = [...new Set([...next, ...pedidos])];
+      try {
+        localStorage.setItem(KEY, JSON.stringify(next));
+      } catch {}
+      url.searchParams.delete("cursos");
+      window.history.replaceState(null, "", url.pathname + url.search);
+    }
+    setSlugs(next);
   }, []);
 
   const persist = useCallback((next: string[]) => {

@@ -71,6 +71,13 @@
       "when": 1797757894540,
       "tag": "0009_precio_usd_centavos",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1797759953705,
+      "tag": "0010_repesca_ordenes",
+      "breakpoints": true
     }
   ]
 }

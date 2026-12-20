@@ -81,3 +81,33 @@ ${boton(d.link, "Crear mi contraseña")}
 <p style="margin:0 0 16px;font-size:12px;color:#5b6b63">El enlace es personal, vence en 14 días y sirve una sola vez.</p>
 <p style="margin:0;font-size:14px">Si no lo pediste, ignorá este correo: tu contraseña actual sigue funcionando.</p>`);
 }
+
+// ---------- Repesca (compra que quedó pendiente) ----------
+
+export type Repesca = { name: string; courses: string[]; link: string; siteUrl: string };
+
+export function repescaAsunto(d: Repesca) {
+  return d.courses.length === 1 ? `Tu inscripción a ${d.courses[0]} quedó pendiente · DIARIA` : `Tu inscripción quedó pendiente · DIARIA`;
+}
+
+export function repescaTexto(d: Repesca) {
+  const cursos = d.courses.length === 1 ? `al curso «${d.courses[0]}»` : `a los cursos:\n${d.courses.map((c) => `  · ${c}`).join("\n")}\n`;
+  return `Hola, ${d.name}:
+
+Vimos que empezaste la inscripción ${cursos} pero el pago no llegó a completarse. Si tuviste algún inconveniente, podés retomarla desde este enlace, con los cursos ya cargados en el carrito:
+${d.link}
+
+Si preferís otro medio de pago o tenés alguna duda, respondé este correo y te ayudamos.
+
+${firmaTexto(d.siteUrl)}`;
+}
+
+export function repescaHtml(d: Repesca) {
+  const lista = d.courses.map((c) => `<li style="margin:4px 0"><strong>${esc(c)}</strong></li>`).join("");
+  return marco(`<p style="font-size:16px;margin:0 0 12px">Hola, ${esc(d.name)}:</p>
+<p style="margin:0 0 8px">Vimos que empezaste la inscripción a ${d.courses.length === 1 ? "este curso" : "estos cursos"}, pero el pago no llegó a completarse:</p>
+<ul style="margin:0 0 16px;padding-left:20px">${lista}</ul>
+<p style="margin:0 0 12px">Si tuviste algún inconveniente, podés retomarla con los cursos ya cargados en el carrito.</p>
+${boton(d.link, "Retomar mi inscripción")}
+<p style="margin:12px 0 0;font-size:14px">Si preferís otro medio de pago o tenés alguna duda, respondé este correo y te ayudamos.</p>`);
+}

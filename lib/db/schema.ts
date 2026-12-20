@@ -232,6 +232,8 @@ export const orders = pgTable(
     userId: integer("user_id").references(() => users.id, { onDelete: "set null" }),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
     paidAt: timestamp("paid_at", { withTimezone: true }),
+    /** Cuándo se le mandó el correo de repesca (compra pendiente) */
+    remindedAt: timestamp("reminded_at", { withTimezone: true }),
   },
   (t) => [index("orders_status").on(t.status), index("orders_email").on(t.email)],
 ).enableRLS();
