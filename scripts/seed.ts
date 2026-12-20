@@ -22,8 +22,8 @@ export async function cargarCursos(db: Db) {
       objective: c.objective,
       accreditation: ACCREDITATION,
       banner: c.banner,
-      priceArs: DEFAULTS.priceArs,
-      priceUsd: DEFAULTS.priceUsd,
+      priceArs: c.priceArs ?? DEFAULTS.priceArs,
+      priceUsd: c.priceUsd ?? DEFAULTS.priceUsd,
       position: i,
       // borrador: oculto al público; sin el campo, se respeta lo que haya en la base (cursos ocultos a mano)
       ...(c.borrador === undefined ? {} : { hidden: c.borrador }),

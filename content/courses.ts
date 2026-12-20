@@ -26,6 +26,9 @@ export type SeedCourse = {
   modules: [string, string][];
   /** true: curso en preparación, oculto al público (el administrador lo ve en el campus). false: visible (lanzado). Sin el campo, se respeta lo que haya en la base. */
   borrador?: boolean;
+  /** Precio propio del curso (si falta, rige DEFAULTS). Sirve, por ejemplo, para una compra de prueba. */
+  priceArs?: number;
+  priceUsd?: number;
 };
 
 export const DEFAULTS = {
@@ -38,6 +41,9 @@ export const DEFAULTS = {
 export const SEED_COURSES: SeedCourse[] = [
   {
     slug: "claude-docencia-investigacion",
+    // Precio de prueba para la compra real en Mercado Pago y PayPal (diciembre 2026). Quitar estas dos líneas para volver al precio común.
+    priceArs: 10,
+    priceUsd: 0.3,
     category: "IA en Docencia y Contenidos",
     title: "Claude para Docencia e Investigación",
     banner: "/banners/claude-docencia-investigacion.jpg",

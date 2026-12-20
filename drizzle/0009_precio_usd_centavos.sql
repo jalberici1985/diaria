@@ -1,0 +1,1 @@
+ALTER TABLE "courses" ALTER COLUMN "price_usd" SET DATA TYPE numeric(10, 2);

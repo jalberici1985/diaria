@@ -20,8 +20,8 @@ export const courses = pgTable("courses", {
   banner: text("banner"),
   /** Precio en pesos, sin decimales */
   priceArs: integer("price_ars").notNull(),
-  /** Precio fijo en dólares, sin decimales */
-  priceUsd: integer("price_usd").notNull(),
+  /** Precio fijo en dólares, con centavos */
+  priceUsd: numeric("price_usd", { precision: 10, scale: 2, mode: "number" }).notNull(),
   hidden: boolean("hidden").notNull().default(false),
   position: integer("position").notNull().default(0),
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
