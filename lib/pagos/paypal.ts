@@ -45,6 +45,8 @@ export function cuerpoOrdenPayPal(o: { code: string; items: ItemCobro[]; total: 
           brand_name: "DIARIA",
           locale: "es-XC",
           shipping_preference: "NO_SHIPPING",
+          // abre primero el formulario de tarjeta, sin pedir cuenta de PayPal (requiere «Cuenta PayPal opcional» activada en la cuenta del vendedor)
+          landing_page: "GUEST_CHECKOUT",
           user_action: "PAY_NOW",
           return_url: `${base}/pago?orden=${o.code}`,
           cancel_url: `${base}/carrito`,
