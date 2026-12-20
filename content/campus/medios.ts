@@ -50,4 +50,16 @@ export const MEDIOS: Record<string, Record<number, string>> = {
     3: "/medios/simulacion-clinica-salud-m3.mp4",
     4: "/medios/simulacion-clinica-salud-m4.mp3",
   },
+  "herramientas-ia-video-audio-interactivos": {
+    1: "/medios/herramientas-ia-video-audio-interactivos-m1.mp4",
+    2: "/medios/herramientas-ia-video-audio-interactivos-m2.mp3",
+    3: "/medios/herramientas-ia-video-audio-interactivos-m3.mp4",
+    4: "/medios/herramientas-ia-video-audio-interactivos-m4.mp3",
+  },
+  "pacientes-virtuales-gamificacion-salud": {
+    1: "/medios/pacientes-virtuales-gamificacion-salud-m1.mp4",
+    2: "/medios/pacientes-virtuales-gamificacion-salud-m2.mp3",
+    3: "/medios/pacientes-virtuales-gamificacion-salud-m3.mp4",
+    4: "/medios/pacientes-virtuales-gamificacion-salud-m4.mp3",
+  },
 };

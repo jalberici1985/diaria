@@ -1,0 +1,236 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.211
+Hola, te damos la bienvenida a Creación con IA de Pacientes Virtuales,
+
+00:00:05.211 --> 00:00:08.935
+Gamificación y Entornos Inmersivos en Salud, un curso de DIARIA.
+
+00:00:08.935 --> 00:00:16.742
+Hoy un docente puede construir sus propios recursos
+de práctica clínica con inteligencia artificial,
+
+00:00:16.742 --> 00:00:18.068
+sin saber programar.
+
+00:00:20.100 --> 00:00:24.148
+El curso tiene cuatro módulos, un recurso en cada uno.
+
+00:00:24.148 --> 00:00:27.467
+En el primero, un juego con historia, misiones y recompensas.
+
+00:00:27.467 --> 00:00:30.806
+En el segundo, un paciente virtual que conversa.
+
+00:00:30.806 --> 00:00:34.593
+En el tercero, un simulador creado con Claude Code.
+
+00:00:34.593 --> 00:00:37.290
+Y en el cuarto, una escena en tres dimensiones que se
+
+00:00:37.290 --> 00:00:40.612
+recorre en el navegador, en el celular o con un visor.
+
+00:00:42.012 --> 00:00:45.218
+En cada módulo leés qué es cada recurso y para qué sirve.
+
+00:00:45.218 --> 00:00:49.870
+Seguís un paso a paso que termina en algo que funciona, sobre un tema de tu materia.
+
+00:00:49.870 --> 00:00:55.224
+Enviás tu pieza, respondés una evaluación breve y se habilita el módulo siguiente.
+
+00:00:55.224 --> 00:00:59.004
+Al final tenés un recurso de práctica clínica funcionando.
+
+00:01:00.404 --> 00:01:02.863
+Antes de empezar, recorré la portada del curso.
+
+00:01:02.863 --> 00:01:06.705
+Ahí encontrás los enlaces a las herramientas, los pasos para aprobar,
+
+00:01:06.705 --> 00:01:10.068
+el recorrido de los módulos y lecturas optativas.
+
+00:01:10.068 --> 00:01:11.754
+Un dato importante:
+
+00:01:11.754 --> 00:01:15.307
+los módulos uno y dos se hacen con el plan gratuito de Claude.
+
+00:01:15.307 --> 00:01:19.388
+Para el tres y el cuatro conviene un plan pago, que incluye Claude Code.
+
+00:01:20.788 --> 00:01:22.677
+Empecemos con el módulo uno.
+
+00:01:22.677 --> 00:01:26.319
+Tres conceptos que conviene distinguir.
+
+00:01:26.319 --> 00:01:29.917
+La gamificación suma elementos de juego, como puntos
+
+00:01:29.917 --> 00:01:32.232
+o insignias, a una actividad que no es un juego.
+
+00:01:32.232 --> 00:01:35.995
+Un juego serio es un juego diseñado para aprender.
+
+00:01:35.995 --> 00:01:40.197
+Y el aprendizaje basado en juegos usa un juego que ya existe.
+
+00:01:40.197 --> 00:01:42.988
+En este curso vas a crear juegos serios.
+
+00:01:44.388 --> 00:01:48.633
+Una buena historia convierte una serie de preguntas en una experiencia.
+
+00:01:48.633 --> 00:01:51.919
+La estructura más usada es el viaje del héroe.
+
+00:01:51.919 --> 00:01:54.044
+El protagonista es el estudiante.
+
+00:01:54.044 --> 00:01:55.566
+Llega el llamado:
+
+00:01:55.566 --> 00:01:58.684
+es tu primera guardia y la sala de espera está llena.
+
+00:01:58.684 --> 00:02:00.876
+Aparece un mentor que da pistas.
+
+00:02:00.876 --> 00:02:03.883
+Vienen las pruebas, cada vez más difíciles.
+
+00:02:03.883 --> 00:02:07.510
+Después, la prueba final, el caso crítico.
+
+00:02:07.510 --> 00:02:11.604
+Y el regreso, que muestra lo que el protagonista ahora sabe hacer.
+
+00:02:13.004 --> 00:02:15.958
+Cada misión es un desafío con un objetivo claro, como
+
+00:02:15.958 --> 00:02:19.290
+clasificar a los cinco pacientes de la sala de espera.
+
+00:02:19.290 --> 00:02:22.639
+Las misiones van de menor a mayor dificultad
+
+00:02:22.639 --> 00:02:25.001
+y se desbloquean al superar la anterior.
+
+00:02:25.001 --> 00:02:28.603
+Las recompensas muestran el avance, con cuidados:
+
+00:02:28.603 --> 00:02:31.371
+que los puntos no premien solo la velocidad,
+
+00:02:31.371 --> 00:02:34.181
+que las insignias sean pocas y con sentido.
+
+00:02:34.181 --> 00:02:36.770
+Y las tablas de posiciones, mejor por equipos,
+
+00:02:36.770 --> 00:02:39.380
+porque pueden desmotivar a quien queda abajo.
+
+00:02:40.780 --> 00:02:42.355
+Ahora, un punto central.
+
+00:02:42.355 --> 00:02:45.792
+Las recompensas externas ayudan a empezar.
+
+00:02:45.792 --> 00:02:50.864
+Pero si son lo único que importa, el estudiante juega para ganar y no para aprender.
+
+00:02:50.864 --> 00:02:55.932
+La recompensa más poderosa es sentir que uno puede resolver algo que antes no podía.
+
+00:02:55.932 --> 00:03:00.460
+Por eso la devolución después de cada decisión vale más que cualquier insignia.
+
+00:03:01.860 --> 00:03:05.448
+Un marco útil para diseñar es el modelo MDA.
+
+00:03:05.448 --> 00:03:07.919
+Las mecánicas son las reglas:
+
+00:03:07.919 --> 00:03:09.336
+puntos, tiempo, vidas.
+
+00:03:09.336 --> 00:03:13.069
+Las dinámicas son lo que pasa cuando se juega:
+
+00:03:13.069 --> 00:03:14.888
+competir, colaborar, arriesgar.
+
+00:03:14.888 --> 00:03:18.871
+Y la estética es lo que siente el jugador:
+
+00:03:18.871 --> 00:03:21.121
+desafío, descubrimiento, tensión.
+
+00:03:21.121 --> 00:03:24.078
+Conviene diseñar al revés.
+
+00:03:24.078 --> 00:03:27.236
+Primero, qué querés que sientan tus estudiantes.
+
+00:03:27.236 --> 00:03:29.220
+Después, qué reglas lo provocan.
+
+00:03:30.620 --> 00:03:31.966
+¿Cómo se construye?
+
+00:03:31.966 --> 00:03:34.281
+Escribís el objetivo en una frase.
+
+00:03:34.281 --> 00:03:38.739
+Le pedís a Claude una historia con el viaje del héroe y los casos de cada misión.
+
+00:03:38.739 --> 00:03:40.953
+Los revisás con la bibliografía.
+
+00:03:40.953 --> 00:03:44.597
+Después le pedís que construya el juego como un artefacto,
+
+00:03:44.597 --> 00:03:47.991
+una pequeña aplicación que se prueba al costado de la conversación.
+
+00:03:47.991 --> 00:03:51.716
+Lo jugás, pedís cambios y lo publicás con un enlace.
+
+00:03:53.116 --> 00:03:55.184
+Una condición para todo el curso.
+
+00:03:55.184 --> 00:03:58.076
+La inteligencia artificial puede proponer casos
+
+00:03:58.076 --> 00:04:01.036
+clínicos con datos incorrectos con mucha seguridad.
+
+00:04:01.036 --> 00:04:05.416
+Cada caso se revisa con la bibliografía y, si es posible, con un colega.
+
+00:04:05.416 --> 00:04:08.980
+Y antes de llevar el juego a clase, probalo con dos o tres colegas.
+
+00:04:10.380 --> 00:04:12.800
+Tu práctica de este módulo es tu juego serio:
+
+00:04:12.800 --> 00:04:17.563
+el objetivo, la historia, las misiones con sus casos revisados y las recompensas,
+
+00:04:17.563 --> 00:04:20.736
+construido como artefacto y publicado con un enlace.
+
+00:04:20.736 --> 00:04:23.172
+Es la primera pieza de tu producto final.
+
+00:04:24.572 --> 00:04:26.929
+Ahora seguí con la lectura del módulo, que trae
+
+00:04:26.929 --> 00:04:30.068
+el paso a paso completo para crear tu juego. ¡Empecemos!

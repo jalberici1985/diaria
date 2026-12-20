@@ -218,7 +218,7 @@ export const SEED_COURSES: SeedCourse[] = [
       ["Video y avatares", "Veo, Kling, HeyGen, Synthesia, CapCut y Descript."],
       ["Recursos interactivos", "Artefactos de Claude, Canvas de Gemini, Genially y H5P."],
     ],
-    borrador: true,
+    borrador: false,
   },
   {
     slug: "pacientes-virtuales-gamificacion-salud",
@@ -239,6 +239,6 @@ export const SEED_COURSES: SeedCourse[] = [
       ["Simuladores y aplicaciones con Claude Code", "De la descripción en castellano a un simulador publicado."],
       ["Entornos inmersivos", "Realidad virtual, aumentada y 360° con escenas 3D en el navegador."],
     ],
-    borrador: true,
+    borrador: false,
   },
 ];

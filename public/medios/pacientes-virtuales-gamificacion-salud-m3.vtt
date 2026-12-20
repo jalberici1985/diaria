@@ -1,0 +1,218 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:03.653
+Hola, te damos la bienvenida al módulo tres:
+
+00:00:03.653 --> 00:00:06.915
+simuladores y aplicaciones con Claude Code.
+
+00:00:06.915 --> 00:00:10.314
+Ya tenés un juego serio y un paciente virtual.
+
+00:00:10.314 --> 00:00:14.732
+Ahora vas a construir tu primer simulador y publicarlo con un enlace.
+
+00:00:16.132 --> 00:00:18.707
+Empecemos por una pregunta:
+
+00:00:18.707 --> 00:00:21.060
+¿cuándo no alcanza con un artefacto?
+
+00:00:21.060 --> 00:00:24.640
+Un artefacto sirve para un juego o un cuestionario.
+
+00:00:24.640 --> 00:00:30.094
+Pero cuando el recurso crece, con varias
+pantallas, valores que cambian con el tiempo,
+
+00:00:30.094 --> 00:00:35.479
+sonidos o un registro de lo que hizo el estudiante, conviene una aplicación propia.
+
+00:00:35.479 --> 00:00:37.132
+Para eso está Claude Code.
+
+00:00:38.532 --> 00:00:41.403
+Claude Code es una versión de Claude que trabaja
+
+00:00:41.403 --> 00:00:43.869
+directamente sobre una carpeta de archivos.
+
+00:00:43.869 --> 00:00:48.598
+Crea los archivos de la aplicación, los modifica y te muestra el resultado.
+
+00:00:48.598 --> 00:00:52.659
+Vos describís lo que querés en castellano y revisás lo que hace.
+
+00:00:52.659 --> 00:00:54.475
+No hace falta saber programar.
+
+00:00:54.475 --> 00:00:59.374
+Sí hace falta saber qué querés que haga la aplicación y probarla con ojo clínico.
+
+00:00:59.374 --> 00:01:02.757
+Se usa desde la aplicación de escritorio de Claude,
+
+00:01:02.757 --> 00:01:06.060
+desde el navegador o desde la terminal, con un plan pago.
+
+00:01:07.460 --> 00:01:09.489
+¿Artefacto o Claude Code?
+
+00:01:09.489 --> 00:01:14.260
+El artefacto sirve para juegos, cuestionarios y simuladores simples.
+
+00:01:14.260 --> 00:01:19.281
+Vive en la conversación, se publica desde ahí y funciona con el plan gratuito.
+
+00:01:19.281 --> 00:01:22.725
+Claude Code sirve para aplicaciones más completas.
+
+00:01:22.725 --> 00:01:26.245
+Vive en una carpeta tuya y se publica en un servicio web.
+
+00:01:26.245 --> 00:01:29.725
+Para este módulo y el siguiente conviene el plan pago.
+
+00:01:29.725 --> 00:01:31.027
+Si no lo tenés,
+
+00:01:31.027 --> 00:01:33.822
+podés hacer una versión más simple del simulador
+
+00:01:33.822 --> 00:01:36.548
+con un artefacto de Claude o con Canvas de Gemini.
+
+00:01:37.948 --> 00:01:40.689
+La calidad del resultado depende de la descripción.
+
+00:01:40.689 --> 00:01:43.387
+Una buena descripción tiene cinco partes.
+
+00:01:43.387 --> 00:01:45.212
+Para quién y para qué.
+
+00:01:45.212 --> 00:01:46.653
+Qué se ve en la pantalla.
+
+00:01:46.653 --> 00:01:48.856
+Qué puede hacer el estudiante.
+
+00:01:48.856 --> 00:01:51.238
+Cómo cambian los valores según lo que hace.
+
+00:01:51.238 --> 00:01:52.324
+Y cómo termina.
+
+00:01:53.724 --> 00:01:55.464
+Un ejemplo para enfermería.
+
+00:01:55.464 --> 00:01:58.545
+Un monitor con frecuencia cardíaca de ciento diez,
+
+00:01:58.545 --> 00:02:02.072
+saturación de ochenta y seis y frecuencia respiratoria de veintiséis.
+
+00:02:02.072 --> 00:02:06.945
+El estudiante puede administrar oxígeno, sentar al paciente o llamar al médico.
+
+00:02:06.945 --> 00:02:09.959
+Con oxígeno, la saturación sube hasta noventa y cinco.
+
+00:02:09.959 --> 00:02:13.443
+Si en un minuto no hizo nada, baja y suena una alarma.
+
+00:02:13.443 --> 00:02:15.823
+A los tres minutos, un resumen con cada acción y su tiempo.
+
+00:02:15.823 --> 00:02:21.205
+Con esa descripción, Claude Code arma la primera versión en pocos minutos.
+
+00:02:21.205 --> 00:02:23.988
+Vos la abrís en el navegador y la probás como si fueras un estudiante.
+
+00:02:25.388 --> 00:02:29.249
+Después de la primera versión, pedí un cambio por vez y probá después de cada uno.
+
+00:02:29.249 --> 00:02:30.285
+Por ejemplo:
+
+00:02:30.285 --> 00:02:32.608
+que la alarma suene si la saturación baja de
+
+00:02:32.608 --> 00:02:36.287
+noventa, o que el resumen diga qué acción faltó.
+
+00:02:36.287 --> 00:02:39.172
+Si algo se rompe, pedile que vuelva a la versión anterior.
+
+00:02:39.172 --> 00:02:43.052
+Probalo también desde el celular, porque muchos estudiantes lo van a abrir ahí.
+
+00:02:44.452 --> 00:02:47.089
+Para publicarlo, pedí que la aplicación quede
+
+00:02:47.089 --> 00:02:49.529
+en un solo archivo, una página web simple.
+
+00:02:49.529 --> 00:02:54.338
+Después entrás a Netlify Drop, arrastrás la carpeta y obtenés un enlace en segundos.
+
+00:02:54.338 --> 00:02:58.490
+Para que no se borre, creá una cuenta gratuita y reclamá el sitio.
+
+00:02:58.490 --> 00:03:01.060
+También le podés pedir a Claude Code que lo publique por vos.
+
+00:03:02.460 --> 00:03:05.017
+Un cuidado fundamental. Los valores,
+
+00:03:05.017 --> 00:03:08.221
+las respuestas fisiológicas y las conductas que programa la
+
+00:03:08.221 --> 00:03:12.065
+inteligencia artificial pueden ser incorrectos o simplificados.
+
+00:03:12.065 --> 00:03:16.302
+Revisalos con la bibliografía y con un colega antes de usar el simulador.
+
+00:03:16.302 --> 00:03:18.038
+Y aclarale a tus estudiantes que es un
+
+00:03:18.038 --> 00:03:20.748
+recurso de práctica, no una referencia clínica.
+
+00:03:22.148 --> 00:03:23.710
+Veamos los primeros pasos.
+
+00:03:23.710 --> 00:03:28.082
+Abrís Claude Code y creás una carpeta nueva, por ejemplo simulador.
+
+00:03:28.082 --> 00:03:31.002
+Escribís la descripción con sus cinco partes.
+
+00:03:31.002 --> 00:03:34.820
+Abrís en el navegador el archivo que creó y lo probás.
+
+00:03:34.820 --> 00:03:36.993
+Pedís mejoras de a una.
+
+00:03:36.993 --> 00:03:41.396
+Y cuando los valores estén revisados, lo publicás en Netlify Drop.
+
+00:03:42.796 --> 00:03:45.361
+Tu práctica de este módulo es tu simulador.
+
+00:03:45.361 --> 00:03:50.288
+Escribís la descripción con sus cinco partes, lo construís con Claude Code,
+
+00:03:50.288 --> 00:03:55.612
+lo mejorás de a un cambio, revisás los valores clínicos y lo publicás con un enlace.
+
+00:03:55.612 --> 00:03:57.820
+Es la tercera pieza de tu producto final.
+
+00:03:59.220 --> 00:04:01.079
+Ahora seguí con la lectura del módulo,
+
+00:04:01.079 --> 00:04:05.580
+que trae el paso a paso completo para construir y publicar tu simulador. ¡Empecemos!
