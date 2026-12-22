@@ -321,7 +321,7 @@ export async function crearAlumno(_prev: AltaResult, form: FormData): Promise<Al
     .filter((c) => courseIds.includes(c.id))
     .map((c) => c.title);
   const mailData = { name: existing?.name ?? name, email, courses: titles, activationLink: link, siteUrl: await origin() };
-  revalidatePath("/campus/admin");
+  revalidatePath("/campus/admin", "layout");
   const enviado = await enviarCorreo({ to: email, subject: bienvenidaAsunto(mailData), text: bienvenidaTexto(mailData), html: bienvenidaHtml(mailData) });
   return { ok: true, link, name, email, subject: bienvenidaAsunto(mailData), mail: bienvenidaTexto(mailData), enviado };
 }
@@ -408,7 +408,7 @@ export async function altaGrupo(_prev: GrupoResult, form: FormData): Promise<Gru
     // Resend admite pocos envíos por segundo
     await new Promise((ok) => setTimeout(ok, 600));
   }
-  revalidatePath("/campus/admin");
+  revalidatePath("/campus/admin", "layout");
   const csv = toCsv([
     ["Nombre", "Correo", "Institución", "Cursos", "Estado", "Enlace de activación"],
     ...out.map((f) => [f.name, f.email, organization, titulos.join(" + "), f.estado, f.link ?? ""]),
@@ -463,5 +463,5 @@ export async function extenderAcceso(enrollmentId: number) {
     .update(schema.enrollments)
     .set(renovarAcceso.set)
     .where(eq(schema.enrollments.id, enrollmentId));
-  revalidatePath("/campus/admin");
+  revalidatePath("/campus/admin", "layout");
 }

@@ -11,7 +11,7 @@ import type { ItemOrden } from "@/lib/pagos/ordenes";
 import { cursosComprados, cursosFaltantes, filtrarOrdenes, mesAr, nombreMes, type FiltroVentas, type OrdenVenta } from "@/lib/pagos/ventas";
 import { inscripcionesPorCorreo } from "@/lib/pagos/ventas-db";
 import { correoActivo } from "@/lib/email/enviar";
-import NuevoEnlace from "../NuevoEnlace";
+import NuevoEnlace from "../estudiantes/NuevoEnlace";
 import { BorrarOrden, Repesca } from "./Botones";
 
 export const dynamic = "force-dynamic";

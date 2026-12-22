@@ -2,7 +2,7 @@ import CampusBar from "@/components/campus/CampusBar";
 import { requireAdmin } from "@/lib/auth/session";
 import { accessRequestList, fecha, revocationList } from "@/lib/campus/admin-data";
 import { resolverArrepentimiento, resolverPedidoAcceso } from "@/app/campus/acciones";
-import NuevoEnlace from "../NuevoEnlace";
+import NuevoEnlace from "../estudiantes/NuevoEnlace";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Solicitudes", robots: { index: false } };

@@ -67,3 +67,17 @@ export async function restaurarCurso(id: number) {
     .where(eq(schema.courses.id, id));
   refrescar(c.slug);
 }
+
+/** Publica un curso en preparación (oculto): pasa a verse en el catálogo y se puede comprar. */
+export async function publicarCurso(id: number) {
+  await requireAdmin();
+  const [c] = await db.select().from(schema.courses).where(eq(schema.courses.id, id));
+  if (!c || !c.hidden) return;
+  const b = base(c.slug);
+  await db
+    .update(schema.courses)
+    .set({ hidden: false, adminHidden: b && b.hidden === false ? null : false, updatedAt: new Date() })
+    .where(eq(schema.courses.id, id));
+  refrescar(c.slug);
+  revalidatePath("/campus/admin/preparacion");
+}

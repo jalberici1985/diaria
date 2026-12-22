@@ -1,159 +1,87 @@
-import { and, asc, desc, eq, isNull } from "drizzle-orm";
-import CampusBar from "@/components/campus/CampusBar";
-import { db, schema } from "@/lib/db";
-import { requireAdmin } from "@/lib/auth/session";
-import { getContent } from "@/content/campus";
-import { percent } from "@/lib/campus/rules";
-import { allMedia } from "@/lib/campus/data";
-import { fecha, origenInscripcion, pendingCounts } from "@/lib/campus/admin-data";
 import Link from "next/link";
-import AltaForm from "./AltaForm";
-import NuevoEnlace from "./NuevoEnlace";
-import ExtenderAcceso from "./ExtenderAcceso";
+import { and, eq, gte, isNull } from "drizzle-orm";
+import CampusBar from "@/components/campus/CampusBar";
+import { requireAdmin } from "@/lib/auth/session";
+import { db, schema } from "@/lib/db";
+import { MENU_ADMIN } from "@/lib/campus/admin-menu";
+import { pendingCounts } from "@/lib/campus/admin-data";
 import { accesoHasta, estadoAcceso } from "@/lib/campus/vigencia";
+import { hoyAr } from "@/lib/balance/balance";
+import { nombreMes } from "@/lib/pagos/ventas";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Estudiantes", robots: { index: false } };
+export const metadata = { title: "Panel de administración", robots: { index: false } };
 
-export default async function Admin() {
+/** Inicio del administrador: las secciones agrupadas, con los números que piden atención. */
+export default async function Panel() {
   const user = await requireAdmin();
-  const courses = await db.select().from(schema.courses).orderBy(asc(schema.courses.position));
-  // los usuarios de prueba tienen su propia página
-  const students = await db
-    .select()
-    .from(schema.users)
-    .where(and(eq(schema.users.role, "student"), isNull(schema.users.testUntil)))
-    .orderBy(desc(schema.users.createdAt));
-  const enr = await db.select().from(schema.enrollments);
-  const prog = await db.select().from(schema.progress);
-  const certs = await db.select().from(schema.certificates);
-  const media = await allMedia();
-  const byId = new Map(courses.map((c) => [c.id, c]));
-  const pend = await pendingCounts();
+  const mes = hoyAr().slice(0, 7);
+  const inicioMes = new Date(`${mes}-01T03:00:00Z`); // 00:00 en Argentina
+  const [pend, ventas, inscripciones, ocultos, entregas] = await Promise.all([
+    pendingCounts(),
+    db.select({ id: schema.orders.id }).from(schema.orders).where(and(eq(schema.orders.status, "pagada"), gte(schema.orders.paidAt, inicioMes))),
+    db
+      .select({ createdAt: schema.enrollments.createdAt, accessUntil: schema.enrollments.accessUntil })
+      .from(schema.enrollments)
+      .innerJoin(schema.users, eq(schema.enrollments.userId, schema.users.id))
+      .where(and(eq(schema.users.role, "student"), isNull(schema.users.testUntil))),
+    db.select({ id: schema.courses.id }).from(schema.courses).where(eq(schema.courses.hidden, true)),
+    db.select({ id: schema.submissions.id }).from(schema.submissions).where(gte(schema.submissions.submittedAt, inicioMes)),
+  ]);
+  const porVencer = inscripciones.filter((e) => estadoAcceso(accesoHasta(e.createdAt, e.accessUntil)) === "por-vencer").length;
+  const solicitudes = pend.revocations + pend.access;
+
+  /** Número que se muestra en la tarjeta de cada sección (si corresponde). */
+  const dato: Record<string, { n: number; txt: string; alerta?: boolean }> = {
+    "/campus/admin/estudiantes": { n: inscripciones.length, txt: inscripciones.length === 1 ? "inscripción" : "inscripciones" },
+    "/campus/admin/progreso": { n: porVencer, txt: "con acceso por vencer", alerta: porVencer > 0 },
+    "/campus/admin/solicitudes": { n: solicitudes, txt: solicitudes === 1 ? "pendiente" : "pendientes", alerta: solicitudes > 0 },
+    "/campus/admin/entregas": { n: entregas.length, txt: `en ${nombreMes(mes).split(" ")[0].toLowerCase()}` },
+    "/campus/admin/preparacion": { n: ocultos.length, txt: ocultos.length === 1 ? "curso oculto" : "cursos ocultos" },
+    "/campus/admin/ventas": { n: ventas.length, txt: `${ventas.length === 1 ? "venta" : "ventas"} en ${nombreMes(mes).split(" ")[0].toLowerCase()}` },
+  };
 
   return (
     <>
       <CampusBar user={user} />
       <section className="px-4 py-8">
-        <div className="mx-auto max-w-5xl space-y-6">
+        <div className="mx-auto max-w-6xl space-y-8">
           <div>
-            <h1 className="text-2xl font-bold text-navy">Estudiantes</h1>
-            <p className="text-sm text-slate-600">
-              Alta manual (quien paga en línea se inscribe solo). Al dar de alta, el estudiante recibe un correo de bienvenida con el enlace
-              para crear su contraseña. El panel también te muestra ese correo listo para copiar, por si no le llega.
-            </p>
+            <h1 className="text-2xl font-bold text-navy">Panel de administración</h1>
+            <p className="text-sm text-slate-600">Elegí una sección. También están siempre en el menú de arriba.</p>
           </div>
-          {(pend.revocations > 0 || pend.access > 0) && (
-            <Link
-              href="/campus/admin/solicitudes"
-              className="block rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm font-semibold text-amber-900"
-            >
-              Tenés solicitudes pendientes: {pend.revocations} de arrepentimiento y {pend.access} de contraseña nueva. Ver solicitudes →
-            </Link>
-          )}
-          <div className="rounded-2xl border border-line bg-white p-5">
-            <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
-              <h2 className="font-bold text-navy">Nueva inscripción</h2>
-              <Link href="/campus/admin/grupo" className="text-sm font-semibold text-brand underline">
-                ¿Es un grupo de una empresa o institución? Alta en grupo →
-              </Link>
+          {MENU_ADMIN.map((g) => (
+            <div key={g.id} className="space-y-3">
+              <h2 className="text-sm font-bold uppercase tracking-wide text-brand">{g.label}</h2>
+              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                {g.secciones.map((s) => {
+                  const d = dato[s.href];
+                  return (
+                    <Link
+                      key={s.href}
+                      href={s.href}
+                      className="group flex flex-col gap-2 rounded-2xl border border-line bg-white p-4 transition hover:border-brand hover:shadow-sm"
+                    >
+                      <span className="flex items-start justify-between gap-2">
+                        <span className="text-2xl" aria-hidden="true">
+                          {s.icon}
+                        </span>
+                        {d && (
+                          <span
+                            className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${d.alerta ? "bg-amber-100 text-amber-900" : "bg-mint text-brand"}`}
+                          >
+                            {d.n} {d.txt}
+                          </span>
+                        )}
+                      </span>
+                      <span className="font-semibold text-navy group-hover:text-brand">{s.label}</span>
+                      <span className="text-xs text-slate-500">{s.desc}</span>
+                    </Link>
+                  );
+                })}
+              </div>
             </div>
-            <AltaForm courses={courses.map((c) => ({ id: c.id, title: c.title }))} />
-          </div>
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="font-bold text-navy">Base de estudiantes ({students.length})</h2>
-            <div className="flex flex-wrap gap-2">
-              {/* descarga de archivo: enlace común, no navegación interna */}
-              {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-              <a
-                href="/campus/admin/estudiantes/planilla"
-                className="rounded-full border border-brand px-4 py-2 text-sm font-semibold text-brand hover:bg-mint"
-              >
-                Descargar estudiantes (Excel)
-              </a>
-              <Link
-                href="/campus/admin/certificados"
-                className="rounded-full border border-brand px-4 py-2 text-sm font-semibold text-brand hover:bg-mint"
-              >
-                Registro de certificados
-              </Link>
-              <Link
-                href="/campus/admin/encuestas"
-                className="rounded-full border border-brand px-4 py-2 text-sm font-semibold text-brand hover:bg-mint"
-              >
-                Encuestas de satisfacción
-              </Link>
-            </div>
-          </div>
-          <div className="overflow-hidden rounded-2xl border border-line bg-white">
-            <table className="w-full text-left text-sm">
-              <thead className="bg-mint text-navy">
-                <tr>
-                  <th className="px-4 py-2">Estudiante y correo</th>
-                  <th className="px-4 py-2">Cursos, avance y fechas</th>
-                  <th className="px-4 py-2">Acceso</th>
-                </tr>
-              </thead>
-              <tbody>
-                {!students.length && (
-                  <tr>
-                    <td colSpan={3} className="px-4 py-4 text-slate-500">
-                      Todavía no hay estudiantes.
-                    </td>
-                  </tr>
-                )}
-                {students.map((s) => (
-                  <tr key={s.id} className="border-t border-line align-top">
-                    <td className="px-4 py-3">
-                      <p className="font-semibold text-navy">{s.name}</p>
-                      <p className="text-xs text-slate-500">{s.email}</p>
-                      <p className="text-xs text-slate-500">Alta: {fecha(s.createdAt)}</p>
-                    </td>
-                    <td className="px-4 py-3">
-                      <ul className="space-y-1">
-                        {enr
-                          .filter((e) => e.userId === s.id)
-                          .map((e) => {
-                            const c = byId.get(e.courseId)!;
-                            const content = getContent(c.slug);
-                            const done = new Set(prog.filter((p) => p.userId === s.id && p.courseId === c.id).map((p) => p.stepKey));
-                            const cert = certs.find((x) => x.userId === s.id && x.courseId === c.id);
-                            return (
-                              <li key={e.id} className="text-xs text-slate-700">
-                                {c.title} ·{" "}
-                                <strong className="text-navy">{content ? percent(content, done, false, media[c.slug]) : 0}%</strong>
-                                {cert && (
-                                  <span className="ml-1 rounded-full bg-mint px-2 py-0.5 font-semibold text-brand">
-                                    certificado {cert.code}
-                                  </span>
-                                )}
-                                <span className="block text-slate-500">
-                                  {origenInscripcion(e.source, e.organization)} · Inscripción: {fecha(e.createdAt)} · Finalización: {cert ? fecha(cert.issuedAt) : "en curso"}
-                                </span>
-                                {(() => {
-                                  const hasta = accesoHasta(e.createdAt, e.accessUntil);
-                                  const est = estadoAcceso(hasta);
-                                  return (
-                                    <span className={`block ${est === "vencido" ? "font-semibold text-red-700" : est === "por-vencer" ? "font-semibold text-amber-700" : "text-slate-500"}`}>
-                                      {est === "vencido" ? "Acceso vencido el" : "Acceso hasta el"} {fecha(hasta)}
-                                      <ExtenderAcceso enrollmentId={e.id} />
-                                    </span>
-                                  );
-                                })()}
-                              </li>
-                            );
-                          })}
-                      </ul>
-                    </td>
-                    <td className="px-4 py-3 text-xs">
-                      <p className="mb-1 text-slate-600">{s.passwordHash ? "Cuenta activa" : "Sin activar"}</p>
-                      <NuevoEnlace userId={s.id} />
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          ))}
         </div>
       </section>
     </>

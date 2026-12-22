@@ -4,7 +4,7 @@ import { sentSubmissions } from "@/lib/campus/data";
 import { getContent } from "@/content/campus";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Entregas", robots: { index: false } };
+export const metadata = { title: "Actividades enviadas", robots: { index: false } };
 
 /** Entregas de los estudiantes, agrupadas por estudiante y curso. */
 export default async function Entregas() {
@@ -22,10 +22,10 @@ export default async function Entregas() {
       <section className="px-4 py-8">
         <div className="mx-auto max-w-5xl space-y-6">
           <div>
-            <h1 className="text-2xl font-bold text-navy">Entregas</h1>
+            <h1 className="text-2xl font-bold text-navy">Actividades enviadas</h1>
             <p className="text-sm text-slate-600">Lo que cada estudiante escribió en las entregas de los módulos y en la integración final. Los borradores se marcan como tales.</p>
           </div>
-          {!groups.size && <p className="rounded-2xl border border-line bg-white p-6 text-sm text-slate-600">Todavía no hay entregas.</p>}
+          {!groups.size && <p className="rounded-2xl border border-line bg-white p-6 text-sm text-slate-600">Todavía no hay actividades enviadas.</p>}
           {[...groups.values()].map((g) => {
             const { user: st, course } = g[0];
             const content = getContent(course.slug);

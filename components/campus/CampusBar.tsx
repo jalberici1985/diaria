@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { SessionUser } from "@/lib/auth/session";
 import { cambiarVista, salir } from "@/app/campus/acciones";
 import { vistaEstudiante } from "@/lib/campus/vista";
+import AdminMenu from "./AdminMenu";
 
 export default async function CampusBar({ user }: { user: SessionUser }) {
   const admin = user.role === "admin";
@@ -26,55 +27,14 @@ export default async function CampusBar({ user }: { user: SessionUser }) {
       <div className="border-b border-line bg-white">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-2.5 text-sm">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-            <Link href="/campus" className="font-bold text-navy">
+            <Link href={gestion ? "/campus/admin" : "/campus"} className="font-bold text-navy">
               Campus DIARIA
             </Link>
-            <Link href="/campus" className="text-slate-600 hover:text-navy">
-              Mis cursos
-            </Link>
-            {gestion && (
-              <Link href="/campus/admin" className="text-slate-600 hover:text-navy">
-                Estudiantes
-              </Link>
-            )}
-            {gestion && (
-              <Link href="/campus/admin/grupo" className="text-slate-600 hover:text-navy">
-                Alta en grupo
-              </Link>
-            )}
-            {gestion && (
-              <Link href="/campus/admin/prueba" className="text-slate-600 hover:text-navy">
-                Usuarios de prueba
-              </Link>
-            )}
-            {gestion && (
-              <Link href="/campus/admin/ventas" className="text-slate-600 hover:text-navy">
-                Ventas
-              </Link>
-            )}
-            {gestion && (
-              <Link href="/campus/admin/cursos" className="text-slate-600 hover:text-navy">
-                Cursos y precios
-              </Link>
-            )}
-            {gestion && (
-              <Link href="/campus/admin/entregas" className="text-slate-600 hover:text-navy">
-                Entregas
-              </Link>
-            )}
-            {gestion && (
-              <Link href="/campus/admin/certificados" className="text-slate-600 hover:text-navy">
-                Certificados
-              </Link>
-            )}
-            {gestion && (
-              <Link href="/campus/admin/solicitudes" className="text-slate-600 hover:text-navy">
-                Solicitudes
-              </Link>
-            )}
-            {gestion && (
-              <Link href="/campus/admin/encuestas" className="text-slate-600 hover:text-navy">
-                Encuestas
+            {gestion ? (
+              <AdminMenu />
+            ) : (
+              <Link href="/campus" className="text-slate-600 hover:text-navy">
+                Mis cursos
               </Link>
             )}
           </div>
@@ -86,7 +46,7 @@ export default async function CampusBar({ user }: { user: SessionUser }) {
                 </button>
               </form>
             )}
-            <span className="text-slate-500">{gestion ? "Administrador · ve todos los cursos" : admin ? "Administrador" : user.name}</span>
+            <span className="text-slate-500">{gestion ? "Administrador" : admin ? "Administrador" : user.name}</span>
             <form action={salir}>
               <button className="font-semibold text-brand underline">Salir</button>
             </form>

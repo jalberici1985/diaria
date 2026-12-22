@@ -85,6 +85,13 @@
       "when": 1797763799407,
       "tag": "0011_cursos_panel_admin",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1797903138017,
+      "tag": "0012_balance",
+      "breakpoints": true
     }
   ]
 }

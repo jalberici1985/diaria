@@ -1,4 +1,4 @@
-import { boolean, integer, jsonb, pgTable, serial, text, timestamp, numeric, uniqueIndex, index } from "drizzle-orm/pg-core";
+import { boolean, date, integer, jsonb, pgTable, serial, text, timestamp, numeric, uniqueIndex, index } from "drizzle-orm/pg-core";
 
 // Fase 1: catálogo, códigos promocionales y configuración.
 // RLS activado sin políticas: en Supabase bloquea el acceso público por la API; el sitio se conecta como dueño de las tablas.
@@ -244,6 +244,51 @@ export const orders = pgTable(
   },
   (t) => [index("orders_status").on(t.status), index("orders_email").on(t.email)],
 ).enableRLS();
+
+// ---------- Balance (panel de administración) ----------
+
+const CATEGORIAS_GASTO = ["software", "publicidad", "impuestos", "percepciones", "comisiones", "otros"] as const;
+
+/** Gastos que se repiten (mensual o anual): cada período se genera solo una fila en `expenses`. */
+export const expenseRules = pgTable("expense_rules", {
+  id: serial("id").primaryKey(),
+  detail: text("detail").notNull(),
+  category: text("category", { enum: CATEGORIAS_GASTO }).notNull(),
+  amount: numeric("amount", { precision: 12, scale: 2 }).notNull(),
+  currency: text("currency", { enum: ["ARS", "USD"] }).notNull(),
+  frequency: text("frequency", { enum: ["mensual", "anual"] }).notNull(),
+  /** Primera fecha (de ahí sale el día del mes en que se registra) */
+  startDate: date("start_date", { mode: "string" }).notNull(),
+  /** Dado de baja: no se generan períodos posteriores */
+  endDate: date("end_date", { mode: "string" }),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+}).enableRLS();
+
+/** Gastos registrados (a mano, importados o generados por un gasto recurrente). Borrar = marcar `deleted_at`, así no se vuelve a generar. */
+export const expenses = pgTable(
+  "expenses",
+  {
+    id: serial("id").primaryKey(),
+    date: date("date", { mode: "string" }).notNull(),
+    detail: text("detail").notNull(),
+    category: text("category", { enum: CATEGORIAS_GASTO }).notNull(),
+    amount: numeric("amount", { precision: 12, scale: 2 }).notNull(),
+    currency: text("currency", { enum: ["ARS", "USD"] }).notNull(),
+    frequency: text("frequency", { enum: ["unica", "mensual", "anual"] }).notNull().default("unica"),
+    ruleId: integer("rule_id").references(() => expenseRules.id, { onDelete: "set null" }),
+    deletedAt: timestamp("deleted_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [uniqueIndex("expenses_rule_date").on(t.ruleId, t.date), index("expenses_date").on(t.date)],
+).enableRLS();
+
+/** Cotización del dólar oficial (venta) por día. Cada movimiento en dólares se pasa a pesos con la de su fecha. */
+export const exchangeRates = pgTable("exchange_rates", {
+  day: date("day", { mode: "string" }).primaryKey(),
+  rate: numeric("rate", { precision: 12, scale: 2 }).notNull(),
+  source: text("source", { enum: ["api", "manual"] }).notNull(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+}).enableRLS();
 
 export type Order = typeof orders.$inferSelect;
 export type User = typeof users.$inferSelect;
