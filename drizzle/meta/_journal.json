@@ -92,6 +92,13 @@
       "when": 1797903138017,
       "tag": "0012_balance",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1797904055769,
+      "tag": "0013_gastos_iniciales",
+      "breakpoints": true
     }
   ]
 }
