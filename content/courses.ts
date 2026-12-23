@@ -244,4 +244,25 @@ export const SEED_COURSES: SeedCourse[] = [
     ],
     borrador: false,
   },
+  {
+    slug: "tutores-socraticos-ia",
+    category: "IA en Docencia y Contenidos",
+    title: "Tutores Socráticos con IA para Enseñar a Pensar",
+    banner: "/banners/tutores-socraticos-ia.jpg",
+    purpose:
+      "Asistentes que no dan la respuesta: preguntan, piden justificar y ofrecen pistas graduadas. Se arman en la herramienta que tenga tu institución, como Claude, Gemini, Gemini Notebook o Copilot, y se llevan al aula con su guía de uso.",
+    deliverable: "Tutor socrático para un tema de tu materia, probado y con su guía de uso.",
+    rationale:
+      "Una IA que da la respuesta hace que el estudiante aprenda menos. Un tutor bien instruido sostiene el esfuerzo de pensar y muestra al docente dónde se traba cada estudiante.",
+    audience: "Docentes de todos los niveles que quieren que sus estudiantes usen la IA para practicar y pensar, no para copiar.",
+    objective:
+      "Diseñar, construir y probar un tutor socrático con IA para un tema de la propia materia e integrarlo a una clase con su consigna y su guía de uso.",
+    modules: [
+      ["Un tutor que pregunta en lugar de responder", "Por qué ayuda a aprender, para qué temas conviene y la ficha del tutor."],
+      ["Las instrucciones del tutor", "Las seis partes, las situaciones difíciles y dónde se guardan en cada herramienta."],
+      ["Construir el tutor y ponerlo a prueba", "Compartirlo con un enlace y probarlo con cinco estudiantes simulados."],
+      ["Llevar el tutor al aula", "Consigna, guía de uso, privacidad y mejora con las conversaciones."],
+    ],
+    borrador: true,
+  },
 ];

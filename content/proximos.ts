@@ -26,13 +26,6 @@ export const PROXIMOS: ProximoCurso[] = [
     deliverable: "Proyecto de innovación institucional con plan de implementación, indicadores y estrategia de comunicación.",
   },
   {
-    title: "Tutores Socráticos con IA para Enseñar a Pensar",
-    category: "IA en Docencia y Contenidos",
-    summary:
-      "Asistentes que no dan la respuesta: preguntan, piden justificar y ofrecen pistas graduadas. Se arman en la herramienta que tenga tu institución, con GPT personalizados de ChatGPT, proyectos de Claude, Gems de Gemini, agentes de Copilot o NotebookLM.",
-    deliverable: "Tutor socrático para un tema de tu materia, probado con estudiantes y con su guía de uso.",
-  },
-  {
     title: "Integración de la IA con los Modelos TPACK y SAMR",
     category: "IA en Docencia y Contenidos",
     summary:
