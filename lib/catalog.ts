@@ -1,5 +1,5 @@
 import "server-only";
-import { and, asc, eq, inArray } from "drizzle-orm";
+import { and, asc, eq, gt, inArray, isNull, or } from "drizzle-orm";
 import { db, schema } from "./db";
 import type { Course, CourseModule } from "./db/schema";
 
@@ -40,7 +40,10 @@ export async function getCoursesBySlugs(slugs: string[]) {
 }
 
 export async function getActivePromos(): Promise<Record<string, number>> {
-  const rows = await db.select().from(promoCodes).where(eq(promoCodes.active, true));
+  const rows = await db
+    .select()
+    .from(promoCodes)
+    .where(and(eq(promoCodes.active, true), or(isNull(promoCodes.expiresAt), gt(promoCodes.expiresAt, new Date()))));
   return Object.fromEntries(rows.map((r) => [r.code, Number(r.rate)]));
 }
 

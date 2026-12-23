@@ -10,6 +10,7 @@ import Link from "next/link";
 import AltaForm from "./AltaForm";
 import NuevoEnlace from "./NuevoEnlace";
 import ExtenderAcceso from "./ExtenderAcceso";
+import { EliminarEstudiante, QuitarInscripcion } from "./Borrar";
 import { accesoHasta, estadoAcceso } from "@/lib/campus/vigencia";
 
 export const dynamic = "force-dynamic";
@@ -137,6 +138,7 @@ export default async function Admin() {
                                     <span className={`block ${est === "vencido" ? "font-semibold text-red-700" : est === "por-vencer" ? "font-semibold text-amber-700" : "text-slate-500"}`}>
                                       {est === "vencido" ? "Acceso vencido el" : "Acceso hasta el"} {fecha(hasta)}
                                       <ExtenderAcceso enrollmentId={e.id} />
+                                      <QuitarInscripcion id={e.id} curso={c.title} nombre={s.name} />
                                     </span>
                                   );
                                 })()}
@@ -148,6 +150,7 @@ export default async function Admin() {
                     <td className="px-4 py-3 text-xs">
                       <p className="mb-1 text-slate-600">{s.passwordHash ? "Cuenta activa" : "Sin activar"}</p>
                       <NuevoEnlace userId={s.id} />
+                      <EliminarEstudiante id={s.id} nombre={s.name} correo={s.email} />
                     </td>
                   </tr>
                 ))}

@@ -13,6 +13,8 @@ type Cart = {
 
 const CartContext = createContext<Cart | null>(null);
 const KEY = "diaria_carrito";
+/** Código de descuento guardado en el navegador (lo aplica el carrito). */
+export const CODIGO_KEY = "diaria_codigo";
 
 export function CartProvider({ children }: { children: React.ReactNode }) {
   const [slugs, setSlugs] = useState<string[]>([]);
@@ -34,6 +36,15 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         localStorage.setItem(KEY, JSON.stringify(next));
       } catch {}
       url.searchParams.delete("cursos");
+      window.history.replaceState(null, "", url.pathname + url.search);
+    }
+    // Enlace de difusión: cualquier página con ?codigo=DIARIA30 deja el código guardado para el carrito
+    const codigo = (url.searchParams.get("codigo") || "").trim().toUpperCase();
+    if (/^[A-Z0-9-]{3,40}$/.test(codigo)) {
+      try {
+        localStorage.setItem(CODIGO_KEY, codigo);
+      } catch {}
+      url.searchParams.delete("codigo");
       window.history.replaceState(null, "", url.pathname + url.search);
     }
     setSlugs(next);

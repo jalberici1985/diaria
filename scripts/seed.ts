@@ -1,5 +1,6 @@
 // Carga inicial: los cursos y el código de prueba. Se puede correr más de una vez.
 import { drizzle } from "drizzle-orm/postgres-js";
+import { PROMOS } from "../content/promos";
 import { eq, sql } from "drizzle-orm";
 import postgres from "postgres";
 import * as schema from "../lib/db/schema";
@@ -53,6 +54,10 @@ export async function cargarCursos(db: Db) {
       .values(c.modules.map(([title, summary], position) => ({ courseId: row.id, position, title, summary })));
   }
   await db.insert(schema.promoCodes).values({ code: "BIENVENIDA10", rate: "0.10" }).onConflictDoNothing();
+  for (const p of PROMOS) {
+    const v = { rate: p.rate.toFixed(3), active: p.activo ?? true, expiresAt: p.hasta ? new Date(p.hasta) : null };
+    await db.insert(schema.promoCodes).values({ code: p.code, ...v }).onConflictDoUpdate({ target: schema.promoCodes.code, set: v });
+  }
   console.log(`Cargados ${SEED_COURSES.length} cursos.`);
 }
 

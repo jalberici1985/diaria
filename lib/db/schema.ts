@@ -51,6 +51,8 @@ export const promoCodes = pgTable("promo_codes", {
   /** Porcentaje de descuento, por ejemplo 0.10 */
   rate: numeric("rate", { precision: 4, scale: 3 }).notNull(),
   active: boolean("active").notNull().default(true),
+  /** Hasta cuándo vale (vacío: sin vencimiento) */
+  expiresAt: timestamp("expires_at", { withTimezone: true }),
 }).enableRLS();
 
 // ---------- Campus (fase 2) ----------
