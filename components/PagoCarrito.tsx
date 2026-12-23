@@ -4,7 +4,7 @@ import { useState, useTransition } from "react";
 import { iniciarPagoMP, iniciarPagoPayPal, type InicioPago } from "@/app/carrito/acciones";
 import { formatUsd } from "@/lib/pricing";
 import { EMAIL } from "@/lib/site";
-import { pixel } from "@/lib/pixel";
+import { pixel, PIXEL_ID } from "@/lib/pixel";
 
 type Props = { slugs: string[]; promo: string; activo: boolean; activoUsd: boolean; totalUsd: number; totalArs: number };
 
@@ -84,6 +84,15 @@ export default function PagoCarrito({ slugs, promo, activo, activoUsd, totalUsd,
           .
         </span>
       </label>
+      {PIXEL_ID && (
+        <p className="-mt-1 text-xs text-slate-500">
+          Este sitio usa el píxel de Meta para medir sus anuncios. Más información en{" "}
+          <Link href="/privacidad" className="underline">
+            Privacidad
+          </Link>
+          .
+        </p>
+      )}
       {activo && (
         <button
           disabled={pending || !acepto}

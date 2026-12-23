@@ -27,7 +27,7 @@ const SECCIONES: { t: string; p: React.ReactNode }[] = [
   },
   {
     t: "6. Cookies",
-    p: "Usamos una cookie técnica para mantener la sesión en el campus y el almacenamiento del navegador para recordar el carrito. Además, solo si lo aceptás en el aviso de cookies, usamos el píxel de Meta (Facebook e Instagram), que registra qué páginas del sitio visitás, si agregás cursos al carrito o completás una compra, para medir el resultado de nuestros anuncios y mostrarlos a personas con intereses parecidos. No se usa dentro del campus y no le enviamos a Meta tu nombre ni tu correo. Podés cambiar tu elección en cualquier momento desde «Cookies», al pie de cada página. Meta trata esos datos según su propia política de privacidad.",
+    p: "Usamos una cookie técnica para mantener la sesión en el campus y el almacenamiento del navegador para recordar el carrito. Además usamos el píxel de Meta (Facebook e Instagram), que registra qué páginas del sitio visitás, si agregás cursos al carrito o completás una compra, para medir el resultado de nuestros anuncios y mostrarlos a personas con intereses parecidos. No se usa dentro del campus y no le enviamos a Meta tu nombre ni tu correo. Si no querés que se registre, podés bloquearlo desde la configuración de tu navegador o desde la configuración de anuncios de tu cuenta de Facebook o Instagram. Meta trata esos datos según su propia política de privacidad.",
   },
   {
     t: "7. Derechos sobre los datos",

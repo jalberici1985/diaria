@@ -1,12 +1,7 @@
 // Píxel de Meta (Facebook e Instagram): mide visitas y compras que vienen de los anuncios.
-// Solo se carga si NEXT_PUBLIC_META_PIXEL_ID está cargada en Vercel y la persona aceptó las cookies de medición.
-// Nunca en el campus.
+// Solo se carga si NEXT_PUBLIC_META_PIXEL_ID está cargada en Vercel. Nunca en el campus.
 
 export const PIXEL_ID = /^\d{6,20}$/.test(process.env.NEXT_PUBLIC_META_PIXEL_ID ?? "") ? process.env.NEXT_PUBLIC_META_PIXEL_ID! : null;
-
-/** Elección guardada en el navegador: "si", "no" o null (todavía no eligió). */
-export const CONSENTIMIENTO = "diaria_cookies";
-export const EVENTO_CONSENTIMIENTO = "diaria:cookies";
 
 type Fbq = (...args: unknown[]) => void;
 

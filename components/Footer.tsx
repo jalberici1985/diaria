@@ -2,7 +2,6 @@ import Link from "next/link";
 import Logo from "./Logo";
 import { NAV } from "@/lib/nav";
 import IconoLinkedIn from "@/components/IconoLinkedIn";
-import PreferenciasCookies from "@/components/PreferenciasCookies";
 import { EMAIL, INSTAGRAM, INSTAGRAM_URL, LINKEDIN_URL } from "@/lib/site";
 
 export default function Footer() {
@@ -22,7 +21,6 @@ export default function Footer() {
             ))}
             <Link href="/terminos" className="hover:text-white">Términos y Condiciones</Link>
             <Link href="/privacidad" className="hover:text-white">Privacidad</Link>
-            <PreferenciasCookies />
             <Link href="/certificados" className="hover:text-white">Verificar certificado</Link>
             <Link href="/arrepentimiento" className="rounded-full border border-white/60 px-3 py-0.5 text-white hover:bg-white hover:text-navy">
               Botón de arrepentimiento
