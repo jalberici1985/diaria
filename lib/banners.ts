@@ -2,6 +2,7 @@
 // Claude, Gemini y Power BI: abajo, así se ve el logo de la herramienta.
 // Diseño: sin los logos de Moodle y Classroom (están en el tercio inferior), con la pantalla a la vista.
 //   El porcentaje cambia con el ancho porque en celular la franja es más alta.
+// IA desde Cero y Tutores (40 %): apenas arriba del centro, para que la barra y la burbuja no toquen el borde.
 // Simulación: arriba, para que se vea la cara del simulador. Pacientes virtuales (15 %) y Herramientas (30 %):
 //   arriba del centro, para que entren el visor y el corazón, y el micrófono. Los demás, al centro.
 export const posicionBanner = (banner: string) => {
@@ -9,6 +10,7 @@ export const posicionBanner = (banner: string) => {
   if (/simulacion/.test(banner)) return "object-[50%_8%]";
   if (/pacientes-virtuales/.test(banner)) return "object-[50%_15%]";
   if (/herramientas-ia/.test(banner)) return "object-[50%_30%]";
+  if (/ia-desde-cero|tutores-socraticos/.test(banner)) return "object-[50%_40%]";
   if (/claude|gemini|power-bi/.test(banner)) return "object-bottom";
   return "object-center";
 };
