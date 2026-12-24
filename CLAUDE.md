@@ -13,7 +13,7 @@ Academia de formación docente en línea (Argentina). El sitio es este proyecto 
 - Comandos: `npm run dev`, `npm test`, `npm run db:generate`, `npm run db:migrate`, `npm run db:seed`.
 
 ## Identidad
-- Nombre: DIARIA. Slogan: "Capacitación docente" (debajo del nombre en el logo).
+- Nombre: DIARIA. Slogan: "Capacitación" (debajo del nombre en el logo, desde el 24/12/2026; antes «Capacitación docente»). Las imágenes del logo en `public/brand/` se regeneraron con el slogan nuevo; los videos, podcasts y piezas de Instagram ya producidos siguen con el anterior.
 - Tipografía: Plus Jakarta Sans. Excepción: los nombres de los cursos y la frase inicial de la portada usan Source Serif 4 (`font-display`). Nada más usa esa tipografía.
 - Nombres de los cursos: siempre dentro del recuadro verde #315242 (componente `CourseTitle`).
 - Logo: componente `components/Logo.tsx` (isotipo de cuatro bloques con calendario, verdes de la marca). Archivos en `public/brand/`.
@@ -48,6 +48,9 @@ Los cursos 6 a 8 se publicaron en diciembre 2026 (antes de abrir la inscripción
 (Orden del catálogo = orden en `content/courses.ts`, aprobado por el director el 24/12/2026: IA desde Cero, Tutores Socráticos, Claude, Gemini Notebook, Power BI, Herramientas de video y audio, Evaluación, Diseño de cursos virtuales, Apuntes y gestión bibliográfica, Tesis, Simulación clínica y Pacientes virtuales. La lista muestra de a 15, 30 o todos.)
 Categorías (4, desde el 24/12/2026, `CATEGORIES`): Herramientas de IA (IA desde Cero, Claude, Gemini, Herramientas de video y audio), Enseñanza, Evaluación y Gestión (Tutores, Power BI, Evaluación, Diseño), Investigación Académica (Apuntes, Tesis) y Educación en Salud (Simulación, Pacientes). Los cursos de «Próximamente» usan las mismas.
 11 y 12. IA desde Cero: Primeros Pasos Prácticos y Tutores Socráticos con IA para Enseñar a Pensar, publicados el 24/12/2026 con videos, podcasts, láminas y banners (encuadre 40 % en `lib/banners.ts`).
+
+Portada (rediseño aprobado el 24/12/2026, igual en celular, tablet y PC): franja de arriba (`HeroCarousel`) con la foto de docentes de fondo, oscurecida, y botones «Ver cursos» (#cursos) y «¿Cómo funciona?» (#preguntas) → «Cursos disponibles» (`components/CatalogoPortada.tsx` + `CatalogoNavegable.tsx`): buscador, áreas como botones, carrusel con todos los cursos (se desliza con el dedo; en PC 4 por vez con flechas; tarjeta con banner, área, «NUEVO» según `CURSOS_NUEVOS`, título, precio, «Ver curso» y carrito en ícono) y «Explorá por área» con fichas chicas y precio (en el celular 3 por área y «Mostrar N más») → «Próximamente» compacto (`ProximosCursos compacto`). La lista completa con propósito y «Lo que vas a construir» sigue en `/cursos`.
+Módulos del campus: entre paso y paso, una línea con un rombito (`Separador`), y «Paso N» en negrita.
 
 ## Comercio
 - $25.000 ARS por curso; desde el exterior, precio fijo US$ 15 por curso (aprox. ARS 25.000 ÷ 1.630; no se actualiza solo con el tipo de cambio). Cada curso puede tener precio propio con `priceArs` y `priceUsd` en `content/courses.ts` (el precio en dólares admite centavos). Compra real de prueba hecha el 20/12/2026 (Mercado Pago y PayPal, con el curso de Claude a $150 y US$ 0,30; el mínimo de Mercado Pago en Argentina es $100).
