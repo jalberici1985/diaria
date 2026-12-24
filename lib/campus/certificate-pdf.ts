@@ -75,7 +75,7 @@ export function wrap(font: PDFFont, text: string, size: number, width: number) {
 export async function certificatePdf(c: CertData) {
   const pdf = await PDFDocument.create();
   pdf.setTitle(`Certificado DIARIA – ${c.courseTitle}`);
-  pdf.setAuthor("DIARIA – Capacitación docente");
+  pdf.setAuthor("DIARIA – Capacitación");
   const page = pdf.addPage([842, 595]); // A4 apaisado
   const { width: W, height: H } = page.getSize();
   const sans = await pdf.embedFont(StandardFonts.Helvetica);
@@ -114,7 +114,7 @@ export async function certificatePdf(c: CertData) {
   page.drawText("DIAR", { x: lx + 2 * s + g + 12, y: ly + 15, size: 22, font: sansB, color: NAVY });
   const wDiar = sansB.widthOfTextAtSize("DIAR", 22);
   page.drawText("IA", { x: lx + 2 * s + g + 12 + wDiar, y: ly + 15, size: 22, font: sansB, color: BRAND });
-  page.drawText("CAPACITACIÓN DOCENTE", { x: lx + 2 * s + g + 12, y: ly + 1, size: 7.5, font: sans, color: TEXTO });
+  page.drawText("CAPACITACIÓN", { x: lx + 2 * s + g + 12, y: ly + 1, size: 7.5, font: sans, color: TEXTO });
 
   // bloques de la marca, arriba a la derecha
   const bx = W - 74 - 2 * s - g, by = ly;

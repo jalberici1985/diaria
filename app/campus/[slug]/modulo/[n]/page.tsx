@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import CampusBar from "@/components/campus/CampusBar";
@@ -166,8 +167,14 @@ export default async function ModulePage({ params }: { params: Promise<{ slug: s
                 </p>
               </header>
 
-              {steps.map((s, i) => paso(s, i + 1))}
+              {steps.map((s, i) => (
+                <Fragment key={s.kind}>
+                  {i > 0 && <Separador />}
+                  {paso(s, i + 1)}
+                </Fragment>
+              ))}
 
+              <Separador />
               <article id={quizKey} className="scroll-mt-24 rounded-2xl border-2 border-brand/30 bg-white p-5 sm:p-6">
                 <BannerCampus imagen="evaluacion" marca={false} centrado texto={`Evaluación del módulo ${n}`} className="mb-5" />
                 <Encabezado icono="✅" texto={`Paso ${steps.length + 1} · Cierre del módulo · 5 preguntas · se aprueba con 3`} />
@@ -189,7 +196,12 @@ export default async function ModulePage({ params }: { params: Promise<{ slug: s
                 <p className="flex items-center gap-2 text-sm font-bold text-brand">
                   <span aria-hidden>✨</span>Optativo · para seguir aprendiendo
                 </p>
-                {extra.map((s, i) => paso(s, steps.length + 2 + i))}
+                {extra.map((s, i) => (
+                  <Fragment key={s.kind}>
+                    {i > 0 && <Separador />}
+                    {paso(s, steps.length + 2 + i)}
+                  </Fragment>
+                ))}
 
                 {mod.bibliografia.length > 0 && (
                   <section className="rounded-2xl border border-line bg-white p-5 sm:p-6">
@@ -257,12 +269,32 @@ export default async function ModulePage({ params }: { params: Promise<{ slug: s
 }
 
 function Encabezado({ icono, texto }: { icono: string; texto: string }) {
+  // «Paso N» va en negrita y más oscuro; el resto del rótulo, como antes.
+  const m = texto.match(/^(Paso \d+)( · .*)?$/);
   return (
     <p className="mb-1 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-slate-500">
       <span aria-hidden className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-base shadow-sm ring-1 ring-line">
         {icono}
       </span>
-      {texto}
+      {m ? (
+        <span>
+          <strong className="font-extrabold text-navy">{m[1]}</strong>
+          {m[2]}
+        </span>
+      ) : (
+        texto
+      )}
     </p>
+  );
+}
+
+/** Línea que separa un paso del siguiente. */
+function Separador() {
+  return (
+    <div aria-hidden className="flex items-center gap-3 px-2">
+      <span className="h-px flex-1 bg-sage/60" />
+      <span className="h-2 w-2 rotate-45 rounded-[2px] bg-sage" />
+      <span className="h-px flex-1 bg-sage/60" />
+    </div>
   );
 }

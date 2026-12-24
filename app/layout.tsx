@@ -21,7 +21,7 @@ const display = Source_Serif_4({
 });
 
 export const metadata: Metadata = {
-  title: { default: "DIARIA — Capacitación docente", template: "%s · DIARIA" },
+  title: { default: "DIARIA — Capacitación", template: "%s · DIARIA" },
   description:
     "Formación docente continua en línea: herramientas digitales, inteligencia artificial e innovación aplicadas a la práctica docente.",
   metadataBase: new URL(SITE_URL),

@@ -1,7 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
-import Catalog from "@/components/Catalog";
-import Logo from "@/components/Logo";
+import CatalogoPortada from "@/components/CatalogoPortada";
 import Faq from "@/components/Faq";
 import HeroCarousel from "@/components/HeroCarousel";
 import ProximosCursos from "@/components/ProximosCursos";
@@ -20,33 +18,21 @@ export default function Inicio() {
     <>
       <HeroCarousel />
 
-      <div className="mx-auto max-w-6xl px-4 pt-6">
-        <div className="relative aspect-[21/9] overflow-hidden rounded-2xl border border-line bg-mint lg:aspect-[4/1]">
-          <Image
-            src="/banners/portada.jpg"
-            alt="Docentes trabajando alrededor de una mesa en una sala de profesores"
-            fill
-            priority
-            sizes="(min-width:1152px) 1120px, 100vw"
-            className="object-cover lg:object-[50%_33%]"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/55 to-transparent"
-          />
-          <div className="absolute bottom-2 left-2 origin-bottom-left scale-[0.68] [filter:drop-shadow(0_1px_3px_rgba(0,0,0,0.55))] sm:bottom-5 sm:left-5 sm:scale-100">
-            <Logo variant="dark" />
+      <section id="cursos" className="scroll-mt-20 pt-6 pb-8">
+        <div className="mx-auto flex max-w-6xl items-end justify-between gap-3 px-4 pb-3">
+          <div>
+            <span className="block text-xs font-semibold text-brand">Oferta académica</span>
+            <h2 className="text-xl font-bold text-navy sm:text-2xl">Cursos disponibles</h2>
+            <p className="text-xs text-slate-500 sm:hidden">Deslizá para ver todos los cursos</p>
           </div>
+          <Link href="/cursos" className="shrink-0 text-sm font-bold text-brand hover:text-navy">
+            Ver la lista completa →
+          </Link>
         </div>
-      </div>
-
-      <section className="mx-auto max-w-6xl px-4 pt-7 pb-8">
-        <span className="block text-xs font-semibold text-brand">Oferta académica</span>
-        <h2 className="mb-4 text-xl font-bold text-navy sm:text-2xl">Cursos disponibles</h2>
-        <Catalog />
+        <CatalogoPortada />
       </section>
 
-      <ProximosCursos />
+      <ProximosCursos compacto />
 
       <section className="border-t border-line bg-white px-4 py-7">
         <div className="mx-auto grid max-w-4xl grid-cols-2 gap-4 sm:grid-cols-3">
@@ -101,7 +87,7 @@ export default function Inicio() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-8">
+      <section id="preguntas" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-8">
         <div className="max-w-3xl">
           <span className="block text-xs font-semibold text-brand">Preguntas frecuentes</span>
           <h2 className="mb-4 text-xl font-bold text-navy sm:text-2xl">Cómo funciona</h2>

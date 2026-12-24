@@ -25,7 +25,7 @@ function Diapositiva({ s }: { s: Slide }) {
     case "portada":
       return (
         <div className="flex h-full min-h-56 flex-col justify-center gap-4 rounded-2xl bg-navy p-6 text-white sm:p-10">
-          <p className="text-xs font-semibold uppercase tracking-widest text-mint/80">DIARIA · Capacitación docente</p>
+          <p className="text-xs font-semibold uppercase tracking-widest text-mint/80">DIARIA · Capacitación</p>
           <p className="text-2xl font-extrabold leading-tight sm:text-4xl">{s.titulo}</p>
           {s.bajada && <p className="text-base text-mint sm:text-lg">{s.bajada}</p>}
         </div>

@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Política de privacidad" };
 const SECCIONES: { t: string; p: React.ReactNode }[] = [
   {
     t: "1. Responsable",
-    p: `El responsable de los datos personales que se recogen en este sitio es DIARIA – Capacitación docente. Consultas sobre privacidad: ${EMAIL}.`,
+    p: `El responsable de los datos personales que se recogen en este sitio es DIARIA – Capacitación. Consultas sobre privacidad: ${EMAIL}.`,
   },
   {
     t: "2. Qué datos recogemos",

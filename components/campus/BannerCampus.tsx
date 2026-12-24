@@ -13,7 +13,7 @@ export function bannerModulo(n: number): BannerCampusImagen {
 }
 
 /**
- * marca: muestra «DIARIA · Capacitación docente» (no hace falta donde ya hay un banner arriba en la misma página).
+ * marca: muestra «DIARIA · Capacitación» (no hace falta donde ya hay un banner arriba en la misma página).
  * centrado: texto al centro y velo parejo (evaluaciones), para distinguirlo del banner de apertura.
  * arriba / abajo: líneas más chicas sobre y bajo el texto principal (nombre del curso y título del módulo).
  */
@@ -55,7 +55,7 @@ export default function BannerCampus({
         {marca && (
           <p className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-mint/85 sm:text-xs">
             <Isotipo variant="dark" className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-            DIARIA · Capacitación docente
+            DIARIA · Capacitación
           </p>
         )}
         {arriba && <p className="line-clamp-1 text-xs font-semibold text-mint/90 sm:text-sm">{arriba}</p>}

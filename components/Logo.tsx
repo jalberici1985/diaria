@@ -43,8 +43,8 @@ export default function Logo({ variant = "light", slogan = true, className = "",
           </span>
         </span>
         {slogan && (
-          <span className={`${sloganClassName} mt-[10px] whitespace-nowrap text-[0.58rem] font-semibold uppercase tracking-[0.06em] sm:tracking-[0.14em] ${dark ? "text-mint/90" : "text-brand"}`}>
-            Capacitación docente
+          <span className={`${sloganClassName} mt-[10px] whitespace-nowrap text-[0.58rem] font-semibold uppercase tracking-[0.2em] ${dark ? "text-mint/90" : "text-brand"}`}>
+            Capacitación
           </span>
         )}
       </span>

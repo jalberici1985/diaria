@@ -30,7 +30,7 @@ Si el enlace venció o olvidaste tu contraseña, pedí uno nuevo en ${d.siteUrl}
 Si necesitás la factura a nombre de una empresa o institución, escribinos a ${EMAIL}.
 
 Saludos cordiales,
-Equipo de DIARIA · Capacitación docente
+Equipo de DIARIA · Capacitación
 ${d.siteUrl}`;
 }
 

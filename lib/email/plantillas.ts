@@ -12,7 +12,7 @@ export const boton = (href: string, texto: string) =>
   `<p style="margin:0 0 8px"><a href="${esc(href)}" style="display:inline-block;background:#3B5948;color:#fff;text-decoration:none;font-weight:bold;padding:12px 22px;border-radius:999px">${esc(texto)}</a></p>`;
 
 export const firmaTexto = (siteUrl: string) => `Saludos cordiales,
-Equipo de DIARIA · Capacitación docente
+Equipo de DIARIA · Capacitación
 ${siteUrl}`;
 
 /** Encabezado verde, cuerpo blanco y pie con el aviso legal. */
@@ -20,7 +20,7 @@ export function marco(cuerpo: string) {
   return `<!doctype html><html lang="es"><body style="margin:0;background:#F5F6F5;font-family:Helvetica,Arial,sans-serif;color:#1F3A2E">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F5F6F5;padding:24px 0"><tr><td align="center">
 <table role="presentation" width="560" cellpadding="0" cellspacing="0" style="max-width:560px;width:100%;background:#fff;border:1px solid #E2E6E4;border-radius:12px;overflow:hidden">
-<tr><td style="background:#1F3A2E;padding:20px 28px;color:#fff"><img src="${LOGO}" width="195" height="45" alt="DIARIA · Capacitación docente" style="display:block;border:0;width:195px;height:45px;color:#fff;font-size:18px;font-weight:bold"></td></tr>
+<tr><td style="background:#1F3A2E;padding:20px 28px;color:#fff"><img src="${LOGO}" width="195" height="45" alt="DIARIA · Capacitación" style="display:block;border:0;width:195px;height:45px;color:#fff;font-size:18px;font-weight:bold"></td></tr>
 <tr><td style="padding:28px">
 ${cuerpo}
 <p style="margin:20px 0 0">Saludos cordiales,<br><strong>Equipo de DIARIA</strong></p>

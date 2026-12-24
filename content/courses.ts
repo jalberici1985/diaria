@@ -8,6 +8,9 @@ export const CATEGORIES = [
   "Educación en Salud",
 ] as const;
 
+/** Cursos con el cartel «NUEVO» en el carrusel y en las fichas de la portada. */
+export const CURSOS_NUEVOS: string[] = ["ia-desde-cero", "tutores-socraticos-ia"];
+
 export const ACCREDITATION =
   "Certificado digital de aprobación emitido por DIARIA tras la entrega del producto final y la evaluación final, con código de verificación. Formación continua no conducente a título oficial (Leyes N° 26.206 y N° 24.521).";
 

@@ -44,7 +44,7 @@ export function notebookSource(courseTitle: string, n: number, mod: Module, step
   const repaso = mod.steps.find((s) => s.kind === "repaso");
   const practica = mod.steps.find((s) => s.kind === "practica");
   const parts = [
-    `DIARIA · Capacitación docente`,
+    `DIARIA · Capacitación`,
     `Curso: ${courseTitle}`,
     `Módulo ${n}: ${mod.title}`,
     `Objetivo del módulo: ${mod.goal}`,
@@ -75,7 +75,7 @@ export function notebookInstructions(n: number, mod: Module, step: Audiovisual) 
       `Generá un video explicativo de ${step.minutes} a ${step.minutes + 2} minutos sobre el módulo ${n}: "${mod.title}".`,
       `Objetivo: que quien lo mire pueda ${mod.goal.charAt(0).toLowerCase()}${mod.goal.slice(1)}`,
       ...comun,
-      `La primera diapositiva es la portada y su título es exactamente "Módulo ${n}: ${mod.title}", sin cambiarlo, traducirlo ni agregarle palabras. Debajo, en letra más chica: "DIARIA · Capacitación docente".`,
+      `La primera diapositiva es la portada y su título es exactamente "Módulo ${n}: ${mod.title}", sin cambiarlo, traducirlo ni agregarle palabras. Debajo, en letra más chica: "DIARIA · Capacitación".`,
       `Estilo visual: sobrio y profesional, fondos claros con verdes oscuros, esquemas y tablas simples. Sin imágenes de personas, sin cerebros digitales ni efectos de neón.`,
       `Todo el texto que aparezca en pantalla tiene que estar en español: títulos, rótulos, esquemas e imágenes. Nada de texto en inglés ni de letras sin sentido de fondo o dentro de las imágenes.`,
       `Usá imágenes sin texto incorporado: íconos, formas y esquemas simples. Si una imagen necesita un rótulo, escribilo como texto aparte, en español.`,
@@ -87,7 +87,7 @@ export function notebookInstructions(n: number, mod: Module, step: Audiovisual) 
     `Generá un resumen en audio, en formato de conversación entre dos voces, de ${step.minutes} a ${step.minutes + 4} minutos, sobre el módulo ${n}: "${mod.title}".`,
     `Objetivo: que quien lo escuche pueda ${mod.goal.charAt(0).toLowerCase()}${mod.goal.slice(1)}`,
     ...comun,
-    `Empezá presentando el episodio con estas palabras exactas: "DIARIA, Capacitación docente. Módulo ${n}: ${mod.title}". Recién después arrancá la conversación.`,
+    `Empezá presentando el episodio con estas palabras exactas: "DIARIA, Capacitación. Módulo ${n}: ${mod.title}". Recién después arrancá la conversación.`,
     `Que una voz plantee las dudas típicas de un docente y la otra las responda con ejemplos concretos de clase.`,
     `Cerrá con un repaso de tres ideas centrales y con la invitación a hacer la práctica del módulo.`,
   ].join("\n");
