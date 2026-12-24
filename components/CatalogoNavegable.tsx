@@ -128,9 +128,9 @@ export default function CatalogoNavegable({ cursos, categorias }: { cursos: Curs
                     </Link>
                   </h3>
                   <p className="mt-2 text-xs text-slate-500">{c.duration} · En línea · Con certificado</p>
-                  <p className="mt-1.5 flex items-baseline gap-2">
+                  <p className="mt-1.5 flex flex-col leading-tight">
                     <span className="text-lg font-extrabold text-navy">{c.ars}</span>
-                    <span className="text-xs text-slate-500">{c.usd}</span>
+                    <span className="mt-0.5 text-[0.7rem] text-slate-500">{c.usd} · pago desde el exterior</span>
                   </p>
                   <div className="mt-auto flex gap-2 pt-3">
                     <Link
@@ -211,9 +211,8 @@ export default function CatalogoNavegable({ cursos, categorias }: { cursos: Curs
                             {c.nuevo && <span className="ml-1.5 rounded bg-[#C3E3CF] px-1.5 py-px text-[0.6rem] font-extrabold tracking-wider text-navy">NUEVO</span>}
                           </span>
                           <span className="mt-0.5 block text-sm leading-snug font-bold text-navy">{c.title}</span>
-                          <span className="mt-1 block text-xs font-bold text-brand">
-                            {c.ars} · {c.usd}
-                          </span>
+                          <span className="mt-1 block text-xs leading-tight font-bold text-brand">{c.ars}</span>
+                          <span className="block text-[0.68rem] leading-tight text-slate-500">{c.usd} · desde el exterior</span>
                         </span>
                         <span aria-hidden className="text-xl text-sage transition group-hover:translate-x-0.5 group-hover:text-brand">
                           ›

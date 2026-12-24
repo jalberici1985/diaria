@@ -13,7 +13,7 @@ export default async function CatalogoPortada() {
     category: c.category,
     banner: c.banner,
     duration: c.duration,
-    ars: formatArs(c.priceArs).replace(" ARS", ""),
+    ars: formatArs(c.priceArs),
     usd: formatUsd(c.priceUsd),
     nuevo: CURSOS_NUEVOS.includes(c.slug),
     text: [c.title, c.category, c.purpose, c.deliverable, ...c.modules.map((m) => m.title)].join(" ").toLowerCase(),
