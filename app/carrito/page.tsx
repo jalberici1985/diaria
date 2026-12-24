@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { useCart } from "@/components/CartProvider";
+import { CODIGO_KEY, useCart } from "@/components/CartProvider";
 import { BULK_MIN_ITEMS, BULK_RATE, formatArs, formatUsd, type Quote } from "@/lib/pricing";
 import PagoCarrito from "@/components/PagoCarrito";
 import { EMAIL } from "@/lib/site";
@@ -12,6 +12,20 @@ export default function Carrito() {
   const { slugs, remove } = useCart();
   const [code, setCode] = useState("");
   const [applied, setApplied] = useState("");
+  const [abierto, setAbierto] = useState(false);
+
+  // código guardado (de un enlace con ?codigo=… o de una visita anterior): se aplica solo
+  useEffect(() => {
+    try {
+      const deUrl = (new URL(window.location.href).searchParams.get("codigo") || "").trim().toUpperCase();
+      const c = /^[A-Z0-9-]{3,40}$/.test(deUrl) ? deUrl : localStorage.getItem(CODIGO_KEY);
+      if (c) {
+        setCode(c);
+        setApplied(c);
+        setAbierto(true);
+      }
+    } catch {}
+  }, []);
   const [q, setQ] = useState<(Quote & { pagoArs?: boolean; pagoUsd?: boolean }) | null>(null);
 
   useEffect(() => {
@@ -22,7 +36,14 @@ export default function Carrito() {
       body: JSON.stringify({ slugs, code: applied }),
     })
       .then((r) => r.json())
-      .then((d) => live && setQ(d))
+      .then((d) => {
+        if (!live) return;
+        setQ(d);
+        try {
+          if (d?.promoCode) localStorage.setItem(CODIGO_KEY, d.promoCode);
+          else if (d?.promoInvalid) localStorage.removeItem(CODIGO_KEY);
+        } catch {}
+      })
       .catch(() => live && setQ(null));
     return () => {
       live = false;
@@ -118,7 +139,16 @@ export default function Carrito() {
                 </Link>
               )}
             </div>
-            <form
+            {!abierto ? (
+              <button
+                type="button"
+                onClick={() => setAbierto(true)}
+                className="flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-brand px-3 py-2 text-sm font-semibold text-brand hover:bg-mint"
+              >
+                <span aria-hidden="true">🏷️</span> ¿Tenés un código de descuento?
+              </button>
+            ) : (
+              <form
               className="flex gap-2"
               onSubmit={(e) => {
                 e.preventDefault();
@@ -128,12 +158,19 @@ export default function Carrito() {
               <input
                 value={code}
                 onChange={(e) => setCode(e.target.value)}
-                placeholder="Código promocional"
-                aria-label="Código promocional"
+                placeholder="Código de descuento"
+                aria-label="Código de descuento"
+                autoFocus={!applied}
                 className="min-w-0 flex-1 rounded-xl border border-slate-300 px-3 py-2 text-sm"
               />
               <button className="rounded-xl border border-navy px-3 text-sm font-semibold text-navy">Aplicar</button>
-            </form>
+              </form>
+                        )}
+            {q.promoCode && q.reason === "codigo" && (
+              <p className="text-xs font-semibold text-brand">
+                ✓ Código {q.promoCode} aplicado: {Math.round(q.rate * 100)} % de descuento.
+              </p>
+            )}
             {q.promoInvalid && <p className="text-xs text-rose-600">El código no es válido.</p>}
             {q.promoCode && q.reason === "cantidad" && (
               <p className="text-xs text-slate-500">Los descuentos no se suman: se aplica el mayor.</p>

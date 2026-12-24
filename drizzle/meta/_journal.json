@@ -99,6 +99,13 @@
       "when": 1797904055769,
       "tag": "0013_gastos_iniciales",
       "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1798026986779,
+      "tag": "0014_codigos_vencimiento",
+      "breakpoints": true
     }
   ]
 }

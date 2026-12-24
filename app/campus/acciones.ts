@@ -465,3 +465,28 @@ export async function extenderAcceso(enrollmentId: number) {
     .where(eq(schema.enrollments.id, enrollmentId));
   revalidatePath("/campus/admin", "layout");
 }
+
+/** El administrador quita un curso a un estudiante: borra la inscripción y todo lo hecho en ese curso (avance, entregas, evaluaciones, encuesta y certificado). Las compras quedan en Ventas. */
+export async function quitarInscripcion(enrollmentId: number) {
+  await requireAdmin();
+  const [e] = await db.select().from(schema.enrollments).where(eq(schema.enrollments.id, enrollmentId));
+  if (!e) return;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const de = (t: { userId: any; courseId: any }) => and(eq(t.userId, e.userId), eq(t.courseId, e.courseId));
+  await db.transaction(async (tx) => {
+    await tx.delete(schema.progress).where(de(schema.progress));
+    await tx.delete(schema.quizAttempts).where(de(schema.quizAttempts));
+    await tx.delete(schema.submissions).where(de(schema.submissions));
+    await tx.delete(schema.surveys).where(de(schema.surveys));
+    await tx.delete(schema.certificates).where(de(schema.certificates));
+    await tx.delete(schema.enrollments).where(eq(schema.enrollments.id, enrollmentId));
+  });
+  revalidatePath("/campus/admin", "layout");
+}
+
+/** El administrador elimina a un estudiante con todos sus datos del campus (las compras quedan en Ventas, sin estudiante). Nunca a un administrador. */
+export async function eliminarEstudiante(userId: number) {
+  await requireAdmin();
+  await db.delete(schema.users).where(and(eq(schema.users.id, userId), eq(schema.users.role, "student")));
+  revalidatePath("/campus/admin", "layout");
+}

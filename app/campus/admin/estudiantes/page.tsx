@@ -10,6 +10,7 @@ import Link from "next/link";
 import AltaForm from "./AltaForm";
 import NuevoEnlace from "./NuevoEnlace";
 import ExtenderAcceso from "./ExtenderAcceso";
+import { EliminarEstudiante, QuitarInscripcion } from "./Borrar";
 import { accesoHasta, estadoAcceso } from "@/lib/campus/vigencia";
 
 export const dynamic = "force-dynamic";
@@ -86,15 +87,15 @@ export default async function Admin() {
             </div>
           </div>
           <div className="overflow-hidden rounded-2xl border border-line bg-white">
-            <table className="w-full text-left text-sm">
-              <thead className="bg-mint text-navy">
+            <table className="w-full text-left text-sm max-md:block">
+              <thead className="bg-mint text-navy max-md:hidden">
                 <tr>
                   <th className="px-4 py-2">Estudiante y correo</th>
                   <th className="px-4 py-2">Cursos, avance y fechas</th>
                   <th className="px-4 py-2">Acceso</th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody className="max-md:block">
                 {!students.length && (
                   <tr>
                     <td colSpan={3} className="px-4 py-4 text-slate-500">
@@ -103,14 +104,14 @@ export default async function Admin() {
                   </tr>
                 )}
                 {students.map((s) => (
-                  <tr key={s.id} className="border-t border-line align-top">
-                    <td className="px-4 py-3">
+                  <tr key={s.id} className="border-t border-line align-top max-md:block max-md:py-2">
+                    <td className="px-4 py-3 max-md:block max-md:pb-1">
                       <p className="font-semibold text-navy">{s.name}</p>
-                      <p className="text-xs text-slate-500">{s.email}</p>
+                      <p className="break-all text-xs text-slate-500">{s.email}</p>
                       <p className="text-xs text-slate-500">Alta: {fecha(s.createdAt)}</p>
                     </td>
-                    <td className="px-4 py-3">
-                      <ul className="space-y-1">
+                    <td className="px-4 py-3 max-md:block max-md:py-1">
+                      <ul className="space-y-2">
                         {enr
                           .filter((e) => e.userId === s.id)
                           .map((e) => {
@@ -137,6 +138,7 @@ export default async function Admin() {
                                     <span className={`block ${est === "vencido" ? "font-semibold text-red-700" : est === "por-vencer" ? "font-semibold text-amber-700" : "text-slate-500"}`}>
                                       {est === "vencido" ? "Acceso vencido el" : "Acceso hasta el"} {fecha(hasta)}
                                       <ExtenderAcceso enrollmentId={e.id} />
+                                      <QuitarInscripcion id={e.id} curso={c.title} nombre={s.name} />
                                     </span>
                                   );
                                 })()}
@@ -145,9 +147,10 @@ export default async function Admin() {
                           })}
                       </ul>
                     </td>
-                    <td className="px-4 py-3 text-xs">
+                    <td className="px-4 py-3 text-xs max-md:block max-md:pt-1">
                       <p className="mb-1 text-slate-600">{s.passwordHash ? "Cuenta activa" : "Sin activar"}</p>
                       <NuevoEnlace userId={s.id} />
+                      <EliminarEstudiante id={s.id} nombre={s.name} correo={s.email} />
                     </td>
                   </tr>
                 ))}
