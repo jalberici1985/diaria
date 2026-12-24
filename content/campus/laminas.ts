@@ -62,6 +62,18 @@ export const LAMINAS: Record<string, [string, string, string, string]> = {
     "De la descripción en castellano a una aplicación",
     "Realidad virtual, aumentada y 360° en la formación en salud",
   ],
+  "tutores-socraticos-ia": [
+    "Un tutor que pregunta",
+    "Instrucciones que se sostienen",
+    "Cinco estudiantes de prueba",
+    "El tutor en la clase",
+  ],
+  "ia-desde-cero": [
+    "Pedir bien: las tres partes",
+    "Escribir, resumir y organizar",
+    "La IA en el celular",
+    "Confiar, revisar o consultar",
+  ],
 };
 
 export function lamina(slug: string, n: number) {
