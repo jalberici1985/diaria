@@ -1,6 +1,6 @@
 import FichaGuia from "@/components/FichaGuia";
 import { GUIAS, GUIA_PRECIO_ARS } from "@/lib/guias";
-import { formatArs } from "@/lib/pricing";
+import { BULK_MIN_ITEMS, BULK_RATE, formatArs } from "@/lib/pricing";
 
 export const metadata = {
   title: "Biblioteca",
@@ -18,7 +18,7 @@ export default function Biblioteca() {
           introducción breve y la base teórica del tema y sigue con pasos, ejemplos y una lista de control.
         </p>
         <ul className="mt-4 flex flex-wrap gap-2 text-xs">
-          {[`${formatArs(GUIA_PRECIO_ARS)} cada guía`, "PDF para descargar", "Disponible en tu campus", "Licencia de uso personal"].map((t) => (
+          {[`${formatArs(GUIA_PRECIO_ARS)} cada guía`, `${Math.round(BULK_RATE * 100)}% de descuento llevando ${BULK_MIN_ITEMS}`, "PDF para descargar", "Disponible en tu campus", "Licencia de uso personal"].map((t) => (
             <li key={t} className="rounded-full bg-mint px-3 py-1 font-semibold text-navy">
               {t}
             </li>

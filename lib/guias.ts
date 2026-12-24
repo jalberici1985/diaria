@@ -18,8 +18,8 @@ export type Guia = {
   archivo: string | null;
 };
 
-export const GUIA_PRECIO_ARS = 10000;
-export const GUIA_PRECIO_USD = 6;
+export const GUIA_PRECIO_ARS = 12000;
+export const GUIA_PRECIO_USD = 10;
 /** Prefijo de las guías en el carrito (los cursos van con su slug solo) */
 export const PREFIJO_GUIA = "guia:";
 

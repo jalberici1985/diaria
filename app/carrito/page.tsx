@@ -150,8 +150,20 @@ export default function Carrito() {
               )}
             </div>
             )}
+            {nGuias > 0 && (
+              <p className="rounded-xl border border-brand/20 bg-mint px-3 py-2 text-xs font-semibold text-navy">
+                {nGuias >= BULK_MIN_ITEMS
+                  ? `¡Listo! Tenés ${Math.round(BULK_RATE * 100)}% de descuento en las guías por llevar ${BULK_MIN_ITEMS} o más.`
+                  : `Con ${BULK_MIN_ITEMS - nGuias === 1 ? "1 guía más" : `${BULK_MIN_ITEMS - nGuias} guías más`} obtenés ${Math.round(BULK_RATE * 100)}% de descuento en las guías.`}{" "}
+                {nGuias < BULK_MIN_ITEMS && (
+                  <Link href="/biblioteca" className="text-brand underline hover:text-navy">
+                    Ver la Biblioteca →
+                  </Link>
+                )}
+              </p>
+            )}
             {nGuias > 0 && nCursos > 0 && (
-              <p className="text-xs text-slate-500">Las guías tienen precio fijo: los descuentos se aplican sobre los cursos.</p>
+              <p className="text-xs text-slate-500">Los códigos de descuento se aplican sobre los cursos.</p>
             )}
             {nCursos === 0 ? null : !abierto ? (
               <button
@@ -196,7 +208,11 @@ export default function Carrito() {
               </div>
               {q.discountArs > 0 && (
                 <div className="flex justify-between text-emerald-800">
-                  <dt>Descuento {Math.round(q.rate * 100)}%</dt>
+                  <dt>
+                    {q.rate && q.rateGuias && q.rate !== q.rateGuias
+                      ? "Descuentos"
+                      : `Descuento ${Math.round((q.rate || q.rateGuias) * 100)}%`}
+                  </dt>
                   <dd>− {formatArs(q.discountArs)}</dd>
                 </div>
               )}

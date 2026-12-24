@@ -4,7 +4,7 @@
 export const BULK_MIN_ITEMS = 3;
 export const BULK_RATE = 0.1;
 
-/** tipo "guia": las Guías DIARIA tienen precio fijo (no cuentan para el descuento por cantidad ni reciben descuentos) */
+/** tipo "guia": las Guías DIARIA tienen su propio descuento por cantidad (10% desde 3 guías) y no reciben códigos promocionales */
 export type PricedItem = {
   slug: string;
   title: string;
@@ -19,8 +19,10 @@ export type Quote = {
   items: PricedItem[];
   subtotalArs: number;
   subtotalUsd: number;
-  /** Descuento aplicado (el mayor entre el descuento por cantidad y el código; no se suman) */
+  /** Descuento de los cursos (el mayor entre el descuento por cantidad y el código; no se suman) */
   rate: number;
+  /** Descuento de las guías: por cantidad, contando solo guías */
+  rateGuias: number;
   reason: "cantidad" | "codigo" | null;
   discountArs: number;
   discountUsd: number;
@@ -37,17 +39,21 @@ export function quote(items: PricedItem[], promoCode: string | null, promos: Rec
   const bulkRate = cursos.length >= BULK_MIN_ITEMS ? BULK_RATE : 0;
   const rate = cursos.length ? Math.max(bulkRate, promoRate) : 0;
   const reason = rate === 0 ? null : bulkRate >= promoRate ? "cantidad" : "codigo";
+  const guias = items.filter((i) => i.tipo === "guia");
+  const rateGuias = guias.length >= BULK_MIN_ITEMS ? BULK_RATE : 0;
 
   const subtotalArs = items.reduce((a, c) => a + c.priceArs, 0);
   const subtotalUsd = items.reduce((a, c) => a + c.priceUsd, 0);
-  const discountArs = Math.round(cursos.reduce((a, c) => a + c.priceArs, 0) * rate);
-  const discountUsd = Math.round(cursos.reduce((a, c) => a + c.priceUsd, 0) * rate * 100) / 100;
+  const suma = (l: PricedItem[], k: "priceArs" | "priceUsd") => l.reduce((a, c) => a + c[k], 0);
+  const discountArs = Math.round(suma(cursos, "priceArs") * rate) + Math.round(suma(guias, "priceArs") * rateGuias);
+  const discountUsd = Math.round((suma(cursos, "priceUsd") * rate + suma(guias, "priceUsd") * rateGuias) * 100) / 100;
 
   return {
     items,
     subtotalArs,
     subtotalUsd,
     rate,
+    rateGuias,
     reason,
     discountArs,
     discountUsd,
