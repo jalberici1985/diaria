@@ -50,7 +50,7 @@ export const GUIAS: Guia[] = [
     paginas: 19,
     curso: { slug: "ia-desde-cero", titulo: "IA desde Cero: Primeros Pasos Prácticos" },
     portada: "/guias/portada-01.jpg",
-    muestras: ["/guias/muestra-01-a.jpg", "/guias/muestra-01-b.jpg"],
+    muestras: [],
     archivo: "guia-01-crea.pdf",
   },
   {

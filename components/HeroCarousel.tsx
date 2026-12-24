@@ -45,14 +45,14 @@ const SLIDES: Slide[] = [
     cta: { href: "#cursos", label: "Ver cursos de IA" },
   },
   {
-    label: "Herramientas digitales",
+    label: "Biblioteca",
     title: (
       <>
-        Datos que ayudan a <Resaltado>decidir</Resaltado>
+        Guías <Resaltado>paso a paso</Resaltado> para tu trabajo diario
       </>
     ),
-    text: "Convertí planillas en tableros de control para seguir la cursada, anticipar el abandono temprano y decidir con datos.",
-    cta: { href: "/cursos/indicadores-power-bi", label: "Conocé el curso de Power BI" },
+    text: "Guías en PDF para resolver una tarea concreta de tu trabajo docente, con ejemplos listos para usar. Las descargás desde tu campus.",
+    cta: { href: "/biblioteca", label: "Ver la Biblioteca" },
   },
   {
     label: "Beneficios",

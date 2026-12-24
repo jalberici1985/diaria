@@ -95,33 +95,6 @@ export default async function GuiaPagina({ params }: Params) {
               </ul>
             </section>
 
-            {g.contenido.length > 0 && (
-              <section>
-                <h2 className="mb-2 font-semibold text-navy">Contenido</h2>
-                <ol className="grid gap-x-6 text-sm text-slate-700 sm:grid-cols-2">
-                  {g.contenido.map((c, i) => (
-                    <li key={c} className="flex gap-2 border-b border-dashed border-line py-1.5">
-                      <span className="w-5 shrink-0 font-bold text-brand">{i + 1}</span>
-                      {c}
-                    </li>
-                  ))}
-                </ol>
-              </section>
-            )}
-
-            {g.muestras.length > 0 && (
-              <section>
-                <h2 className="mb-2 font-semibold text-navy">Vista previa</h2>
-                <div className="grid grid-cols-2 gap-3 sm:max-w-md">
-                  {g.muestras.map((m, i) => (
-                    <div key={m} className="relative aspect-[1/1.414] overflow-hidden rounded-md border border-line shadow-sm">
-                      <Image src={m} alt={`Página de muestra ${i + 1}`} fill sizes="220px" className="object-cover object-top" />
-                    </div>
-                  ))}
-                </div>
-              </section>
-            )}
-
             <section className="rounded-xl border border-line p-4 text-sm">
               <h2 className="mb-2 font-semibold text-navy">Cómo la recibís</h2>
               <ol className="space-y-1.5 text-slate-700">

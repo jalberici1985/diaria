@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import { eq } from "drizzle-orm";
 import type { SessionUser } from "@/lib/auth/session";
 import { db, schema } from "@/lib/db";
@@ -42,9 +41,6 @@ export default function MisGuias({ guias }: { guias: Guia[] }) {
                     </svg>
                     Descargar PDF
                   </a>
-                  <Link href={`/cursos/${g.curso.slug}`} className="text-xs font-semibold text-brand hover:underline">
-                    Curso para profundizar →
-                  </Link>
                 </div>
               </div>
             </div>
