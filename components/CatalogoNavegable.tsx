@@ -112,11 +112,11 @@ export default function CatalogoNavegable({ cursos, categorias }: { cursos: Curs
               >
                 <Link href={`/cursos/${c.slug}`} className="relative block aspect-video bg-mint" tabIndex={-1} aria-hidden>
                   {c.banner && <Image src={c.banner} alt="" fill sizes="(min-width:1024px) 280px, 75vw" className="object-cover" />}
-                  <span className="absolute bottom-2 left-2 max-w-[90%] truncate rounded-full bg-white/95 px-2.5 py-0.5 text-[0.68rem] font-bold text-brand">
+                  <span className={`absolute top-2 right-2 truncate rounded-full bg-white/95 py-0.5 text-[0.68rem] font-bold text-brand max-w-[calc(100%-1rem)] px-2.5`}>
                     {c.category}
                   </span>
                   {c.nuevo && (
-                    <span className="absolute top-2 right-2 rounded-md bg-[#C3E3CF] px-2 py-0.5 text-[0.65rem] font-extrabold tracking-widest text-navy">
+                    <span className="absolute top-8 right-2 rounded-md bg-[#C3E3CF] px-2 py-0.5 text-[0.65rem] font-extrabold tracking-widest text-navy">
                       NUEVO
                     </span>
                   )}
