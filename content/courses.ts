@@ -2,13 +2,10 @@
 // Se sincroniza con la base en cada publicación (scripts/preparar-base.ts) y con `npm run db:seed`.
 
 export const CATEGORIES = [
-  "IA en Docencia y Contenidos",
+  "Herramientas de IA",
+  "Enseñanza, Evaluación y Gestión",
   "Investigación Académica",
-  "Gestión y Analítica",
-  "Evaluación y Seguimiento",
-  "Educación Virtual",
   "Educación en Salud",
-  "Primeros Pasos con IA",
 ] as const;
 
 export const ACCREDITATION =
@@ -42,7 +39,7 @@ export const DEFAULTS = {
 export const SEED_COURSES: SeedCourse[] = [
   {
     slug: "ia-desde-cero",
-    category: "Primeros Pasos con IA",
+    category: "Herramientas de IA",
     title: "IA desde Cero: Primeros Pasos Prácticos",
     banner: "/banners/ia-desde-cero.jpg",
     purpose:
@@ -60,9 +57,10 @@ export const SEED_COURSES: SeedCourse[] = [
       ["Usarla con criterio y con cuidado", "Revisar datos, privacidad, estafas con voces falsas y tu kit personal."],
     ],
     borrador: false,
-  },  {
+  },
+  {
     slug: "tutores-socraticos-ia",
-    category: "IA en Docencia y Contenidos",
+    category: "Enseñanza, Evaluación y Gestión",
     title: "Tutores Socráticos con IA para Enseñar a Pensar",
     banner: "/banners/tutores-socraticos-ia.jpg",
     purpose:
@@ -80,9 +78,10 @@ export const SEED_COURSES: SeedCourse[] = [
       ["Llevar el tutor al aula", "Consigna, guía de uso, privacidad y mejora con las conversaciones."],
     ],
     borrador: false,
-  },  {
+  },
+  {
     slug: "claude-docencia-investigacion",
-    category: "IA en Docencia y Contenidos",
+    category: "Herramientas de IA",
     title: "Claude para Docencia e Investigación",
     banner: "/banners/claude-docencia-investigacion.jpg",
     purpose:
@@ -102,7 +101,7 @@ export const SEED_COURSES: SeedCourse[] = [
   },
   {
     slug: "gemini-notebook-educacion-superior",
-    category: "IA en Docencia y Contenidos",
+    category: "Herramientas de IA",
     title: "Gemini Notebook en Educación Superior",
     banner: "/banners/gemini-notebook-educacion-superior.jpg",
     purpose:
@@ -122,7 +121,7 @@ export const SEED_COURSES: SeedCourse[] = [
   },
   {
     slug: "indicadores-power-bi",
-    category: "Gestión y Analítica",
+    category: "Enseñanza, Evaluación y Gestión",
     title: "Indicadores Académicos y Tableros de Control con Power BI",
     banner: "/banners/indicadores-power-bi.jpg",
     purpose:
@@ -139,6 +138,68 @@ export const SEED_COURSES: SeedCourse[] = [
       ["Tarjetas y gráficos", "Medidas, tarjetas y gráficos elegidos según la pregunta."],
       ["Prototipo de tablero", "Integración y presentación del tablero."],
     ],
+  },
+  {
+    slug: "herramientas-ia-video-audio-interactivos",
+    category: "Herramientas de IA",
+    title: "Herramientas de IA para la Producción de Video, Audio y Recursos Interactivos",
+    banner: "/banners/herramientas-ia-video-audio-interactivos.jpg",
+    purpose:
+      "Las mejores herramientas de IA para producir materiales de clase, un tipo de recurso por módulo: imágenes e infografías, audio con voz y música, video con avatares y actividades interactivas, con sus planes gratuitos y un paso a paso en cada una.",
+    deliverable: "Kit de recursos para una clase: lámina, audio narrado, video corto y actividad interactiva.",
+    rationale:
+      "Hay herramientas nuevas cada mes y es fácil perderse probando: el curso las ordena por tipo de recurso y propone un método que sirve aunque cambien.",
+    audience: "Docentes de todos los niveles que producen sus propios materiales para clases presenciales o virtuales.",
+    objective:
+      "Producir con IA los cuatro tipos de recurso de una clase, eligiendo la herramienta según el propósito y cuidando derechos, accesibilidad y calidad.",
+    modules: [
+      ["Imágenes, ilustraciones e infografías", "Gemini, ChatGPT, Ideogram, Napkin, Canva y Firefly."],
+      ["Audio: narración, voces, podcasts y música", "ElevenLabs, voces de Gemini, NotebookLM, Suno y Audacity."],
+      ["Video y avatares", "Veo, Kling, HeyGen, Synthesia, CapCut y Descript."],
+      ["Recursos interactivos", "Artefactos de Claude, Canvas de Gemini, Genially y H5P."],
+    ],
+    borrador: false,
+  },
+  {
+    slug: "evaluacion-seguimiento-ia",
+    category: "Enseñanza, Evaluación y Gestión",
+    title: "Evaluación y Seguimiento del Estudiante con IA",
+    banner: "/banners/evaluacion-seguimiento-ia.jpg",
+    purpose:
+      "Diseño de evaluaciones formativas y sumativas, consignas basadas en casos, rúbricas con criterios observables y seguimiento del avance de cada estudiante, manteniendo siempre el criterio docente.",
+    deliverable: "Instrumento de evaluación con rúbrica completa y esquema de seguimiento del avance de cada estudiante.",
+    rationale:
+      "La evaluación requiere consignas situadas y criterios explícitos frente a las herramientas digitales disponibles.",
+    audience: "Docentes de todos los niveles, coordinadores de carrera y equipos docentes.",
+    objective:
+      "Diseñar instrumentos de evaluación formativa y sumativa con matrices de rúbrica y un esquema de seguimiento del desempeño que permita detectar dificultades e intervenir a tiempo.",
+    modules: [
+      ["Evaluación formativa", "Chequeos breves y detección temprana de dificultades."],
+      ["Consignas sumativas basadas en casos", "Situaciones problema con fundamentación propia."],
+      ["Matrices de rúbricas", "Criterios observables por nivel de logro."],
+      ["Seguimiento del avance", "Esquema de registro y retroalimentación."],
+    ],
+  },
+  {
+    slug: "diseno-cursos-virtuales-ia",
+    category: "Enseñanza, Evaluación y Gestión",
+    title: "Diseño de Cursos Virtuales (Diseño Instruccional) con IA",
+    banner: "/banners/diseno-cursos-virtuales-ia.jpg",
+    purpose:
+      "Diseño instruccional de punta a punta: el curso como proyecto, plataformas, objetivos, estrategias y recursos en línea, evaluación con devolución, accesibilidad y revisión de calidad, con apoyo de IA en cada etapa.",
+    deliverable: "Unidad virtual completa, montada en Moodle o Google Classroom y revisada antes de abrirla.",
+    rationale:
+      "Un aula virtual que solo reúne archivos no sostiene el aprendizaje: la enseñanza en línea necesita un diseño explícito, accesible y revisado.",
+    audience: "Docentes de todos los niveles, equipos de educación a distancia y coordinadores de carrera.",
+    objective:
+      "Diseñar y montar una unidad virtual con objetivos observables, actividades que generen interacción, evaluación con devolución y criterios de accesibilidad y calidad.",
+    modules: [
+      ["Proyecto, plataforma y objetivos del curso virtual", "Gestión del proyecto, plataformas, destinatarios y objetivos."],
+      ["Secuencia y actividades en línea", "Estrategias, recursos, tipos de actividad y foros con consigna."],
+      ["Evaluación y devolución en el aula virtual", "Instrumentos de evaluación en línea y cuestionarios que enseñan."],
+      ["Accesibilidad, montaje y revisión de calidad", "Diseño universal, montaje del aula y prueba piloto."],
+    ],
+    borrador: false,
   },
   {
     slug: "redaccion-academica-ia",
@@ -159,68 +220,6 @@ export const SEED_COURSES: SeedCourse[] = [
       ["Apuntes y material didáctico", "Redacción de materiales para el dictado."],
       ["Revisión y verificación de fuentes", "Control de referencias y autoría."],
     ],
-  },
-  {
-    slug: "evaluacion-seguimiento-ia",
-    category: "Evaluación y Seguimiento",
-    title: "Evaluación y Seguimiento del Estudiante con IA",
-    banner: "/banners/evaluacion-seguimiento-ia.jpg",
-    purpose:
-      "Diseño de evaluaciones formativas y sumativas, consignas basadas en casos, rúbricas con criterios observables y seguimiento del avance de cada estudiante, manteniendo siempre el criterio docente.",
-    deliverable: "Instrumento de evaluación con rúbrica completa y esquema de seguimiento del avance de cada estudiante.",
-    rationale:
-      "La evaluación requiere consignas situadas y criterios explícitos frente a las herramientas digitales disponibles.",
-    audience: "Docentes de todos los niveles, coordinadores de carrera y equipos docentes.",
-    objective:
-      "Diseñar instrumentos de evaluación formativa y sumativa con matrices de rúbrica y un esquema de seguimiento del desempeño que permita detectar dificultades e intervenir a tiempo.",
-    modules: [
-      ["Evaluación formativa", "Chequeos breves y detección temprana de dificultades."],
-      ["Consignas sumativas basadas en casos", "Situaciones problema con fundamentación propia."],
-      ["Matrices de rúbricas", "Criterios observables por nivel de logro."],
-      ["Seguimiento del avance", "Esquema de registro y retroalimentación."],
-    ],
-  },
-  {
-    slug: "simulacion-clinica-salud",
-    category: "Educación en Salud",
-    title: "Simulación Clínica en la Formación en Salud",
-    banner: "/banners/simulacion-clinica-salud.jpg",
-    purpose:
-      "Las bases y los estándares internacionales de la simulación clínica y cada una de sus etapas: diseño del escenario, prebriefing, conducción, debriefing estructurado y evaluación, con la IA como apoyo para preparar materiales.",
-    deliverable: "Escenario de simulación completo, con guía de briefing y de debriefing.",
-    rationale:
-      "La simulación permite practicar sin riesgo para los pacientes, pero solo enseña cuando se diseña, se conduce y se analiza siguiendo estándares.",
-    audience: "Docentes de carreras de salud, instructores de centros de simulación y equipos de formación en servicio.",
-    objective:
-      "Diseñar y planificar un escenario de simulación clínica fundamentado en la teoría y en los estándares internacionales, con su prebriefing, su debriefing y su evaluación.",
-    modules: [
-      ["Bases, estándares y referentes de la simulación clínica", "Aprendizaje experiencial, modalidades, realismo, estándares y referentes."],
-      ["Diseño del escenario de simulación", "Objetivos, caso, progresión, roles y prueba piloto."],
-      ["Prebriefing y desarrollo del escenario", "Contrato de ficción, seguridad psicológica y conducción."],
-      ["Debriefing y evaluación", "Fases, PEARLS, buen juicio y evaluación del desempeño."],
-    ],
-    borrador: false,
-  },
-  {
-    slug: "diseno-cursos-virtuales-ia",
-    category: "Educación Virtual",
-    title: "Diseño de Cursos Virtuales (Diseño Instruccional) con IA",
-    banner: "/banners/diseno-cursos-virtuales-ia.jpg",
-    purpose:
-      "Diseño instruccional de punta a punta: el curso como proyecto, plataformas, objetivos, estrategias y recursos en línea, evaluación con devolución, accesibilidad y revisión de calidad, con apoyo de IA en cada etapa.",
-    deliverable: "Unidad virtual completa, montada en Moodle o Google Classroom y revisada antes de abrirla.",
-    rationale:
-      "Un aula virtual que solo reúne archivos no sostiene el aprendizaje: la enseñanza en línea necesita un diseño explícito, accesible y revisado.",
-    audience: "Docentes de todos los niveles, equipos de educación a distancia y coordinadores de carrera.",
-    objective:
-      "Diseñar y montar una unidad virtual con objetivos observables, actividades que generen interacción, evaluación con devolución y criterios de accesibilidad y calidad.",
-    modules: [
-      ["Proyecto, plataforma y objetivos del curso virtual", "Gestión del proyecto, plataformas, destinatarios y objetivos."],
-      ["Secuencia y actividades en línea", "Estrategias, recursos, tipos de actividad y foros con consigna."],
-      ["Evaluación y devolución en el aula virtual", "Instrumentos de evaluación en línea y cuestionarios que enseñan."],
-      ["Accesibilidad, montaje y revisión de calidad", "Diseño universal, montaje del aula y prueba piloto."],
-    ],
-    borrador: false,
   },
   {
     slug: "tesis-trabajos-finales-ia",
@@ -244,23 +243,23 @@ export const SEED_COURSES: SeedCourse[] = [
     borrador: false,
   },
   {
-    slug: "herramientas-ia-video-audio-interactivos",
-    category: "IA en Docencia y Contenidos",
-    title: "Herramientas de IA para la Producción de Video, Audio y Recursos Interactivos",
-    banner: "/banners/herramientas-ia-video-audio-interactivos.jpg",
+    slug: "simulacion-clinica-salud",
+    category: "Educación en Salud",
+    title: "Simulación Clínica en la Formación en Salud",
+    banner: "/banners/simulacion-clinica-salud.jpg",
     purpose:
-      "Las mejores herramientas de IA para producir materiales de clase, un tipo de recurso por módulo: imágenes e infografías, audio con voz y música, video con avatares y actividades interactivas, con sus planes gratuitos y un paso a paso en cada una.",
-    deliverable: "Kit de recursos para una clase: lámina, audio narrado, video corto y actividad interactiva.",
+      "Las bases y los estándares internacionales de la simulación clínica y cada una de sus etapas: diseño del escenario, prebriefing, conducción, debriefing estructurado y evaluación, con la IA como apoyo para preparar materiales.",
+    deliverable: "Escenario de simulación completo, con guía de briefing y de debriefing.",
     rationale:
-      "Hay herramientas nuevas cada mes y es fácil perderse probando: el curso las ordena por tipo de recurso y propone un método que sirve aunque cambien.",
-    audience: "Docentes de todos los niveles que producen sus propios materiales para clases presenciales o virtuales.",
+      "La simulación permite practicar sin riesgo para los pacientes, pero solo enseña cuando se diseña, se conduce y se analiza siguiendo estándares.",
+    audience: "Docentes de carreras de salud, instructores de centros de simulación y equipos de formación en servicio.",
     objective:
-      "Producir con IA los cuatro tipos de recurso de una clase, eligiendo la herramienta según el propósito y cuidando derechos, accesibilidad y calidad.",
+      "Diseñar y planificar un escenario de simulación clínica fundamentado en la teoría y en los estándares internacionales, con su prebriefing, su debriefing y su evaluación.",
     modules: [
-      ["Imágenes, ilustraciones e infografías", "Gemini, ChatGPT, Ideogram, Napkin, Canva y Firefly."],
-      ["Audio: narración, voces, podcasts y música", "ElevenLabs, voces de Gemini, NotebookLM, Suno y Audacity."],
-      ["Video y avatares", "Veo, Kling, HeyGen, Synthesia, CapCut y Descript."],
-      ["Recursos interactivos", "Artefactos de Claude, Canvas de Gemini, Genially y H5P."],
+      ["Bases, estándares y referentes de la simulación clínica", "Aprendizaje experiencial, modalidades, realismo, estándares y referentes."],
+      ["Diseño del escenario de simulación", "Objetivos, caso, progresión, roles y prueba piloto."],
+      ["Prebriefing y desarrollo del escenario", "Contrato de ficción, seguridad psicológica y conducción."],
+      ["Debriefing y evaluación", "Fases, PEARLS, buen juicio y evaluación del desempeño."],
     ],
     borrador: false,
   },
@@ -285,6 +284,4 @@ export const SEED_COURSES: SeedCourse[] = [
     ],
     borrador: false,
   },
-
-
 ];

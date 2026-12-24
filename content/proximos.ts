@@ -6,28 +6,28 @@ export type ProximoCurso = { title: string; category: string; summary: string; d
 export const PROXIMOS: ProximoCurso[] = [
   {
     title: "Clases Accesibles con Diseño Universal para el Aprendizaje (DUA) e IA",
-    category: "IA en Docencia y Contenidos",
+    category: "Enseñanza, Evaluación y Gestión",
     summary:
       "Clases pensadas desde el inicio para la diversidad del aula: el contenido en varios formatos, distintas formas de participar y de mostrar lo aprendido, con materiales adaptados con IA.",
     deliverable: "Clase rediseñada con las pautas del DUA, con sus materiales en varios formatos.",
   },
   {
     title: "IA para Agilizar la Corrección y las Devoluciones Personalizadas",
-    category: "Evaluación y Seguimiento",
+    category: "Enseñanza, Evaluación y Gestión",
     summary:
       "Organización de la corrección de muchos trabajos, bancos de comentarios y devoluciones que orientan la próxima entrega, con resguardo de los datos de los estudiantes.",
     deliverable: "Sistema de corrección y banco de devoluciones para una asignatura.",
   },
   {
     title: "Gestión de Proyectos de Innovación en Instituciones Educativas",
-    category: "Gestión y Analítica",
+    category: "Enseñanza, Evaluación y Gestión",
     summary:
       "Para equipos directivos y de gestión: diagnóstico institucional, diseño y planificación de proyectos de innovación, conducción del cambio con los equipos docentes y seguimiento con indicadores, con apoyo de IA.",
     deliverable: "Proyecto de innovación institucional con plan de implementación, indicadores y estrategia de comunicación.",
   },
   {
     title: "Integración de la IA con los Modelos TPACK y SAMR",
-    category: "IA en Docencia y Contenidos",
+    category: "Enseñanza, Evaluación y Gestión",
     summary:
       "TPACK ayuda a decidir qué tecnología conviene según el contenido y la didáctica. SAMR muestra si la IA solo reemplaza una tarea o la transforma. Juntos sirven para planificar y fundamentar el uso de la IA en la enseñanza.",
     deliverable: "Unidad planificada y fundamentada con los modelos TPACK y SAMR.",
