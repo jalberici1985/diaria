@@ -1,0 +1,262 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:04.387
+Hola, te damos la bienvenida a IA desde Cero:
+
+2
+00:00:04.387 --> 00:00:07.833
+Primeros Pasos Prácticos, un curso de DIARIA.
+
+3
+00:00:07.833 --> 00:00:11.094
+Es para quien nunca usó una inteligencia artificial,
+
+4
+00:00:11.094 --> 00:00:14.545
+o la probó un par de veces y no supo bien qué pedirle.
+
+5
+00:00:14.545 --> 00:00:16.726
+No hay teoría ni palabras raras:
+
+6
+00:00:16.726 --> 00:00:21.332
+vas a hacer cosas concretas de tu día a día, desde el celular o la computadora.
+
+7
+00:00:22.732 --> 00:00:24.562
+El curso tiene cuatro módulos.
+
+8
+00:00:24.562 --> 00:00:27.563
+En el primero, tu primera conversación.
+
+9
+00:00:27.563 --> 00:00:31.687
+En el segundo, escribir, resumir y organizar.
+
+10
+00:00:31.687 --> 00:00:37.029
+En el tercero, usarla desde el celular, con la voz, las fotos y la cámara.
+
+11
+00:00:37.029 --> 00:00:40.768
+Y en el cuarto, usarla con criterio y con cuidado.
+
+12
+00:00:40.768 --> 00:00:44.380
+Al terminar vas a tener tu propio kit de pedidos probados.
+
+13
+00:00:45.780 --> 00:00:48.899
+Antes de empezar, recorré la portada del curso.
+
+14
+00:00:48.899 --> 00:00:52.658
+Ahí están los enlaces a Gemini, ChatGPT y Claude, los
+
+15
+00:00:52.658 --> 00:00:56.514
+pasos para aprobar, los módulos y lecturas optativas.
+
+16
+00:00:56.514 --> 00:01:00.732
+Con la versión gratuita de cualquiera de las tres alcanza para todo el curso.
+
+17
+00:01:02.132 --> 00:01:06.533
+¿Qué es una inteligencia artificial como Gemini, ChatGPT o Claude?
+
+18
+00:01:06.533 --> 00:01:10.700
+Es un programa con el que conversás escribiendo, o hablando.
+
+19
+00:01:10.700 --> 00:01:13.815
+Le pedís algo con tus palabras y te responde.
+
+20
+00:01:13.815 --> 00:01:15.820
+No hace falta saber de computación:
+
+21
+00:01:15.820 --> 00:01:20.108
+se le habla como a una persona que sabe un poco de todo y tiene mucha paciencia.
+
+22
+00:01:21.508 --> 00:01:22.512
+¿Qué le podés pedir?
+
+23
+00:01:22.512 --> 00:01:23.770
+Que escriba:
+
+24
+00:01:23.770 --> 00:01:28.125
+un mensaje para el grupo de la familia, un mail para pedir un turno.
+
+25
+00:01:28.125 --> 00:01:29.385
+Que explique:
+
+26
+00:01:29.385 --> 00:01:33.584
+qué significa una palabra de una boleta o cómo es un trámite.
+
+27
+00:01:33.584 --> 00:01:34.666
+Ideas:
+
+28
+00:01:34.666 --> 00:01:37.361
+qué cocinar con lo que hay en la heladera.
+
+29
+00:01:37.361 --> 00:01:38.898
+Que organice:
+
+30
+00:01:38.898 --> 00:01:41.866
+una lista de compras o la agenda de la semana.
+
+31
+00:01:41.866 --> 00:01:43.684
+Y que resuma un texto largo.
+
+32
+00:01:45.084 --> 00:01:49.471
+Las respuestas mejoran mucho cuando el pedido tiene tres partes.
+
+33
+00:01:49.471 --> 00:01:50.756
+Qué querés:
+
+34
+00:01:50.756 --> 00:01:54.188
+escribime, explicame, armame una lista.
+
+35
+00:01:54.188 --> 00:01:55.665
+El contexto:
+
+36
+00:01:55.665 --> 00:02:00.076
+para quién es, para qué y qué datos tiene que tener en cuenta.
+
+37
+00:02:00.076 --> 00:02:01.948
+Y cómo lo querés:
+
+38
+00:02:01.948 --> 00:02:06.876
+corto o largo, formal o informal, en una lista o en pasos.
+
+39
+00:02:08.276 --> 00:02:08.860
+Un ejemplo.
+
+40
+00:02:08.860 --> 00:02:12.010
+Si escribís solo «mensaje para la vecina», la
+
+41
+00:02:12.010 --> 00:02:14.995
+inteligencia artificial tiene que adivinar todo.
+
+42
+00:02:14.995 --> 00:02:16.885
+En cambio, si escribís:
+
+43
+00:02:16.885 --> 00:02:24.001
+«escribime un mensaje para mi vecina avisándole que el sábado a la tarde va a haber ruido porque festejamos un cumpleaños,
+
+44
+00:02:24.001 --> 00:02:27.627
+y que la invitamos a pasar; que sea corto, amable y
+
+45
+00:02:27.627 --> 00:02:31.580
+para mandar por WhatsApp», la respuesta sale casi lista.
+
+46
+00:02:32.980 --> 00:02:36.173
+La primera respuesta casi nunca es perfecta, y está bien.
+
+47
+00:02:36.173 --> 00:02:38.939
+Pedí lo que falta con frases simples:
+
+48
+00:02:38.939 --> 00:02:45.611
+más corto, más formal, dame tres opciones, no entendí, ¿me lo explicás más simple?
+
+49
+00:02:45.611 --> 00:02:47.492
+No hace falta empezar de nuevo.
+
+50
+00:02:47.492 --> 00:02:49.740
+Eso sí:
+
+51
+00:02:49.740 --> 00:02:52.259
+si cambiás de tema, de la receta al mail del trabajo,
+
+52
+00:02:52.259 --> 00:02:55.924
+empezá una conversación nueva, así no mezcla una cosa con otra.
+
+53
+00:02:57.324 --> 00:03:00.166
+Y tres cosas para saber desde el primer día.
+
+54
+00:03:00.166 --> 00:03:03.906
+Puede equivocarse, aunque suene muy segura:
+
+55
+00:03:03.906 --> 00:03:06.779
+en el módulo cuatro vas a ver cómo darte cuenta.
+
+56
+00:03:06.779 --> 00:03:10.041
+No escribas contraseñas, números de tarjeta, tu
+
+57
+00:03:10.041 --> 00:03:13.540
+documento ni datos de salud de otras personas.
+
+58
+00:03:13.540 --> 00:03:14.940
+Y la versión gratuita alcanza.
+
+59
+00:03:16.340 --> 00:03:21.010
+Tu práctica de este módulo son tres conversaciones reales.
+
+60
+00:03:21.010 --> 00:03:26.832
+Elegís tres cosas que necesites esta semana, escribís cada pedido con las tres partes,
+
+61
+00:03:26.832 --> 00:03:32.100
+pedís al menos dos cambios y guardás en una nota los pedidos que te sirvieron.
+
+62
+00:03:32.100 --> 00:03:33.764
+Es el comienzo de tu kit.
+
+63
+00:03:35.164 --> 00:03:37.220
+Ahora seguí con la lectura del módulo,
+
+64
+00:03:37.220 --> 00:03:41.340
+que trae el paso a paso para abrir tu cuenta y tu primera conversación.
+
+65
+00:03:41.340 --> 00:03:42.940
+Nos vemos en el módulo dos.
+

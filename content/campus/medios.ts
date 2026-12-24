@@ -62,4 +62,16 @@ export const MEDIOS: Record<string, Record<number, string>> = {
     3: "/medios/pacientes-virtuales-gamificacion-salud-m3.mp4",
     4: "/medios/pacientes-virtuales-gamificacion-salud-m4.mp3",
   },
+  "tutores-socraticos-ia": {
+    1: "/medios/tutores-socraticos-ia-m1.mp4",
+    2: "/medios/tutores-socraticos-ia-m2.mp3",
+    3: "/medios/tutores-socraticos-ia-m3.mp4",
+    4: "/medios/tutores-socraticos-ia-m4.mp3",
+  },
+  "ia-desde-cero": {
+    1: "/medios/ia-desde-cero-m1.mp4",
+    2: "/medios/ia-desde-cero-m2.mp3",
+    3: "/medios/ia-desde-cero-m3.mp4",
+    4: "/medios/ia-desde-cero-m4.mp3",
+  },
 };

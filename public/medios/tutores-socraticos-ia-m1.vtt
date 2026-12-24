@@ -1,0 +1,274 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:03.739
+Hola, te damos la bienvenida a Tutores Socráticos
+
+2
+00:00:03.739 --> 00:00:07.551
+con IA para Enseñar a Pensar, un curso de DIARIA.
+
+3
+00:00:07.551 --> 00:00:11.851
+Vas a crear un tutor con inteligencia artificial que no da la respuesta:
+
+4
+00:00:11.851 --> 00:00:17.324
+pregunta, pide justificar y ofrece pistas, hasta que tus estudiantes llegan solos.
+
+5
+00:00:18.724 --> 00:00:20.569
+El curso tiene cuatro módulos.
+
+6
+00:00:20.569 --> 00:00:24.956
+En el primero vas a ver qué hace un tutor socrático y vas a armar su ficha.
+
+7
+00:00:24.956 --> 00:00:27.954
+En el segundo, escribís sus instrucciones.
+
+8
+00:00:27.954 --> 00:00:31.596
+En el tercero, lo construís en tu herramienta y lo ponés a prueba.
+
+9
+00:00:31.596 --> 00:00:35.836
+Y en el cuarto, lo llevás al aula con una consigna y una guía de uso.
+
+10
+00:00:37.236 --> 00:00:40.297
+Antes de empezar, recorré la portada del curso.
+
+11
+00:00:40.297 --> 00:00:45.553
+Ahí están los enlaces a Claude, Gemini, Gemini Notebook, ChatGPT y Copilot,
+
+12
+00:00:45.553 --> 00:00:50.003
+los pasos para aprobar, el recorrido de los módulos y lecturas optativas.
+
+13
+00:00:50.003 --> 00:00:53.004
+Podés volver cuando quieras.
+
+14
+00:00:54.404 --> 00:00:56.102
+Empecemos por un dato.
+
+15
+00:00:56.102 --> 00:00:59.025
+En un estudio con más de mil estudiantes de secundaria,
+
+16
+00:00:59.025 --> 00:01:01.740
+quienes practicaron matemática con un chat
+
+17
+00:01:01.740 --> 00:01:04.093
+común resolvieron mejor mientras lo usaban.
+
+18
+00:01:04.093 --> 00:01:08.134
+Pero en el examen sin inteligencia artificial
+
+19
+00:01:08.134 --> 00:01:10.146
+les fue peor que a quienes nunca lo habían usado.
+
+20
+00:01:10.146 --> 00:01:16.104
+En cambio, un tutor configurado para dar pistas y no respuestas evitó ese daño.
+
+21
+00:01:16.104 --> 00:01:18.212
+La diferencia no está en la herramienta.
+
+22
+00:01:18.212 --> 00:01:20.276
+Está en cómo se le pide que se comporte.
+
+23
+00:01:21.676 --> 00:01:23.000
+¿Qué hace un tutor socrático?
+
+24
+00:01:23.000 --> 00:01:25.435
+Pregunta antes de explicar:
+
+25
+00:01:25.435 --> 00:01:28.547
+qué sabés de esto, por dónde empezarías.
+
+26
+00:01:28.547 --> 00:01:31.717
+No da la respuesta, aunque el estudiante la pida.
+
+27
+00:01:31.717 --> 00:01:33.974
+Pide justificar cada paso.
+
+28
+00:01:33.974 --> 00:01:37.221
+Hace una sola pregunta por vez y espera.
+
+29
+00:01:37.221 --> 00:01:41.380
+Y al final le pide al estudiante que explique con sus palabras lo que aprendió.
+
+30
+00:01:42.780 --> 00:01:43.781
+Veamos un ejemplo.
+
+31
+00:01:43.781 --> 00:01:48.200
+Un estudiante pregunta cuánto da tres cuartos más un medio.
+
+32
+00:01:48.200 --> 00:01:50.208
+Un asistente común responde enseguida:
+
+33
+00:01:50.208 --> 00:01:54.015
+da cinco cuartos, se busca el denominador común y se suman.
+
+34
+00:01:54.015 --> 00:01:56.253
+Listo, el estudiante copia y sigue.
+
+35
+00:01:56.253 --> 00:01:59.601
+Un tutor socrático, en cambio, devuelve una pregunta:
+
+36
+00:01:59.601 --> 00:02:04.205
+¿qué tienen que tener en común dos fracciones para poder sumarlas directamente?
+
+37
+00:02:04.205 --> 00:02:07.173
+Con esa pregunta, el que piensa es el estudiante.
+
+38
+00:02:07.173 --> 00:02:10.065
+Y si se equivoca, el tutor no le dice que está mal:
+
+39
+00:02:10.065 --> 00:02:13.140
+le hace otra pregunta que lo ayude a ver el error por sí mismo.
+
+40
+00:02:14.540 --> 00:02:16.851
+El corazón del tutor es la escalera de pistas.
+
+41
+00:02:16.851 --> 00:02:19.865
+Cuando el estudiante se traba, no salta a la respuesta.
+
+42
+00:02:19.865 --> 00:02:21.755
+Primero hace una pregunta abierta.
+
+43
+00:02:21.755 --> 00:02:24.120
+Después da una pista sobre el camino.
+
+44
+00:02:24.120 --> 00:02:26.277
+Si hace falta, una pista concreta.
+
+45
+00:02:26.277 --> 00:02:29.480
+Y recién al final muestra un ejemplo parecido resuelto.
+
+46
+00:02:29.480 --> 00:02:31.292
+Nunca el ejercicio del estudiante.
+
+47
+00:02:32.692 --> 00:02:34.586
+No todo se enseña mejor preguntando.
+
+48
+00:02:34.586 --> 00:02:38.915
+El tutor funciona muy bien para resolver problemas con un procedimiento,
+
+49
+00:02:38.915 --> 00:02:41.608
+para conceptos que los estudiantes confunden, para
+
+50
+00:02:41.608 --> 00:02:45.433
+analizar un caso o una fuente y para preparar un examen.
+
+51
+00:02:45.433 --> 00:02:49.848
+Conviene menos para datos que hay que memorizar o para un tema totalmente nuevo,
+
+52
+00:02:49.848 --> 00:02:51.868
+que primero necesita una explicación.
+
+53
+00:02:53.268 --> 00:02:56.381
+Antes de escribir instrucciones, armás la ficha del tutor.
+
+54
+00:02:56.381 --> 00:02:57.830
+Tiene seis partes:
+
+55
+00:02:57.830 --> 00:03:02.780
+el tema y para quién es, el objetivo, los errores más frecuentes,
+
+56
+00:03:02.780 --> 00:03:05.270
+las preguntas guía que usás en clase, tres
+
+57
+00:03:05.270 --> 00:03:08.957
+niveles de pistas y cómo cierra la conversación.
+
+58
+00:03:08.957 --> 00:03:12.292
+Los errores y las preguntas salen de tu experiencia.
+
+59
+00:03:12.292 --> 00:03:15.444
+Eso es lo que hace que el tutor sea tuyo y no uno genérico.
+
+60
+00:03:16.844 --> 00:03:18.732
+Tu práctica de este módulo es la ficha.
+
+61
+00:03:18.732 --> 00:03:24.707
+Primero probás un pedido simple en tu herramienta, respondiendo como estudiante:
+
+62
+00:03:24.707 --> 00:03:26.446
+bien, con un error y pidiendo la respuesta.
+
+63
+00:03:26.446 --> 00:03:29.389
+Anotás en qué momento el tutor se apuró.
+
+64
+00:03:29.389 --> 00:03:32.205
+Después completás la ficha y la enviás.
+
+65
+00:03:32.205 --> 00:03:33.740
+Es la primera pieza de tu tutor.
+
+66
+00:03:35.140 --> 00:03:37.341
+Ahora seguí con la lectura del módulo, que trae el
+
+67
+00:03:37.341 --> 00:03:39.983
+pedido de prueba listo para copiar y el paso a paso.
+
+68
+00:03:39.983 --> 00:03:41.380
+Nos vemos en el módulo dos.
+
