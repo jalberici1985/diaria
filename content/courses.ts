@@ -41,6 +41,46 @@ export const DEFAULTS = {
 
 export const SEED_COURSES: SeedCourse[] = [
   {
+    slug: "ia-desde-cero",
+    category: "Primeros Pasos con IA",
+    title: "IA desde Cero: Primeros Pasos Prácticos",
+    banner: "/banners/ia-desde-cero.jpg",
+    purpose:
+      "Para quien nunca usó una IA o la probó sin saber qué pedirle. Sin teoría: escribir, resumir, organizar, usarla desde el celular con la voz y la cámara, y hacerlo con criterio y con cuidado.",
+    deliverable: "Tu kit personal de IA: pedidos probados para el día a día y tus reglas para usarla con cuidado.",
+    rationale:
+      "La IA ya está en el celular de todos, pero muchas personas no saben por dónde empezar o desconfían. Con práctica guiada se vuelve una ayuda cotidiana y segura.",
+    audience: "Cualquier persona que quiera empezar a usar la inteligencia artificial en su vida diaria o en su trabajo, sin conocimientos previos.",
+    objective:
+      "Usar con confianza una herramienta de IA gratuita para resolver tareas cotidianas, revisando lo que responde y cuidando los datos personales.",
+    modules: [
+      ["Tu primera conversación con una IA", "Abrir la cuenta, la fórmula de tres partes y pedir cambios."],
+      ["Escribir, resumir y organizar", "Mensajes y mails, corregir textos, resumir documentos y armar planes."],
+      ["En el celular: voz, fotos y cámara", "Hablarle, preguntar con una foto, la cámara en vivo y crear imágenes."],
+      ["Usarla con criterio y con cuidado", "Revisar datos, privacidad, estafas con voces falsas y tu kit personal."],
+    ],
+    borrador: false,
+  },  {
+    slug: "tutores-socraticos-ia",
+    category: "IA en Docencia y Contenidos",
+    title: "Tutores Socráticos con IA para Enseñar a Pensar",
+    banner: "/banners/tutores-socraticos-ia.jpg",
+    purpose:
+      "Asistentes que no dan la respuesta: preguntan, piden justificar y ofrecen pistas graduadas. Se arman en la herramienta que tenga tu institución, como Claude, Gemini, Gemini Notebook o Copilot, y se llevan al aula con su guía de uso.",
+    deliverable: "Tutor socrático para un tema de tu materia, probado y con su guía de uso.",
+    rationale:
+      "Una IA que da la respuesta hace que el estudiante aprenda menos. Un tutor bien instruido sostiene el esfuerzo de pensar y muestra al docente dónde se traba cada estudiante.",
+    audience: "Docentes de todos los niveles que quieren que sus estudiantes usen la IA para practicar y pensar, no para copiar.",
+    objective:
+      "Diseñar, construir y probar un tutor socrático con IA para un tema de la propia materia e integrarlo a una clase con su consigna y su guía de uso.",
+    modules: [
+      ["Un tutor que pregunta en lugar de responder", "Por qué ayuda a aprender, para qué temas conviene y la ficha del tutor."],
+      ["Las instrucciones del tutor", "Las seis partes, las situaciones difíciles y dónde se guardan en cada herramienta."],
+      ["Construir el tutor y ponerlo a prueba", "Compartirlo con un enlace y probarlo con cinco estudiantes simulados."],
+      ["Llevar el tutor al aula", "Consigna, guía de uso, privacidad y mejora con las conversaciones."],
+    ],
+    borrador: false,
+  },  {
     slug: "claude-docencia-investigacion",
     category: "IA en Docencia y Contenidos",
     title: "Claude para Docencia e Investigación",
@@ -245,46 +285,6 @@ export const SEED_COURSES: SeedCourse[] = [
     ],
     borrador: false,
   },
-  {
-    slug: "tutores-socraticos-ia",
-    category: "IA en Docencia y Contenidos",
-    title: "Tutores Socráticos con IA para Enseñar a Pensar",
-    banner: "/banners/tutores-socraticos-ia.jpg",
-    purpose:
-      "Asistentes que no dan la respuesta: preguntan, piden justificar y ofrecen pistas graduadas. Se arman en la herramienta que tenga tu institución, como Claude, Gemini, Gemini Notebook o Copilot, y se llevan al aula con su guía de uso.",
-    deliverable: "Tutor socrático para un tema de tu materia, probado y con su guía de uso.",
-    rationale:
-      "Una IA que da la respuesta hace que el estudiante aprenda menos. Un tutor bien instruido sostiene el esfuerzo de pensar y muestra al docente dónde se traba cada estudiante.",
-    audience: "Docentes de todos los niveles que quieren que sus estudiantes usen la IA para practicar y pensar, no para copiar.",
-    objective:
-      "Diseñar, construir y probar un tutor socrático con IA para un tema de la propia materia e integrarlo a una clase con su consigna y su guía de uso.",
-    modules: [
-      ["Un tutor que pregunta en lugar de responder", "Por qué ayuda a aprender, para qué temas conviene y la ficha del tutor."],
-      ["Las instrucciones del tutor", "Las seis partes, las situaciones difíciles y dónde se guardan en cada herramienta."],
-      ["Construir el tutor y ponerlo a prueba", "Compartirlo con un enlace y probarlo con cinco estudiantes simulados."],
-      ["Llevar el tutor al aula", "Consigna, guía de uso, privacidad y mejora con las conversaciones."],
-    ],
-    borrador: true,
-  },
-  {
-    slug: "ia-desde-cero",
-    category: "Primeros Pasos con IA",
-    title: "IA desde Cero: Primeros Pasos Prácticos",
-    banner: "/banners/ia-desde-cero.jpg",
-    purpose:
-      "Para quien nunca usó una IA o la probó sin saber qué pedirle. Sin teoría: escribir, resumir, organizar, usarla desde el celular con la voz y la cámara, y hacerlo con criterio y con cuidado.",
-    deliverable: "Tu kit personal de IA: pedidos probados para el día a día y tus reglas para usarla con cuidado.",
-    rationale:
-      "La IA ya está en el celular de todos, pero muchas personas no saben por dónde empezar o desconfían. Con práctica guiada se vuelve una ayuda cotidiana y segura.",
-    audience: "Cualquier persona que quiera empezar a usar la inteligencia artificial en su vida diaria o en su trabajo, sin conocimientos previos.",
-    objective:
-      "Usar con confianza una herramienta de IA gratuita para resolver tareas cotidianas, revisando lo que responde y cuidando los datos personales.",
-    modules: [
-      ["Tu primera conversación con una IA", "Abrir la cuenta, la fórmula de tres partes y pedir cambios."],
-      ["Escribir, resumir y organizar", "Mensajes y mails, corregir textos, resumir documentos y armar planes."],
-      ["En el celular: voz, fotos y cámara", "Hablarle, preguntar con una foto, la cámara en vivo y crear imágenes."],
-      ["Usarla con criterio y con cuidado", "Revisar datos, privacidad, estafas con voces falsas y tu kit personal."],
-    ],
-    borrador: true,
-  },
+
+
 ];

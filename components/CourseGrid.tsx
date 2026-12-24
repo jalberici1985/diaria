@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 
 // Cursos por página: la persona puede elegir ver más o todos.
-const TAMANIOS = [10, 20, 0] as const; // 0 = todos
+const TAMANIOS = [15, 30, 0] as const; // 0 = todos
 
 // Recibe las tarjetas ya renderizadas en el servidor y solo filtra cuáles mostrar.
 type Entry = { slug: string; category: string; text: string; card: React.ReactNode };
@@ -11,7 +11,7 @@ type Entry = { slug: string; category: string; text: string; card: React.ReactNo
 export default function CourseGrid({ entries, categories }: { entries: Entry[]; categories: readonly string[] }) {
   const [q, setQ] = useState("");
   const [cat, setCat] = useState("all");
-  const [porPagina, setPorPagina] = useState<number>(10);
+  const [porPagina, setPorPagina] = useState<number>(15);
   const [pagina, setPagina] = useState(1);
   const list = useMemo(() => {
     const t = q.trim().toLowerCase();
