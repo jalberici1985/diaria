@@ -247,6 +247,24 @@ export const orders = pgTable(
   (t) => [index("orders_status").on(t.status), index("orders_email").on(t.email)],
 ).enableRLS();
 
+// ---------- Guías DIARIA (Biblioteca) ----------
+
+/** Guías compradas: se descargan desde el campus con los datos del comprador en cada página (catálogo en lib/guias.ts) */
+export const guidePurchases = pgTable(
+  "guide_purchases",
+  {
+    id: serial("id").primaryKey(),
+    userId: integer("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+    guideSlug: text("guide_slug").notNull(),
+    /** Código de la compra (COM-XXXX-XXXX): va impreso en el PDF */
+    orderCode: text("order_code").notNull(),
+    downloads: integer("downloads").notNull().default(0),
+    lastDownloadAt: timestamp("last_download_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [uniqueIndex("guide_purchases_user_guide").on(t.userId, t.guideSlug)],
+).enableRLS();
+
 // ---------- Balance (panel de administración) ----------
 
 const CATEGORIAS_GASTO = ["software", "publicidad", "impuestos", "percepciones", "comisiones", "otros"] as const;

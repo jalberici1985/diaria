@@ -29,11 +29,27 @@ ${cuerpo}
 </table></td></tr></table></body></html>`;
 }
 
+// ---------- Guías DIARIA compradas (párrafo que se suma a la bienvenida o a cursos nuevos) ----------
+
+export function guiasTexto(guides?: string[]) {
+  if (!guides?.length) return "";
+  const lista = guides.map((g) => `  · ${g}`).join("\n");
+  return `${guides.length === 1 ? "Tu guía ya está lista para descargar" : "Tus guías ya están listas para descargar"} en «Mis guías» del campus:\n${lista}\n\n`;
+}
+
+export function guiasHtml(guides?: string[]) {
+  if (!guides?.length) return "";
+  const lista = guides.map((g) => `<li style="margin:4px 0"><strong>${esc(g)}</strong></li>`).join("");
+  return `<p style="margin:0 0 8px">${guides.length === 1 ? "Tu guía ya está lista para descargar" : "Tus guías ya están listas para descargar"} en «Mis guías» del campus:</p>
+<ul style="margin:0 0 16px;padding-left:20px">${lista}</ul>`;
+}
+
 // ---------- Cursos nuevos (quien ya tenía cuenta y contraseña) ----------
 
-export type CursosNuevos = { name: string; email: string; courses: string[]; siteUrl: string };
+export type CursosNuevos = { name: string; email: string; courses: string[]; guides?: string[]; siteUrl: string };
 
 export function cursosNuevosAsunto(d: CursosNuevos) {
+  if (!d.courses.length) return d.guides?.length === 1 ? "Tu guía ya está en el campus · DIARIA" : "Tus guías ya están en el campus · DIARIA";
   return d.courses.length === 1 ? `Ya tenés el curso ${d.courses[0]} en tu campus · DIARIA` : `Ya tenés tus cursos nuevos en el campus · DIARIA`;
 }
 
@@ -41,9 +57,9 @@ export function cursosNuevosTexto(d: CursosNuevos) {
   const cursos = d.courses.length === 1 ? `el curso «${d.courses[0]}»` : `los cursos:\n${d.courses.map((c) => `  · ${c}`).join("\n")}`;
   return `Hola, ${d.name}:
 
-Confirmamos tu inscripción. Ya tenés en tu campus ${cursos}.
+${d.courses.length ? `Confirmamos tu inscripción. Ya tenés en tu campus ${cursos}.
 
-Ingresá como siempre desde ${d.siteUrl}/campus con tu correo (${d.email}) y tu contraseña. Si no la recordás, pedí una nueva desde ${d.siteUrl}/campus/recuperar.
+` : ""}${guiasTexto(d.guides)}Ingresá como siempre desde ${d.siteUrl}/campus con tu correo (${d.email}) y tu contraseña. Si no la recordás, pedí una nueva desde ${d.siteUrl}/campus/recuperar.
 
 ${firmaTexto(d.siteUrl)}`;
 }
@@ -51,8 +67,12 @@ ${firmaTexto(d.siteUrl)}`;
 export function cursosNuevosHtml(d: CursosNuevos) {
   const lista = d.courses.map((c) => `<li style="margin:4px 0"><strong>${esc(c)}</strong></li>`).join("");
   return marco(`<p style="font-size:16px;margin:0 0 12px">Hola, ${esc(d.name)}:</p>
-<p style="margin:0 0 8px">Confirmamos tu inscripción. Ya tenés en tu campus ${d.courses.length === 1 ? "el curso" : "los cursos"}:</p>
-<ul style="margin:0 0 16px;padding-left:20px">${lista}</ul>
+${
+    d.courses.length
+      ? `<p style="margin:0 0 8px">Confirmamos tu inscripción. Ya tenés en tu campus ${d.courses.length === 1 ? "el curso" : "los cursos"}:</p>
+<ul style="margin:0 0 16px;padding-left:20px">${lista}</ul>`
+      : ""
+  }${guiasHtml(d.guides)}
 <p style="margin:0 0 12px">Ingresá como siempre con tu correo (${esc(d.email)}) y tu contraseña.</p>
 ${boton(`${d.siteUrl}/campus`, "Ir al campus")}
 <p style="margin:12px 0 0;font-size:14px">¿No recordás tu contraseña? <a href="${esc(d.siteUrl)}/campus/recuperar" style="color:#3B5948">Pedí una nueva</a>.</p>`);

@@ -6,7 +6,7 @@ export type OrdenVenta = {
   email: string;
   status: "pendiente" | "pagada" | "rechazada";
   createdAt: Date;
-  items: { slug: string; title: string }[];
+  items: { slug: string; title: string; tipo?: "guia" }[];
 };
 
 export type FiltroVentas = { estado?: string; curso?: string; mes?: string; desde?: string; hasta?: string; q?: string };
@@ -53,11 +53,11 @@ export function cursosComprados(lista: OrdenVenta[], inscripciones: Map<string, 
   return m;
 }
 
-/** Cursos de una orden pendiente que esa persona todavía no tiene (vacío: ya los compró después o no hace falta repescar). */
+/** Cursos de una orden pendiente que esa persona todavía no tiene (vacío: ya los compró después o no hace falta repescar). Las guías no se repescan. */
 export function cursosFaltantes(o: OrdenVenta, comprados: Map<string, Set<string>>) {
   if (o.status !== "pendiente") return [];
   const tiene = comprados.get(clave(o.email)) ?? new Set<string>();
-  return o.items.filter((i) => !tiene.has(i.slug));
+  return o.items.filter((i) => i.tipo !== "guia" && !tiene.has(i.slug));
 }
 
 /**

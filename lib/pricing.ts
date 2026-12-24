@@ -4,7 +4,16 @@
 export const BULK_MIN_ITEMS = 3;
 export const BULK_RATE = 0.1;
 
-export type PricedItem = { slug: string; title: string; priceArs: number; priceUsd: number; banner?: string | null };
+/** tipo "guia": las Guías DIARIA tienen precio fijo (no cuentan para el descuento por cantidad ni reciben descuentos) */
+export type PricedItem = {
+  slug: string;
+  title: string;
+  priceArs: number;
+  priceUsd: number;
+  banner?: string | null;
+  tipo?: "curso" | "guia";
+  href?: string;
+};
 
 export type Quote = {
   items: PricedItem[];
@@ -24,14 +33,15 @@ export type Quote = {
 export function quote(items: PricedItem[], promoCode: string | null, promos: Record<string, number>): Quote {
   const code = promoCode?.trim().toUpperCase() || null;
   const promoRate = code ? promos[code] ?? 0 : 0;
-  const bulkRate = items.length >= BULK_MIN_ITEMS ? BULK_RATE : 0;
-  const rate = Math.max(bulkRate, promoRate);
+  const cursos = items.filter((i) => i.tipo !== "guia");
+  const bulkRate = cursos.length >= BULK_MIN_ITEMS ? BULK_RATE : 0;
+  const rate = cursos.length ? Math.max(bulkRate, promoRate) : 0;
   const reason = rate === 0 ? null : bulkRate >= promoRate ? "cantidad" : "codigo";
 
   const subtotalArs = items.reduce((a, c) => a + c.priceArs, 0);
   const subtotalUsd = items.reduce((a, c) => a + c.priceUsd, 0);
-  const discountArs = Math.round(subtotalArs * rate);
-  const discountUsd = Math.round(subtotalUsd * rate * 100) / 100;
+  const discountArs = Math.round(cursos.reduce((a, c) => a + c.priceArs, 0) * rate);
+  const discountUsd = Math.round(cursos.reduce((a, c) => a + c.priceUsd, 0) * rate * 100) / 100;
 
   return {
     items,

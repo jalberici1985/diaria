@@ -5,6 +5,7 @@ import CursosGrid from "@/components/campus/CursosGrid";
 import { vistaEstudiante } from "@/lib/campus/vista";
 import { campusEnabled, getSessionUser } from "@/lib/auth/session";
 import LoginForm from "./LoginForm";
+import MisGuias, { guiasDelUsuario } from "@/components/campus/MisGuias";
 
 export const metadata = { title: "Campus", robots: { index: false } };
 export const dynamic = "force-dynamic";
@@ -34,10 +35,12 @@ export default async function Campus() {
   }
 
   if (user.role === "admin" && !(await vistaEstudiante())) redirect("/campus/admin");
+  const guias = await guiasDelUsuario(user);
   return (
     <>
       <CampusBar user={user} />
-      <CursosGrid user={user} />
+      <CursosGrid user={user} hayGuias={guias.length > 0} />
+      <MisGuias guias={guias} />
     </>
   );
 }

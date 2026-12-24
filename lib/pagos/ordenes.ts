@@ -2,7 +2,8 @@ import "server-only";
 import { nuevoVencimiento, renovarAcceso } from "@/lib/campus/inscripcion";
 import { and, eq, ne } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
-import { getActivePromos, getCoursesBySlugs } from "@/lib/catalog";
+import { getActivePromos } from "@/lib/catalog";
+import { itemsDelCarrito } from "@/lib/carrito-items";
 import { quote } from "@/lib/pricing";
 import { hashToken, newAccessToken, readableCode } from "@/lib/auth/token";
 import { avisarInscripcion } from "@/lib/email/avisos";
@@ -17,7 +18,8 @@ import {
   type OrdenPayPal,
 } from "./paypal";
 
-export type ItemOrden = { id: number; slug: string; title: string; price: number };
+/** Cursos (id del curso) y guías (tipo "guia", id 0, slug de la guía) */
+export type ItemOrden = { id: number; slug: string; title: string; price: number; tipo?: "guia" };
 
 export type Moneda = "ARS" | "USD";
 
@@ -27,14 +29,16 @@ export type Moneda = "ARS" | "USD";
  */
 export async function crearOrden(d: { slugs: string[]; promo: string | null; name: string; email: string; moneda?: Moneda }) {
   const usd = d.moneda === "USD";
-  const [rows, promos] = await Promise.all([getCoursesBySlugs(d.slugs), getActivePromos()]);
+  const [rows, promos] = await Promise.all([itemsDelCarrito(d.slugs), getActivePromos()]);
   if (!rows.length) throw new Error("El carrito está vacío.");
-  const q = quote(
-    rows.map((c) => ({ slug: c.slug, title: c.title, priceArs: c.priceArs, priceUsd: c.priceUsd })),
-    d.promo,
-    promos,
-  );
-  const items: ItemOrden[] = rows.map((c) => ({ id: c.id, slug: c.slug, title: c.title, price: usd ? c.priceUsd : c.priceArs }));
+  const q = quote(rows, d.promo, promos);
+  const items: ItemOrden[] = rows.map((c) => ({
+    id: c.id,
+    slug: c.slug,
+    title: c.title,
+    price: usd ? c.priceUsd : c.priceArs,
+    ...(c.tipo === "guia" ? { tipo: "guia" as const } : {}),
+  }));
   const code = readableCode("COM");
   const { token, hash } = newAccessToken();
   await db.insert(schema.orders).values({
@@ -129,6 +133,10 @@ async function marcarPagadaEInscribir(o: Orden, paymentId: string) {
       existe?.id ??
       (await tx.insert(schema.users).values({ email, name: o.name, role: "student" }).returning({ id: schema.users.id }))[0].id;
     for (const it of o.items as ItemOrden[]) {
+      if (it.tipo === "guia") {
+        await tx.insert(schema.guidePurchases).values({ userId, guideSlug: it.slug, orderCode: o.code }).onConflictDoNothing();
+        continue;
+      }
       await tx
         .insert(schema.enrollments)
         .values({ userId, courseId: it.id, source: "pago", accessUntil: nuevoVencimiento() })
@@ -140,8 +148,10 @@ async function marcarPagadaEInscribir(o: Orden, paymentId: string) {
   });
   // correo de bienvenida (o de cursos nuevos) una sola vez, cuando el pago recién se confirmó
   if (inscripto !== null) {
-    const cursos = (o.items as ItemOrden[]).map((it) => it.title);
-    await avisarInscripcion(inscripto, cursos, SITE_URL, `orden-${o.code}`).catch((e) => console.error("Correo de inscripción:", e));
+    const items = o.items as ItemOrden[];
+    const cursos = items.filter((it) => it.tipo !== "guia").map((it) => it.title);
+    const guias = items.filter((it) => it.tipo === "guia").map((it) => it.title);
+    await avisarInscripcion(inscripto, cursos, SITE_URL, `orden-${o.code}`, guias).catch((e) => console.error("Correo de inscripción:", e));
   }
   return res;
 }

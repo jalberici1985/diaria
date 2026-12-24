@@ -51,6 +51,9 @@ export default function Carrito() {
   }, [slugs, applied]);
 
   const n = q?.items.length ?? 0;
+  // el descuento por cantidad cuenta solo cursos (las guías tienen precio fijo)
+  const nCursos = q?.items.filter((i) => i.tipo !== "guia").length ?? 0;
+  const nGuias = n - nCursos;
 
   return (
     <section className="px-4 py-8">
@@ -65,7 +68,13 @@ export default function Carrito() {
           </span>
           <div>
             <h1 className="text-2xl font-bold text-navy">Tu carrito</h1>
-            {n > 0 && <p className="text-xs text-slate-500">{n === 1 ? "1 curso elegido" : `${n} cursos elegidos`}</p>}
+            {n > 0 && (
+              <p className="text-xs text-slate-500">
+                {[nCursos && (nCursos === 1 ? "1 curso" : `${nCursos} cursos`), nGuias && (nGuias === 1 ? "1 guía" : `${nGuias} guías`)]
+                  .filter(Boolean)
+                  .join(" y ")}
+              </p>
+            )}
           </div>
         </div>
         {!q ? (
@@ -84,14 +93,14 @@ export default function Carrito() {
                 <li key={c.slug} className="flex items-center gap-3 py-3">
                   {c.banner && (
                     <Link
-                      href={`/cursos/${c.slug}`}
-                      className="relative hidden h-14 w-24 shrink-0 overflow-hidden rounded-lg border border-line sm:block"
+                      href={c.href ?? `/cursos/${c.slug}`}
+                      className={`relative hidden shrink-0 overflow-hidden rounded-lg border border-line sm:block ${c.tipo === "guia" ? "h-14 w-10" : "h-14 w-24"}`}
                     >
                       <Image src={c.banner} alt="" fill sizes="96px" className="object-cover" />
                     </Link>
                   )}
                   <div className="min-w-0 flex-1">
-                    <Link href={`/cursos/${c.slug}`} className="text-sm font-semibold text-navy hover:underline">
+                    <Link href={c.href ?? `/cursos/${c.slug}`} className="text-sm font-semibold text-navy hover:underline">
                       {c.title}
                     </Link>
                     <p className="text-xs text-slate-600">{formatArs(c.priceArs)}</p>
@@ -110,6 +119,7 @@ export default function Carrito() {
                 </li>
               ))}
             </ul>
+            {nCursos > 0 && (
             <div className="rounded-xl border border-brand/20 bg-mint p-3">
               <p className="flex items-center gap-2 text-xs font-semibold text-navy">
                 <svg
@@ -123,23 +133,27 @@ export default function Carrito() {
                   <path d="M20 12 12 20l-8-8V4h8z" strokeLinejoin="round" />
                   <circle cx="8" cy="8" r="1.3" fill="currentColor" />
                 </svg>
-                {n >= BULK_MIN_ITEMS
+                {nCursos >= BULK_MIN_ITEMS
                   ? `¡Listo! Tenés ${Math.round(BULK_RATE * 100)}% de descuento por llevar ${BULK_MIN_ITEMS} cursos o más.`
-                  : `Con ${BULK_MIN_ITEMS - n === 1 ? "1 curso más" : `${BULK_MIN_ITEMS - n} cursos más`} obtenés ${Math.round(BULK_RATE * 100)}% de descuento.`}
+                  : `Con ${BULK_MIN_ITEMS - nCursos === 1 ? "1 curso más" : `${BULK_MIN_ITEMS - nCursos} cursos más`} obtenés ${Math.round(BULK_RATE * 100)}% de descuento.`}
               </p>
               <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white" aria-hidden="true">
                 <div
                   className="h-full rounded-full bg-brand transition-all"
-                  style={{ width: `${Math.min(n / BULK_MIN_ITEMS, 1) * 100}%` }}
+                  style={{ width: `${Math.min(nCursos / BULK_MIN_ITEMS, 1) * 100}%` }}
                 />
               </div>
-              {n < BULK_MIN_ITEMS && (
+              {nCursos < BULK_MIN_ITEMS && (
                 <Link href="/cursos" className="mt-2 inline-block text-xs font-semibold text-brand underline hover:text-navy">
                   Sumar otro curso →
                 </Link>
               )}
             </div>
-            {!abierto ? (
+            )}
+            {nGuias > 0 && nCursos > 0 && (
+              <p className="text-xs text-slate-500">Las guías tienen precio fijo: los descuentos se aplican sobre los cursos.</p>
+            )}
+            {nCursos === 0 ? null : !abierto ? (
               <button
                 type="button"
                 onClick={() => setAbierto(true)}

@@ -1,11 +1,13 @@
 // Correo de bienvenida tras la inscripción (lo envía Resend; si el envío no está activo o falla,
 // el panel de administración lo muestra listo para copiar). Nunca incluye contraseñas: el estudiante crea la suya con el enlace.
 import { EMAIL } from "../site";
-import { boton, esc, marco } from "./plantillas";
+import { boton, esc, guiasHtml, guiasTexto, marco } from "./plantillas";
 
-export type Bienvenida = { name: string; email: string; courses: string[]; activationLink: string; siteUrl: string };
+/** guides: Guías DIARIA compradas (se descargan desde el campus); courses puede venir vacío si solo compró guías */
+export type Bienvenida = { name: string; email: string; courses: string[]; guides?: string[]; activationLink: string; siteUrl: string };
 
 export function bienvenidaAsunto(d: Bienvenida) {
+  if (!d.courses.length) return d.guides?.length === 1 ? "Tu guía ya está en el campus · DIARIA" : "Tus guías ya están en el campus · DIARIA";
   return d.courses.length === 1 ? `Bienvenida al curso ${d.courses[0]} · DIARIA` : `Bienvenida a tus cursos de DIARIA`;
 }
 
@@ -14,11 +16,11 @@ export function bienvenidaTexto(d: Bienvenida) {
   const cursos = d.courses.length === 1 ? `al curso «${d.courses[0]}»` : `a los cursos:\n${d.courses.map((c) => `  · ${c}`).join("\n")}`;
   return `Hola, ${d.name}:
 
-Confirmamos tu inscripción ${cursos}.
+${d.courses.length ? `Confirmamos tu inscripción ${cursos}.
 
 El curso es asincrónico y autogestionado: podés empezar cuando quieras y avanzar a tu ritmo desde el campus virtual.
 
-Para ingresar por primera vez, creá tu contraseña con este enlace personal (vence en 14 días y sirve una sola vez):
+` : ""}${guiasTexto(d.guides)}Para ingresar por primera vez, creá tu contraseña con este enlace personal (vence en 14 días y sirve una sola vez):
 ${d.activationLink}
 
 Después vas a ingresar siempre desde ${d.siteUrl}/campus con estos datos:
@@ -38,9 +40,13 @@ ${d.siteUrl}`;
 export function bienvenidaHtml(d: Bienvenida) {
   const lista = d.courses.map((c) => `<li style="margin:4px 0"><strong>${esc(c)}</strong></li>`).join("");
   return marco(`<p style="font-size:16px;margin:0 0 12px">Hola, ${esc(d.name)}:</p>
-<p style="margin:0 0 8px">Confirmamos tu inscripción ${d.courses.length === 1 ? "al curso" : "a los cursos"}:</p>
+${
+    d.courses.length
+      ? `<p style="margin:0 0 8px">Confirmamos tu inscripción ${d.courses.length === 1 ? "al curso" : "a los cursos"}:</p>
 <ul style="margin:0 0 16px;padding-left:20px">${lista}</ul>
-<p style="margin:0 0 16px">El curso es asincrónico y autogestionado: podés empezar cuando quieras y avanzar a tu ritmo desde el campus virtual.</p>
+<p style="margin:0 0 16px">El curso es asincrónico y autogestionado: podés empezar cuando quieras y avanzar a tu ritmo desde el campus virtual.</p>`
+      : ""
+  }${guiasHtml(d.guides)}
 <p style="margin:0 0 12px">Para ingresar por primera vez, creá tu contraseña:</p>
 ${boton(d.activationLink, "Crear mi contraseña")}
 <p style="margin:0 0 20px;font-size:12px;color:#5b6b63">El enlace es personal, vence en 14 días y sirve una sola vez.</p>

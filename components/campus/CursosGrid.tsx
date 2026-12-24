@@ -9,7 +9,7 @@ import { percent } from "@/lib/campus/rules";
 import { getContent } from "@/content/campus";
 
 /** Grilla de cursos del campus: la del estudiante (sus cursos) o la del administrador (todos). */
-export default async function CursosGrid({ user }: { user: SessionUser }) {
+export default async function CursosGrid({ user, hayGuias = false }: { user: SessionUser; hayGuias?: boolean }) {
   const list = await myCourses(user);
   const [done, media] = await Promise.all([doneByCourse(user.id, list.map((c) => c.id)), allMedia()]);
   const admin = user.role === "admin";
@@ -21,10 +21,14 @@ export default async function CursosGrid({ user }: { user: SessionUser }) {
             <span className="text-xs font-semibold text-brand">Campus Virtual DIARIA</span>
             <h1 className="text-2xl font-bold text-navy">{admin ? "Todos los cursos" : `Hola, ${user.name.split(" ")[0]}`}</h1>
             <p className="text-sm text-slate-600">
-              {admin ? "Como administrador, ves todos los cursos desbloqueados, también los ocultos en el sitio." : "Estos son tus cursos. Tu avance se guarda automáticamente."}
+              {admin
+                ? "Como administrador, ves todos los cursos desbloqueados, también los ocultos en el sitio."
+                : list.length
+                  ? "Estos son tus cursos. Tu avance se guarda automáticamente."
+                  : "Acá tenés tus guías para descargar."}
             </p>
           </div>
-          {!list.length && <p className="rounded-2xl border border-line bg-white p-6 text-sm text-slate-600">Todavía no tenés cursos asignados.</p>}
+          {!list.length && !hayGuias && <p className="rounded-2xl border border-line bg-white p-6 text-sm text-slate-600">Todavía no tenés cursos asignados.</p>}
           <div className="grid gap-5 md:grid-cols-2">
             {list.map((c) => {
               const content = getContent(c.slug);
