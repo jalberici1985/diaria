@@ -30,8 +30,8 @@ const Flecha = ({ dir, chica = false }: { dir: number; chica?: boolean }) => (
   </svg>
 );
 
-/** En el celular cada área muestra 3 fichas y el botón «Mostrar N más». Desde tablet se ven todas. */
-const VISIBLES_CELULAR = 3;
+/** En el celular cada área muestra hasta 6 fichas; si un área llega a tener más, aparece «Mostrar N más». Desde tablet se ven todas. */
+const VISIBLES_CELULAR = 6;
 
 export default function CatalogoNavegable({ cursos, categorias }: { cursos: CursoPortada[]; categorias: readonly string[] }) {
   const [q, setQ] = useState("");
