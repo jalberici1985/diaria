@@ -30,20 +30,35 @@ export default function FichaGuia({ g }: { g: Guia }) {
             {g.titulo}
           </Link>
         </h2>
-        <p className="mt-0.5 text-sm text-slate-600">{g.subtitulo}</p>
-        {portada("mt-3 w-28 sm:hidden", "112px")}
+        <p className="mt-0.5 hidden text-sm text-slate-600 sm:block">{g.subtitulo}</p>
+        {/* celular: portada a la izquierda y, al lado, subtítulo, precio y «Más información» */}
+        <div className="mt-3 flex gap-3.5 sm:hidden">
+          {portada("w-[6.5rem]", "104px")}
+          <div className="flex min-w-0 flex-1 flex-col gap-2.5">
+            <p className="text-[0.82rem] leading-snug text-slate-600">{g.subtitulo}</p>
+            {ok && (
+              <p className="flex flex-col leading-tight">
+                <span className="text-base font-extrabold text-navy">{formatArs(GUIA_PRECIO_ARS)}</span>
+                <span className="text-[0.68rem] whitespace-nowrap text-slate-500">{formatUsd(GUIA_PRECIO_USD)} · desde el exterior</span>
+              </p>
+            )}
+            <Link href={`/biblioteca/${g.slug}`} className="text-sm font-semibold whitespace-nowrap text-brand hover:underline">
+              Más información →
+            </Link>
+          </div>
+        </div>
         <p className="mt-2 hidden text-sm leading-relaxed text-slate-700 sm:line-clamp-3">{g.descripcion}</p>
         <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 pt-3">
           {ok ? (
             <>
-              <p className="flex flex-col leading-tight">
+              <p className="hidden flex-col leading-tight sm:flex">
                 <span className="text-base font-extrabold text-navy">{formatArs(GUIA_PRECIO_ARS)}</span>
                 <span className="text-[0.7rem] text-slate-500">{formatUsd(GUIA_PRECIO_USD)} · desde el exterior</span>
               </p>
               <AddToCart slug={PREFIJO_GUIA + g.slug} />
             </>
           ) : null}
-          <Link href={`/biblioteca/${g.slug}`} className="text-sm font-semibold text-brand hover:underline">
+          <Link href={`/biblioteca/${g.slug}`} className="hidden text-sm font-semibold text-brand hover:underline sm:inline">
             Más información →
           </Link>
         </div>
