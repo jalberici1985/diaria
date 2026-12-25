@@ -24,6 +24,12 @@ const ICONO: Record<string, string> = {
   "Educación en Salud": "🩺",
 };
 
+const Flecha = ({ dir, chica = false }: { dir: number; chica?: boolean }) => (
+  <svg viewBox="0 0 24 24" className={chica ? "h-4 w-4" : "h-7 w-7"} fill="none" stroke="currentColor" strokeWidth="2.6" aria-hidden>
+    <path d={dir > 0 ? "m9 5 7 7-7 7" : "m15 5-7 7 7 7"} strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
 /** En el celular cada área muestra 3 fichas y el botón «Mostrar N más». Desde tablet se ven todas. */
 const VISIBLES_CELULAR = 3;
 
@@ -159,20 +165,31 @@ export default function CatalogoNavegable({ cursos, categorias }: { cursos: Curs
               onClick={() => mover(-1)}
               aria-label="Cursos anteriores"
               disabled={avance <= 0.01}
-              className="absolute top-[38%] -left-2 hidden h-11 w-11 items-center justify-center rounded-full border border-line bg-white text-2xl text-navy shadow-md hover:bg-mint disabled:opacity-0 sm:flex xl:-left-5"
+              className="absolute top-[36%] -left-1 hidden h-14 w-14 items-center justify-center rounded-full bg-navy text-white shadow-lg ring-4 ring-white transition hover:scale-105 hover:bg-brand disabled:pointer-events-none disabled:opacity-0 sm:flex xl:-left-6"
             >
-              ‹
+              <Flecha dir={-1} />
             </button>
             <button
               onClick={() => mover(1)}
               aria-label="Más cursos"
               disabled={avance >= 0.99}
-              className="absolute top-[38%] -right-2 hidden h-11 w-11 items-center justify-center rounded-full border border-line bg-white text-2xl text-navy shadow-md hover:bg-mint disabled:opacity-0 sm:flex xl:-right-5"
+              className="absolute top-[36%] -right-1 hidden h-14 w-14 items-center justify-center rounded-full bg-navy text-white shadow-lg ring-4 ring-white transition hover:scale-105 hover:bg-brand disabled:pointer-events-none disabled:opacity-0 sm:flex xl:-right-6"
             >
-              ›
+              <Flecha dir={1} />
+            </button>
+            {/* en el celular: aviso de que hay más cursos para deslizar (se va al deslizar) */}
+            <button
+              onClick={() => mover(1)}
+              aria-label="Más cursos"
+              className={`absolute top-[30%] right-2 flex items-center gap-1 rounded-full bg-navy/90 py-2 pr-2 pl-3 text-xs font-bold text-white shadow-lg transition-opacity duration-300 sm:hidden ${
+                avance > 0.03 ? "pointer-events-none opacity-0" : "animate-[deslizar_1.6s_ease-in-out_infinite]"
+              }`}
+            >
+              Deslizá
+              <Flecha dir={1} chica />
             </button>
             {/* cuánto falta recorrer */}
-            <div aria-hidden className="mx-auto mt-1 h-1 w-24 overflow-hidden rounded-full bg-line">
+            <div aria-hidden className="mx-auto mt-1 h-1.5 w-32 overflow-hidden rounded-full bg-line sm:h-1 sm:w-24">
               <div className="h-full rounded-full bg-brand" style={{ width: `${Math.max(18, avance * 100)}%` }} />
             </div>
           </>
@@ -184,7 +201,7 @@ export default function CatalogoNavegable({ cursos, categorias }: { cursos: Curs
         <h2 className="text-xl font-bold text-navy sm:text-2xl">Explorá por área</h2>
         <div className="mt-2 grid gap-x-8 lg:grid-cols-2">
           {categorias.map((area) => {
-            const delArea = lista.filter((c) => c.category === area);
+            const delArea = cursos.filter((c) => c.category === area);
             if (!delArea.length) return null;
             const abierta = abiertas.includes(area);
             const resto = delArea.length - VISIBLES_CELULAR;

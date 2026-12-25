@@ -45,3 +45,9 @@ h1, h2, h3 { overflow-wrap: anywhere; }
     transform: none;
   }
 }
+
+/* aviso «Deslizá» del carrusel de la portada en el celular */
+@keyframes deslizar {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(-6px); }
+}

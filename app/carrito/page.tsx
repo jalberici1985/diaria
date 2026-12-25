@@ -162,6 +162,9 @@ export default function Carrito() {
                 )}
               </p>
             )}
+            {nGuias > 0 && (
+              <p className="text-xs text-slate-500">Las guías son de uso personal: cada PDF lleva tu nombre en el pie de las páginas.</p>
+            )}
             {nGuias > 0 && nCursos > 0 && (
               <p className="text-xs text-slate-500">Los códigos de descuento se aplican sobre los cursos.</p>
             )}

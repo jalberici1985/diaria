@@ -168,7 +168,7 @@ export default function Asistente() {
   // El campus tiene su propio entorno: el asistente queda solo en el sitio público.
   if (path.startsWith("/campus")) return null;
   // En la ficha del curso, en celulares, hay una barra de compra abajo: el botón sube.
-  const enFicha = /^\/cursos\/[^/]+$/.test(path);
+  const enFicha = /^\/(cursos|biblioteca)\/[^/]+$/.test(path);
   const ultimo = mensajes[mensajes.length - 1];
   const opciones = ultimo.tema ? SIGUIENTES[ultimo.tema] : MENU;
 

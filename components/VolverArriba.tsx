@@ -8,7 +8,7 @@ export default function VolverArriba() {
   const [visible, setVisible] = useState(false);
   const path = usePathname();
   // En la ficha del curso hay una barra de compra pegada abajo: la flechita se ubica por encima.
-  const enFicha = /^\/cursos\/[^/]+$/.test(path);
+  const enFicha = /^\/(cursos|biblioteca)\/[^/]+$/.test(path);
 
   useEffect(() => {
     const revisar = () => setVisible(window.scrollY > 700);

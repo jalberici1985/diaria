@@ -4,17 +4,22 @@ import AddToCart from "@/components/AddToCart";
 import { GUIA_PRECIO_ARS, GUIA_PRECIO_USD, PREFIJO_GUIA, guiaDisponible, type Guia } from "@/lib/guias";
 import { formatArs, formatUsd } from "@/lib/pricing";
 
-/** Fila del listado de la Biblioteca: portada a la izquierda y ficha a la derecha. */
+/** Fila del listado de la Biblioteca. En PC, portada a la izquierda; en el celular, portada chica y completa debajo del título. */
 export default function FichaGuia({ g }: { g: Guia }) {
   const ok = guiaDisponible(g);
+  const portada = (clase: string, sizes: string) => (
+    <Link
+      href={`/biblioteca/${g.slug}`}
+      tabIndex={-1}
+      aria-hidden
+      className={`relative block aspect-[1/1.414] shrink-0 self-start overflow-hidden rounded-md shadow-md ring-1 ring-black/5 transition hover:-translate-y-0.5 hover:shadow-lg ${clase}`}
+    >
+      <Image src={g.portada} alt="" fill sizes={sizes} className="object-contain" />
+    </Link>
+  );
   return (
-    <article className="flex gap-4 border-b border-line py-6 last:border-0 sm:gap-6">
-      <Link
-        href={`/biblioteca/${g.slug}`}
-        className="relative aspect-[1/1.414] w-24 shrink-0 overflow-hidden rounded-md shadow-md ring-1 ring-black/5 transition hover:-translate-y-0.5 hover:shadow-lg sm:w-36"
-      >
-        <Image src={g.portada} alt={`Portada de la guía N.º ${g.numero}`} fill sizes="(min-width:640px) 144px, 96px" className="object-cover" />
-      </Link>
+    <article className="flex gap-6 border-b border-line py-6 last:border-0">
+      {portada("hidden w-36 sm:block", "144px")}
       <div className="flex min-w-0 flex-1 flex-col">
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-[0.7rem] font-semibold tracking-wider text-brand">GUÍAS DIARIA · N.º {g.numero}</span>
@@ -26,10 +31,8 @@ export default function FichaGuia({ g }: { g: Guia }) {
           </Link>
         </h2>
         <p className="mt-0.5 text-sm text-slate-600">{g.subtitulo}</p>
+        {portada("mt-3 w-28 sm:hidden", "112px")}
         <p className="mt-2 hidden text-sm leading-relaxed text-slate-700 sm:line-clamp-3">{g.descripcion}</p>
-        <p className="mt-2 text-xs text-slate-500">
-          PDF{g.paginas ? ` · ${g.paginas} páginas` : ""} · Edición diciembre 2026
-        </p>
         <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 pt-3">
           {ok ? (
             <>
@@ -41,7 +44,7 @@ export default function FichaGuia({ g }: { g: Guia }) {
             </>
           ) : null}
           <Link href={`/biblioteca/${g.slug}`} className="text-sm font-semibold text-brand hover:underline">
-            Ver la guía →
+            Más información →
           </Link>
         </div>
       </div>

@@ -24,18 +24,16 @@ export default function FranjaBiblioteca() {
             Ver la Biblioteca <span aria-hidden="true">→</span>
           </Link>
         </div>
-        <div className="flex snap-x gap-3 overflow-x-auto pb-2 pt-1 [scrollbar-width:none] md:gap-4 md:overflow-visible">
+        <Link href="/biblioteca" aria-label="Ver la Biblioteca" className="flex justify-center gap-3 md:gap-4">
           {portadas.map((g, i) => (
-            <Link
+            <span
               key={g.slug}
-              href={`/biblioteca/${g.slug}`}
-              aria-label={`Guía N.º ${g.numero}: ${g.titulo}`}
-              className={`relative aspect-[1/1.414] w-24 shrink-0 snap-start overflow-hidden rounded-md shadow-md ring-1 ring-black/10 transition hover:-translate-y-1 hover:shadow-lg sm:w-28 ${i === 3 ? "md:hidden lg:block" : ""}`}
+              className={`relative aspect-[1/1.414] w-[30%] max-w-28 overflow-hidden rounded-md shadow-md ring-1 ring-black/10 sm:w-28 ${i === 3 ? "hidden lg:block" : ""}`}
             >
               <Image src={g.portada} alt="" fill sizes="112px" className="object-cover" />
-            </Link>
+            </span>
           ))}
-        </div>
+        </Link>
       </div>
     </section>
   );

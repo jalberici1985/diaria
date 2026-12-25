@@ -25,14 +25,6 @@ export default async function GuiaPagina({ params }: Params) {
   const g = guiaPorSlug((await params).slug);
   if (!g) notFound();
   const ok = guiaDisponible(g);
-  const ficha: [string, string][] = [
-    ["Serie", `Guías DIARIA · N.º ${g.numero}`],
-    ["Formato", "PDF para descargar"],
-    ["Extensión", g.paginas ? `${g.paginas} páginas` : "A confirmar"],
-    ["Edición", "Diciembre 2026"],
-    ["Idioma", "Castellano"],
-    ["Licencia", "Uso personal, con tu nombre en cada página"],
-  ];
 
   return (
     <article className="px-4 py-8">
@@ -42,10 +34,19 @@ export default async function GuiaPagina({ params }: Params) {
         </Link>
 
         <div className="grid items-start gap-6 rounded-2xl border border-line bg-white p-5 sm:p-8 md:grid-cols-[260px_minmax(0,1fr)] md:gap-10">
-          <div className="mx-auto w-48 md:sticky md:top-24 md:w-full">
+          <div className="mx-auto w-44 space-y-4 md:sticky md:top-24 md:w-full">
             <div className="relative aspect-[1/1.414] overflow-hidden rounded-md shadow-xl ring-1 ring-black/5">
               <Image src={g.portada} alt={`Portada de la guía N.º ${g.numero}`} fill priority sizes="260px" className="object-cover" />
             </div>
+            {ok && (
+              <div className="hidden space-y-3 rounded-xl bg-surf p-4 md:block">
+                <p className="flex flex-col leading-tight">
+                  <span className="text-2xl font-extrabold text-navy">{formatArs(GUIA_PRECIO_ARS)}</span>
+                  <span className="mt-0.5 text-xs text-slate-500">{formatUsd(GUIA_PRECIO_USD)} · pago desde el exterior</span>
+                </p>
+                <AddToCart slug={PREFIJO_GUIA + g.slug} size="grande" />
+              </div>
+            )}
           </div>
 
           <div className="min-w-0 space-y-5">
@@ -55,28 +56,9 @@ export default async function GuiaPagina({ params }: Params) {
               <p className="mt-1 text-slate-600">{g.subtitulo}</p>
             </div>
 
-            <dl className="grid grid-cols-1 gap-x-6 border-y border-line py-3 text-sm sm:grid-cols-2">
-              {ficha.map(([k, v]) => (
-                <div key={k} className="flex gap-3 py-1">
-                  <dt className="w-20 shrink-0 text-slate-500">{k}</dt>
-                  <dd className="font-medium text-navy">{v}</dd>
-                </div>
-              ))}
-            </dl>
+            <p className="border-y border-line py-3 text-sm text-slate-600">PDF para descargar · Castellano</p>
 
-            {ok ? (
-              <div className="flex flex-col gap-4 rounded-xl bg-surf p-4 sm:flex-row sm:items-center sm:justify-between">
-                <p className="flex flex-col leading-tight">
-                  <span className="text-2xl font-extrabold text-navy">{formatArs(GUIA_PRECIO_ARS)}</span>
-                  <span className="mt-0.5 text-xs text-slate-500">{formatUsd(GUIA_PRECIO_USD)} · pago desde el exterior</span>
-                </p>
-                <div className="sm:w-64">
-                  <AddToCart slug={PREFIJO_GUIA + g.slug} size="grande" />
-                </div>
-              </div>
-            ) : (
-              <p className="rounded-xl bg-surf p-4 text-sm font-semibold text-slate-600">Próximamente en la Biblioteca.</p>
-            )}
+            {!ok && <p className="rounded-xl bg-surf p-4 text-sm font-semibold text-slate-600">Próximamente en la Biblioteca.</p>}
 
             <section>
               <h2 className="mb-1 font-semibold text-brand">Resumen</h2>
@@ -100,7 +82,7 @@ export default async function GuiaPagina({ params }: Params) {
               <ol className="space-y-1.5 text-slate-700">
                 <li>1. Pagás con Mercado Pago o, desde el exterior, con PayPal.</li>
                 <li>2. Te llega un correo para entrar al campus (si ya tenés cuenta, usás la tuya).</li>
-                <li>3. En «Mis guías» la descargás en PDF cuando quieras, con tu nombre en el pie de cada página.</li>
+                <li>3. En «Mis guías» la descargás en PDF cuando quieras.</li>
               </ol>
             </section>
 
@@ -115,6 +97,19 @@ export default async function GuiaPagina({ params }: Params) {
           </div>
         </div>
       </div>
+
+      {/* En celulares, barra de compra pegada abajo mientras se lee la ficha */}
+      {ok && (
+        <div className="sticky bottom-0 z-30 -mx-4 mt-6 flex items-center gap-3 border-t border-line bg-white/95 px-4 py-3 shadow-[0_-4px_12px_rgba(0,0,0,0.08)] backdrop-blur md:hidden">
+          <div className="min-w-0 flex-1 leading-tight">
+            <span className="block text-base font-extrabold whitespace-nowrap text-navy">{formatArs(GUIA_PRECIO_ARS)}</span>
+            <span className="mt-0.5 block text-xs whitespace-nowrap text-slate-500">{formatUsd(GUIA_PRECIO_USD)} · desde el exterior</span>
+          </div>
+          <div className="shrink-0">
+            <AddToCart slug={PREFIJO_GUIA + g.slug} size="grande" />
+          </div>
+        </div>
+      )}
     </article>
   );
 }
