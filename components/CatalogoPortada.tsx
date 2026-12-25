@@ -1,4 +1,5 @@
 import { CATEGORIES, CURSOS_NUEVOS } from "@/content/courses";
+import { miniBanner } from "@/lib/banners";
 import { getVisibleCourses } from "@/lib/catalog";
 import { formatArs, formatUsd } from "@/lib/pricing";
 import CatalogoNavegable, { type CursoPortada } from "./CatalogoNavegable";
@@ -12,6 +13,8 @@ export default async function CatalogoPortada() {
     title: c.title,
     category: c.category,
     banner: c.banner,
+    // miniatura cuadrada recortada a mano en public/banners/mini/ (el test exige que exista para cada curso)
+    mini: c.banner ? miniBanner(c.banner) : null,
     duration: c.duration,
     ars: formatArs(c.priceArs),
     usd: formatUsd(c.priceUsd),

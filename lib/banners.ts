@@ -14,3 +14,6 @@ export const posicionBanner = (banner: string) => {
   if (/claude|gemini|power-bi/.test(banner)) return "object-bottom";
   return "object-center";
 };
+
+// Miniatura cuadrada de «Explorá por área» (recorte a mano para que no queden logos ni objetos cortados).
+export const miniBanner = (banner: string) => banner.replace("/banners/", "/banners/mini/");

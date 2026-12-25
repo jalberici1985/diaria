@@ -10,6 +10,7 @@ export type CursoPortada = {
   title: string;
   category: string;
   banner: string | null;
+  mini: string | null;
   duration: string;
   ars: string;
   usd: string;
@@ -220,7 +221,7 @@ export default function CatalogoNavegable({ cursos, categorias }: { cursos: Curs
                         className="group flex h-full items-center gap-3 rounded-2xl border border-line bg-white p-2 pr-3 transition hover:border-brand hover:bg-mint/40"
                       >
                         <span className="relative h-[4.5rem] w-[4.5rem] shrink-0 overflow-hidden rounded-xl bg-mint">
-                          {c.banner && <Image src={c.banner} alt="" fill sizes="72px" className="object-cover" />}
+                          {c.mini && <Image src={c.mini} alt="" fill sizes="72px" className="object-cover" />}
                         </span>
                         <span className="min-w-0 flex-1">
                           <span className="block text-[0.68rem] font-semibold text-slate-500">
