@@ -1,6 +1,7 @@
 import Link from "next/link";
 import CatalogoPortada from "@/components/CatalogoPortada";
 import Faq from "@/components/Faq";
+import FranjaBiblioteca from "@/components/FranjaBiblioteca";
 import HeroCarousel from "@/components/HeroCarousel";
 import ProximosCursos from "@/components/ProximosCursos";
 import VideoRecorrido from "@/components/VideoRecorrido";
@@ -31,6 +32,8 @@ export default function Inicio() {
         </div>
         <CatalogoPortada />
       </section>
+
+      <FranjaBiblioteca />
 
       <ProximosCursos compacto />
 
