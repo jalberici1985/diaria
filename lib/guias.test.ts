@@ -21,8 +21,10 @@ describe("Guías DIARIA", () => {
 
   it("el carrito separa cursos y guías disponibles (las próximas no se pueden comprar)", () => {
     const disponible = GUIAS.find((g) => g.archivo)!;
-    const proxima = GUIAS.find((g) => !g.archivo)!;
-    const r = separarCarrito(["claude", PREFIJO_GUIA + disponible.slug, PREFIJO_GUIA + proxima.slug, PREFIJO_GUIA + "no-existe"]);
+    const proxima = GUIAS.find((g) => !g.archivo);
+    const claves = ["claude", PREFIJO_GUIA + disponible.slug, PREFIJO_GUIA + "no-existe", PREFIJO_GUIA + disponible.slug];
+    if (proxima) claves.push(PREFIJO_GUIA + proxima.slug);
+    const r = separarCarrito(claves);
     expect(r.cursos).toEqual(["claude"]);
     expect(r.guias.map((g) => g.slug)).toEqual([disponible.slug]);
   });
