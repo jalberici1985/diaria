@@ -3,7 +3,7 @@ import Link from "next/link";
 import { GUIAS, GUIA_PRECIO_ARS } from "@/lib/guias";
 import { BULK_MIN_ITEMS, BULK_RATE, formatArs } from "@/lib/pricing";
 
-/** Portada: franja angosta que lleva a la Biblioteca, con una fila de portadas como libros en un estante. */
+/** Portada: franja angosta que lleva a la Biblioteca, con una fila de portadas alineadas y separadas. */
 export default function FranjaBiblioteca() {
   const portadas = GUIAS.slice(0, 4);
   return (
@@ -24,14 +24,13 @@ export default function FranjaBiblioteca() {
             Ver la Biblioteca <span aria-hidden="true">→</span>
           </Link>
         </div>
-        <div className="flex snap-x gap-3 overflow-x-auto pb-1 [scrollbar-width:none] md:gap-0 md:overflow-visible md:pr-2">
+        <div className="flex snap-x gap-3 overflow-x-auto pb-2 pt-1 [scrollbar-width:none] md:gap-4 md:overflow-visible">
           {portadas.map((g, i) => (
             <Link
               key={g.slug}
               href={`/biblioteca/${g.slug}`}
               aria-label={`Guía N.º ${g.numero}: ${g.titulo}`}
-              style={{ zIndex: portadas.length - i }}
-              className={`relative aspect-[1/1.414] w-24 shrink-0 snap-start overflow-hidden rounded-md shadow-lg ring-1 ring-black/10 transition hover:-translate-y-1.5 hover:shadow-xl sm:w-28 ${i > 0 ? "md:-ml-6" : ""} ${i % 2 ? "md:rotate-2" : "md:-rotate-2"} md:hover:rotate-0`}
+              className={`relative aspect-[1/1.414] w-24 shrink-0 snap-start overflow-hidden rounded-md shadow-md ring-1 ring-black/10 transition hover:-translate-y-1 hover:shadow-lg sm:w-28 ${i === 3 ? "md:hidden lg:block" : ""}`}
             >
               <Image src={g.portada} alt="" fill sizes="112px" className="object-cover" />
             </Link>
