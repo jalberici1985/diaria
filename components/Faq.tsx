@@ -46,6 +46,20 @@ const PREGUNTAS: { q: string; a: React.ReactNode }[] = [
     a: "Al enviar el entregable final y aprobar la evaluación final descargás un certificado digital en PDF, con código de verificación y código QR. Es formación continua: no conduce a título oficial (Leyes N° 26.206 y 24.521).",
   },
   {
+    q: "¿Qué es la Biblioteca?",
+    a: (
+      <>
+        Son guías breves en PDF para aplicar un tema puntual en tus clases. Cada una incluye un kit de 10 recursos editables en Word y Excel (plantillas,
+        rúbricas y planillas listas para usar). Las comprás desde el sitio y las descargás cuando quieras desde el campus. Si la llevás junto con su curso,
+        la guía tiene precio de combo.{" "}
+        <Link href="/biblioteca" className="font-semibold text-brand underline">
+          Ver la Biblioteca
+        </Link>
+        .
+      </>
+    ),
+  },
+  {
     q: "¿Ofrecen cursos para instituciones o equipos docentes?",
     a: (
       <>
