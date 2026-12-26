@@ -17,10 +17,19 @@ if (!url) {
 const client = postgres(url, { max: 1, prepare: false, onnotice: () => {} });
 const db = drizzle(client, { schema });
 
+// Si se publican dos versiones a la vez (vista previa y producción), la segunda espera a que termine la primera:
+// sin esto, las dos aplicaban migraciones y cargaban el catálogo al mismo tiempo y una fallaba.
+const CANDADO = 470_122_026;
+
 async function main() {
-  await migrate(db, { migrationsFolder: "./drizzle" });
-  console.log("Base de datos: migraciones al día.");
-  await cargarCursos(db);
+  await client`select pg_advisory_lock(${CANDADO})`;
+  try {
+    await migrate(db, { migrationsFolder: "./drizzle" });
+    console.log("Base de datos: migraciones al día.");
+    await cargarCursos(db);
+  } finally {
+    await client`select pg_advisory_unlock(${CANDADO})`;
+  }
 }
 
 main()
