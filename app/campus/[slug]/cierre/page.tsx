@@ -15,6 +15,9 @@ import CopyPrompt from "@/components/campus/CopyPrompt";
 import { linkedinAgregar, linkedinCompartir, textoPublicacion } from "@/lib/campus/linkedin";
 import { LINKEDIN_NOMBRE, LINKEDIN_URL } from "@/lib/site";
 import Encuesta from "./Encuesta";
+import Resena from "./Resena";
+import { reviewFor } from "@/lib/campus/resenas-datos";
+import { firmaCorta } from "@/lib/campus/resenas";
 
 export const dynamic = "force-dynamic";
 
@@ -24,6 +27,7 @@ export default async function Cierre({ params }: { params: Promise<{ slug: strin
   if (vencido || !finalUnlocked(content, done, libre, muestra)) redirect(`/campus/${slug}`);
   const cert = await certificateFor(user.id, course.id);
   const encuesta = cert ? await surveyFor(user.id, course.id) : null;
+  const resena = cert ? await reviewFor(user.id, course.id) : null;
   const d = content.deliverable;
   const ready = canCertify(done);
 
@@ -172,6 +176,35 @@ export default async function Cierre({ params }: { params: Promise<{ slug: strin
               (Leyes 26.206 y 24.521).
             </p>
           </article>
+
+          {cert && (
+            <article id="resena" className="scroll-mt-24 rounded-2xl border border-line bg-white p-5 sm:p-6">
+              <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-slate-500">
+                <span aria-hidden className="text-base">
+                  ⭐
+                </span>
+                Optativa · menos de un minuto
+              </p>
+              <h2 className="mb-1 text-xl font-bold text-navy">Dejá tu reseña del curso</h2>
+              <p className="mb-4 text-sm text-slate-700">Tu opinión ayuda a otros docentes a elegir el curso.</p>
+              <Resena
+                slug={slug}
+                firma={firmaCorta(user.name)}
+                previa={
+                  resena
+                    ? {
+                        rating: resena.rating,
+                        comment: resena.comment,
+                        role: resena.role,
+                        place: resena.place,
+                        anonima: resena.displayName === "Estudiante de DIARIA",
+                        status: resena.status,
+                      }
+                    : null
+                }
+              />
+            </article>
+          )}
 
           {cert && (
             <article className="rounded-2xl border border-sage/40 bg-mint/50 p-5 sm:p-6">

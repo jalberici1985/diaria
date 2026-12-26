@@ -17,7 +17,8 @@ export const MENU_ADMIN: GrupoAdmin[] = [
       { href: "/campus/admin/entregas", label: "Actividades enviadas", desc: "Lo que escribió cada estudiante en sus entregas", icon: "📝" },
       { href: "/campus/admin/certificados", label: "Certificados", desc: "Registro de certificados emitidos", icon: "🎓" },
       { href: "/campus/admin/solicitudes", label: "Solicitudes", desc: "Arrepentimiento y pedidos de contraseña", icon: "📬" },
-      { href: "/campus/admin/encuestas", label: "Encuestas", desc: "Satisfacción de quienes terminaron un curso", icon: "⭐" },
+      { href: "/campus/admin/encuestas", label: "Encuestas", desc: "Satisfacción de quienes terminaron un curso", icon: "📊" },
+      { href: "/campus/admin/resenas", label: "Reseñas", desc: "Aprobar las reseñas antes de publicarlas", icon: "⭐" },
     ],
   },
   {

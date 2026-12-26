@@ -39,6 +39,7 @@ import {
 } from "@/lib/campus/rules";
 import { SITE_URL } from "@/lib/site";
 import { leerEncuesta } from "@/lib/campus/encuesta";
+import { firmaCorta, leerResena } from "@/lib/campus/resenas";
 import { VISTA_COOKIE } from "@/lib/campus/vista";
 import { bienvenidaAsunto, bienvenidaHtml, bienvenidaTexto } from "@/lib/email/bienvenida";
 import { enviarCorreo } from "@/lib/email/enviar";
@@ -265,6 +266,35 @@ export async function enviarEncuesta(slug: string, _prev: string | null, form: F
   return null;
 }
 
+/**
+ * Reseña pública del curso: solo con el certificado emitido, una por curso (se puede editar).
+ * Toda reseña nueva o editada queda «pendiente» hasta que el director la aprueba: nada se publica solo.
+ */
+export async function enviarResena(slug: string, _prev: string | null, form: FormData): Promise<string | null> {
+  const { u, course } = await load(slug);
+  if (u.role === "admin") return "Las reseñas las dejan los estudiantes.";
+  if (!(await certificateFor(u.id, course.id))) return "La reseña se habilita al emitir el certificado.";
+  const r = leerResena((k) => form.get(k));
+  if (!r) return "Elegí de 1 a 5 estrellas.";
+  const values = {
+    rating: r.rating,
+    comment: r.comment,
+    displayName: r.anonima ? "Estudiante de DIARIA" : firmaCorta(u.name),
+    role: r.role,
+    place: r.place,
+    status: "pendiente" as const,
+    reviewedAt: null,
+    updatedAt: new Date(),
+  };
+  await db
+    .insert(schema.reviews)
+    .values({ userId: u.id, courseId: course.id, ...values })
+    .onConflictDoUpdate({ target: [schema.reviews.userId, schema.reviews.courseId], set: values });
+  revalidatePath(`/campus/${slug}/cierre`);
+  revalidatePath("/campus/admin", "layout");
+  return null;
+}
+
 /** El administrador alterna entre su vista y la del estudiante. */
 export async function cambiarVista(modo: "estudiante" | "administrador") {
   await requireAdmin();
@@ -478,6 +508,7 @@ export async function quitarInscripcion(enrollmentId: number) {
     await tx.delete(schema.quizAttempts).where(de(schema.quizAttempts));
     await tx.delete(schema.submissions).where(de(schema.submissions));
     await tx.delete(schema.surveys).where(de(schema.surveys));
+    await tx.delete(schema.reviews).where(de(schema.reviews));
     await tx.delete(schema.certificates).where(de(schema.certificates));
     await tx.delete(schema.enrollments).where(eq(schema.enrollments.id, enrollmentId));
   });

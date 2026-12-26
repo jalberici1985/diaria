@@ -5,6 +5,7 @@ import { requireAdmin } from "@/lib/auth/session";
 import { db, schema } from "@/lib/db";
 import { MENU_ADMIN } from "@/lib/campus/admin-menu";
 import { pendingCounts } from "@/lib/campus/admin-data";
+import { pendingReviewCount } from "@/lib/campus/resenas-datos";
 import { accesoHasta, estadoAcceso } from "@/lib/campus/vigencia";
 import { hoyAr } from "@/lib/balance/balance";
 import { nombreMes } from "@/lib/pagos/ventas";
@@ -17,7 +18,7 @@ export default async function Panel() {
   const user = await requireAdmin();
   const mes = hoyAr().slice(0, 7);
   const inicioMes = new Date(`${mes}-01T03:00:00Z`); // 00:00 en Argentina
-  const [pend, ventas, inscripciones, ocultos, entregas] = await Promise.all([
+  const [pend, ventas, inscripciones, ocultos, entregas, resenas] = await Promise.all([
     pendingCounts(),
     db.select({ id: schema.orders.id }).from(schema.orders).where(and(eq(schema.orders.status, "pagada"), gte(schema.orders.paidAt, inicioMes))),
     db
@@ -27,6 +28,7 @@ export default async function Panel() {
       .where(and(eq(schema.users.role, "student"), isNull(schema.users.testUntil))),
     db.select({ id: schema.courses.id }).from(schema.courses).where(eq(schema.courses.hidden, true)),
     db.select({ id: schema.submissions.id }).from(schema.submissions).where(gte(schema.submissions.submittedAt, inicioMes)),
+    pendingReviewCount(),
   ]);
   const porVencer = inscripciones.filter((e) => estadoAcceso(accesoHasta(e.createdAt, e.accessUntil)) === "por-vencer").length;
   const solicitudes = pend.revocations + pend.access;
@@ -37,6 +39,7 @@ export default async function Panel() {
     "/campus/admin/progreso": { n: porVencer, txt: "con acceso por vencer", alerta: porVencer > 0 },
     "/campus/admin/solicitudes": { n: solicitudes, txt: solicitudes === 1 ? "pendiente" : "pendientes", alerta: solicitudes > 0 },
     "/campus/admin/entregas": { n: entregas.length, txt: `en ${nombreMes(mes).split(" ")[0].toLowerCase()}` },
+    "/campus/admin/resenas": { n: resenas, txt: resenas === 1 ? "por aprobar" : "por aprobar", alerta: resenas > 0 },
     "/campus/admin/preparacion": { n: ocultos.length, txt: ocultos.length === 1 ? "curso oculto" : "cursos ocultos" },
     "/campus/admin/ventas": { n: ventas.length, txt: `${ventas.length === 1 ? "venta" : "ventas"} en ${nombreMes(mes).split(" ")[0].toLowerCase()}` },
   };

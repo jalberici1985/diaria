@@ -8,6 +8,9 @@ import { getCourseBySlug } from "@/lib/catalog";
 import Price from "@/components/Price";
 import { formatArs, formatUsd } from "@/lib/pricing";
 import { getContent } from "@/content/campus";
+import ResenasCurso, { Estrellas } from "@/components/ResenasCurso";
+import { approvedReviews } from "@/lib/campus/resenas-datos";
+import { PUBLIC_URL } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 
@@ -33,9 +36,23 @@ export default async function Programa({ params }: Params) {
   const c = await getCourseBySlug((await params).slug);
   if (!c) notFound();
   const content = getContent(c.slug);
+  // reseñas aprobadas por el director; las estrellas se muestran recién con MIN_RESENAS_PUBLICAS
+  const { resumen, conComentario } = await approvedReviews(c.id);
+  const datosGoogle = resumen.visible
+    ? {
+        "@context": "https://schema.org",
+        "@type": "Course",
+        name: c.title,
+        description: c.purpose,
+        url: `${PUBLIC_URL}/cursos/${c.slug}`,
+        provider: { "@type": "Organization", name: "DIARIA Capacitación", url: PUBLIC_URL },
+        aggregateRating: { "@type": "AggregateRating", ratingValue: resumen.promedio, ratingCount: resumen.n, bestRating: 5, worstRating: 1 },
+      }
+    : null;
 
   return (
     <article className="px-4 pt-8 lg:pb-8">
+      {datosGoogle && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(datosGoogle).replace(/</g, "\\u003c") }} />}
       <div className="mx-auto max-w-6xl space-y-6">
         <Link href="/cursos" className="text-xs font-semibold text-brand hover:underline">
           ← Todos los cursos
@@ -61,6 +78,11 @@ export default async function Programa({ params }: Params) {
                 <CourseTitle as="h1" size="lg">
                   {c.title}
                 </CourseTitle>
+                {resumen.visible && (
+                  <a href="#resenas" className="inline-block hover:underline">
+                    <Estrellas promedio={resumen.promedio} n={resumen.n} />
+                  </a>
+                )}
                 <dl className="grid grid-cols-1 gap-3 text-sm sm:grid-cols-3">
                   <div>
                     <dt className="text-xs text-slate-500">Modalidad</dt>
@@ -144,6 +166,7 @@ export default async function Programa({ params }: Params) {
                   </li>
                 </ul>
               </section>
+              {resumen.visible && <ResenasCurso promedio={resumen.promedio} n={resumen.n} resenas={conComentario} />}
             </div>
 
             <div className="hidden flex-wrap items-center justify-between gap-3 rounded-2xl border-2 border-brand/30 bg-mint px-5 py-4 lg:flex">

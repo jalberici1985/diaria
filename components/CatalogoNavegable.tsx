@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { Estrellas } from "./ResenasCurso";
 import Link from "next/link";
 import { useMemo, useRef, useState } from "react";
 import AddToCart from "./AddToCart";
@@ -15,6 +16,8 @@ export type CursoPortada = {
   ars: string;
   usd: string;
   nuevo: boolean;
+  /** Reseñas aprobadas (solo si el curso ya llegó al mínimo para mostrarlas) */
+  rating: { n: number; promedio: number } | null;
   text: string;
 };
 
@@ -134,6 +137,11 @@ export default function CatalogoNavegable({ cursos, categorias }: { cursos: Curs
                       {c.title}
                     </Link>
                   </h3>
+                  {c.rating && (
+                    <span className="mt-2">
+                      <Estrellas promedio={c.rating.promedio} n={c.rating.n} chico />
+                    </span>
+                  )}
                   <p className="mt-2 text-xs text-slate-500">{c.duration} · En línea · Con certificado</p>
                   <p className="mt-1.5 flex flex-col leading-tight">
                     <span className="text-lg font-extrabold text-navy">{c.ars}</span>

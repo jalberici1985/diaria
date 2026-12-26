@@ -134,6 +134,13 @@
       "when": 1798154824727,
       "tag": "0018_guias",
       "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1798243929922,
+      "tag": "0019_resenas",
+      "breakpoints": true
     }
   ]
 }

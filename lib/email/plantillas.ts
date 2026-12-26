@@ -143,3 +143,30 @@ ${boton(d.link, "Retomar mi inscripción")}
 <p style="margin:12px 0 0;padding:10px 14px;background:#E6EFEA;border-radius:8px;font-size:14px">🏷️ ${esc(repescaDescuento(d.courses.length))}</p>
 <p style="margin:12px 0 0;font-size:14px">Si preferís otro medio de pago o tenés alguna duda, respondé este correo y te ayudamos.</p>`);
 }
+
+// ---------- Pedido de reseña (2 días después del certificado, una sola vez) ----------
+
+export type PedidoResena = { name: string; course: string; link: string; siteUrl: string };
+
+export const pedidoResenaAsunto = (d: PedidoResena) => `¿Cómo te resultó ${d.course}? · DIARIA`;
+
+export function pedidoResenaTexto(d: PedidoResena) {
+  return `Hola, ${d.name}:
+
+¡Felicitaciones por terminar el curso «${d.course}»!
+
+¿Nos contás en un minuto cómo te resultó? Tu opinión ayuda a otros docentes a elegir y a nosotros a mejorar. Podés dejar solo las estrellas o sumar un comentario:
+${d.link}
+
+Gracias por formarte con nosotros.
+
+${firmaTexto(d.siteUrl)}`;
+}
+
+export function pedidoResenaHtml(d: PedidoResena) {
+  return marco(`<p style="font-size:16px;margin:0 0 12px">Hola, ${esc(d.name)}:</p>
+<p style="margin:0 0 12px">¡Felicitaciones por terminar el curso <strong>${esc(d.course)}</strong>!</p>
+<p style="margin:0 0 16px">¿Nos contás en un minuto cómo te resultó? Tu opinión ayuda a otros docentes a elegir y a nosotros a mejorar. Podés dejar solo las estrellas o sumar un comentario.</p>
+${boton(d.link, "⭐ Dejar mi reseña")}
+<p style="margin:12px 0 0;font-size:14px">Gracias por formarte con nosotros.</p>`);
+}

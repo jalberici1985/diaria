@@ -1,13 +1,14 @@
 import { CATEGORIES, CURSOS_NUEVOS } from "@/content/courses";
 import { miniBanner } from "@/lib/banners";
 import { getVisibleCourses } from "@/lib/catalog";
+import { ratingsBySlug } from "@/lib/campus/resenas-datos";
 import { formatArs, formatUsd } from "@/lib/pricing";
 import CatalogoNavegable, { type CursoPortada } from "./CatalogoNavegable";
 
 // Catálogo de la portada: carrusel con todos los cursos y, abajo, fichas chicas agrupadas por área.
 // La lista completa con propósito y «Lo que vas a construir» sigue en /cursos.
 export default async function CatalogoPortada() {
-  const courses = await getVisibleCourses();
+  const [courses, ratings] = await Promise.all([getVisibleCourses(), ratingsBySlug()]);
   const cursos: CursoPortada[] = courses.map((c) => ({
     slug: c.slug,
     title: c.title,
@@ -19,6 +20,7 @@ export default async function CatalogoPortada() {
     ars: formatArs(c.priceArs),
     usd: formatUsd(c.priceUsd),
     nuevo: CURSOS_NUEVOS.includes(c.slug),
+    rating: ratings[c.slug] ?? null,
     text: [c.title, c.category, c.purpose, c.deliverable, ...c.modules.map((m) => m.title)].join(" ").toLowerCase(),
   }));
   const categorias = CATEGORIES.filter((cat) => cursos.some((c) => c.category === cat));

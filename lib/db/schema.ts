@@ -141,6 +141,8 @@ export const certificates = pgTable(
     /** Porcentaje obtenido en la evaluación final */
     finalScore: integer("final_score").notNull(),
     issuedAt: timestamp("issued_at", { withTimezone: true }).notNull().defaultNow(),
+    /** Cuándo se le mandó el correo que pide la reseña (una sola vez) */
+    reviewAskedAt: timestamp("review_asked_at", { withTimezone: true }),
   },
   (t) => [uniqueIndex("certificates_user_course").on(t.userId, t.courseId)],
 ).enableRLS();
@@ -315,3 +317,31 @@ export type User = typeof users.$inferSelect;
 export type Certificate = typeof certificates.$inferSelect;
 export type Course = typeof courses.$inferSelect;
 export type CourseModule = typeof courseModules.$inferSelect;
+
+/**
+ * Reseñas públicas de los cursos (diciembre 2026). Solo quien emitió el certificado, una por curso.
+ * Ninguna se ve en el sitio sin la aprobación del director: todas entran «pendiente» (también las de solo estrellas).
+ */
+export const reviews = pgTable(
+  "reviews",
+  {
+    id: serial("id").primaryKey(),
+    userId: integer("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+    courseId: integer("course_id").notNull().references(() => courses.id, { onDelete: "cascade" }),
+    /** 1 a 5 estrellas */
+    rating: integer("rating").notNull(),
+    comment: text("comment").notNull().default(""),
+    /** Cómo se firma en el sitio, por ejemplo «María G.» */
+    displayName: text("display_name").notNull(),
+    /** Optativos: rol y provincia o país que el estudiante elige mostrar */
+    role: text("role").notNull().default(""),
+    place: text("place").notNull().default(""),
+    status: text("status", { enum: ["pendiente", "aprobada", "rechazada"] }).notNull().default("pendiente"),
+    /** Respuesta pública de DIARIA (optativa) */
+    reply: text("reply").notNull().default(""),
+    reviewedAt: timestamp("reviewed_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [uniqueIndex("reviews_user_course").on(t.userId, t.courseId), index("reviews_course_status").on(t.courseId, t.status)],
+).enableRLS();
