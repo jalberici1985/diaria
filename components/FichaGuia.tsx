@@ -3,10 +3,12 @@ import Link from "next/link";
 import AddToCart from "@/components/AddToCart";
 import { GUIA_PRECIO_ARS, GUIA_PRECIO_USD, PREFIJO_GUIA, guiaDisponible, type Guia } from "@/lib/guias";
 import { formatArs, formatUsd } from "@/lib/pricing";
+import { kitDeGuia } from "@/lib/kits";
 
 /** Fila del listado de la Biblioteca. En PC, portada a la izquierda; en el celular, portada chica y completa debajo del título. */
 export default function FichaGuia({ g }: { g: Guia }) {
   const ok = guiaDisponible(g);
+  const kit = kitDeGuia(g.slug);
   const portada = (clase: string, sizes: string) => (
     <Link
       href={`/biblioteca/${g.slug}`}
@@ -31,6 +33,11 @@ export default function FichaGuia({ g }: { g: Guia }) {
           </Link>
         </h2>
         <p className="mt-0.5 hidden text-sm text-slate-600 sm:block">{g.subtitulo}</p>
+        {ok && kit && (
+          <p className="mt-2 inline-flex w-fit items-center gap-1.5 rounded-full bg-mint px-2.5 py-1 text-xs font-semibold text-brand">
+            <span aria-hidden="true">🎁</span> Incluye {kit.titulo}: 10 recursos editables
+          </p>
+        )}
         {/* celular: portada a la izquierda y, al lado, subtítulo, precio y «Más información» */}
         <div className="mt-3 flex gap-3.5 sm:hidden">
           {portada("w-[6.5rem]", "104px")}

@@ -29,6 +29,7 @@ export async function itemsDelCarrito(claves: string[]) {
       banner: g.portada,
       tipo: "guia" as const,
       href: `/biblioteca/${g.slug}`,
+      cursoSlug: g.curso.slug,
     })),
   ];
   return items.sort((a, b) => claves.indexOf(a.clave) - claves.indexOf(b.clave));

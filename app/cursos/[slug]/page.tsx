@@ -11,6 +11,9 @@ import { getContent } from "@/content/campus";
 import ResenasCurso, { Estrellas } from "@/components/ResenasCurso";
 import { approvedReviews } from "@/lib/campus/resenas-datos";
 import { PUBLIC_URL } from "@/lib/site";
+import ComboCursoGuia from "@/components/ComboCursoGuia";
+import { GUIA_PRECIO_ARS, PREFIJO_GUIA, guiaDelCurso } from "@/lib/guias";
+import { COMBO_GUIA_ARS, COMBO_GUIA_USD } from "@/lib/pricing";
 
 export const dynamic = "force-dynamic";
 
@@ -38,6 +41,7 @@ export default async function Programa({ params }: Params) {
   const content = getContent(c.slug);
   // reseñas aprobadas por el director; las estrellas se muestran recién con MIN_RESENAS_PUBLICAS
   const { resumen, conComentario } = await approvedReviews(c.id);
+  const guia = guiaDelCurso(c.slug);
   const datosGoogle = resumen.visible
     ? {
         "@context": "https://schema.org",
@@ -101,6 +105,20 @@ export default async function Programa({ params }: Params) {
                 </dl>
               </div>
             </div>
+
+            {guia && (
+              <ComboCursoGuia
+                desde="curso"
+                cursoSlug={c.slug}
+                cursoTitulo={c.title}
+                guiaClave={PREFIJO_GUIA + guia.slug}
+                guiaTitulo={`guía N.º ${guia.numero} «${guia.titulo}»`}
+                portada={guia.portada}
+                totalArs={c.priceArs + COMBO_GUIA_ARS}
+                totalUsd={Math.round((c.priceUsd + COMBO_GUIA_USD) * 100) / 100}
+                ahorroArs={GUIA_PRECIO_ARS - COMBO_GUIA_ARS}
+              />
+            )}
 
             <div className="space-y-5 rounded-2xl border border-line bg-white p-5 text-sm sm:p-6">
               <section>

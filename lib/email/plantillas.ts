@@ -1,7 +1,7 @@
 // Marco común de los correos (mismo diseño que el de bienvenida) y los correos de cursos nuevos y contraseña nueva.
 // Nunca incluyen contraseñas: los enlaces son personales, vencen y sirven una sola vez.
 import { EMAIL, PUBLIC_URL } from "../site";
-import { BULK_MIN_ITEMS, BULK_RATE } from "../pricing";
+import { BULK_MIN_ITEMS, BULK_RATE, GRACIAS_RATE } from "../pricing";
 
 // Logo sobre el mismo verde del encabezado (PNG: los programas de correo no muestran SVG).
 const LOGO = `${PUBLIC_URL}/brand/logo-diaria-sobre-verde.png`;
@@ -34,19 +34,42 @@ ${cuerpo}
 export function guiasTexto(guides?: string[]) {
   if (!guides?.length) return "";
   const lista = guides.map((g) => `  · ${g}`).join("\n");
-  return `${guides.length === 1 ? "Tu guía ya está lista para descargar" : "Tus guías ya están listas para descargar"} en «Mis guías» del campus:\n${lista}\n\n`;
+  return `${guides.length === 1 ? "Tu guía y su kit de recursos ya están listos para descargar" : "Tus guías y sus kits de recursos ya están listos para descargar"} en «Mis guías» del campus:\n${lista}\n\n`;
 }
 
 export function guiasHtml(guides?: string[]) {
   if (!guides?.length) return "";
   const lista = guides.map((g) => `<li style="margin:4px 0"><strong>${esc(g)}</strong></li>`).join("");
-  return `<p style="margin:0 0 8px">${guides.length === 1 ? "Tu guía ya está lista para descargar" : "Tus guías ya están listas para descargar"} en «Mis guías» del campus:</p>
+  return `<p style="margin:0 0 8px">${guides.length === 1 ? "Tu guía y su kit de recursos ya están listos para descargar" : "Tus guías y sus kits de recursos ya están listos para descargar"} en «Mis guías» del campus:</p>
 <ul style="margin:0 0 16px;padding-left:20px">${lista}</ul>`;
+}
+
+// ---------- Código personal del 15 % para el próximo curso (va en la bienvenida y en cursos nuevos) ----------
+
+export type CodigoGracias = { code: string; hasta: Date };
+
+const fechaCorta = (d: Date) => d.toLocaleDateString("es-AR", { timeZone: "America/Argentina/Buenos_Aires", day: "numeric", month: "long" });
+
+export function codigoTexto(c?: CodigoGracias | null, siteUrl = "") {
+  if (!c) return "";
+  return `🎁 Un regalo por tu compra: ${Math.round(GRACIAS_RATE * 100)} % de descuento en tu próximo curso con el código ${c.code} (un solo uso, vale hasta el ${fechaCorta(c.hasta)}). Usalo desde ${siteUrl}/cursos?codigo=${c.code}
+
+`;
+}
+
+export function codigoHtml(c?: CodigoGracias | null, siteUrl = "") {
+  if (!c) return "";
+  return `<table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;margin:20px 0 0;border:2px dashed #8DB09C;border-radius:10px"><tr><td style="padding:14px 16px;font-size:14px">
+<strong style="color:#1F3A2E">🎁 Un regalo por tu compra</strong><br>
+${Math.round(GRACIAS_RATE * 100)} % de descuento en tu próximo curso con el código <strong style="font-size:16px;letter-spacing:1px">${esc(c.code)}</strong><br>
+<span style="font-size:12px;color:#5b6b63">Un solo uso. Vale hasta el ${fechaCorta(c.hasta)}.</span><br>
+<a href="${esc(siteUrl)}/cursos?codigo=${esc(c.code)}" style="color:#3B5948;font-weight:bold">Elegir mi próximo curso →</a>
+</td></tr></table>`;
 }
 
 // ---------- Cursos nuevos (quien ya tenía cuenta y contraseña) ----------
 
-export type CursosNuevos = { name: string; email: string; courses: string[]; guides?: string[]; siteUrl: string };
+export type CursosNuevos = { name: string; email: string; courses: string[]; guides?: string[]; codigo?: CodigoGracias | null; siteUrl: string };
 
 export function cursosNuevosAsunto(d: CursosNuevos) {
   if (!d.courses.length) return d.guides?.length === 1 ? "Tu guía ya está en el campus · DIARIA" : "Tus guías ya están en el campus · DIARIA";
@@ -61,7 +84,7 @@ ${d.courses.length ? `Confirmamos tu inscripción. Ya tenés en tu campus ${curs
 
 ` : ""}${guiasTexto(d.guides)}Ingresá como siempre desde ${d.siteUrl}/campus con tu correo (${d.email}) y tu contraseña. Si no la recordás, pedí una nueva desde ${d.siteUrl}/campus/recuperar.
 
-${firmaTexto(d.siteUrl)}`;
+${codigoTexto(d.codigo, d.siteUrl)}${firmaTexto(d.siteUrl)}`;
 }
 
 export function cursosNuevosHtml(d: CursosNuevos) {
@@ -75,7 +98,7 @@ ${
   }${guiasHtml(d.guides)}
 <p style="margin:0 0 12px">Ingresá como siempre con tu correo (${esc(d.email)}) y tu contraseña.</p>
 ${boton(`${d.siteUrl}/campus`, "Ir al campus")}
-<p style="margin:12px 0 0;font-size:14px">¿No recordás tu contraseña? <a href="${esc(d.siteUrl)}/campus/recuperar" style="color:#3B5948">Pedí una nueva</a>.</p>`);
+<p style="margin:12px 0 0;font-size:14px">¿No recordás tu contraseña? <a href="${esc(d.siteUrl)}/campus/recuperar" style="color:#3B5948">Pedí una nueva</a>.</p>${codigoHtml(d.codigo, d.siteUrl)}`);
 }
 
 // ---------- Contraseña nueva ----------

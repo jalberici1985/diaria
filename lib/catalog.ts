@@ -43,7 +43,7 @@ export async function getActivePromos(): Promise<Record<string, number>> {
   const rows = await db
     .select()
     .from(promoCodes)
-    .where(and(eq(promoCodes.active, true), or(isNull(promoCodes.expiresAt), gt(promoCodes.expiresAt, new Date()))));
+    .where(and(eq(promoCodes.active, true), isNull(promoCodes.usedAt), or(isNull(promoCodes.expiresAt), gt(promoCodes.expiresAt, new Date()))));
   return Object.fromEntries(rows.map((r) => [r.code, Number(r.rate)]));
 }
 

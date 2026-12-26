@@ -57,14 +57,18 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     } catch {}
   }, []);
 
-  const add = useCallback(
-    (s: string) => {
-      if (slugs.includes(s)) return;
-      persist([...slugs, s]);
-      setBump((b) => b + 1);
-    },
-    [slugs, persist],
-  );
+  // actualización con el estado previo: se pueden agregar varios seguidos (el combo suma curso y guía de una vez)
+  const add = useCallback((s: string) => {
+    setSlugs((prev) => {
+      if (prev.includes(s)) return prev;
+      const next = [...prev, s];
+      try {
+        localStorage.setItem(KEY, JSON.stringify(next));
+      } catch {}
+      return next;
+    });
+    setBump((b) => b + 1);
+  }, []);
   const remove = useCallback((s: string) => persist(slugs.filter((x) => x !== s)), [slugs, persist]);
   const clear = useCallback(() => persist([]), [persist]);
 

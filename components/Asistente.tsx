@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { COMBO_GUIA_ARS, GRACIAS_RATE } from "@/lib/pricing";
+import { GUIA_PRECIO_ARS } from "@/lib/guias";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { DEFAULTS } from "@/content/courses";
@@ -61,7 +63,9 @@ function Respuesta({ tema, cursos }: { tema: Tema; cursos: { slug: string; title
       return (
         <>
           Cada curso cuesta <b>{formatArs(DEFAULTS.priceArs)}</b> ({formatUsd(DEFAULTS.priceUsd)} desde el exterior). Llevando{" "}
-          {BULK_MIN_ITEMS} cursos o más tenés <b>{DESCUENTO}% de descuento</b> automático en el carrito.
+          {BULK_MIN_ITEMS} cursos o más tenés <b>{DESCUENTO}% de descuento</b> automático en el carrito. Cada curso tiene además su{" "}
+          <b>combo con la guía relacionada</b> (la guía sale {formatArs(COMBO_GUIA_ARS)} en lugar de {formatArs(GUIA_PRECIO_ARS)}) y, con cada compra, te
+          llega por correo un código de {Math.round(GRACIAS_RATE * 100)}% para tu próximo curso.
         </>
       );
     case "cursada":

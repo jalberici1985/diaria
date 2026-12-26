@@ -253,6 +253,8 @@ export const GUIAS: Guia[] = [
 
 export const guiaPorSlug = (slug: string) => GUIAS.find((g) => g.slug === slug) ?? null;
 export const guiaDisponible = (g: Guia) => !!g.archivo;
+/** Guía relacionada con un curso (para el combo y la oferta del carrito); solo guías a la venta. */
+export const guiaDelCurso = (cursoSlug: string) => GUIAS.find((g) => g.curso.slug === cursoSlug && !!g.archivo) ?? null;
 export const nombreGuia = (g: Guia) => `Guía N.º ${g.numero}: ${g.titulo}`;
 
 /** Separa lo que hay en el carrito: cursos (slug solo) y guías disponibles (guia:slug). */

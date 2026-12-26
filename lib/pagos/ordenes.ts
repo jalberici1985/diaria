@@ -1,10 +1,10 @@
 import "server-only";
 import { nuevoVencimiento, renovarAcceso } from "@/lib/campus/inscripcion";
-import { and, eq, ne } from "drizzle-orm";
+import { and, eq, isNull, ne } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
 import { getActivePromos } from "@/lib/catalog";
 import { itemsDelCarrito } from "@/lib/carrito-items";
-import { quote } from "@/lib/pricing";
+import { GRACIAS_DIAS, GRACIAS_RATE, quote } from "@/lib/pricing";
 import { hashToken, newAccessToken, readableCode } from "@/lib/auth/token";
 import { avisarInscripcion } from "@/lib/email/avisos";
 import { SITE_URL } from "@/lib/site";
@@ -117,6 +117,7 @@ type Orden = NonNullable<Awaited<ReturnType<typeof ordenPorCodigo>>>;
 /** Marca la orden pagada, crea la cuenta del estudiante (si no existe) y lo inscribe. Solo el primer aviso hace algo. */
 async function marcarPagadaEInscribir(o: Orden, paymentId: string) {
   let inscripto: number | null = null;
+  let usoCodigoPersonal = false;
   const res = await db.transaction(async (tx) => {
     // solo el primer aviso que llega marca la orden; los siguientes no hacen nada
     const [marcada] = await tx
@@ -125,6 +126,15 @@ async function marcarPagadaEInscribir(o: Orden, paymentId: string) {
       .where(and(eq(schema.orders.id, o.id), ne(schema.orders.status, "pagada")))
       .returning();
     if (!marcada) return o;
+    // un código personal de un solo uso deja de valer con la primera compra pagada
+    if (o.promoCode) {
+      const usado = await tx
+        .update(schema.promoCodes)
+        .set({ usedAt: new Date() })
+        .where(and(eq(schema.promoCodes.code, o.promoCode), eq(schema.promoCodes.singleUse, true), isNull(schema.promoCodes.usedAt)))
+        .returning({ code: schema.promoCodes.code });
+      usoCodigoPersonal = usado.length > 0;
+    }
     const email = o.email.toLowerCase();
     const [existe] = await tx.select().from(schema.users).where(eq(schema.users.email, email));
     // un correo de administrador no se convierte en estudiante: la venta queda registrada y se resuelve a mano
@@ -151,9 +161,21 @@ async function marcarPagadaEInscribir(o: Orden, paymentId: string) {
     const items = o.items as ItemOrden[];
     const cursos = items.filter((it) => it.tipo !== "guia").map((it) => it.title);
     const guias = items.filter((it) => it.tipo === "guia").map((it) => it.title);
-    await avisarInscripcion(inscripto, cursos, SITE_URL, `orden-${o.code}`, guias).catch((e) => console.error("Correo de inscripción:", e));
+    // 15 % para el próximo curso (no se encadena: quien pagó con un código personal no recibe otro)
+    const codigo = usoCodigoPersonal ? null : await codigoGracias(o.code).catch(() => null);
+    await avisarInscripcion(inscripto, cursos, SITE_URL, `orden-${o.code}`, guias, codigo).catch((e) => console.error("Correo de inscripción:", e));
   }
   return res;
+}
+
+/** Crea (una sola vez por compra) el código personal del 15 % que viaja en el correo de bienvenida. */
+async function codigoGracias(orden: string) {
+  const [ya] = await db.select().from(schema.promoCodes).where(eq(schema.promoCodes.originOrder, orden));
+  if (ya) return { code: ya.code, hasta: ya.expiresAt! };
+  const hasta = new Date(Date.now() + GRACIAS_DIAS * 86400_000);
+  const code = readableCode("GRACIAS");
+  await db.insert(schema.promoCodes).values({ code, rate: String(GRACIAS_RATE), expiresAt: hasta, singleUse: true, originOrder: orden });
+  return { code, hasta };
 }
 
 /** Enlace de activación para quien acaba de pagar (vence en 14 días, sirve una vez). */

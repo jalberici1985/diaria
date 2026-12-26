@@ -141,6 +141,13 @@
       "when": 1798243929922,
       "tag": "0019_resenas",
       "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1798245546022,
+      "tag": "0020_codigo_gracias",
+      "breakpoints": true
     }
   ]
 }

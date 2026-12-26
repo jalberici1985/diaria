@@ -53,6 +53,11 @@ export const promoCodes = pgTable("promo_codes", {
   active: boolean("active").notNull().default(true),
   /** Hasta cuándo vale (vacío: sin vencimiento) */
   expiresAt: timestamp("expires_at", { withTimezone: true }),
+  /** Código personal de un solo uso (el 15 % del correo de bienvenida): deja de valer al pagarse una compra con él */
+  singleUse: boolean("single_use").notNull().default(false),
+  usedAt: timestamp("used_at", { withTimezone: true }),
+  /** Compra que lo generó */
+  originOrder: text("origin_order"),
 }).enableRLS();
 
 // ---------- Campus (fase 2) ----------

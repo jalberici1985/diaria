@@ -14,6 +14,6 @@ export async function POST(req: Request) {
   const code = typeof body?.code === "string" ? body.code.slice(0, 40) : null;
 
   const [todos, promos] = await Promise.all([itemsDelCarrito(slugs), getActivePromos()]);
-  const items = todos.map(({ clave, slug, title, priceArs, priceUsd, banner, tipo, href }) => ({ slug: clave, title, priceArs, priceUsd, banner, tipo, href }));
+  const items = todos.map(({ clave, title, priceArs, priceUsd, banner, tipo, href, cursoSlug }) => ({ slug: clave, title, priceArs, priceUsd, banner, tipo, href, cursoSlug }));
   return NextResponse.json({ ...quote(items, code, promos), pagoArs: mercadoPagoActivo(), pagoUsd: paypalActivo() });
 }

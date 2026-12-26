@@ -3,7 +3,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import AddToCart from "@/components/AddToCart";
 import { GUIAS, GUIA_PRECIO_ARS, GUIA_PRECIO_USD, PREFIJO_GUIA, guiaDisponible, guiaPorSlug } from "@/lib/guias";
-import { formatArs, formatUsd } from "@/lib/pricing";
+import { COMBO_GUIA_ARS, COMBO_GUIA_USD, formatArs, formatUsd } from "@/lib/pricing";
+import { kitDeGuia } from "@/lib/kits";
+import { getCourseBySlug } from "@/lib/catalog";
+import ComboCursoGuia from "@/components/ComboCursoGuia";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -25,6 +28,8 @@ export default async function GuiaPagina({ params }: Params) {
   const g = guiaPorSlug((await params).slug);
   if (!g) notFound();
   const ok = guiaDisponible(g);
+  const kit = kitDeGuia(g.slug);
+  const curso = ok ? await getCourseBySlug(g.curso.slug) : null;
 
   return (
     <article className="px-4 py-8">
@@ -56,7 +61,9 @@ export default async function GuiaPagina({ params }: Params) {
               <p className="mt-1 text-slate-600">{g.subtitulo}</p>
             </div>
 
-            <p className="border-y border-line py-3 text-sm text-slate-600">PDF para descargar · Castellano</p>
+            <p className="border-y border-line py-3 text-sm text-slate-600">
+              PDF para descargar{kit ? " + kit de 10 recursos editables en Word y Excel" : ""} · Castellano
+            </p>
 
             {!ok && <p className="rounded-xl bg-surf p-4 text-sm font-semibold text-slate-600">Próximamente en la Biblioteca.</p>}
 
@@ -77,12 +84,49 @@ export default async function GuiaPagina({ params }: Params) {
               </ul>
             </section>
 
+            {kit && (
+              <section className="rounded-xl border-2 border-brand/25 bg-mint/40 p-4">
+                <h2 className="font-semibold text-navy">
+                  <span aria-hidden="true">🎁 </span>Incluye el {kit.titulo}
+                </h2>
+                <p className="mt-1 text-sm text-slate-700">
+                  Diez recursos editables para usar en tus clases desde el primer día. Se abren con Word y Excel o con Google Docs y Sheets.
+                </p>
+                <ul className="mt-3 grid gap-1.5 text-sm text-slate-700 sm:grid-cols-2">
+                  {kit.recursos.map((r) => (
+                    <li key={r.nombre} className="flex gap-2">
+                      <span
+                        className={`mt-0.5 h-fit shrink-0 rounded px-1.5 py-0.5 text-[10px] font-bold ${r.formato === "Excel" ? "bg-emerald-100 text-emerald-800" : "bg-sky-100 text-sky-800"}`}
+                      >
+                        {r.formato}
+                      </span>
+                      {r.nombre}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+
+            {curso && (
+              <ComboCursoGuia
+                desde="guia"
+                cursoSlug={curso.slug}
+                cursoTitulo={curso.title}
+                guiaClave={PREFIJO_GUIA + g.slug}
+                guiaTitulo={`guía N.º ${g.numero}`}
+                portada={g.portada}
+                totalArs={curso.priceArs + COMBO_GUIA_ARS}
+                totalUsd={Math.round((curso.priceUsd + COMBO_GUIA_USD) * 100) / 100}
+                ahorroArs={GUIA_PRECIO_ARS - COMBO_GUIA_ARS}
+              />
+            )}
+
             <section className="rounded-xl border border-line p-4 text-sm">
               <h2 className="mb-2 font-semibold text-navy">Cómo la recibís</h2>
               <ol className="space-y-1.5 text-slate-700">
                 <li>1. Pagás con Mercado Pago o, desde el exterior, con PayPal.</li>
                 <li>2. Te llega un correo para entrar al campus (si ya tenés cuenta, usás la tuya).</li>
-                <li>3. En «Mis guías» la descargás en PDF cuando quieras.</li>
+                <li>3. En «Mis guías» descargás el PDF y el kit cuando quieras.</li>
               </ol>
             </section>
 

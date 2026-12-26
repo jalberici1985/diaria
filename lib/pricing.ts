@@ -4,6 +4,17 @@
 export const BULK_MIN_ITEMS = 3;
 export const BULK_RATE = 0.1;
 
+/**
+ * Combo curso + guía: la guía relacionada con un curso que está en el mismo carrito se cobra a este precio
+ * (en lugar de $12.000 / US$ 10). Curso + guía = $33.000 / US$ 22 en vez de $37.000 / US$ 25.
+ */
+export const COMBO_GUIA_ARS = 8000;
+export const COMBO_GUIA_USD = 7;
+
+/** Código personal del correo de bienvenida: 15 % en el próximo curso, un solo uso, vale 30 días. */
+export const GRACIAS_RATE = 0.15;
+export const GRACIAS_DIAS = 30;
+
 /** tipo "guia": las Guías DIARIA tienen su propio descuento por cantidad (10% desde 3 guías) y no reciben códigos promocionales */
 export type PricedItem = {
   slug: string;
@@ -13,6 +24,8 @@ export type PricedItem = {
   banner?: string | null;
   tipo?: "curso" | "guia";
   href?: string;
+  /** Solo guías: slug del curso relacionado (para el combo curso + guía) */
+  cursoSlug?: string;
 };
 
 export type Quote = {
@@ -23,6 +36,11 @@ export type Quote = {
   rate: number;
   /** Descuento de las guías: por cantidad, contando solo guías */
   rateGuias: number;
+  /** Guías con precio de combo (su curso relacionado está en el carrito) */
+  combos: string[];
+  /** Descuento de los cursos y de las guías por separado (para mostrar el detalle) */
+  discountCursosArs: number;
+  discountGuiasArs: number;
   reason: "cantidad" | "codigo" | null;
   discountArs: number;
   discountUsd: number;
@@ -45,8 +63,23 @@ export function quote(items: PricedItem[], promoCode: string | null, promos: Rec
   const subtotalArs = items.reduce((a, c) => a + c.priceArs, 0);
   const subtotalUsd = items.reduce((a, c) => a + c.priceUsd, 0);
   const suma = (l: PricedItem[], k: "priceArs" | "priceUsd") => l.reduce((a, c) => a + c[k], 0);
-  const discountArs = Math.round(suma(cursos, "priceArs") * rate) + Math.round(suma(guias, "priceArs") * rateGuias);
-  const discountUsd = Math.round((suma(cursos, "priceUsd") * rate + suma(guias, "priceUsd") * rateGuias) * 100) / 100;
+  // cada guía recibe el mayor de sus descuentos: el combo (si su curso está en el carrito) o el 10 % por cantidad
+  const enCarrito = new Set(cursos.map((c) => c.slug));
+  const combos: string[] = [];
+  let guiasArs = 0;
+  let guiasUsd = 0;
+  for (const g of guias) {
+    const combo = !!g.cursoSlug && enCarrito.has(g.cursoSlug);
+    const dArs = Math.max(combo ? Math.max(g.priceArs - COMBO_GUIA_ARS, 0) : 0, g.priceArs * rateGuias);
+    const dUsd = Math.max(combo ? Math.max(g.priceUsd - COMBO_GUIA_USD, 0) : 0, g.priceUsd * rateGuias);
+    if (combo && g.priceArs - COMBO_GUIA_ARS >= g.priceArs * rateGuias) combos.push(g.slug);
+    guiasArs += dArs;
+    guiasUsd += dUsd;
+  }
+  const discountCursosArs = Math.round(suma(cursos, "priceArs") * rate);
+  const discountGuiasArs = Math.round(guiasArs);
+  const discountArs = discountCursosArs + discountGuiasArs;
+  const discountUsd = Math.round((suma(cursos, "priceUsd") * rate + guiasUsd) * 100) / 100;
 
   return {
     items,
@@ -54,6 +87,9 @@ export function quote(items: PricedItem[], promoCode: string | null, promos: Rec
     subtotalUsd,
     rate,
     rateGuias,
+    combos,
+    discountCursosArs,
+    discountGuiasArs,
     reason,
     discountArs,
     discountUsd,

@@ -4,12 +4,21 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { CODIGO_KEY, useCart } from "@/components/CartProvider";
-import { BULK_MIN_ITEMS, BULK_RATE, formatArs, formatUsd, type Quote } from "@/lib/pricing";
+import { BULK_MIN_ITEMS, BULK_RATE, COMBO_GUIA_ARS, COMBO_GUIA_USD, formatArs, formatUsd, type Quote } from "@/lib/pricing";
+import { GUIA_PRECIO_ARS, PREFIJO_GUIA, guiaDelCurso, nombreGuia } from "@/lib/guias";
+import { pixel } from "@/lib/pixel";
 import PagoCarrito from "@/components/PagoCarrito";
 import { EMAIL } from "@/lib/site";
 
 export default function Carrito() {
-  const { slugs, remove } = useCart();
+  const { slugs, remove, add } = useCart();
+  const [catalogo, setCatalogo] = useState<{ slug: string; title: string; category: string; priceArs: number; banner: string | null }[]>([]);
+  useEffect(() => {
+    fetch("/api/catalogo")
+      .then((r) => r.json())
+      .then((d) => Array.isArray(d) && setCatalogo(d))
+      .catch(() => {});
+  }, []);
   const [code, setCode] = useState("");
   const [applied, setApplied] = useState("");
   const [abierto, setAbierto] = useState(false);
@@ -54,6 +63,20 @@ export default function Carrito() {
   // el descuento por cantidad cuenta solo cursos (las guías tienen precio fijo)
   const nCursos = q?.items.filter((i) => i.tipo !== "guia").length ?? 0;
   const nGuias = n - nCursos;
+  const cursosEnCarrito = q?.items.filter((i) => i.tipo !== "guia").map((i) => i.slug) ?? [];
+  // oferta antes de pagar: la guía relacionada con cada curso del carrito, a precio de combo
+  const ofertas = cursosEnCarrito
+    .map((s) => guiaDelCurso(s))
+    .filter((g): g is NonNullable<typeof g> => !!g && !slugs.includes(PREFIJO_GUIA + g.slug));
+  // te falta 1 curso para el 10 %: tres sugerencias, primero de las mismas áreas
+  const areas = new Set(catalogo.filter((c) => cursosEnCarrito.includes(c.slug)).map((c) => c.category));
+  const sugeridos =
+    nCursos === BULK_MIN_ITEMS - 1
+      ? catalogo
+          .filter((c) => !cursosEnCarrito.includes(c.slug))
+          .sort((a, b) => Number(areas.has(b.category)) - Number(areas.has(a.category)))
+          .slice(0, 3)
+      : [];
 
   return (
     <section className="px-4 py-8">
@@ -103,8 +126,23 @@ export default function Carrito() {
                     <Link href={c.href ?? `/cursos/${c.slug}`} className="text-sm font-semibold text-navy hover:underline">
                       {c.title}
                     </Link>
-                    <p className="text-xs text-slate-600">{formatArs(c.priceArs)}</p>
-                    <p className="text-xs text-slate-500">{formatUsd(c.priceUsd)} · pago desde el exterior</p>
+                    {c.tipo === "guia" && <p className="text-[11px] font-semibold text-brand">🎁 Incluye kit de 10 recursos editables</p>}
+                    {q.combos?.includes(c.slug) ? (
+                      <>
+                        <p className="text-xs text-slate-600">
+                          <s className="text-slate-400">{formatArs(c.priceArs)}</s> <strong className="text-brand">{formatArs(COMBO_GUIA_ARS)}</strong>{" "}
+                          <span className="rounded bg-mint px-1.5 py-0.5 text-[10px] font-bold text-brand">COMBO CON EL CURSO</span>
+                        </p>
+                        <p className="text-xs text-slate-500">
+                          <s>{formatUsd(c.priceUsd)}</s> {formatUsd(COMBO_GUIA_USD)} · pago desde el exterior
+                        </p>
+                      </>
+                    ) : (
+                      <>
+                        <p className="text-xs text-slate-600">{formatArs(c.priceArs)}</p>
+                        <p className="text-xs text-slate-500">{formatUsd(c.priceUsd)} · pago desde el exterior</p>
+                      </>
+                    )}
                   </div>
                   <button
                     onClick={() => remove(c.slug)}
@@ -119,6 +157,31 @@ export default function Carrito() {
                 </li>
               ))}
             </ul>
+            {ofertas.map((g) => (
+              <div key={g.slug} className="flex items-center gap-3 rounded-xl border-2 border-dashed border-brand/40 bg-white p-3">
+                <div className="relative h-16 w-12 shrink-0 overflow-hidden rounded border border-line">
+                  <Image src={g.portada} alt="" fill sizes="48px" className="object-cover" />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className="text-[11px] font-bold tracking-wide text-brand uppercase">Oferta para tu curso</p>
+                  <p className="text-sm font-semibold text-navy">{nombreGuia(g)}</p>
+                  <p className="text-xs text-slate-600">
+                    Con el kit de recursos editables. Llevala con el curso a <strong className="text-brand">{formatArs(COMBO_GUIA_ARS)}</strong>{" "}
+                    <s className="text-slate-400">{formatArs(GUIA_PRECIO_ARS)}</s>
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    add(PREFIJO_GUIA + g.slug);
+                    pixel("AddToCart", { content_ids: [PREFIJO_GUIA + g.slug], content_type: "product" });
+                  }}
+                  className="shrink-0 rounded-full bg-brand px-3 py-2 text-xs font-bold text-white hover:bg-navy"
+                >
+                  + Sumar
+                </button>
+              </div>
+            ))}
             {nCursos > 0 && (
             <div className="rounded-xl border border-brand/20 bg-mint p-3">
               <p className="flex items-center gap-2 text-xs font-semibold text-navy">
@@ -135,7 +198,9 @@ export default function Carrito() {
                 </svg>
                 {nCursos >= BULK_MIN_ITEMS
                   ? `¡Listo! Tenés ${Math.round(BULK_RATE * 100)}% de descuento por llevar ${BULK_MIN_ITEMS} cursos o más.`
-                  : `Con ${BULK_MIN_ITEMS - nCursos === 1 ? "1 curso más" : `${BULK_MIN_ITEMS - nCursos} cursos más`} obtenés ${Math.round(BULK_RATE * 100)}% de descuento.`}
+                  : BULK_MIN_ITEMS - nCursos === 1
+                    ? `Sumá 1 curso más y ahorrás ${Math.round(BULK_RATE * 100)}% en todos tus cursos.`
+                    : `Con ${BULK_MIN_ITEMS - nCursos} cursos más obtenés ${Math.round(BULK_RATE * 100)}% de descuento.`}
               </p>
               <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white" aria-hidden="true">
                 <div
@@ -143,9 +208,35 @@ export default function Carrito() {
                   style={{ width: `${Math.min(nCursos / BULK_MIN_ITEMS, 1) * 100}%` }}
                 />
               </div>
+              {sugeridos.length > 0 && (
+                <ul className="mt-3 space-y-2">
+                  {sugeridos.map((c) => (
+                    <li key={c.slug} className="flex items-center gap-2 rounded-lg bg-white p-2">
+                      {c.banner && (
+                        <span className="relative hidden h-9 w-14 shrink-0 overflow-hidden rounded sm:block">
+                          <Image src={c.banner} alt="" fill sizes="56px" className="object-cover" />
+                        </span>
+                      )}
+                      <Link href={`/cursos/${c.slug}`} className="min-w-0 flex-1 text-xs font-semibold text-navy hover:underline">
+                        {c.title}
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          add(c.slug);
+                          pixel("AddToCart", { content_ids: [c.slug], content_type: "product" });
+                        }}
+                        className="shrink-0 rounded-full border border-brand px-2.5 py-1 text-xs font-bold text-brand hover:bg-mint"
+                      >
+                        + Sumar
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
               {nCursos < BULK_MIN_ITEMS && (
                 <Link href="/cursos" className="mt-2 inline-block text-xs font-semibold text-brand underline hover:text-navy">
-                  Sumar otro curso →
+                  {sugeridos.length ? "Ver todos los cursos →" : "Sumar otro curso →"}
                 </Link>
               )}
             </div>
@@ -209,14 +300,18 @@ export default function Carrito() {
                 <dt>Subtotal</dt>
                 <dd>{formatArs(q.subtotalArs)}</dd>
               </div>
-              {q.discountArs > 0 && (
+              {q.discountCursosArs > 0 && (
                 <div className="flex justify-between text-emerald-800">
                   <dt>
-                    {q.rate && q.rateGuias && q.rate !== q.rateGuias
-                      ? "Descuentos"
-                      : `Descuento ${Math.round((q.rate || q.rateGuias) * 100)}%`}
+                    {q.reason === "codigo" ? `Código ${q.promoCode} (${Math.round(q.rate * 100)}%)` : `Descuento ${Math.round(q.rate * 100)}% en cursos`}
                   </dt>
-                  <dd>− {formatArs(q.discountArs)}</dd>
+                  <dd>− {formatArs(q.discountCursosArs)}</dd>
+                </div>
+              )}
+              {q.discountGuiasArs > 0 && (
+                <div className="flex justify-between text-emerald-800">
+                  <dt>{q.combos?.length ? "Combo curso + guía" : `Descuento ${Math.round(q.rateGuias * 100)}% en guías`}</dt>
+                  <dd>− {formatArs(q.discountGuiasArs)}</dd>
                 </div>
               )}
               <div className="flex justify-between text-base font-bold text-navy">

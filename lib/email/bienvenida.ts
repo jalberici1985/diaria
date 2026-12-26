@@ -1,10 +1,10 @@
 // Correo de bienvenida tras la inscripción (lo envía Resend; si el envío no está activo o falla,
 // el panel de administración lo muestra listo para copiar). Nunca incluye contraseñas: el estudiante crea la suya con el enlace.
 import { EMAIL } from "../site";
-import { boton, esc, guiasHtml, guiasTexto, marco } from "./plantillas";
+import { type CodigoGracias, boton, codigoHtml, codigoTexto, esc, guiasHtml, guiasTexto, marco } from "./plantillas";
 
 /** guides: Guías DIARIA compradas (se descargan desde el campus); courses puede venir vacío si solo compró guías */
-export type Bienvenida = { name: string; email: string; courses: string[]; guides?: string[]; activationLink: string; siteUrl: string };
+export type Bienvenida = { name: string; email: string; courses: string[]; guides?: string[]; codigo?: CodigoGracias | null; activationLink: string; siteUrl: string };
 
 export function bienvenidaAsunto(d: Bienvenida) {
   if (!d.courses.length) return d.guides?.length === 1 ? "Tu guía ya está en el campus · DIARIA" : "Tus guías ya están en el campus · DIARIA";
@@ -31,7 +31,7 @@ Si el enlace venció o olvidaste tu contraseña, pedí uno nuevo en ${d.siteUrl}
 
 Si necesitás la factura a nombre de una empresa o institución, escribinos a ${EMAIL}.
 
-Saludos cordiales,
+${codigoTexto(d.codigo, d.siteUrl)}Saludos cordiales,
 Equipo de DIARIA · Capacitación
 ${d.siteUrl}`;
 }
@@ -54,5 +54,5 @@ ${boton(d.activationLink, "Crear mi contraseña")}
 <strong>Tus datos de acceso</strong><br>Campus: <a href="${esc(d.siteUrl)}/campus" style="color:#3B5948">${esc(d.siteUrl.replace(/^https?:\/\//, ""))}/campus</a><br>Correo electrónico: ${esc(d.email)}<br>Contraseña: la que crees con el botón anterior
 </td></tr></table>
 <p style="margin:20px 0 8px;font-size:14px">¿Venció el enlace u olvidaste tu contraseña? <a href="${esc(d.siteUrl)}/campus/recuperar" style="color:#3B5948">Pedí uno nuevo</a>.</p>
-<p style="margin:0;font-size:14px">Si necesitás la factura a nombre de una empresa o institución, escribinos a <a href="mailto:${EMAIL}" style="color:#3B5948">${EMAIL}</a>.</p>`);
+<p style="margin:0;font-size:14px">Si necesitás la factura a nombre de una empresa o institución, escribinos a <a href="mailto:${EMAIL}" style="color:#3B5948">${EMAIL}</a>.</p>${codigoHtml(d.codigo, d.siteUrl)}`);
 }
