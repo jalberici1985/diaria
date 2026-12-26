@@ -26,6 +26,7 @@ export const MENU_ADMIN: GrupoAdmin[] = [
     label: "Cursos",
     secciones: [
       { href: "/campus/admin/todos", label: "Todos los cursos", desc: "Los cursos del campus, también los ocultos", icon: "📚" },
+      { href: "/campus/admin/guias", label: "Guías y kits", desc: "Las guías de la Biblioteca y sus kits, como los ve el estudiante", icon: "📘" },
       { href: "/campus/admin/preparacion", label: "Cursos en preparación", desc: "Cursos ocultos: qué tienen listo y publicarlos", icon: "🛠️" },
       { href: "/campus/admin/cursos", label: "Cursos y precios", desc: "Mostrar u ocultar y cambiar precios", icon: "🏷️" },
     ],
