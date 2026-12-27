@@ -6,6 +6,7 @@ export const CATEGORIES = [
   "Enseñanza, Evaluación y Gestión",
   "Investigación Académica",
   "Educación en Salud",
+  "Inclusión y Ética",
 ] as const;
 
 /** Cursos con el cartel «NUEVO» en el carrusel y en las fichas de la portada. */
@@ -81,6 +82,90 @@ export const SEED_COURSES: SeedCourse[] = [
       ["Llevar el tutor al aula", "Consigna, guía de uso, privacidad y mejora con las conversaciones."],
     ],
     borrador: false,
+  },
+  {
+    slug: "etica-ia-docencia",
+    category: "Inclusión y Ética",
+    title: "IA Responsable en la Docencia: Ética, Datos y Autoría",
+    banner: "/banners/etica-ia-docencia.jpg",
+    purpose:
+      "Criterios y herramientas para usar la IA en la escuela sin poner en riesgo a los estudiantes: sesgos y errores, datos personales, autoría, evaluación honesta y un acuerdo de uso claro para tu materia.",
+    deliverable: "Acuerdo de uso de IA para tu materia, con protocolo de datos y una evaluación rediseñada.",
+    rationale:
+      "La IA ya está en las aulas, con o sin permiso. Sin criterios claros aparecen datos expuestos, acusaciones injustas por detectores poco confiables y desigualdades nuevas. El docente necesita reglas simples, justas y explicables.",
+    audience: "Docentes y equipos directivos de todos los niveles que usan o quieren usar IA con sus estudiantes.",
+    objective:
+      "Identificar los riesgos éticos de la IA en educación, proteger los datos de los estudiantes, rediseñar la evaluación para una autoría honesta y acordar con el grupo las reglas de uso de la IA en la materia.",
+    modules: [
+      ["Riesgos y principios de la IA en educación", "Errores, sesgos y desigualdad, y los principios de UNESCO y de Argentina."],
+      ["Los datos de tus estudiantes", "Datos sensibles, anonimización y la configuración de privacidad de cada herramienta."],
+      ["Autoría, integridad y evaluación honesta", "Por qué fallan los detectores, la escala de uso de IA y la declaración de uso."],
+      ["El acuerdo de uso de IA de tu materia", "Las ocho partes del acuerdo, la equidad y qué hacer cuando hay problemas."],
+    ],
+    borrador: true,
+  },
+  {
+    slug: "tdah-tea-aula-ia",
+    category: "Inclusión y Ética",
+    title: "TDAH y TEA en el Aula: Apoyos Diseñados con IA",
+    banner: "/banners/tdah-tea-aula-ia.jpg",
+    purpose:
+      "Estrategias con respaldo de la investigación para estudiantes con TDAH o dentro del espectro autista, y la IA como aliada del docente para producir en minutos agendas visuales, historias sociales, consignas claras y tarjetas de autorregulación.",
+    deliverable: "Plan de apoyos para un caso de tu aula, con cinco materiales listos y revisados.",
+    rationale:
+      "Lo que más ayuda a estos estudiantes es una clase que anticipa, ordena y da consignas claras. Preparar esos materiales lleva tiempo y la IA lo acorta, siempre con datos anonimizados y con el criterio del docente y del equipo.",
+    audience: "Docentes de todos los niveles, equipos de orientación y acompañantes que trabajan con estudiantes con TDAH o TEA.",
+    objective:
+      "Reconocer las barreras de la clase para estudiantes con TDAH o TEA, aplicar estrategias con evidencia y producir con IA los materiales de un plan de apoyos con seguimiento y trabajo con la familia.",
+    modules: [
+      ["Comprender el TDAH y el TEA en el aula", "Cómo se presentan, la mirada de las barreras y qué le toca al docente."],
+      ["Anticipar y estructurar", "Agendas visuales con pictogramas, historias sociales y aviso de cambios."],
+      ["Consignas y materiales que bajan la carga", "Tareas en pasos, lenguaje claro, estructura visual y opciones."],
+      ["Entorno, regulación y trabajo en equipo", "Entorno sensorial, autorregulación, familias y el plan de apoyos."],
+    ],
+    borrador: true,
+  },
+  {
+    slug: "dua-diseno-universal-ia",
+    category: "Inclusión y Ética",
+    title: "Diseño Universal para el Aprendizaje (DUA) con IA",
+    banner: "/banners/dua-diseno-universal-ia.jpg",
+    purpose:
+      "El DUA en su versión 3.0 aplicado a tu materia: presentar un tema de varias maneras, ofrecer opciones para participar y expresar, y evaluar de forma justa y flexible, con la IA para generar en minutos las distintas versiones.",
+    deliverable: "Una unidad de tu materia rediseñada con DUA, con su evaluación.",
+    rationale:
+      "Adaptar caso por caso cuando aparece la dificultad agota y llega tarde. Diseñar desde el inicio con opciones permite que más estudiantes aprendan y reduce los ajustes individuales. La IA hace posible ese trabajo sin sumar horas.",
+    audience: "Docentes de todos los niveles y equipos de conducción que quieren planificar para la diversidad real de sus grupos.",
+    objective:
+      "Rediseñar una unidad con los tres principios del DUA, con metas firmes y medios flexibles, varios formatos de presentación, actividades con opciones y una evaluación sin barreras innecesarias.",
+    modules: [
+      ["Qué es el DUA y por qué diseñar para todos", "Los tres principios, la versión 3.0 y las metas firmes."],
+      ["Muchas formas de presentar", "Texto claro, audio, esquemas y glosarios generados con IA."],
+      ["Muchas formas de participar y expresar", "Elección, menú de opciones y apoyos para planificar."],
+      ["Evaluar con DUA", "Barreras innecesarias, rúbrica común, devoluciones y autoevaluación."],
+    ],
+    borrador: true,
+  },
+  {
+    slug: "brecha-digital-ia",
+    category: "Inclusión y Ética",
+    title: "Brecha Digital en el Aula: Enseñar con IA sin Dejar a Nadie Afuera",
+    banner: "/banners/brecha-digital-ia.jpg",
+    purpose:
+      "Cómo usar la IA para enseñar sin ampliar las desigualdades: diagnosticar el acceso real del grupo, diseñar para el celular y la poca conexión, hacer accesibles los materiales y enseñar a usar la IA con criterio a todos.",
+    deliverable: "Plan de inclusión digital para tu curso, basado en un diagnóstico real del grupo.",
+    rationale:
+      "Cada tecnología nueva la aprovechan primero quienes ya tienen más ventajas. Con la IA pasa lo mismo. El docente puede evitar que la brecha crezca si conoce a su grupo y diseña para quien tiene menos acceso.",
+    audience: "Docentes de todos los niveles, en especial de escuelas con poca conectividad o grupos con acceso desigual a la tecnología.",
+    objective:
+      "Diagnosticar la brecha digital del grupo, diseñar actividades livianas y materiales accesibles, y planificar la alfabetización en IA de todos los estudiantes en un plan de inclusión digital.",
+    modules: [
+      ["Qué es la brecha digital y cómo es en tu aula", "Los tres niveles, las nuevas brechas con la IA y el diagnóstico."],
+      ["Diseñar para el celular y la poca conexión", "Formatos livianos, recursos sin conexión y la IA del lado del docente."],
+      ["Materiales digitales accesibles", "Pautas WCAG, texto alternativo, subtítulos, contraste y estructura."],
+      ["Alfabetización en IA para todos", "Enseñar IA sin acceso en casa y el plan de inclusión digital."],
+    ],
+    borrador: true,
   },
   {
     slug: "claude-docencia-investigacion",

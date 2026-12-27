@@ -26,6 +26,7 @@ const ICONO: Record<string, string> = {
   "Enseñanza, Evaluación y Gestión": "📋",
   "Investigación Académica": "📚",
   "Educación en Salud": "🩺",
+  "Inclusión y Ética": "🤝",
 };
 
 const Flecha = ({ dir, chica = false }: { dir: number; chica?: boolean }) => (
