@@ -74,6 +74,30 @@ export const LAMINAS: Record<string, [string, string, string, string]> = {
     "La IA en el celular",
     "Confiar, revisar o consultar",
   ],
+  "etica-ia-docencia": [
+    "Riesgos y principios",
+    "Los datos de tus estudiantes",
+    "Autoría y evaluación honesta",
+    "El acuerdo de uso de IA",
+  ],
+  "tdah-tea-aula-ia": [
+    "Mirar las barreras de la clase",
+    "Anticipar y estructurar",
+    "Consignas que bajan la carga",
+    "Entorno, regulación y plan",
+  ],
+  "dua-diseno-universal-ia": [
+    "Diseñar para todos",
+    "Muchas formas de presentar",
+    "Participar y expresar",
+    "Evaluar con DUA",
+  ],
+  "brecha-digital-ia": [
+    "Más allá de la conexión",
+    "Diseñar para el peor caso",
+    "Materiales accesibles",
+    "IA para todos y plan de inclusión",
+  ],
 };
 
 export function lamina(slug: string, n: number) {
