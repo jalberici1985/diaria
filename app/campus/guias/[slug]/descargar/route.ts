@@ -2,7 +2,7 @@ import { and, eq, sql } from "drizzle-orm";
 import { NextResponse } from "next/server";
 import { getSessionUser } from "@/lib/auth/session";
 import { db, schema } from "@/lib/db";
-import { guiaPorSlug } from "@/lib/guias";
+import { guiaPorSlugTodas } from "@/lib/guias";
 import { guiaConLicencia } from "@/lib/guias-pdf";
 
 export const runtime = "nodejs";
@@ -12,7 +12,7 @@ export const dynamic = "force-dynamic";
 export async function GET(req: Request, { params }: { params: Promise<{ slug: string }> }) {
   const user = await getSessionUser();
   if (!user) return NextResponse.redirect(new URL("/campus", req.url));
-  const g = guiaPorSlug((await params).slug);
+  const g = guiaPorSlugTodas((await params).slug);
   if (!g?.archivo) return new NextResponse("No encontramos esa guía.", { status: 404 });
 
   let codigo = "ADMINISTRADOR";

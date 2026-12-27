@@ -19,8 +19,8 @@ export async function generateMetadata({ params }: Params) {
   if (!g) return { title: "Biblioteca" };
   return {
     title: g.titulo,
-    description: g.subtitulo,
-    openGraph: { title: g.titulo, description: g.subtitulo, images: [{ url: g.portada, width: 800, height: 1131 }] },
+    description: g.subtitulo || g.descripcion,
+    openGraph: { title: g.titulo, description: g.subtitulo || g.descripcion, images: [{ url: g.portada, width: 800, height: 1131 }] },
   };
 }
 
@@ -58,7 +58,7 @@ export default async function GuiaPagina({ params }: Params) {
             <div>
               <span className="text-xs font-semibold tracking-wider text-brand">GUÍAS DIARIA · N.º {g.numero}</span>
               <h1 className="mt-1 text-2xl font-bold leading-tight text-navy sm:text-3xl">{g.titulo}</h1>
-              <p className="mt-1 text-slate-600">{g.subtitulo}</p>
+              {g.subtitulo && <p className="mt-1 text-slate-600">{g.subtitulo}</p>}
             </div>
 
             <p className="border-y border-line py-3 text-sm text-slate-600">

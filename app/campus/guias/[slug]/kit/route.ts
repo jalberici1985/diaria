@@ -4,7 +4,7 @@ import { and, eq } from "drizzle-orm";
 import { NextResponse } from "next/server";
 import { getSessionUser } from "@/lib/auth/session";
 import { db, schema } from "@/lib/db";
-import { guiaPorSlug } from "@/lib/guias";
+import { guiaPorSlugTodas } from "@/lib/guias";
 import { kitDeGuia } from "@/lib/kits";
 
 export const runtime = "nodejs";
@@ -14,7 +14,7 @@ export const dynamic = "force-dynamic";
 export async function GET(req: Request, { params }: { params: Promise<{ slug: string }> }) {
   const user = await getSessionUser();
   if (!user) return NextResponse.redirect(new URL("/campus", req.url));
-  const g = guiaPorSlug((await params).slug);
+  const g = guiaPorSlugTodas((await params).slug);
   const kit = g ? kitDeGuia(g.slug) : null;
   if (!g?.archivo || !kit) return new NextResponse("No encontramos ese kit.", { status: 404 });
   if (user.role !== "admin") {

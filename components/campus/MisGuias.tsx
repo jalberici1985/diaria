@@ -2,12 +2,12 @@ import Image from "next/image";
 import { eq } from "drizzle-orm";
 import type { SessionUser } from "@/lib/auth/session";
 import { db, schema } from "@/lib/db";
-import { GUIAS, guiaDisponible, type Guia } from "@/lib/guias";
+import { GUIAS, GUIAS_TODAS, guiaDisponible, type Guia } from "@/lib/guias";
 import { kitDeGuia } from "@/lib/kits";
 
 /** Guías compradas por el estudiante (el administrador ve todas las disponibles). */
 export async function guiasDelUsuario(user: SessionUser): Promise<Guia[]> {
-  if (user.role === "admin") return GUIAS.filter(guiaDisponible);
+  if (user.role === "admin") return GUIAS_TODAS.filter(guiaDisponible);
   const filas = await db.select().from(schema.guidePurchases).where(eq(schema.guidePurchases.userId, user.id));
   const slugs = new Set(filas.map((f) => f.guideSlug));
   return GUIAS.filter((g) => slugs.has(g.slug) && guiaDisponible(g));

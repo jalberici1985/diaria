@@ -394,6 +394,102 @@ export const KITS: Record<string, Kit> = {
       },
     ],
   },
+  "apoyos-tdah-tea-ia": {
+    titulo: "Kit «Apoyos para TDAH y TEA»",
+    descripcion:
+      "Diez recursos para armar los apoyos de un estudiante en el aula. Mapa de barreras, agenda visual, historia social, tarjeta de pausa, termómetro de regulación, consigna en tres versiones, tarjeta de seguimiento, mensajes a la familia, plan de apoyos y pedidos a la IA.",
+    archivo: "kit-09.zip",
+    recursos: [
+      {
+        nombre: "Mapa de barreras de una actividad",
+        formato: "Word",
+      },
+      {
+        nombre: "Agenda visual",
+        formato: "Word",
+      },
+      {
+        nombre: "Historia social",
+        formato: "Word",
+      },
+      {
+        nombre: "Tarjeta de pausa",
+        formato: "Word",
+      },
+      {
+        nombre: "Termómetro de regulación",
+        formato: "Word",
+      },
+      {
+        nombre: "Consigna en tres versiones",
+        formato: "Word",
+      },
+      {
+        nombre: "Tarjeta de seguimiento diario",
+        formato: "Excel",
+      },
+      {
+        nombre: "Mensajes a la familia",
+        formato: "Word",
+      },
+      {
+        nombre: "Plan de apoyos en una página",
+        formato: "Word",
+      },
+      {
+        nombre: "Pedidos a la IA",
+        formato: "Word",
+      },
+    ],
+  },
+  "planificacion-evaluacion-dua-ia": {
+    titulo: "Kit «Planificación y evaluación con DUA»",
+    descripcion:
+      "Diez recursos para rediseñar una unidad con DUA. Planilla de barreras, meta firme, un tema en varios formatos, menú de opciones, hoja de planificación, evaluación sin barreras, rúbrica común, autoevaluación, registro de seguimiento y pedidos a la IA.",
+    archivo: "kit-10.zip",
+    recursos: [
+      {
+        nombre: "Planilla de barreras con los tres principios",
+        formato: "Word",
+      },
+      {
+        nombre: "Plantilla de meta firme",
+        formato: "Word",
+      },
+      {
+        nombre: "Un tema en varios formatos",
+        formato: "Word",
+      },
+      {
+        nombre: "Menú de opciones",
+        formato: "Word",
+      },
+      {
+        nombre: "Hoja de planificación del estudiante",
+        formato: "Word",
+      },
+      {
+        nombre: "Evaluación sin barreras innecesarias",
+        formato: "Word",
+      },
+      {
+        nombre: "Rúbrica común",
+        formato: "Excel",
+      },
+      {
+        nombre: "Autoevaluación del estudiante",
+        formato: "Word",
+      },
+      {
+        nombre: "Registro de seguimiento de la unidad",
+        formato: "Excel",
+      },
+      {
+        nombre: "Pedidos a la IA",
+        formato: "Word",
+      },
+    ],
+  },
 };
 
 export const kitDeGuia = (slug: string): Kit | null => KITS[slug] ?? null;

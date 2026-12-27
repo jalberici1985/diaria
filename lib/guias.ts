@@ -16,6 +16,8 @@ export type Guia = {
   muestras: string[];
   /** Archivo base en contenido/guias; sin archivo, la guía figura como «Próximamente» */
   archivo: string | null;
+  /** true: guía en preparación, oculta al público (el administrador la ve y la descarga en «Mis guías»). */
+  borrador?: boolean;
 };
 
 export const GUIA_PRECIO_ARS = 12000;
@@ -23,7 +25,8 @@ export const GUIA_PRECIO_USD = 10;
 /** Prefijo de las guías en el carrito (los cursos van con su slug solo) */
 export const PREFIJO_GUIA = "guia:";
 
-export const GUIAS: Guia[] = [
+/** Todas las guías, también las que están en borrador. */
+export const GUIAS_TODAS: Guia[] = [
   {
     slug: "pedidos-ia-metodo-crea",
     numero: "01",
@@ -249,9 +252,71 @@ export const GUIAS: Guia[] = [
     muestras: [],
     archivo: "guia-08-debriefing.pdf",
   },
+  {
+    slug: "apoyos-tdah-tea-ia",
+    numero: "09",
+    titulo: "Elaboración de apoyos con IA para estudiantes con TDAH y TEA",
+    subtitulo: "",
+    descripcion:
+      "Propone pasar de la pregunta por el diagnóstico a la pregunta por las barreras de la clase. Recorre siete pasos con un caso de ejemplo para armar una agenda visual, una historia social, consignas claras, apoyos para el entorno y la regulación y un plan de apoyos en una página, con seis pedidos a la IA listos para copiar.",
+    logros: [
+      "Mirar las barreras de la clase y no solo el diagnóstico.",
+      "Armar una agenda visual y una historia social con pictogramas.",
+      "Reescribir una consigna en pasos claros sin bajar la exigencia.",
+      "Ordenar todo en un plan de apoyos de una página.",
+    ],
+    contenido: [
+      "Del diagnóstico a las barreras",
+      "Un ciclo de cinco momentos",
+      "Pasos 1 a 3 sobre barreras, agenda visual e historia social",
+      "Pasos 4 y 5 sobre consignas claras, entorno y regulación",
+      "Pasos 6 y 7 sobre seguimiento, familia y plan de apoyos",
+      "Seis pedidos para copiar",
+      "Errores frecuentes, lista de control y referencias",
+    ],
+    paginas: 15,
+    curso: { slug: "tdah-tea-aula-ia", titulo: "TDAH y TEA en el Aula: Apoyos Diseñados con IA" },
+    portada: "/guias/portada-09.jpg",
+    muestras: [],
+    archivo: "guia-09-apoyos.pdf",
+    borrador: true,
+  },
+  {
+    slug: "planificacion-evaluacion-dua-ia",
+    numero: "10",
+    titulo: "Planificación y evaluación inclusivas con DUA e IA",
+    subtitulo: "",
+    descripcion:
+      "Explica qué es el Diseño Universal para el Aprendizaje y sus tres principios. Recorre siete pasos con una unidad de ejemplo, desde encontrar las barreras y escribir una meta firme hasta presentar el tema en varios formatos, armar un menú de opciones y evaluar con una rúbrica común y autoevaluación.",
+    logros: [
+      "Encontrar las barreras de una unidad con los tres principios del DUA.",
+      "Escribir una meta firme que no dependa de un solo medio.",
+      "Armar un menú de opciones con exigencia equivalente.",
+      "Evaluar la meta y no las barreras, con una rúbrica común.",
+    ],
+    contenido: [
+      "La barrera está en el diseño",
+      "Siete pasos para una unidad",
+      "Pasos 1 y 2 sobre barreras y meta firme",
+      "Pasos 3 y 4 sobre varios formatos y menú de opciones",
+      "Pasos 5 a 7 sobre evaluación, rúbrica común y autoevaluación",
+      "Seis pedidos para copiar",
+      "Errores frecuentes, lista de control y referencias",
+    ],
+    paginas: 15,
+    curso: { slug: "dua-diseno-universal-ia", titulo: "Diseño Universal para el Aprendizaje (DUA) con IA" },
+    portada: "/guias/portada-10.jpg",
+    muestras: [],
+    archivo: "guia-10-dua.pdf",
+    borrador: true,
+  },
 ];
 
+/** Guías visibles al público (sin las que están en borrador). */
+export const GUIAS: Guia[] = GUIAS_TODAS.filter((g) => !g.borrador);
 export const guiaPorSlug = (slug: string) => GUIAS.find((g) => g.slug === slug) ?? null;
+/** Incluye las guías en borrador: solo para las descargas del campus, que ya controlan la compra o el rol de administrador. */
+export const guiaPorSlugTodas = (slug: string) => GUIAS_TODAS.find((g) => g.slug === slug) ?? null;
 export const guiaDisponible = (g: Guia) => !!g.archivo;
 /** Guía relacionada con un curso (para el combo y la oferta del carrito); solo guías a la venta. */
 export const guiaDelCurso = (cursoSlug: string) => GUIAS.find((g) => g.curso.slug === cursoSlug && !!g.archivo) ?? null;

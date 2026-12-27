@@ -32,7 +32,7 @@ export default function FichaGuia({ g }: { g: Guia }) {
             {g.titulo}
           </Link>
         </h2>
-        <p className="mt-0.5 hidden text-sm text-slate-600 sm:block">{g.subtitulo}</p>
+        {g.subtitulo && <p className="mt-0.5 hidden text-sm text-slate-600 sm:block">{g.subtitulo}</p>}
         {ok && kit && (
           <p className="mt-2 inline-flex w-fit items-center gap-1.5 rounded-full bg-mint px-2.5 py-1 text-xs font-semibold text-brand">
             <span aria-hidden="true">🎁</span> Incluye {kit.titulo}: 10 recursos editables
@@ -42,7 +42,7 @@ export default function FichaGuia({ g }: { g: Guia }) {
         <div className="mt-3 flex gap-3.5 sm:hidden">
           {portada("w-[6.5rem]", "104px")}
           <div className="flex min-w-0 flex-1 flex-col gap-2.5">
-            <p className="text-[0.82rem] leading-snug text-slate-600">{g.subtitulo}</p>
+            {g.subtitulo && <p className="text-[0.82rem] leading-snug text-slate-600">{g.subtitulo}</p>}
             {ok && (
               <p className="flex flex-col leading-tight">
                 <span className="text-base font-extrabold text-navy">{formatArs(GUIA_PRECIO_ARS)}</span>
