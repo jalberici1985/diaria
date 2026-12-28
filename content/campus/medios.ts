@@ -74,4 +74,28 @@ export const MEDIOS: Record<string, Record<number, string>> = {
     3: "/medios/ia-desde-cero-m3.mp4",
     4: "/medios/ia-desde-cero-m4.mp3",
   },
+  "etica-ia-docencia": {
+    1: "/medios/etica-ia-docencia-m1.mp4",
+    2: "/medios/etica-ia-docencia-m2.mp3",
+    3: "/medios/etica-ia-docencia-m3.mp4",
+    4: "/medios/etica-ia-docencia-m4.mp3",
+  },
+  "tdah-tea-aula-ia": {
+    1: "/medios/tdah-tea-aula-ia-m1.mp4",
+    2: "/medios/tdah-tea-aula-ia-m2.mp3",
+    3: "/medios/tdah-tea-aula-ia-m3.mp4",
+    4: "/medios/tdah-tea-aula-ia-m4.mp3",
+  },
+  "dua-diseno-universal-ia": {
+    1: "/medios/dua-diseno-universal-ia-m1.mp4",
+    2: "/medios/dua-diseno-universal-ia-m2.mp3",
+    3: "/medios/dua-diseno-universal-ia-m3.mp4",
+    4: "/medios/dua-diseno-universal-ia-m4.mp3",
+  },
+  "brecha-digital-ia": {
+    1: "/medios/brecha-digital-ia-m1.mp4",
+    2: "/medios/brecha-digital-ia-m2.mp3",
+    3: "/medios/brecha-digital-ia-m3.mp4",
+    4: "/medios/brecha-digital-ia-m4.mp3",
+  },
 };

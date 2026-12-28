@@ -1,0 +1,294 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:06.345
+Hola, te damos la bienvenida a Brecha Digital en el Aula, un curso de DIARIA.
+
+2
+00:00:06.345 --> 00:00:08.599
+Vas a aprender a enseñar con tecnología e
+
+3
+00:00:08.599 --> 00:00:11.880
+inteligencia artificial sin dejar a nadie afuera:
+
+4
+00:00:11.880 --> 00:00:17.630
+ni a quien tiene solo un celular, ni a quien tiene poca conexión o alguna discapacidad,
+
+5
+00:00:17.630 --> 00:00:20.324
+ni a quien nunca usó una inteligencia artificial.
+
+6
+00:00:21.724 --> 00:00:23.659
+El curso tiene cuatro módulos.
+
+7
+00:00:23.659 --> 00:00:26.755
+En el primero vas a entender los niveles de la brecha
+
+8
+00:00:26.755 --> 00:00:29.835
+digital y a diagnosticar la situación de tu grupo.
+
+9
+00:00:29.835 --> 00:00:34.030
+En el segundo, diseñás para el celular y la poca conexión.
+
+10
+00:00:34.030 --> 00:00:37.218
+En el tercero, hacés accesibles tus materiales.
+
+11
+00:00:37.218 --> 00:00:37.820
+Y en el cuarto,
+
+12
+00:00:37.820 --> 00:00:41.057
+planificás la enseñanza de la inteligencia artificial
+
+13
+00:00:41.057 --> 00:00:43.996
+para todos y armás tu plan de inclusión digital.
+
+14
+00:00:45.396 --> 00:00:48.033
+Antes de empezar, recorré la portada del curso.
+
+15
+00:00:48.033 --> 00:00:53.233
+Ahí están los enlaces a Formularios de Google, Claude, Gemini, Gemini Notebook y Kolibri,
+
+16
+00:00:53.233 --> 00:00:57.427
+los pasos para aprobar, el recorrido de los módulos y lecturas optativas.
+
+17
+00:00:57.427 --> 00:00:58.932
+Podés volver cuando quieras.
+
+18
+00:01:00.332 --> 00:01:04.650
+Cuando se habla de brecha digital, lo primero que aparece es la conexión.
+
+19
+00:01:04.650 --> 00:01:06.915
+Y es enorme:
+
+20
+00:01:06.915 --> 00:01:09.717
+según la Unión Internacional de Telecomunicaciones,
+
+21
+00:01:09.717 --> 00:01:15.133
+en dos mil veinticuatro unos dos mil seiscientos millones de personas seguían sin usar internet,
+
+22
+00:01:15.133 --> 00:01:16.996
+la mayoría en zonas rurales.
+
+23
+00:01:16.996 --> 00:01:22.866
+En Argentina, en dos mil veintidós más del noventa por ciento de los hogares urbanos tenía internet,
+
+24
+00:01:22.866 --> 00:01:26.561
+pero solo alrededor del sesenta por ciento tenía computadora.
+
+25
+00:01:26.561 --> 00:01:29.060
+Muchas familias se conectan solo con el celular.
+
+26
+00:01:30.460 --> 00:01:34.884
+Pero la investigación muestra que la brecha tiene tres niveles.
+
+27
+00:01:34.884 --> 00:01:35.491
+El acceso:
+
+28
+00:01:35.491 --> 00:01:41.252
+no es lo mismo una computadora propia que un celular compartido por toda la familia,
+
+29
+00:01:41.252 --> 00:01:44.590
+ni wifi en casa que datos que se terminan a mitad de mes.
+
+30
+00:01:44.590 --> 00:01:45.941
+Las habilidades y el uso:
+
+31
+00:01:45.941 --> 00:01:52.397
+dos estudiantes con el mismo celular pueden usarlo de formas muy distintas.
+
+32
+00:01:52.397 --> 00:01:53.913
+Y los resultados:
+
+33
+00:01:53.913 --> 00:01:58.492
+quien tiene más acceso y más habilidades aprovecha más y la diferencia se agranda.
+
+34
+00:01:59.892 --> 00:02:01.817
+Además, la brecha se mueve.
+
+35
+00:02:01.817 --> 00:02:04.653
+Cada vez que aparece una tecnología nueva, quienes
+
+36
+00:02:04.653 --> 00:02:07.692
+ya tenían ventajas la aprovechan primero y mejor.
+
+37
+00:02:07.692 --> 00:02:10.151
+Con la inteligencia artificial pasa lo mismo.
+
+38
+00:02:10.151 --> 00:02:12.990
+Por eso la pregunta no es solo si tienen acceso,
+
+39
+00:02:12.990 --> 00:02:16.404
+sino quién se beneficia y quién queda afuera con lo que propongo.
+
+40
+00:02:17.804 --> 00:02:20.121
+La inteligencia artificial suma nuevas brechas.
+
+41
+00:02:20.121 --> 00:02:22.036
+La conciencia algorítmica:
+
+42
+00:02:22.036 --> 00:02:25.709
+quien no sabe que puede equivocarse o inventar, le cree todo.
+
+43
+00:02:25.709 --> 00:02:27.206
+La desigualdad de datos:
+
+44
+00:02:27.206 --> 00:02:30.682
+funciona mejor en inglés y peor con nuestras variantes
+
+45
+00:02:30.682 --> 00:02:34.725
+del español o con realidades del interior del país.
+
+46
+00:02:34.725 --> 00:02:35.448
+Las versiones pagas:
+
+47
+00:02:35.448 --> 00:02:38.694
+si una tarea exige la paga, deja afuera a quien no puede pagarla.
+
+48
+00:02:38.694 --> 00:02:40.168
+Y la accesibilidad:
+
+49
+00:02:40.168 --> 00:02:43.346
+materiales sin subtítulos o sin texto alternativo
+
+50
+00:02:43.346 --> 00:02:45.572
+excluyen a estudiantes con discapacidad.
+
+51
+00:02:46.972 --> 00:02:50.957
+El docente no puede resolver la conectividad del país, pero es la primera línea.
+
+52
+00:02:50.957 --> 00:02:58.538
+Puede conocer la situación real de su grupo sin suponer, diseñar para el dispositivo y la conexión que realmente tienen,
+
+53
+00:02:58.538 --> 00:03:00.416
+hacer accesibles sus materiales,
+
+54
+00:03:00.416 --> 00:03:03.961
+enseñar a usar la inteligencia artificial con criterio
+
+55
+00:03:03.961 --> 00:03:06.460
+a todos y no exigir lo que no todos pueden hacer.
+
+56
+00:03:07.860 --> 00:03:09.872
+Todo empieza por un diagnóstico.
+
+57
+00:03:09.872 --> 00:03:16.042
+Una encuesta breve al grupo puede preguntar qué dispositivos usan para estudiar y si son propios o compartidos,
+
+58
+00:03:16.042 --> 00:03:18.693
+qué conexión tienen y si alcanza todo el mes,
+
+59
+00:03:18.693 --> 00:03:21.011
+qué aplicaciones usan con comodidad y si
+
+60
+00:03:21.011 --> 00:03:23.460
+usaron alguna vez una inteligencia artificial.
+
+61
+00:03:24.860 --> 00:03:25.797
+Y un cuidado.
+
+62
+00:03:25.797 --> 00:03:30.666
+La encuesta tiene que ser anónima y voluntaria, sin preguntas que avergüencen.
+
+63
+00:03:30.666 --> 00:03:35.656
+Las preguntas sobre discapacidad o situación económica son opcionales.
+
+64
+00:03:35.656 --> 00:03:40.399
+Además, quien no tiene conexión no puede responder un formulario en línea:
+
+65
+00:03:40.399 --> 00:03:42.356
+ofrecé también una versión en papel.
+
+66
+00:03:43.756 --> 00:03:47.312
+Tu práctica de este módulo es el diagnóstico digital de tu grupo.
+
+67
+00:03:47.312 --> 00:03:53.688
+Generás con inteligencia artificial un borrador de encuesta, lo revisás para que sea breve y respetuoso,
+
+68
+00:03:53.688 --> 00:03:56.185
+lo cargás en Formularios de Google, preparás
+
+69
+00:03:56.185 --> 00:03:59.749
+la versión en papel y analizás los resultados.
+
+70
+00:03:59.749 --> 00:04:03.532
+Si todavía no podés tomarla, partís de lo que ya sabés de tu grupo.
+
+71
+00:04:04.932 --> 00:04:06.740
+Ahora seguí con la lectura del módulo,
+
+72
+00:04:06.740 --> 00:04:11.017
+que amplía los niveles de la brecha y trae el paso a paso para armar la encuesta.
+
+73
+00:04:11.017 --> 00:04:12.588
+Nos vemos en el módulo dos.
+

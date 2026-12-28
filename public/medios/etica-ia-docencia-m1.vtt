@@ -1,0 +1,298 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:06.293
+Hola, te damos la bienvenida a IA Responsable en la Docencia, un curso de DIARIA.
+
+2
+00:00:06.293 --> 00:00:11.654
+La inteligencia artificial ya está en las aulas, la usen o no los docentes.
+
+3
+00:00:11.654 --> 00:00:15.249
+La pregunta no es si dejarla entrar, sino cómo
+
+4
+00:00:15.249 --> 00:00:18.188
+usarla sin perder de vista a los estudiantes.
+
+5
+00:00:20.116 --> 00:00:21.960
+El curso tiene cuatro módulos.
+
+6
+00:00:21.960 --> 00:00:25.315
+En el primero vas a conocer los riesgos de la inteligencia
+
+7
+00:00:25.315 --> 00:00:30.504
+artificial en educación y los principios que orientan las decisiones.
+
+8
+00:00:30.504 --> 00:00:34.993
+En el segundo, armás un protocolo para cuidar los datos de tus estudiantes.
+
+9
+00:00:34.993 --> 00:00:38.656
+En el tercero, rediseñás una evaluación para que siga siendo honesta.
+
+10
+00:00:38.656 --> 00:00:43.804
+Y en el cuarto, escribís el acuerdo de uso de inteligencia artificial de tu materia.
+
+11
+00:00:45.204 --> 00:00:48.272
+Antes de empezar, recorré la portada del curso.
+
+12
+00:00:48.272 --> 00:00:54.471
+Ahí están los enlaces a Claude, Gemini, ChatGPT, Google Académico y Documentos de Google,
+
+13
+00:00:54.471 --> 00:00:59.511
+los pasos para aprobar, el recorrido de los módulos y lecturas optativas.
+
+14
+00:00:59.511 --> 00:01:00.972
+Podés volver cuando quieras.
+
+15
+00:01:03.597 --> 00:01:07.520
+Para usarla con responsabilidad, primero hay que entender qué es.
+
+16
+00:01:07.520 --> 00:01:10.182
+Un modelo de lenguaje como Claude,
+
+17
+00:01:10.182 --> 00:01:12.951
+Gemini o ChatGPT no busca la respuesta en una
+
+18
+00:01:12.951 --> 00:01:16.355
+base de datos ni sabe cosas como una persona.
+
+19
+00:01:16.355 --> 00:01:19.664
+Aprendió patrones a partir de enormes cantidades de texto y
+
+20
+00:01:19.664 --> 00:01:23.724
+genera la continuación más probable de lo que le escribimos.
+
+21
+00:01:23.724 --> 00:01:29.060
+Por eso escribe con fluidez y casi siempre suena segura, aunque esté equivocada.
+
+22
+00:01:30.460 --> 00:01:33.093
+De esa forma de funcionar salen cuatro riesgos.
+
+23
+00:01:33.093 --> 00:01:36.215
+El primero, errores que suenan convincentes:
+
+24
+00:01:36.215 --> 00:01:39.224
+puede inventar datos, citas o leyes que no existen.
+
+25
+00:01:39.224 --> 00:01:40.143
+El segundo, sesgos:
+
+26
+00:01:40.143 --> 00:01:43.519
+aprende de textos escritos por personas, con sus prejuicios.
+
+27
+00:01:43.519 --> 00:01:47.300
+Puede ignorar realidades de América Latina o del interior del país.
+
+28
+00:01:47.300 --> 00:01:48.500
+El tercero, la dependencia:
+
+29
+00:01:48.500 --> 00:01:52.597
+si la inteligencia artificial hace el trabajo de pensar,
+
+30
+00:01:52.597 --> 00:01:55.886
+el estudiante entrega algo correcto pero no aprende.
+
+31
+00:01:55.886 --> 00:01:58.133
+Y el cuarto, la falta de transparencia:
+
+32
+00:01:58.133 --> 00:02:02.116
+no sabemos con qué textos se entrenó ni qué hace con lo que le escribimos.
+
+33
+00:02:03.516 --> 00:02:05.068
+Un ejemplo frecuente.
+
+34
+00:02:05.068 --> 00:02:09.743
+Un docente pide tres artículos recientes sobre evaluación formativa en secundaria.
+
+35
+00:02:09.743 --> 00:02:13.932
+Recibe tres referencias completas, con autores, revista y año.
+
+36
+00:02:13.932 --> 00:02:14.801
+Dos existen.
+
+37
+00:02:14.801 --> 00:02:18.698
+La tercera combina un autor real con un título inventado.
+
+38
+00:02:18.698 --> 00:02:21.254
+Solo se nota al buscarla en Google Académico.
+
+39
+00:02:21.254 --> 00:02:23.487
+Por eso, toda referencia que propone una
+
+40
+00:02:23.487 --> 00:02:26.652
+inteligencia artificial se verifica antes de usarla.
+
+41
+00:02:28.052 --> 00:02:31.147
+Distintos organismos publicaron marcos para el uso de la
+
+42
+00:02:31.147 --> 00:02:34.112
+inteligencia artificial en educación y coinciden en lo central.
+
+43
+00:02:34.112 --> 00:02:37.529
+UNESCO pide un enfoque centrado en las personas,
+
+44
+00:02:37.529 --> 00:02:39.350
+que nunca reemplace el juicio del docente.
+
+45
+00:02:39.350 --> 00:02:42.817
+Y propone no usarla en la escuela con menores de trece años.
+
+46
+00:02:42.817 --> 00:02:46.618
+La Comisión Europea resume la ética en cuatro ideas:
+
+47
+00:02:46.618 --> 00:02:51.808
+agencia humana, equidad, dignidad y una razón justificada para usarla.
+
+48
+00:02:51.808 --> 00:02:57.806
+Y en Argentina, las Recomendaciones para una Inteligencia Artificial Fiable piden supervisión humana,
+
+49
+00:02:57.806 --> 00:03:01.124
+transparencia, protección de datos y no discriminación.
+
+50
+00:03:02.524 --> 00:03:05.363
+De todo eso salen cuatro preguntas para hacerte antes
+
+51
+00:03:05.363 --> 00:03:08.620
+de usar la inteligencia artificial en una actividad.
+
+52
+00:03:08.620 --> 00:03:10.082
+¿Para qué?
+
+53
+00:03:10.082 --> 00:03:10.817
+Qué aprendizaje mejora:
+
+54
+00:03:10.817 --> 00:03:12.155
+si no hay una razón, no hace falta.
+
+55
+00:03:12.155 --> 00:03:13.455
+¿Quién decide?
+
+56
+00:03:13.455 --> 00:03:16.540
+Que el docente y el estudiante sigan pensando y decidiendo.
+
+57
+00:03:16.540 --> 00:03:18.357
+¿Es justo para todos?
+
+58
+00:03:18.357 --> 00:03:21.079
+Que todos puedan acceder y que no perjudique a nadie.
+
+59
+00:03:21.079 --> 00:03:22.393
+¿Y qué datos entran?
+
+60
+00:03:22.393 --> 00:03:24.916
+Que no se escriba nada personal de un estudiante.
+
+61
+00:03:26.316 --> 00:03:30.004
+La inteligencia artificial no es neutral ni es mala.
+
+62
+00:03:30.004 --> 00:03:32.026
+Es una herramienta con límites.
+
+63
+00:03:32.026 --> 00:03:39.028
+La pregunta útil no es si prohibirla o usarla para todo, sino si este uso ayuda a aprender,
+
+64
+00:03:39.028 --> 00:03:43.164
+si es justo con todos y si deja al docente a cargo de las decisiones.
+
+65
+00:03:44.564 --> 00:03:48.726
+Tu práctica de este módulo es el mapa de riesgos de tu materia.
+
+66
+00:03:48.726 --> 00:03:52.175
+Primero ponés a prueba una inteligencia artificial:
+
+67
+00:03:52.175 --> 00:03:54.691
+le pedís referencias y las verificás.
+
+68
+00:03:54.691 --> 00:03:58.535
+Después listás tres usos que ya aparecen en
+
+69
+00:03:58.535 --> 00:04:01.029
+tu materia, uno tuyo y dos de tus estudiantes.
+
+70
+00:04:01.029 --> 00:04:04.309
+Y analizás cada uno con las cuatro preguntas.
+
+71
+00:04:04.309 --> 00:04:07.196
+Es la primera parte del producto final del curso.
+
+72
+00:04:08.596 --> 00:04:10.634
+Ahora seguí con la lectura del módulo,
+
+73
+00:04:10.634 --> 00:04:15.248
+que amplía cada riesgo y trae el paso a paso para verificar una referencia.
+
+74
+00:04:15.248 --> 00:04:16.780
+Nos vemos en el módulo dos.
+
