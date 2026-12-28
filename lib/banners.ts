@@ -4,12 +4,14 @@
 //   El porcentaje cambia con el ancho porque en celular la franja es más alta.
 // IA desde Cero y Tutores (40 %): apenas arriba del centro, para que la barra y la burbuja no toquen el borde.
 // Simulación: arriba, para que se vea la cara del simulador. Pacientes virtuales (15 %) y Herramientas (30 %):
-//   arriba del centro, para que entren el visor y el corazón, y el micrófono. Los demás, al centro.
+//   arriba del centro, para que entren el visor y el corazón, y el micrófono.
+// Brecha digital, DUA y Ética (10 %): casi arriba, para que entren la escuela, el banderín y el paraguas. Los demás, al centro.
 export const posicionBanner = (banner: string) => {
   if (/diseno/.test(banner)) return "object-[50%_20%] md:object-[50%_45%]";
   if (/simulacion/.test(banner)) return "object-[50%_8%]";
   if (/pacientes-virtuales/.test(banner)) return "object-[50%_15%]";
   if (/herramientas-ia/.test(banner)) return "object-[50%_30%]";
+  if (/brecha-digital|dua-diseno|etica-ia/.test(banner)) return "object-[50%_10%]";
   if (/ia-desde-cero|tutores-socraticos/.test(banner)) return "object-[50%_40%]";
   if (/claude|gemini|power-bi/.test(banner)) return "object-bottom";
   return "object-center";
