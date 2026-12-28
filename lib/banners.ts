@@ -5,14 +5,15 @@
 // IA desde Cero y Tutores (40 %): apenas arriba del centro, para que la barra y la burbuja no toquen el borde.
 // Simulación: arriba, para que se vea la cara del simulador. Pacientes virtuales (15 %) y Herramientas (30 %):
 //   arriba del centro, para que entren el visor y el corazón, y el micrófono.
-// Brecha digital y DUA (10 %): casi arriba, para que entren la escuela y el banderín.
+// Brecha digital (10 %): casi arriba, para que entre la escuela. DUA: arriba del todo, para que el banderín entre completo.
 // Ética: abajo, con más escritorio y menos pizarrón (pedido del director, 28/12/2026). Los demás, al centro.
 export const posicionBanner = (banner: string) => {
   if (/diseno/.test(banner)) return "object-[50%_20%] md:object-[50%_45%]";
   if (/simulacion/.test(banner)) return "object-[50%_8%]";
   if (/pacientes-virtuales/.test(banner)) return "object-[50%_15%]";
   if (/herramientas-ia/.test(banner)) return "object-[50%_30%]";
-  if (/brecha-digital|dua-diseno/.test(banner)) return "object-[50%_10%]";
+  if (/dua-diseno/.test(banner)) return "object-top";
+  if (/brecha-digital/.test(banner)) return "object-[50%_10%]";
   if (/etica-ia/.test(banner)) return "object-[50%_88%] md:object-[50%_80%]";
   if (/ia-desde-cero|tutores-socraticos/.test(banner)) return "object-[50%_40%]";
   if (/claude|gemini|power-bi/.test(banner)) return "object-bottom";

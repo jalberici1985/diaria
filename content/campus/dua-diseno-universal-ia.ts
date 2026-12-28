@@ -35,7 +35,7 @@ const curso: CourseContent = {
   primerosPasos: `:::pasos Elegir la unidad y abrir las pautas
 1. Elegí **una unidad o una clase** de tu materia que vayas a dar pronto. Todo el curso gira alrededor de ella.
 2. Juntá en una carpeta el material de esa unidad: el programa, el texto principal, las consignas y la evaluación que usás.
-3. Abrí el sitio de las **pautas del DUA** de CAST y mirá la tabla de los tres principios. Hay versiones descargables en varios idiomas.
+3. Abrí el sitio de las **pautas del DUA**, el documento de referencia del enfoque. Lo publica CAST, la organización de investigación de Estados Unidos que creó el DUA, y su versión actual es la 3.0, de 2024. Mirá la tabla de los tres principios. Hay versiones descargables en varios idiomas.
 4. Entrá a **Claude** o **Gemini** con tu cuenta y a **Gemini Notebook** con tu cuenta de Google.
 5. Creá un documento llamado «Mi unidad con DUA» y anotá el tema, el curso y el objetivo principal de la unidad.
 
@@ -57,6 +57,8 @@ Si no lo encontrás:
 
 El Diseño Universal para el Aprendizaje (DUA) lo desarrolló CAST, una organización de investigación de Estados Unidos. Se apoya en un hecho simple: **la variabilidad es la norma**. No existe el «estudiante promedio». Cada persona tiene fortalezas y dificultades distintas según el tema, el momento y el contexto.
 
+CAST publica además las **pautas del DUA**, el documento de referencia del enfoque. Ordenan los tres principios en pautas concretas, con ejemplos de qué ofrecer en la clase. La versión actual es la 3.0, de 2024, y la vas a usar durante todo el curso.
+
 ## De adaptar a anticipar
 
 | Enfoque tradicional | Enfoque DUA |
@@ -76,7 +78,7 @@ Cada principio responde a una pregunta sobre el aprendizaje:
 2. **Representación (el qué):** cómo presentar la información. Ofrecerla en varios formatos (texto, audio, imagen), aclarar el lenguaje y los símbolos y ayudar a construir el conocimiento a partir de lo que ya se sabe.
 3. **Acción y expresión (el cómo):** cómo los estudiantes participan y muestran lo que aprendieron. Ofrecer distintas formas de responder, herramientas de apoyo y ayudas para planificar y organizarse.
 
-## Lo nuevo de la versión 3.0
+## Lo nuevo de las pautas 3.0
 
 En 2024 CAST publicó la versión 3.0 de las pautas después de un proceso de consulta de cuatro años. Mantiene los tres principios y agrega con más fuerza la **identidad**, los **sesgos** y el **aprendizaje colectivo**: reconoce que los prejuicios individuales e institucionales también son barreras y pone como meta que los estudiantes desarrollen **agencia** (que sean capaces de decidir y dirigir su propio aprendizaje).
 
