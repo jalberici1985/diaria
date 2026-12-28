@@ -25,11 +25,14 @@ export default function MisGuias({ guias }: { guias: Guia[] }) {
         <div className="grid gap-4 md:grid-cols-2">
           {guias.map((g) => (
             <div key={g.slug} className="flex gap-4 rounded-2xl border border-line bg-white p-4">
-              <div className="relative aspect-[1/1.414] w-24 shrink-0 overflow-hidden rounded-md shadow-sm">
-                <Image src={g.portada} alt="" fill sizes="96px" className="object-cover" />
+              <div className="relative aspect-[1/1.414] w-24 shrink-0 self-start overflow-hidden rounded-md shadow-md ring-1 ring-black/5 sm:w-28">
+                <Image src={g.portada} alt="" fill sizes="112px" className="object-contain" />
               </div>
               <div className="flex min-w-0 flex-col">
-                <span className="text-[0.7rem] font-semibold tracking-wider text-brand">GUÍAS DIARIA · N.º {g.numero}</span>
+                <span className="text-[0.7rem] font-semibold tracking-wider text-brand">
+                  GUÍAS DIARIA · N.º {g.numero}
+                  {g.borrador && <span className="ml-2 rounded-full bg-amber-100 px-2 py-0.5 text-[0.65rem] tracking-normal text-amber-800">Borrador, oculta al público</span>}
+                </span>
                 <h3 className="text-base font-bold leading-snug text-navy">{g.titulo}</h3>
                 <p className="mt-1 text-xs text-slate-500">
                   PDF · {g.paginas} páginas{kitDeGuia(g.slug) ? ` · ${kitDeGuia(g.slug)!.titulo} (10 recursos editables)` : ""}
