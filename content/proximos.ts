@@ -5,13 +5,6 @@ export type ProximoCurso = { title: string; category: string; summary: string; d
 
 export const PROXIMOS: ProximoCurso[] = [
   {
-    title: "Clases Accesibles con Diseño Universal para el Aprendizaje (DUA) e IA",
-    category: "Enseñanza, Evaluación y Gestión",
-    summary:
-      "Clases pensadas desde el inicio para la diversidad del aula: el contenido en varios formatos, distintas formas de participar y de mostrar lo aprendido, con materiales adaptados con IA.",
-    deliverable: "Clase rediseñada con las pautas del DUA, con sus materiales en varios formatos.",
-  },
-  {
     title: "IA para Agilizar la Corrección y las Devoluciones Personalizadas",
     category: "Enseñanza, Evaluación y Gestión",
     summary:
