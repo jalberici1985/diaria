@@ -279,7 +279,6 @@ export const GUIAS_TODAS: Guia[] = [
     portada: "/guias/portada-09.jpg",
     muestras: [],
     archivo: "guia-09-apoyos.pdf",
-    borrador: true,
   },
   {
     slug: "planificacion-evaluacion-dua-ia",
@@ -308,7 +307,6 @@ export const GUIAS_TODAS: Guia[] = [
     portada: "/guias/portada-10.jpg",
     muestras: [],
     archivo: "guia-10-dua.pdf",
-    borrador: true,
   },
 ];
 

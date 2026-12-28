@@ -130,6 +130,8 @@ export default async function GuiaPagina({ params }: Params) {
               </ol>
             </section>
 
+            {/* el curso recomendado se muestra solo si está publicado (si está oculto, el enlace daría error) */}
+            {(curso || !ok) && (
             <section className="flex flex-col gap-2 rounded-xl bg-mint p-4 text-sm sm:flex-row sm:items-center sm:justify-between">
               <p className="text-slate-700">
                 Para profundizar, te recomendamos el curso <b className="text-navy">{g.curso.titulo}</b>, con videos, actividades prácticas y certificado.
@@ -138,6 +140,7 @@ export default async function GuiaPagina({ params }: Params) {
                 Ver el curso →
               </Link>
             </section>
+            )}
           </div>
         </div>
       </div>
