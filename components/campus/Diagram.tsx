@@ -104,9 +104,10 @@ function Tarjeta({
       aria-expanded={abierta}
       className={`w-full rounded-xl border p-4 text-left transition ${abierta ? (destacada ? "border-brand bg-mint" : "border-brand bg-white") : "border-line bg-white hover:border-sage"}`}
     >
-      <span className="flex items-center gap-2 font-bold text-navy">
-        <span className="flex-1">{title}</span>
-        <span className={`text-xs ${ok ? "text-brand" : "text-slate-400"}`}>{ok ? "✓" : "Tocá para ver"}</span>
+      {/* si el título no entra junto al aviso (celular, cuadrantes angostos), el aviso baja al renglón siguiente */}
+      <span className="flex flex-wrap items-center gap-x-2 gap-y-1 font-bold text-navy">
+        <span className="min-w-0 grow break-words">{title}</span>
+        <span className={`whitespace-nowrap text-xs ${ok ? "text-brand" : "text-slate-400"}`}>{ok ? "✓" : "Tocá para ver"}</span>
       </span>
       <span className={`grid transition-all duration-300 ${abierta ? "mt-2 grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
         <span className="overflow-hidden">{children}</span>

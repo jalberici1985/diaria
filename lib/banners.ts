@@ -6,14 +6,14 @@
 // Simulación: arriba, para que se vea la cara del simulador. Pacientes virtuales (15 %) y Herramientas (30 %):
 //   arriba del centro, para que entren el visor y el corazón, y el micrófono.
 // Brecha digital y DUA (10 %): casi arriba, para que entren la escuela y el banderín.
-// Ética: en el celular se ven el candado del pizarrón y la pila de trabajos; en PC, más abajo, la pila de trabajos. Los demás, al centro.
+// Ética: abajo, con más escritorio y menos pizarrón (pedido del director, 28/12/2026). Los demás, al centro.
 export const posicionBanner = (banner: string) => {
   if (/diseno/.test(banner)) return "object-[50%_20%] md:object-[50%_45%]";
   if (/simulacion/.test(banner)) return "object-[50%_8%]";
   if (/pacientes-virtuales/.test(banner)) return "object-[50%_15%]";
   if (/herramientas-ia/.test(banner)) return "object-[50%_30%]";
   if (/brecha-digital|dua-diseno/.test(banner)) return "object-[50%_10%]";
-  if (/etica-ia/.test(banner)) return "object-[50%_55%] md:object-[50%_72%]";
+  if (/etica-ia/.test(banner)) return "object-[50%_88%] md:object-[50%_80%]";
   if (/ia-desde-cero|tutores-socraticos/.test(banner)) return "object-[50%_40%]";
   if (/claude|gemini|power-bi/.test(banner)) return "object-bottom";
   return "object-center";
