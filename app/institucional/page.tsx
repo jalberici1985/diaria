@@ -10,7 +10,6 @@ export default function Institucional() {
       <div className="mx-auto max-w-6xl space-y-5">
         <div className="space-y-3">
           <span className="block text-xs font-semibold text-brand">Sobre DIARIA</span>
-          <DescargaCarpeta />
           <h1 className="text-2xl font-bold text-navy sm:text-3xl">Propósito académico de DIARIA</h1>
           <p className="leading-relaxed text-slate-700">
             DIARIA es un espacio de <strong className="font-semibold text-navy">capacitación docente y actualización profesional</strong>{" "}
@@ -62,6 +61,7 @@ export default function Institucional() {
             </a>
           </div>
         </div>
+        <DescargaCarpeta />
       </div>
     </section>
   );
