@@ -1,3 +1,4 @@
+import DescargaCarpeta from "@/components/DescargaCarpeta";
 import Link from "next/link";
 import VideoRecorrido from "@/components/VideoRecorrido";
 import { EMAIL, PROPUESTA_HREF, WHATSAPP_INSTITUCIONES } from "@/lib/site";
@@ -43,6 +44,7 @@ export default function Instituciones() {
       <div className="mx-auto max-w-6xl space-y-6">
         <div className="space-y-3">
           <span className="block text-xs font-semibold text-brand">Para instituciones</span>
+          <DescargaCarpeta />
           <h1 className="text-2xl font-bold text-navy sm:text-3xl">Formación para tu equipo docente</h1>
           <p className="max-w-3xl leading-relaxed text-slate-700">
             Escuelas, institutos de formación docente y universidades pueden llevar los cursos de DIARIA a todo su equipo, pedir una
