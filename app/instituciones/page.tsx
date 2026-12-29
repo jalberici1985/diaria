@@ -65,8 +65,8 @@ export default function Instituciones() {
             >
               💬 WhatsApp
             </a>
+            <DescargaCarpeta />
           </div>
-          <DescargaCarpeta />
         </div>
 
         <div className="grid gap-4 md:grid-cols-3">

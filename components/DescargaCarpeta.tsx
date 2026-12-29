@@ -4,14 +4,9 @@ export default function DescargaCarpeta() {
     <a
       href="/descargas/carpeta-institucional-diaria.pdf"
       download
-      className="flex items-center gap-3 rounded-2xl border border-sage bg-mint px-4 py-3 text-sm text-navy transition hover:bg-white"
+      className="inline-flex items-center gap-2 rounded-xl border border-line bg-white px-5 py-2.5 text-sm font-bold text-brand hover:border-brand"
     >
-      <span aria-hidden className="text-2xl">📄</span>
-      <span className="min-w-0 grow">
-        <span className="block font-bold">Carpeta institucional de DIARIA</span>
-        <span className="block text-slate-600">Propósito, cursos, Biblioteca, propuestas para instituciones y contactos (PDF)</span>
-      </span>
-      <span className="whitespace-nowrap rounded-xl bg-navy px-3 py-1.5 text-xs font-bold text-white">Descargar</span>
+      📄 Carpeta institucional
     </a>
   );
 }

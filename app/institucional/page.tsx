@@ -61,7 +61,9 @@ export default function Institucional() {
             </a>
           </div>
         </div>
-        <DescargaCarpeta />
+        <div>
+          <DescargaCarpeta />
+        </div>
       </div>
     </section>
   );
