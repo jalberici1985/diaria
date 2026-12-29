@@ -9,6 +9,19 @@ export default function Institucional() {
       <div className="mx-auto max-w-6xl space-y-5">
         <div className="space-y-3">
           <span className="block text-xs font-semibold text-brand">Sobre DIARIA</span>
+          {/* carpeta institucional en PDF (se arma fuera del repositorio, en entregas/carpeta) */}
+          <a
+            href="/descargas/carpeta-institucional-diaria.pdf"
+            download
+            className="flex items-center gap-3 rounded-2xl border border-sage bg-mint px-4 py-3 text-sm text-navy transition hover:bg-white"
+          >
+            <span aria-hidden className="text-2xl">📄</span>
+            <span className="min-w-0 grow">
+              <span className="block font-bold">Carpeta institucional de DIARIA</span>
+              <span className="block text-slate-600">Propósito, cursos, Biblioteca, propuestas para instituciones y contactos (PDF)</span>
+            </span>
+            <span className="whitespace-nowrap rounded-xl bg-navy px-3 py-1.5 text-xs font-bold text-white">Descargar</span>
+          </a>
           <h1 className="text-2xl font-bold text-navy sm:text-3xl">Propósito académico de DIARIA</h1>
           <p className="leading-relaxed text-slate-700">
             DIARIA es un espacio de <strong className="font-semibold text-navy">capacitación docente y actualización profesional</strong>{" "}
