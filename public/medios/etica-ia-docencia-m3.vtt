@@ -17,286 +17,286 @@ Ahora vamos a un tema que preocupa a casi todos los docentes:
 cómo evaluar cuando una inteligencia artificial puede hacer una tarea en segundos.
 
 5
-00:00:20.260 --> 00:00:21.967
+00:00:20.260 --> 00:00:22.749
 La primera reacción fue buscar un detector:
 
 6
-00:00:21.967 --> 00:00:24.480
+00:00:22.749 --> 00:00:26.792
 se pega el trabajo y dice si lo escribió una persona o una máquina.
 
 7
-00:00:24.480 --> 00:00:26.792
+00:00:26.792 --> 00:00:29.294
 El problema es que no funcionan bien.
 
 8
-00:00:26.792 --> 00:00:29.294
+00:00:29.294 --> 00:00:32.456
 Un equipo de investigadores europeos probó catorce
 
 9
-00:00:29.294 --> 00:00:31.095
+00:00:32.456 --> 00:00:36.095
 detectores, incluidos los más usados en universidades.
 
 10
-00:00:31.095 --> 00:00:32.423
+00:00:36.095 --> 00:00:38.420
 Ninguno fue preciso ni confiable:
 
 11
-00:00:32.423 --> 00:00:34.272
+00:00:38.420 --> 00:00:41.045
 se equivocaban en los dos sentidos y alcanzaba
 
 12
-00:00:34.272 --> 00:00:35.884
+00:00:41.045 --> 00:00:43.396
 con parafrasear un poco para engañarlos.
 
 13
-00:00:37.284 --> 00:00:38.303
+00:00:44.796 --> 00:00:45.757
 Hay algo más grave.
 
 14
-00:00:38.303 --> 00:00:46.102
+00:00:45.757 --> 00:00:52.014
 Un estudio de la Universidad de Stanford encontró que los detectores marcaban como escritos por inteligencia
 
 15
-00:00:46.102 --> 00:00:48.482
+00:00:52.014 --> 00:00:54.320
 artificial más de la mitad de los ensayos de
 
 16
-00:00:48.482 --> 00:00:51.470
+00:00:54.320 --> 00:00:56.762
 personas que escriben en inglés como segunda lengua.
 
 17
-00:00:51.470 --> 00:00:54.458
+00:00:56.762 --> 00:01:00.483
 Es decir, castigan a quien escribe de forma más simple.
 
 18
-00:00:54.458 --> 00:00:59.262
+00:01:00.483 --> 00:01:05.255
 Acusar a un estudiante solo por un detector es injusto y puede discriminar.
 
 19
-00:00:59.262 --> 00:01:03.063
+00:01:05.255 --> 00:01:08.420
 Si algo te hace dudar, la respuesta es una conversación
 
 20
-00:01:03.063 --> 00:01:05.508
+00:01:08.420 --> 00:01:10.980
 sobre el trabajo, no una sanción automática.
 
 21
-00:01:06.908 --> 00:01:08.561
+00:01:12.380 --> 00:01:14.729
 Mejor que detectar es diseñar.
 
 22
-00:01:08.561 --> 00:01:10.918
+00:01:14.729 --> 00:01:16.992
 Si la inteligencia artificial puede hacer una tarea,
 
 23
-00:01:10.918 --> 00:01:16.201
+00:01:16.992 --> 00:01:21.484
 la pregunta es qué aprendizaje queremos ver y cómo hacerlo visible.
 
 24
-00:01:16.201 --> 00:01:17.259
+00:01:21.484 --> 00:01:23.181
 Cinco estrategias.
 
 25
-00:01:17.259 --> 00:01:20.537
+00:01:23.181 --> 00:01:25.769
 Evaluar el proceso y no solo el producto:
 
 26
-00:01:20.537 --> 00:01:23.644
+00:01:25.769 --> 00:01:29.282
 borradores, versiones, el historial de un documento.
 
 27
-00:01:23.644 --> 00:01:27.879
+00:01:29.282 --> 00:01:32.862
 Consignas situadas, que pidan relacionar con la clase,
 
 28
-00:01:27.879 --> 00:01:31.547
+00:01:32.862 --> 00:01:35.826
 con el barrio o con datos que solo tiene el grupo.
 
 29
-00:01:31.547 --> 00:01:36.293
+00:01:35.826 --> 00:01:40.818
 Una instancia oral breve, de cinco minutos, para explicar una decisión del trabajo.
 
 30
-00:01:36.293 --> 00:01:38.991
+00:01:40.818 --> 00:01:43.143
 Las partes centrales, en clase.
 
 31
-00:01:38.991 --> 00:01:43.244
+00:01:43.143 --> 00:01:47.348
 Y una reflexión sobre qué hiciste, qué te costó y qué cambiarías.
 
 32
-00:01:44.644 --> 00:01:46.881
+00:01:48.748 --> 00:01:50.827
 Para decir con claridad cuánta inteligencia
 
 33
-00:01:46.881 --> 00:01:51.053
+00:01:50.827 --> 00:01:53.674
 artificial se permite, hay una escala de cinco niveles.
 
 34
-00:01:51.053 --> 00:01:51.567
+00:01:53.674 --> 00:01:54.782
 Nivel uno:
 
 35
-00:01:51.567 --> 00:01:54.138
+00:01:54.782 --> 00:01:56.459
 sin inteligencia artificial.
 
 36
-00:01:54.138 --> 00:01:55.236
+00:01:56.459 --> 00:01:57.520
 Nivel dos:
 
 37
-00:01:55.236 --> 00:01:59.405
+00:01:57.520 --> 00:02:01.010
 para planificar y generar ideas, pero el trabajo final es propio.
 
 38
-00:01:59.405 --> 00:01:59.983
+00:02:01.010 --> 00:02:02.125
 Nivel tres:
 
 39
-00:01:59.983 --> 00:02:04.579
+00:02:02.125 --> 00:02:05.490
 para colaborar, mejorando borradores con revisión crítica.
 
 40
-00:02:04.579 --> 00:02:05.950
+00:02:05.490 --> 00:02:07.740
 Nivel cuatro:
 
 41
-00:02:05.950 --> 00:02:11.013
+00:02:07.740 --> 00:02:10.551
 uso completo, con el estudiante dirigiendo y evaluando lo que produce.
 
 42
-00:02:11.013 --> 00:02:12.197
+00:02:10.551 --> 00:02:11.735
 Y nivel cinco:
 
 43
-00:02:12.197 --> 00:02:15.556
+00:02:11.735 --> 00:02:15.076
 para explorar, usándola de forma creativa ante un problema nuevo.
 
 44
-00:02:16.956 --> 00:02:18.103
+00:02:16.476 --> 00:02:17.623
 ¿Cómo se elige el nivel?
 
 45
-00:02:18.103 --> 00:02:19.733
+00:02:17.623 --> 00:02:19.253
 Según lo que se quiere evaluar.
 
 46
-00:02:19.733 --> 00:02:22.498
+00:02:19.253 --> 00:02:22.018
 Si el objetivo es que el estudiante redacte un
 
 47
-00:02:22.498 --> 00:02:24.985
+00:02:22.018 --> 00:02:24.505
 argumento propio, corresponde el nivel uno o dos.
 
 48
-00:02:24.985 --> 00:02:27.872
+00:02:24.505 --> 00:02:27.392
 Si el objetivo es que aprenda a investigar con
 
 49
-00:02:27.872 --> 00:02:30.173
+00:02:27.392 --> 00:02:29.693
 inteligencia artificial, el cuatro o el cinco.
 
 50
-00:02:30.173 --> 00:02:34.158
+00:02:29.693 --> 00:02:33.678
 Y el nivel va escrito en cada consigna, junto con lo que hay que declarar.
 
 51
-00:02:34.158 --> 00:02:36.612
+00:02:33.678 --> 00:02:36.132
 Lo que no se dice no se puede exigir.
 
 52
-00:02:38.012 --> 00:02:40.883
+00:02:37.532 --> 00:02:40.175
 Cuando se permite la inteligencia artificial, conviene
 
 53
-00:02:40.883 --> 00:02:44.090
+00:02:40.175 --> 00:02:43.610
 pedir una declaración breve al final del trabajo.
 
 54
-00:02:44.090 --> 00:02:46.107
+00:02:43.610 --> 00:02:44.517
 Qué herramienta se usó.
 
 55
-00:02:46.107 --> 00:02:47.415
+00:02:44.517 --> 00:02:45.501
 Para qué:
 
 56
-00:02:47.415 --> 00:02:49.088
+00:02:45.501 --> 00:02:48.608
 ideas, organización o revisión del texto.
 
 57
-00:02:49.088 --> 00:02:50.579
+00:02:48.608 --> 00:02:49.297
 Un ejemplo de pedido.
 
 58
-00:02:50.579 --> 00:02:53.328
+00:02:49.297 --> 00:02:51.501
 Y qué se cambió o se descartó de lo que propuso.
 
 59
-00:02:53.328 --> 00:02:56.453
+00:02:51.501 --> 00:02:54.610
 Si se copia algo textual, se cita como cualquier fuente:
 
 60
-00:02:56.453 --> 00:02:59.518
+00:02:54.610 --> 00:02:56.852
 el estilo APA propone mencionar a la empresa
 
 61
-00:02:59.518 --> 00:03:01.388
+00:02:56.852 --> 00:02:58.820
 como autora y la versión de la herramienta.
 
 62
-00:03:02.788 --> 00:03:04.138
+00:03:00.220 --> 00:03:01.948
 Y la misma regla vale para el docente.
 
 63
-00:03:04.138 --> 00:03:05.983
+00:03:01.948 --> 00:03:04.597
 Si usaste inteligencia artificial para generar
 
 64
-00:03:05.983 --> 00:03:07.975
+00:03:04.597 --> 00:03:07.397
 preguntas, escribir devoluciones o corregir, decilo.
 
 65
-00:03:07.975 --> 00:03:10.516
+00:03:07.397 --> 00:03:09.940
 La confianza se construye en los dos sentidos.
 
 66
-00:03:11.916 --> 00:03:15.285
+00:03:11.340 --> 00:03:14.709
 Tu práctica de este módulo es una evaluación rediseñada.
 
 67
-00:03:15.285 --> 00:03:21.137
+00:03:14.709 --> 00:03:20.561
 Elegís una consigna que usás habitualmente y la probás en una inteligencia artificial tal como está,
 
 68
-00:03:21.137 --> 00:03:23.348
+00:03:20.561 --> 00:03:22.772
 para ver qué partes resuelve sola.
 
 69
-00:03:23.348 --> 00:03:25.441
+00:03:22.772 --> 00:03:24.865
 Después definís el objetivo,
 
 70
-00:03:25.441 --> 00:03:28.873
+00:03:24.865 --> 00:03:28.297
 elegís el nivel que corresponde y la reescribís con
 
 71
-00:03:28.873 --> 00:03:31.812
+00:03:28.297 --> 00:03:31.236
 evidencia del proceso y con la declaración de uso.
 
 72
-00:03:33.212 --> 00:03:36.856
+00:03:32.636 --> 00:03:36.280
 Ahora seguí con la lectura del módulo, que trae la escala completa,
 
 73
-00:03:36.856 --> 00:03:39.776
+00:03:36.280 --> 00:03:39.200
 un modelo de declaración para tus estudiantes
 
 74
-00:03:39.776 --> 00:03:42.599
+00:03:39.200 --> 00:03:42.023
 y el paso a paso para rediseñar tu consigna.
 
 75
-00:03:42.599 --> 00:03:44.156
+00:03:42.023 --> 00:03:43.580
 Nos vemos en el módulo cuatro.
 
