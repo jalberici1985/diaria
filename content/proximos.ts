@@ -31,5 +31,18 @@ export const PROXIMOS: ProximoCurso[] = [
     summary:
       "Investigación-acción sobre la propia práctica: de una inquietud del aula a una pregunta investigable, instrumentos y consentimiento, análisis de datos con IA verificado y escritura de un relato de experiencia o ponencia.",
     deliverable: "Proyecto de investigación en el aula con su análisis y un resumen listo para presentar en jornadas o congresos.",
+  },  {
+    title: "Diseño de la Evaluación Clínica Objetiva Estructurada (ECOE) con IA",
+    category: "Educación en Salud",
+    summary:
+      "Planificación de una ECOE de punta a punta: tabla de especificaciones, estaciones, casos para pacientes estandarizados, listas de cotejo y escalas globales, formación de evaluadores, logística del circuito y análisis de resultados, con la IA como apoyo para redactar casos y rúbricas.",
+    deliverable: "Circuito de ECOE completo para una asignatura o rotación, con estaciones, guiones, rúbricas y plan de análisis.",
+  },
+  {
+    title: "Educación para la Salud (EpS) con IA: Materiales para Pacientes y Comunidad",
+    category: "Educación en Salud",
+    summary:
+      "Alfabetización en salud y comunicación clara: diagnóstico de la población, lectura fácil, folletos, videos e infografías para pacientes, técnica de enseñar y verificar (teach-back) y validación de los materiales con usuarios, con IA para producir y adaptar.",
+    deliverable: "Kit de materiales de EpS sobre un tema de la especialidad, validado con criterios de comprensión.",
   },
 ];
