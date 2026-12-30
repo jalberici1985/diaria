@@ -12,6 +12,7 @@ import { LAMINAS } from "@/content/campus/laminas";
 import { allMedia } from "@/lib/campus/data";
 import { formatArs, formatUsd } from "@/lib/pricing";
 import Publicar from "./Publicar";
+import { PROXIMOS } from "@/content/proximos";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Cursos en preparación", robots: { index: false } };
@@ -37,7 +38,7 @@ export default async function Preparacion() {
           </div>
           {!cursos.length && (
             <p className="rounded-2xl border border-line bg-white p-6 text-sm text-slate-600">
-              No hay cursos en preparación: los 10 están publicados. Cuando armemos un curso nuevo, va a aparecer acá oculto hasta que lo publiques.
+              No hay cursos en preparación: todos están publicados. Cuando armemos un curso nuevo, va a aparecer acá oculto hasta que lo publiques.
             </p>
           )}
           {cursos.map((c) => {
@@ -84,6 +85,27 @@ export default async function Preparacion() {
               </div>
             );
           })}
+
+          <div className="space-y-3 pt-4">
+            <div>
+              <h2 className="text-xl font-bold text-navy">Ideas de cursos</h2>
+              <p className="text-sm text-slate-600">
+                Cursos pensados para más adelante. No se muestran al público ni tienen campus. Cuando arranquemos uno, se arma oculto y aparece arriba con su checklist.
+              </p>
+            </div>
+            <div className="grid gap-3 sm:grid-cols-2">
+              {PROXIMOS.map((c) => (
+                <article key={c.title} className="flex flex-col gap-2 rounded-2xl border border-dashed border-brand/40 bg-white p-4">
+                  <span className="self-start rounded-full bg-mint px-2.5 py-0.5 text-[0.7rem] font-semibold text-brand">{c.category}</span>
+                  <CourseTitle>{c.title}</CourseTitle>
+                  <p className="text-sm leading-relaxed text-slate-600">{c.summary}</p>
+                  <p className="text-sm text-slate-700">
+                    <span className="font-bold text-navy">Lo que se construye:</span> {c.deliverable}
+                  </p>
+                </article>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
     </>

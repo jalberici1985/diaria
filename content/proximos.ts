@@ -1,4 +1,4 @@
-// Cursos en preparación: se muestran en la portada y en /cursos con el cartel "Próximamente".
+// Ideas de cursos futuros: solo las ve el administrador, en «Cursos en preparación» (desde el 30/12/2026 ya no se muestran al público).
 // Orden: primero los títulos que ocupan 3 renglones en la tarjeta y después los de 2, para que los recuadros queden alineados en cada fila.
 // No se venden ni tienen campus todavía. Cuando un curso esté listo, se pasa a content/courses.ts.
 export type ProximoCurso = { title: string; category: string; summary: string; deliverable: string };

@@ -1,5 +1,5 @@
 import Catalog from "@/components/Catalog";
-import ProximosCursos from "@/components/ProximosCursos";
+import ProponerCurso from "@/components/ProponerCurso";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Cursos" };
@@ -14,7 +14,7 @@ export default function Cursos() {
           <Catalog />
         </div>
       </section>
-      <ProximosCursos />
+      <ProponerCurso />
     </>
   );
 }

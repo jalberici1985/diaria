@@ -3,7 +3,7 @@ import CatalogoPortada from "@/components/CatalogoPortada";
 import Faq from "@/components/Faq";
 import FranjaBiblioteca from "@/components/FranjaBiblioteca";
 import HeroCarousel from "@/components/HeroCarousel";
-import ProximosCursos from "@/components/ProximosCursos";
+import ProponerCurso from "@/components/ProponerCurso";
 import VideoRecorrido from "@/components/VideoRecorrido";
 
 const ASI_SE_CURSA = [
@@ -35,7 +35,7 @@ export default function Inicio() {
 
       <FranjaBiblioteca />
 
-      <ProximosCursos compacto />
+      <ProponerCurso />
 
       <section className="border-t border-line bg-white px-4 py-7">
         <div className="mx-auto grid max-w-4xl grid-cols-2 gap-4 sm:grid-cols-3">
