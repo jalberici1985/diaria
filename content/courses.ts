@@ -288,6 +288,49 @@ export const SEED_COURSES: SeedCourse[] = [
     ],
     borrador: false,
   },
+  // Educación en Salud: ECOE y Educación para la Salud (en borrador desde el 30/12/2026).
+  {
+    slug: "ecoe-evaluacion-clinica-ia",
+    category: "Educación en Salud",
+    title: "Diseño de la Evaluación Clínica Objetiva Estructurada (ECOE) con IA",
+    banner: "/banners/ecoe-evaluacion-clinica-ia.jpg",
+    purpose:
+      "Planificar una ECOE de punta a punta: tabla de especificaciones, estaciones, casos para pacientes estandarizados, listas de cotejo y escalas globales, formación de evaluadores, logística del circuito y análisis de resultados, con la IA como apoyo.",
+    deliverable: "Circuito de ECOE completo para una asignatura o rotación, con estaciones, guiones, rúbricas y plan de análisis.",
+    rationale:
+      "La ECOE es la forma más difundida de evaluar lo que un estudiante de salud sabe hacer, pero solo es justa cuando se planifica, se escribe y se analiza con criterio.",
+    audience: "Docentes de carreras de salud, coordinadores de rotaciones y residencias y equipos de evaluación.",
+    objective:
+      "Diseñar un circuito de ECOE completo, desde la tabla de especificaciones hasta el punto de corte, con estaciones revisadas y evaluadores preparados.",
+    modules: [
+      ["Bases y planificación de la ECOE", "Pirámide de Miller, recomendaciones y tabla de especificaciones."],
+      ["Diseño de estaciones y casos con IA", "Ficha de la estación, consigna, caso y guion del paciente estandarizado."],
+      ["Instrumentos, evaluadores y logística", "Listas de cotejo, escalas globales, formación y organización del circuito."],
+      ["Resultados y punto de corte", "Grupo límite, regresión límite, estándares conjuntivos y devolución."],
+    ],
+    borrador: true,
+  },
+  {
+    slug: "educacion-salud-materiales-ia",
+    category: "Educación en Salud",
+    title: "Educación para la Salud: Materiales para Pacientes y Comunidad con IA",
+    banner: "/banners/educacion-salud-materiales-ia.jpg",
+    purpose:
+      "Alfabetización en salud y comunicación clara: diagnóstico de la población, lenguaje claro y lectura fácil, folletos, videos e infografías para pacientes, técnica de enseñar y verificar y validación de los materiales con usuarios, con IA para producir y adaptar.",
+    deliverable: "Kit de materiales de educación para la salud sobre un tema de la especialidad, validado con criterios de comprensión.",
+    rationale:
+      "Buena parte de lo que pasa después de una consulta depende de que el paciente haya entendido: los materiales claros y validados mejoran la comprensión y el cuidado.",
+    audience: "Profesionales y docentes de salud, equipos de atención primaria, promotores y agentes sanitarios.",
+    objective:
+      "Producir con apoyo de la IA un kit de materiales de educación para la salud claro, exacto y validado con el público destinatario.",
+    modules: [
+      ["Alfabetización en salud y educación para la salud", "Conceptos de la OMS y diagnóstico de la población destinataria."],
+      ["Comunicación clara y lectura fácil con IA", "Pautas de lenguaje claro, lectura fácil y simplificación verificada."],
+      ["Producir materiales: folletos, infografías y videos", "Elección del formato, imágenes y evaluación con el PEMAT."],
+      ["Enseñar, verificar y validar", "Técnica de enseñar y verificar y validación con usuarios."],
+    ],
+    borrador: true,
+  },
   // Sección Inclusión y Ética (lanzada el 28/12/2026): al final del catálogo.
   {
     slug: "etica-ia-docencia",

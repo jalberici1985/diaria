@@ -98,6 +98,18 @@ export const LAMINAS: Record<string, [string, string, string, string]> = {
     "Materiales accesibles",
     "IA para todos y plan de inclusión",
   ],
+  "ecoe-evaluacion-clinica-ia": [
+    "Bases y planificación",
+    "Estaciones y casos con IA",
+    "Instrumentos, evaluadores y logística",
+    "Resultados y punto de corte",
+  ],
+  "educacion-salud-materiales-ia": [
+    "Alfabetización en salud",
+    "Comunicación clara y lectura fácil",
+    "Producir materiales",
+    "Enseñar, verificar y validar",
+  ],
 };
 
 export function lamina(slug: string, n: number) {
