@@ -26,11 +26,18 @@ export const PROXIMOS: ProximoCurso[] = [
     deliverable: "Unidad planificada y fundamentada con los modelos TPACK y SAMR.",
   },
   {
-    title: "Investigar en el Aula con Apoyo de IA para Mejorar la Enseñanza",
+    title: "Investigación Educativa Basada en Diseño Asistida por IA",
     category: "Investigación Académica",
     summary:
-      "Investigación-acción sobre la propia práctica: de una inquietud del aula a una pregunta investigable, instrumentos y consentimiento, análisis de datos con IA verificado y escritura de un relato de experiencia o ponencia.",
-    deliverable: "Proyecto de investigación en el aula con su análisis y un resumen listo para presentar en jornadas o congresos.",
+      "De un problema de enseñanza a un proyecto de investigación: pregunta investigable, estado de la cuestión, diseño de una propuesta que se prueba y se mejora en ciclos, instrumentos, ética y análisis de datos con IA verificado.",
+    deliverable: "Proyecto de investigación educativa basada en diseño, listo para presentar a una convocatoria o a un comité.",
+  },
+  {
+    title: "Del Trabajo Final al Artículo Científico con Ayuda de la IA",
+    category: "Investigación Académica",
+    summary:
+      "Convertir una tesis, un proyecto o una experiencia en un artículo: elegir la revista y evitar las no confiables, estructura del artículo, resumen y descriptores, envío, respuesta a los evaluadores y uso declarado de la IA.",
+    deliverable: "Artículo listo para enviar, con la revista elegida y la carta al editor.",
   },  {
     title: "Diseño de la Evaluación Clínica Objetiva Estructurada (ECOE) con IA",
     category: "Educación en Salud",
