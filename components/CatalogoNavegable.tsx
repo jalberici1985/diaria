@@ -1,4 +1,5 @@
 "use client";
+import { finRebaja } from "@/lib/pricing";
 
 import Image from "next/image";
 import { Estrellas } from "./ResenasCurso";
@@ -147,6 +148,7 @@ export default function CatalogoNavegable({ cursos, categorias }: { cursos: Curs
                   )}
                   <p className="mt-2 text-xs text-slate-500">{c.duration} · En línea · Con certificado</p>
                   <p className="mt-1.5 flex flex-col leading-tight">
+                    {c.antesArs && <span className="text-[0.65rem] font-bold tracking-wide text-brand uppercase">Promo hasta el {finRebaja()}</span>}
                     <span className="flex flex-wrap items-baseline gap-x-2">
                       <span className="text-lg font-extrabold text-navy">{c.ars}</span>
                       {c.antesArs && <s className="text-xs font-semibold text-slate-400">{c.antesArs}</s>}
@@ -247,6 +249,7 @@ export default function CatalogoNavegable({ cursos, categorias }: { cursos: Curs
                           <span className="mt-1 block text-xs leading-tight font-bold text-brand">
                             {c.ars}
                             {c.antesArs && <s className="ml-1.5 font-semibold text-slate-400">{c.antesArs}</s>}
+                            {c.antesArs && <span className="ml-1.5 text-[0.62rem] font-bold text-brand uppercase">hasta el {finRebaja()}</span>}
                           </span>
                           <span className="block text-[0.68rem] leading-tight text-slate-500">{c.usd} · desde el exterior</span>
                         </span>

@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import AddToCart from "@/components/AddToCart";
 import { PREFIJO_GUIA, guiaDisponible, precioGuia, type Guia } from "@/lib/guias";
-import { formatArs, formatUsd } from "@/lib/pricing";
+import { finRebaja, formatArs, formatUsd } from "@/lib/pricing";
 import { kitDeGuia } from "@/lib/kits";
 
 /** Fila del listado de la Biblioteca. En PC, portada a la izquierda; en el celular, portada chica y completa debajo del título. */
@@ -46,6 +46,7 @@ export default function FichaGuia({ g }: { g: Guia }) {
             {g.subtitulo && <p className="text-[0.82rem] leading-snug text-slate-600">{g.subtitulo}</p>}
             {ok && (
               <p className="flex flex-col leading-tight">
+                {pg.listArs ? <span className="text-[0.65rem] font-bold tracking-wide text-brand uppercase">Promo hasta el {finRebaja()}</span> : null}
                 <span className="text-base font-extrabold text-navy">
                   {formatArs(pg.priceArs)} {pg.listArs ? <s className="ml-1 text-xs font-semibold text-slate-400">{formatArs(pg.listArs)}</s> : null}
                 </span>
@@ -62,6 +63,7 @@ export default function FichaGuia({ g }: { g: Guia }) {
           {ok ? (
             <>
               <p className="hidden flex-col leading-tight sm:flex">
+                {pg.listArs ? <span className="text-[0.65rem] font-bold tracking-wide text-brand uppercase">Promo hasta el {finRebaja()}</span> : null}
                 <span className="text-base font-extrabold text-navy">
                   {formatArs(pg.priceArs)} {pg.listArs ? <s className="ml-1 text-xs font-semibold text-slate-400">{formatArs(pg.listArs)}</s> : null}
                 </span>
