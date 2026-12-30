@@ -206,8 +206,9 @@ export default function CatalogoNavegable({ cursos, categorias }: { cursos: Curs
         )}
       </div>
 
-      {/* fichas chicas por área */}
-      <div className="mx-auto max-w-6xl px-4 pt-8">
+      {/* fichas chicas por área: franja blanca propia, con la línea salvia arriba, para que se note el cambio de sección */}
+      <div className="mt-8 border-t-4 border-sage bg-white">
+      <div className="mx-auto max-w-6xl px-4 pt-8 pb-2">
         <h2 className="text-xl font-bold text-navy sm:text-2xl">Explorá por área</h2>
         <div className="mt-2 grid gap-x-8 lg:grid-cols-2">
           {categorias.map((area) => {
@@ -217,7 +218,7 @@ export default function CatalogoNavegable({ cursos, categorias }: { cursos: Curs
             const resto = delArea.length - VISIBLES_CELULAR;
             return (
               <section key={area} className="pt-5">
-                <h3 className="mb-2.5 flex items-center gap-2 text-base font-extrabold text-navy">
+                <h3 className="mb-3 flex items-center gap-2 border-b border-sage/60 pb-2 text-base font-extrabold text-navy">
                   <span aria-hidden>{ICONO[area] ?? "•"}</span>
                   {area}
                   <span className="text-xs font-semibold text-slate-500">· {delArea.length}</span>
@@ -260,6 +261,7 @@ export default function CatalogoNavegable({ cursos, categorias }: { cursos: Curs
             );
           })}
         </div>
+      </div>
       </div>
     </>
   );

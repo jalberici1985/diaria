@@ -7,7 +7,7 @@ import { BULK_MIN_ITEMS, BULK_RATE, formatArs } from "@/lib/pricing";
 export default function FranjaBiblioteca() {
   const portadas = GUIAS.slice(0, 4);
   return (
-    <section aria-labelledby="franja-biblioteca" className="px-4 pb-8">
+    <section aria-labelledby="franja-biblioteca" className="border-t-4 border-sage bg-mint px-4 py-10">
       <div className="mx-auto grid max-w-6xl items-center gap-6 overflow-hidden rounded-2xl border border-line bg-white p-5 sm:p-7 md:grid-cols-[minmax(0,1fr)_auto]">
         <div className="min-w-0">
           <span className="block text-xs font-semibold text-brand">Biblioteca</span>

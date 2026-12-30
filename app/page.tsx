@@ -19,7 +19,7 @@ export default function Inicio() {
     <>
       <HeroCarousel />
 
-      <section id="cursos" className="scroll-mt-20 pt-6 pb-8">
+      <section id="cursos" className="scroll-mt-20 pt-8">
         <div className="mx-auto flex max-w-6xl items-end justify-between gap-3 px-4 pb-3">
           <div>
             <span className="block text-xs font-semibold text-brand">Oferta académica</span>
@@ -33,11 +33,12 @@ export default function Inicio() {
         <CatalogoPortada />
       </section>
 
+      {/* sigue la franja blanca de «Explorá por área» */}
+      <ProponerCurso className="bg-white pb-10" />
+
       <FranjaBiblioteca />
 
-      <ProponerCurso />
-
-      <section className="border-t border-line bg-white px-4 py-7">
+      <section className="border-t-4 border-sage bg-white px-4 py-10">
         <div className="mx-auto grid max-w-4xl grid-cols-2 gap-4 sm:grid-cols-3">
           <div className="rounded-2xl border border-line bg-surf p-4 text-center">
             <div className="flex h-9 items-center justify-center text-2xl font-bold text-brand">100%</div>
@@ -54,7 +55,9 @@ export default function Inicio() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 pt-8">
+      {/* Para instituciones y recorrido: una sola franja gris con la línea salvia arriba */}
+      <div className="border-t-4 border-sage py-10">
+      <section className="mx-auto max-w-6xl px-4">
         <div className="flex flex-col items-start justify-between gap-4 rounded-2xl bg-navy p-6 text-white sm:flex-row sm:items-center">
           <div>
             <span className="block text-xs font-semibold text-mint/80">Para instituciones</span>
@@ -89,12 +92,15 @@ export default function Inicio() {
           <VideoRecorrido className="w-full md:order-1" />
         </div>
       </section>
+      </div>
 
-      <section id="preguntas" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-8">
+      <section id="preguntas" className="scroll-mt-20 border-t-4 border-sage bg-white px-4 py-10">
+        <div className="mx-auto max-w-6xl">
         <div className="max-w-3xl">
           <span className="block text-xs font-semibold text-brand">Preguntas frecuentes</span>
           <h2 className="mb-4 text-xl font-bold text-navy sm:text-2xl">Cómo funciona</h2>
           <Faq />
+        </div>
         </div>
       </section>
     </>
