@@ -246,6 +246,49 @@ export const SEED_COURSES: SeedCourse[] = [
     ],
     borrador: false,
   },
+  // Investigación Académica: Investigación Educativa Basada en Diseño y Del Trabajo Final al Artículo (en borrador desde el 30/12/2026).
+  {
+    slug: "investigacion-educativa-basada-diseno-ia",
+    category: "Investigación Académica",
+    title: "Investigación Educativa Basada en Diseño Asistida por IA",
+    banner: "/banners/investigacion-educativa-basada-diseno-ia.jpg",
+    purpose:
+      "De un problema de enseñanza a un proyecto de investigación: pregunta investigable, estado de la cuestión, una propuesta que se prueba y se mejora en ciclos, instrumentos, ética y análisis de datos con la IA como asistente verificado.",
+    deliverable: "Proyecto de investigación educativa basada en diseño, listo para presentar a una convocatoria o a un comité.",
+    rationale:
+      "Muchas mejoras de la enseñanza se prueban en el aula y nunca se documentan: este enfoque las convierte en investigación con resultados y principios que otros pueden usar.",
+    audience: "Docentes de todos los niveles, equipos de investigación educativa, tesistas de posgrado en educación y equipos de gestión que impulsan innovaciones.",
+    objective:
+      "Diseñar un proyecto de investigación basada en diseño coherente, desde el problema hasta el plan de análisis, usando la IA como asistente con cada resultado verificado.",
+    modules: [
+      ["La investigación basada en diseño y el problema de investigación", "Rasgos del enfoque, pregunta investigable y matriz de antecedentes."],
+      ["Diseñar la intervención y sus principios", "Conjeturas de diseño, principios provisorios y plan de ciclos."],
+      ["Datos, instrumentos y ética", "Instrumentos para cada eslabón, triangulación y consentimiento."],
+      ["Analizar, mejorar y comunicar", "Análisis temático, la IA como segundo codificador y cierre de ciclos."],
+    ],
+    borrador: true,
+  },
+  {
+    slug: "articulo-cientifico-trabajo-final-ia",
+    category: "Investigación Académica",
+    title: "Del Trabajo Final al Artículo Científico con Ayuda de la IA",
+    banner: "/banners/articulo-cientifico-trabajo-final-ia.jpg",
+    purpose:
+      "Convertir una tesis, un proyecto o una experiencia en un artículo: recortar el aporte, elegir una revista confiable, escribir cada sección como la esperan los evaluadores, declarar el uso de la IA, enviar y responder.",
+    deliverable: "Artículo listo para enviar, con la revista elegida, la carta al editor y la declaración de uso de IA.",
+    rationale:
+      "Muchos trabajos valiosos quedan sin publicar porque el paso al artículo parece otro trabajo entero: con un método claro y un uso íntegro de la IA se vuelve un camino conocido.",
+    audience: "Tesistas y graduados de grado y posgrado, docentes que investigan y equipos que quieren publicar sus experiencias.",
+    objective:
+      "Escribir un artículo a partir de un trabajo propio y prepararlo para su envío a una revista adecuada y confiable, con la autoría y la responsabilidad en manos de sus autores.",
+    modules: [
+      ["Del trabajo final al artículo", "El aporte, los tipos de artículo, la estructura IMRyD y la autoría."],
+      ["Elegir la revista", "Alcance, indexación, catálogos de la región y revistas no confiables."],
+      ["Escribir con IA sin perder la autoría", "Cada sección, el resumen y la declaración de uso de IA."],
+      ["Enviar y responder a los evaluadores", "Carta al editor, decisiones y carta de respuesta."],
+    ],
+    borrador: true,
+  },
   {
     slug: "simulacion-clinica-salud",
     category: "Educación en Salud",

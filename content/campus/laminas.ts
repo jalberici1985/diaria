@@ -110,6 +110,18 @@ export const LAMINAS: Record<string, [string, string, string, string]> = {
     "Producir materiales",
     "Enseñar, verificar y validar",
   ],
+  "investigacion-educativa-basada-diseno-ia": [
+    "El enfoque y el problema",
+    "Diseñar la intervención",
+    "Datos, instrumentos y ética",
+    "Analizar, mejorar y comunicar",
+  ],
+  "articulo-cientifico-trabajo-final-ia": [
+    "Del trabajo final al artículo",
+    "Elegir la revista",
+    "Escribir con IA sin perder la autoría",
+    "Enviar y responder a los evaluadores",
+  ],
 };
 
 export function lamina(slug: string, n: number) {

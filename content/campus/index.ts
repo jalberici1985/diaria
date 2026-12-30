@@ -16,6 +16,8 @@ import dua from "./dua-diseno-universal-ia";
 import brecha from "./brecha-digital-ia";
 import cero from "./ia-desde-cero";
 import ecoe from "./ecoe-evaluacion-clinica-ia";
+import dbr from "./investigacion-educativa-basada-diseno-ia";
+import articulo from "./articulo-cientifico-trabajo-final-ia";
 import eps from "./educacion-salud-materiales-ia";
 
 // Las opciones se escriben con la correcta en cualquier lugar; acá se reordenan con una
@@ -44,7 +46,7 @@ const shuffleCourse = (c: CourseContent): CourseContent => ({
   final: c.final.map((q, i) => shuffleQuestion(q, `${c.slug}|final|${i}|${q.prompt}`)),
 });
 
-const ALL: CourseContent[] = [claude, gemini, evaluacion, powerbi, apuntes, diseno, tesis, simulacion, herramientas, pacientes, tutores, cero, etica, tdahTea, dua, brecha, ecoe, eps].map(shuffleCourse);
+const ALL: CourseContent[] = [claude, gemini, evaluacion, powerbi, apuntes, diseno, tesis, simulacion, herramientas, pacientes, tutores, cero, etica, tdahTea, dua, brecha, ecoe, eps, dbr, articulo].map(shuffleCourse);
 const BY_SLUG = new Map(ALL.map((c) => [c.slug, c]));
 
 export const getContent = (slug: string) => BY_SLUG.get(slug) ?? null;
