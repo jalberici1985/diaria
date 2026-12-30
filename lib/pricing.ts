@@ -11,6 +11,38 @@ export const BULK_RATE = 0.1;
 export const COMBO_GUIA_ARS = 8000;
 export const COMBO_GUIA_USD = 7;
 
+/**
+ * Rebaja por tiempo limitado (aprobada por el director el 30/12/2026): precio de lista tachado y precio promocional.
+ * Rige hasta `hasta` (hora de Argentina) y después el sitio vuelve solo a los precios de lista.
+ * Solo baja precios: un curso con precio propio menor (por ejemplo, de prueba) queda como está.
+ * El descuento por cantidad y el combo curso + guía se calculan sobre el precio rebajado.
+ */
+export const REBAJA = {
+  hasta: "2027-02-28T23:59:59-03:00",
+  cursoArs: 19999,
+  cursoUsd: 12.99,
+  guiaArs: 9999,
+  guiaUsd: 8.99,
+};
+
+export const rebajaActiva = (ahora: Date = new Date()) => ahora.getTime() <= new Date(REBAJA.hasta).getTime();
+
+/** «28/02»: último día de la rebaja, para mostrar. */
+export const finRebaja = () => {
+  const [, m, d] = REBAJA.hasta.slice(0, 10).split("-");
+  return `${d}/${m}`;
+};
+
+export type PrecioVigente = { priceArs: number; priceUsd: number; listArs: number | null; listUsd: number | null };
+
+/** Precio que se cobra hoy y, si hay rebaja, el de lista para mostrarlo tachado. */
+export function precioVigente(listArs: number, listUsd: number, tipo: "curso" | "guia" = "curso", ahora: Date = new Date()): PrecioVigente {
+  if (!rebajaActiva(ahora)) return { priceArs: listArs, priceUsd: listUsd, listArs: null, listUsd: null };
+  const ars = Math.min(listArs, tipo === "guia" ? REBAJA.guiaArs : REBAJA.cursoArs);
+  const usd = Math.min(listUsd, tipo === "guia" ? REBAJA.guiaUsd : REBAJA.cursoUsd);
+  return { priceArs: ars, priceUsd: usd, listArs: ars < listArs ? listArs : null, listUsd: usd < listUsd ? listUsd : null };
+}
+
 /** Código personal del correo de bienvenida: 15 % en el próximo curso, un solo uso, vale 30 días. */
 export const GRACIAS_RATE = 0.15;
 export const GRACIAS_DIAS = 30;
@@ -24,6 +56,9 @@ export type PricedItem = {
   banner?: string | null;
   tipo?: "curso" | "guia";
   href?: string;
+  /** Precio de lista, solo si hoy rige una rebaja (para mostrarlo tachado) */
+  listArs?: number | null;
+  listUsd?: number | null;
   /** Solo guías: slug del curso relacionado (para el combo curso + guía) */
   cursoSlug?: string;
 };

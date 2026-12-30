@@ -6,13 +6,13 @@ import AddToCart from "@/components/AddToCart";
 import CourseTitle from "@/components/CourseTitle";
 import { getCourseBySlug } from "@/lib/catalog";
 import Price from "@/components/Price";
-import { formatArs, formatUsd } from "@/lib/pricing";
+import { finRebaja, formatArs, formatUsd } from "@/lib/pricing";
 import { getContent } from "@/content/campus";
 import ResenasCurso, { Estrellas } from "@/components/ResenasCurso";
 import { approvedReviews } from "@/lib/campus/resenas-datos";
 import { PUBLIC_URL } from "@/lib/site";
 import ComboCursoGuia from "@/components/ComboCursoGuia";
-import { GUIA_PRECIO_ARS, PREFIJO_GUIA, guiaDelCurso } from "@/lib/guias";
+import { PREFIJO_GUIA, guiaDelCurso, precioGuia } from "@/lib/guias";
 import { COMBO_GUIA_ARS, COMBO_GUIA_USD } from "@/lib/pricing";
 
 export const dynamic = "force-dynamic";
@@ -99,7 +99,7 @@ export default async function Programa({ params }: Params) {
                   <div>
                     <dt className="text-xs text-slate-500">Arancel</dt>
                     <dd>
-                      <Price ars={c.priceArs} usd={c.priceUsd} size="sm" />
+                      <Price ars={c.priceArs} usd={c.priceUsd} listArs={c.listArs} listUsd={c.listUsd} size="sm" />
                     </dd>
                   </div>
                 </dl>
@@ -116,7 +116,7 @@ export default async function Programa({ params }: Params) {
                 portada={guia.portada}
                 totalArs={c.priceArs + COMBO_GUIA_ARS}
                 totalUsd={Math.round((c.priceUsd + COMBO_GUIA_USD) * 100) / 100}
-                ahorroArs={GUIA_PRECIO_ARS - COMBO_GUIA_ARS}
+                ahorroArs={precioGuia().priceArs - COMBO_GUIA_ARS}
               />
             )}
 
@@ -190,7 +190,7 @@ export default async function Programa({ params }: Params) {
             <div className="hidden flex-wrap items-center justify-between gap-3 rounded-2xl border-2 border-brand/30 bg-mint px-5 py-4 lg:flex">
               <div>
                 <span className="block text-[0.7rem] text-slate-500">Arancel de inscripción</span>
-                <Price ars={c.priceArs} usd={c.priceUsd} />
+                <Price ars={c.priceArs} usd={c.priceUsd} listArs={c.listArs} listUsd={c.listUsd} />
               </div>
               <div className="w-full sm:w-auto">
                 <AddToCart slug={c.slug} size="grande" />
@@ -202,7 +202,7 @@ export default async function Programa({ params }: Params) {
           <aside className="sticky top-24 hidden space-y-4 rounded-2xl border-2 border-brand/30 bg-white p-5 shadow-lg lg:block">
             <div>
               <span className="block text-[0.7rem] text-slate-500">Arancel de inscripción</span>
-              <Price ars={c.priceArs} usd={c.priceUsd} />
+              <Price ars={c.priceArs} usd={c.priceUsd} listArs={c.listArs} listUsd={c.listUsd} />
             </div>
             <AddToCart slug={c.slug} size="grande" />
             <ul className="space-y-1.5 text-xs text-slate-600">
@@ -220,7 +220,10 @@ export default async function Programa({ params }: Params) {
       <div className="sticky bottom-0 z-30 -mx-4 mt-6 flex items-center gap-3 border-t border-line bg-white/95 px-4 py-3 shadow-[0_-4px_12px_rgba(0,0,0,0.08)] backdrop-blur lg:hidden">
         <div className="min-w-0 flex-1 leading-tight">
           <span className="block text-base font-extrabold whitespace-nowrap text-navy">{formatArs(c.priceArs)}</span>
-          <span className="mt-0.5 block text-xs text-slate-500">{formatUsd(c.priceUsd)} · pago desde el exterior</span>
+          <span className="mt-0.5 block text-xs whitespace-nowrap text-slate-500">
+            {c.listArs ? <s className="mr-1 text-slate-400">{formatArs(c.listArs).replace(" ARS", "")}</s> : null}
+            {formatUsd(c.priceUsd)}{c.listArs ? "" : " · desde el exterior"}
+          </span>
         </div>
         <div className="shrink-0">
           <AddToCart slug={c.slug} size="grande" />

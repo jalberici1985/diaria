@@ -1,12 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import AddToCart from "@/components/AddToCart";
-import { GUIA_PRECIO_ARS, GUIA_PRECIO_USD, PREFIJO_GUIA, guiaDisponible, type Guia } from "@/lib/guias";
+import { PREFIJO_GUIA, guiaDisponible, precioGuia, type Guia } from "@/lib/guias";
 import { formatArs, formatUsd } from "@/lib/pricing";
 import { kitDeGuia } from "@/lib/kits";
 
 /** Fila del listado de la Biblioteca. En PC, portada a la izquierda; en el celular, portada chica y completa debajo del título. */
 export default function FichaGuia({ g }: { g: Guia }) {
+  const pg = precioGuia();
   const ok = guiaDisponible(g);
   const kit = kitDeGuia(g.slug);
   const portada = (clase: string, sizes: string) => (
@@ -45,8 +46,10 @@ export default function FichaGuia({ g }: { g: Guia }) {
             {g.subtitulo && <p className="text-[0.82rem] leading-snug text-slate-600">{g.subtitulo}</p>}
             {ok && (
               <p className="flex flex-col leading-tight">
-                <span className="text-base font-extrabold text-navy">{formatArs(GUIA_PRECIO_ARS)}</span>
-                <span className="text-[0.68rem] whitespace-nowrap text-slate-500">{formatUsd(GUIA_PRECIO_USD)} · desde el exterior</span>
+                <span className="text-base font-extrabold text-navy">
+                  {formatArs(pg.priceArs)} {pg.listArs ? <s className="ml-1 text-xs font-semibold text-slate-400">{formatArs(pg.listArs)}</s> : null}
+                </span>
+                <span className="text-[0.68rem] whitespace-nowrap text-slate-500">{formatUsd(pg.priceUsd)} · desde el exterior</span>
               </p>
             )}
             <Link href={`/biblioteca/${g.slug}`} className="text-sm font-semibold whitespace-nowrap text-brand hover:underline">
@@ -59,8 +62,10 @@ export default function FichaGuia({ g }: { g: Guia }) {
           {ok ? (
             <>
               <p className="hidden flex-col leading-tight sm:flex">
-                <span className="text-base font-extrabold text-navy">{formatArs(GUIA_PRECIO_ARS)}</span>
-                <span className="text-[0.7rem] text-slate-500">{formatUsd(GUIA_PRECIO_USD)} · desde el exterior</span>
+                <span className="text-base font-extrabold text-navy">
+                  {formatArs(pg.priceArs)} {pg.listArs ? <s className="ml-1 text-xs font-semibold text-slate-400">{formatArs(pg.listArs)}</s> : null}
+                </span>
+                <span className="text-[0.7rem] text-slate-500">{formatUsd(pg.priceUsd)} · desde el exterior</span>
               </p>
               <AddToCart slug={PREFIJO_GUIA + g.slug} />
             </>

@@ -2,8 +2,14 @@ import "server-only";
 import { and, asc, eq, gt, inArray, isNull, or } from "drizzle-orm";
 import { db, schema } from "./db";
 import type { Course, CourseModule } from "./db/schema";
+import { precioVigente } from "./pricing";
 
-export type CourseWithModules = Course & { modules: CourseModule[] };
+export type CourseWithModules = Course & { modules: CourseModule[]; listArs?: number | null; listUsd?: number | null };
+
+/** Sitio público: aplica la rebaja vigente (priceArs y priceUsd pasan a ser lo que se cobra; listArs y listUsd, el precio tachado). */
+function conPrecioVigente<T extends Course>(c: T): T & { listArs: number | null; listUsd: number | null } {
+  return { ...c, ...precioVigente(c.priceArs, Number(c.priceUsd), "curso") };
+}
 
 const { courses, courseModules, promoCodes } = schema;
 
@@ -20,7 +26,7 @@ async function attachModules(list: Course[]): Promise<CourseWithModules[]> {
 /** Cursos visibles en el sitio público, en el orden definido por el administrador. */
 export async function getVisibleCourses() {
   const list = await db.select().from(courses).where(eq(courses.hidden, false)).orderBy(asc(courses.position));
-  return attachModules(list);
+  return attachModules(list.map(conPrecioVigente));
 }
 
 export async function getCourseBySlug(slug: string) {
@@ -28,15 +34,16 @@ export async function getCourseBySlug(slug: string) {
     .select()
     .from(courses)
     .where(and(eq(courses.slug, slug), eq(courses.hidden, false)));
-  return c ? (await attachModules([c]))[0] : null;
+  return c ? (await attachModules([conPrecioVigente(c)]))[0] : null;
 }
 
 export async function getCoursesBySlugs(slugs: string[]) {
   if (!slugs.length) return [];
-  return db
+  const list = await db
     .select()
     .from(courses)
     .where(and(inArray(courses.slug, slugs), eq(courses.hidden, false)));
+  return list.map(conPrecioVigente);
 }
 
 export async function getActivePromos(): Promise<Record<string, number>> {

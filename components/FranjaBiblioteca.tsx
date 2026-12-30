@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { GUIAS, GUIA_PRECIO_ARS } from "@/lib/guias";
+import { GUIAS, precioGuia } from "@/lib/guias";
 import { BULK_MIN_ITEMS, BULK_RATE, formatArs } from "@/lib/pricing";
 
 /** Portada: franja angosta que lleva a la Biblioteca, con una fila de portadas alineadas y separadas. */
@@ -15,7 +15,8 @@ export default function FranjaBiblioteca() {
             Guías paso a paso para tu trabajo diario
           </h2>
           <p className="mt-1 text-sm text-slate-600">
-            PDF para descargar desde tu campus · {formatArs(GUIA_PRECIO_ARS)} · {Math.round(BULK_RATE * 100)}% llevando {BULK_MIN_ITEMS}
+            PDF para descargar desde tu campus · {formatArs(precioGuia().priceArs)}
+            {precioGuia().listArs ? <s className="ml-1 text-slate-400">{formatArs(precioGuia().listArs!)}</s> : null} · {Math.round(BULK_RATE * 100)}% llevando {BULK_MIN_ITEMS}
           </p>
           <Link
             href="/biblioteca"

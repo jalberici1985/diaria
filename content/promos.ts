@@ -6,5 +6,5 @@ export type Promo = { code: string; rate: number; hasta: string | null; activo?:
 
 export const PROMOS: Promo[] = [
   // Lanzamiento en redes (23/12/2026)
-  { code: "DIARIA30", rate: 0.3, hasta: "2027-01-31T23:59:59-03:00" },
+  { code: "DIARIA30", rate: 0.3, hasta: "2027-01-31T23:59:59-03:00", activo: false }, // apagado el 30/12/2026: rige la rebaja hasta fines de febrero
 ];

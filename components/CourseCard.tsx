@@ -63,7 +63,7 @@ export default function CourseCard({ c }: { c: CourseWithModules }) {
           </span>
         </Link>
         <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-line pt-3">
-          <Price ars={c.priceArs} usd={c.priceUsd} />
+          <Price ars={c.priceArs} usd={c.priceUsd} listArs={c.listArs} listUsd={c.listUsd} />
           <AddToCart slug={c.slug} />
         </div>
       </div>

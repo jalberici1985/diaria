@@ -19,6 +19,7 @@ export default async function CatalogoPortada() {
     duration: c.duration,
     ars: formatArs(c.priceArs),
     usd: formatUsd(c.priceUsd),
+    antesArs: c.listArs ? formatArs(c.listArs) : null,
     nuevo: CURSOS_NUEVOS.includes(c.slug),
     rating: ratings[c.slug] ?? null,
     text: [c.title, c.category, c.purpose, c.deliverable, ...c.modules.map((m) => m.title)].join(" ").toLowerCase(),

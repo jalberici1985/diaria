@@ -1,3 +1,4 @@
+import { precioVigente } from "./pricing";
 // Catálogo de las Guías DIARIA (sección Biblioteca). Son PDF de pago: el archivo base vive en contenido/guias
 // (fuera de public, nunca se sirve directo) y se descarga desde el campus con los datos del comprador en cada página.
 
@@ -22,6 +23,9 @@ export type Guia = {
 
 export const GUIA_PRECIO_ARS = 12000;
 export const GUIA_PRECIO_USD = 10;
+
+/** Precio de una guía hoy (con la rebaja, si rige) y el de lista para tacharlo. */
+export const precioGuia = () => precioVigente(GUIA_PRECIO_ARS, GUIA_PRECIO_USD, "guia");
 /** Prefijo de las guías en el carrito (los cursos van con su slug solo) */
 export const PREFIJO_GUIA = "guia:";
 

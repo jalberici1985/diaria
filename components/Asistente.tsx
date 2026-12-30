@@ -2,11 +2,11 @@
 
 import Link from "next/link";
 import { COMBO_GUIA_ARS, GRACIAS_RATE } from "@/lib/pricing";
-import { GUIA_PRECIO_ARS } from "@/lib/guias";
+import { precioGuia } from "@/lib/guias";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { DEFAULTS } from "@/content/courses";
-import { BULK_MIN_ITEMS, BULK_RATE, formatArs, formatUsd } from "@/lib/pricing";
+import { BULK_MIN_ITEMS, BULK_RATE, finRebaja, formatArs, formatUsd, precioVigente } from "@/lib/pricing";
 import { EMAIL } from "@/lib/site";
 
 // Asistente de la página con opciones cerradas: no usa IA ni servicios externos (costo cero).
@@ -17,6 +17,8 @@ type Tema = "inicio" | "cursos" | "precios" | "cursada" | "certificados" | "pago
 type Mensaje = { de: "bot" | "persona"; tema?: Tema; texto?: string };
 
 const DESCUENTO = Math.round(BULK_RATE * 100);
+/** Precio de un curso hoy (con la rebaja, si rige). */
+const pc = precioVigente(DEFAULTS.priceArs, DEFAULTS.priceUsd);
 
 const MENU: Opcion[] = [
   { label: "Conocer los cursos", ir: "cursos" },
@@ -62,9 +64,10 @@ function Respuesta({ tema, cursos }: { tema: Tema; cursos: { slug: string; title
     case "precios":
       return (
         <>
-          Cada curso cuesta <b>{formatArs(DEFAULTS.priceArs)}</b> ({formatUsd(DEFAULTS.priceUsd)} desde el exterior). Llevando{" "}
+          Cada curso cuesta <b>{formatArs(pc.priceArs)}</b> ({formatUsd(pc.priceUsd)} desde el exterior)
+          {pc.listArs ? <>, precio promocional hasta el {finRebaja()} (antes {formatArs(pc.listArs)})</> : null}. Llevando{" "}
           {BULK_MIN_ITEMS} cursos o más tenés <b>{DESCUENTO}% de descuento</b> automático en el carrito. Cada curso tiene además su{" "}
-          <b>combo con la guía relacionada</b> (la guía sale {formatArs(COMBO_GUIA_ARS)} en lugar de {formatArs(GUIA_PRECIO_ARS)}) y, con cada compra, te
+          <b>combo con la guía relacionada</b> (la guía sale {formatArs(COMBO_GUIA_ARS)} en lugar de {formatArs(precioGuia().priceArs)}) y, con cada compra, te
           llega por correo un código de {Math.round(GRACIAS_RATE * 100)}% para tu próximo curso.
         </>
       );

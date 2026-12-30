@@ -4,8 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { CODIGO_KEY, useCart } from "@/components/CartProvider";
-import { BULK_MIN_ITEMS, BULK_RATE, COMBO_GUIA_ARS, COMBO_GUIA_USD, formatArs, formatUsd, type Quote } from "@/lib/pricing";
-import { GUIA_PRECIO_ARS, PREFIJO_GUIA, guiaDelCurso, nombreGuia } from "@/lib/guias";
+import { BULK_MIN_ITEMS, BULK_RATE, COMBO_GUIA_ARS, COMBO_GUIA_USD, finRebaja, formatArs, formatUsd, type Quote } from "@/lib/pricing";
+import { PREFIJO_GUIA, guiaDelCurso, nombreGuia, precioGuia } from "@/lib/guias";
 import { pixel } from "@/lib/pixel";
 import PagoCarrito from "@/components/PagoCarrito";
 import { EMAIL } from "@/lib/site";
@@ -139,8 +139,15 @@ export default function Carrito() {
                       </>
                     ) : (
                       <>
-                        <p className="text-xs text-slate-600">{formatArs(c.priceArs)}</p>
-                        <p className="text-xs text-slate-500">{formatUsd(c.priceUsd)} · pago desde el exterior</p>
+                        <p className="text-xs text-slate-600">
+                          {c.listArs ? <s className="mr-1 text-slate-400">{formatArs(c.listArs)}</s> : null}
+                          {formatArs(c.priceArs)}
+                          {c.listArs ? <span className="ml-1.5 rounded bg-mint px-1.5 py-0.5 text-[10px] font-bold text-brand">PROMO HASTA EL {finRebaja()}</span> : null}
+                        </p>
+                        <p className="text-xs text-slate-500">
+                          {c.listUsd ? <s className="mr-1">{formatUsd(c.listUsd)}</s> : null}
+                          {formatUsd(c.priceUsd)} · pago desde el exterior
+                        </p>
                       </>
                     )}
                   </div>
@@ -167,7 +174,7 @@ export default function Carrito() {
                   <p className="text-sm font-semibold text-navy">{nombreGuia(g)}</p>
                   <p className="text-xs text-slate-600">
                     Con el kit de recursos editables. Llevala con el curso a <strong className="text-brand">{formatArs(COMBO_GUIA_ARS)}</strong>{" "}
-                    <s className="text-slate-400">{formatArs(GUIA_PRECIO_ARS)}</s>
+                    <s className="text-slate-400">{formatArs(precioGuia().priceArs)}</s>
                   </p>
                 </div>
                 <button

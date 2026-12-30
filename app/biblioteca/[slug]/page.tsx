@@ -2,13 +2,16 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import AddToCart from "@/components/AddToCart";
-import { GUIAS, GUIA_PRECIO_ARS, GUIA_PRECIO_USD, PREFIJO_GUIA, guiaDisponible, guiaPorSlug } from "@/lib/guias";
-import { COMBO_GUIA_ARS, COMBO_GUIA_USD, formatArs, formatUsd } from "@/lib/pricing";
+import { GUIAS, PREFIJO_GUIA, guiaDisponible, guiaPorSlug, precioGuia } from "@/lib/guias";
+import { COMBO_GUIA_ARS, COMBO_GUIA_USD, finRebaja, formatArs, formatUsd } from "@/lib/pricing";
 import { kitDeGuia } from "@/lib/kits";
 import { getCourseBySlug } from "@/lib/catalog";
 import ComboCursoGuia from "@/components/ComboCursoGuia";
 
 type Params = { params: Promise<{ slug: string }> };
+
+// Se regenera cada hora: así la rebaja termina sola en la fecha prevista.
+export const revalidate = 3600;
 
 export function generateStaticParams() {
   return GUIAS.map((g) => ({ slug: g.slug }));
@@ -29,6 +32,7 @@ export default async function GuiaPagina({ params }: Params) {
   if (!g) notFound();
   const ok = guiaDisponible(g);
   const kit = kitDeGuia(g.slug);
+  const pg = precioGuia();
   const curso = ok ? await getCourseBySlug(g.curso.slug) : null;
 
   return (
@@ -46,8 +50,14 @@ export default async function GuiaPagina({ params }: Params) {
             {ok && (
               <div className="hidden space-y-3 rounded-xl bg-surf p-4 md:block">
                 <p className="flex flex-col leading-tight">
-                  <span className="text-2xl font-extrabold text-navy">{formatArs(GUIA_PRECIO_ARS)}</span>
-                  <span className="mt-0.5 text-xs text-slate-500">{formatUsd(GUIA_PRECIO_USD)} · pago desde el exterior</span>
+                  {pg.listArs ? <span className="mb-0.5 text-[0.7rem] font-bold tracking-wide text-brand uppercase">Precio promocional hasta el {finRebaja()}</span> : null}
+                  <span className="flex flex-wrap items-baseline gap-x-2">
+                    <span className="text-2xl font-extrabold text-navy">{formatArs(pg.priceArs)}</span>
+                    {pg.listArs ? <s className="text-sm font-semibold text-slate-400">{formatArs(pg.listArs)}</s> : null}
+                  </span>
+                  <span className="mt-0.5 text-xs text-slate-500">
+                    {formatUsd(pg.priceUsd)} {pg.listUsd ? <s className="text-slate-400">{formatUsd(pg.listUsd)}</s> : null} · pago desde el exterior
+                  </span>
                 </p>
                 <AddToCart slug={PREFIJO_GUIA + g.slug} size="grande" />
               </div>
@@ -117,7 +127,7 @@ export default async function GuiaPagina({ params }: Params) {
                 portada={g.portada}
                 totalArs={curso.priceArs + COMBO_GUIA_ARS}
                 totalUsd={Math.round((curso.priceUsd + COMBO_GUIA_USD) * 100) / 100}
-                ahorroArs={GUIA_PRECIO_ARS - COMBO_GUIA_ARS}
+                ahorroArs={pg.priceArs - COMBO_GUIA_ARS}
               />
             )}
 
@@ -149,8 +159,11 @@ export default async function GuiaPagina({ params }: Params) {
       {ok && (
         <div className="sticky bottom-0 z-30 -mx-4 mt-6 flex items-center gap-3 border-t border-line bg-white/95 px-4 py-3 shadow-[0_-4px_12px_rgba(0,0,0,0.08)] backdrop-blur md:hidden">
           <div className="min-w-0 flex-1 leading-tight">
-            <span className="block text-base font-extrabold whitespace-nowrap text-navy">{formatArs(GUIA_PRECIO_ARS)}</span>
-            <span className="mt-0.5 block text-xs whitespace-nowrap text-slate-500">{formatUsd(GUIA_PRECIO_USD)} · desde el exterior</span>
+            <span className="block text-base font-extrabold whitespace-nowrap text-navy">{formatArs(pg.priceArs)}</span>
+            <span className="mt-0.5 block text-xs whitespace-nowrap text-slate-500">
+              {pg.listArs ? <s className="mr-1 text-slate-400">{formatArs(pg.listArs).replace(" ARS", "")}</s> : null}
+              {formatUsd(pg.priceUsd)}{pg.listArs ? "" : " · desde el exterior"}
+            </span>
           </div>
           <div className="shrink-0">
             <AddToCart slug={PREFIJO_GUIA + g.slug} size="grande" />

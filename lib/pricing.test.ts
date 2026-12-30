@@ -40,3 +40,21 @@ describe("quote", () => {
     expect(q.totalArs).toBe(25000);
   });
 });
+
+import { REBAJA, precioVigente, rebajaActiva } from "./pricing";
+describe("rebaja por tiempo limitado", () => {
+  const antes = new Date("2027-02-28T23:00:00-03:00");
+  const despues = new Date("2027-03-01T00:00:01-03:00");
+  it("baja cursos y guías hasta la fecha y muestra el precio de lista", () => {
+    expect(rebajaActiva(antes)).toBe(true);
+    expect(precioVigente(25000, 15, "curso", antes)).toEqual({ priceArs: REBAJA.cursoArs, priceUsd: REBAJA.cursoUsd, listArs: 25000, listUsd: 15 });
+    expect(precioVigente(12000, 10, "guia", antes)).toEqual({ priceArs: REBAJA.guiaArs, priceUsd: REBAJA.guiaUsd, listArs: 12000, listUsd: 10 });
+  });
+  it("vuelve sola al precio de lista al terminar", () => {
+    expect(rebajaActiva(despues)).toBe(false);
+    expect(precioVigente(25000, 15, "curso", despues)).toEqual({ priceArs: 25000, priceUsd: 15, listArs: null, listUsd: null });
+  });
+  it("no sube un precio propio menor (por ejemplo, de prueba)", () => {
+    expect(precioVigente(150, 0.3, "curso", antes)).toEqual({ priceArs: 150, priceUsd: 0.3, listArs: null, listUsd: null });
+  });
+});
