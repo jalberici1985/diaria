@@ -98,4 +98,16 @@ export const MEDIOS: Record<string, Record<number, string>> = {
     3: "/medios/brecha-digital-ia-m3.mp4",
     4: "/medios/brecha-digital-ia-m4.mp3",
   },
+  "ecoe-evaluacion-clinica-ia": {
+    1: "/medios/ecoe-evaluacion-clinica-ia-m1.mp4",
+    2: "/medios/ecoe-evaluacion-clinica-ia-m2.mp3",
+    3: "/medios/ecoe-evaluacion-clinica-ia-m3.mp4",
+    4: "/medios/ecoe-evaluacion-clinica-ia-m4.mp3",
+  },
+  "educacion-salud-materiales-ia": {
+    1: "/medios/educacion-salud-materiales-ia-m1.mp4",
+    2: "/medios/educacion-salud-materiales-ia-m2.mp3",
+    3: "/medios/educacion-salud-materiales-ia-m3.mp4",
+    4: "/medios/educacion-salud-materiales-ia-m4.mp3",
+  },
 };

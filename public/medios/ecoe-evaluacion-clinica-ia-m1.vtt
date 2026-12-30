@@ -1,0 +1,314 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:06.999
+Hola, te damos la bienvenida a Diseño de la Evaluación Clínica Objetiva Estructurada con IA,
+
+2
+00:00:06.999 --> 00:00:08.530
+un curso de DIARIA.
+
+3
+00:00:08.530 --> 00:00:12.441
+La ecoe es hoy la forma más difundida de evaluar lo que
+
+4
+00:00:12.441 --> 00:00:17.838
+un estudiante de salud sabe hacer y no solo lo que sabe.
+
+5
+00:00:17.838 --> 00:00:22.988
+En este curso vas a diseñar un circuito completo para tu asignatura o tu rotación.
+
+6
+00:00:24.388 --> 00:00:26.773
+El curso tiene cuatro módulos.
+
+7
+00:00:26.773 --> 00:00:32.482
+En el primero vas a planificar tu ecoe con una tabla de especificaciones.
+
+8
+00:00:32.482 --> 00:00:35.196
+En el segundo, escribís las estaciones, con sus
+
+9
+00:00:35.196 --> 00:00:38.399
+casos y los guiones de los pacientes estandarizados.
+
+10
+00:00:38.399 --> 00:00:42.605
+En el tercero, armás las listas de cotejo, preparás
+
+11
+00:00:42.605 --> 00:00:45.989
+a quienes evalúan y organizás el día del examen.
+
+12
+00:00:45.989 --> 00:00:49.428
+Y en el cuarto, decidís cómo fijar la nota
+
+13
+00:00:49.428 --> 00:00:52.132
+para aprobar y cómo devolver los resultados.
+
+14
+00:00:53.532 --> 00:00:56.672
+Antes de empezar, recorré la portada del curso.
+
+15
+00:00:56.672 --> 00:01:02.910
+Ahí están los enlaces a Claude, Gemini y las hojas de cálculo y formularios de Google,
+
+16
+00:01:02.910 --> 00:01:10.066
+los pasos para aprobar, el recorrido de los módulos y lecturas optativas.
+
+17
+00:01:10.066 --> 00:01:11.796
+Podés volver cuando quieras.
+
+18
+00:01:13.196 --> 00:01:14.625
+Empecemos por lo básico.
+
+19
+00:01:14.625 --> 00:01:18.026
+En una ecoe, cada estudiante recorre un circuito de estaciones.
+
+20
+00:01:18.026 --> 00:01:22.672
+En cada una resuelve una situación clínica concreta durante un tiempo fijo:
+
+21
+00:01:22.672 --> 00:01:27.563
+entrevista a un paciente estandarizado, hace una maniobra de examen físico,
+
+22
+00:01:27.563 --> 00:01:33.406
+realiza un procedimiento en un simulador o comunica un diagnóstico.
+
+23
+00:01:33.406 --> 00:01:36.646
+Una persona entrenada evalúa con un instrumento previsto de antemano.
+
+24
+00:01:36.646 --> 00:01:40.124
+Y todos los estudiantes enfrentan las mismas situaciones.
+
+25
+00:01:41.524 --> 00:01:45.073
+Para entender qué mira una ecoe sirve la pirámide de Miller,
+
+26
+00:01:45.073 --> 00:01:47.882
+que ordena la competencia clínica en cuatro niveles.
+
+27
+00:01:47.882 --> 00:01:49.309
+Sabe:
+
+28
+00:01:49.309 --> 00:01:50.323
+el conocimiento.
+
+29
+00:01:50.323 --> 00:01:50.903
+Sabe cómo:
+
+30
+00:01:50.903 --> 00:01:54.062
+aplicar ese conocimiento en un caso escrito.
+
+31
+00:01:54.062 --> 00:01:55.771
+Demuestra cómo:
+
+32
+00:01:55.771 --> 00:01:58.189
+el desempeño en un entorno controlado.
+
+33
+00:01:58.189 --> 00:01:58.773
+Y hace:
+
+34
+00:01:58.773 --> 00:02:01.642
+lo que la persona hace en la atención real.
+
+35
+00:02:01.642 --> 00:02:06.580
+La ecoe evalúa el tercer nivel, el que un examen escrito no puede ver.
+
+36
+00:02:07.980 --> 00:02:12.340
+Una pregunta frecuente es cuántas estaciones hacen falta.
+
+37
+00:02:12.340 --> 00:02:17.622
+La confiabilidad de una ecoe depende sobre todo de la cantidad de estaciones,
+
+38
+00:02:17.622 --> 00:02:21.540
+porque con muchos casos el azar de un caso puntual pesa menos.
+
+39
+00:02:21.540 --> 00:02:26.218
+Las guías internacionales hablan de diez a veinte estaciones,
+
+40
+00:02:26.218 --> 00:02:30.454
+de cinco a quince minutos, para exámenes de peso como los de graduación.
+
+41
+00:02:30.454 --> 00:02:33.051
+Dentro de una asignatura, un circuito más
+
+42
+00:02:33.051 --> 00:02:35.796
+chico sirve si se usa junto con otras evidencias.
+
+43
+00:02:37.196 --> 00:02:40.518
+Una revisión publicada en dos mil veinticuatro reunió
+
+44
+00:02:40.518 --> 00:02:44.743
+siete recomendaciones para planificar bien una ecoe.
+
+45
+00:02:44.743 --> 00:02:48.106
+Un marco institucional que defina para qué se usa y con qué reglas.
+
+46
+00:02:48.106 --> 00:02:50.824
+Una tabla de especificaciones.
+
+47
+00:02:50.824 --> 00:02:53.492
+Un banco de estaciones revisado.
+
+48
+00:02:53.492 --> 00:02:57.493
+Instrumentos de evaluación y un método para fijar el punto de corte.
+
+49
+00:02:57.493 --> 00:03:00.970
+La formación de evaluadores y pacientes estandarizados.
+
+50
+00:03:00.970 --> 00:03:04.039
+Un espacio y una logística adecuados.
+
+51
+00:03:04.039 --> 00:03:05.948
+Y una prueba piloto antes del examen.
+
+52
+00:03:07.348 --> 00:03:11.142
+La tabla de especificaciones es la pieza central.
+
+53
+00:03:11.142 --> 00:03:16.126
+En las filas van las competencias que tiene que lograr el estudiante.
+
+54
+00:03:16.126 --> 00:03:18.395
+En las columnas, los dominios:
+
+55
+00:03:18.395 --> 00:03:22.940
+anamnesis, examen físico, procedimientos,
+
+56
+00:03:22.940 --> 00:03:27.185
+razonamiento clínico, comunicación y profesionalismo.
+
+57
+00:03:27.185 --> 00:03:29.267
+Cada estación se ubica en la tabla.
+
+58
+00:03:29.267 --> 00:03:32.697
+Así se ve enseguida si el circuito cubre lo que
+
+59
+00:03:32.697 --> 00:03:36.052
+tiene que cubrir o si repite siempre lo mismo.
+
+60
+00:03:37.452 --> 00:03:40.971
+Un consejo que se repite en todas las guías:
+
+61
+00:03:40.971 --> 00:03:47.654
+una estación que intenta evaluar todo termina sin evaluar nada bien.
+
+62
+00:03:47.654 --> 00:03:52.072
+Conviene que cada estación mire dos o tres componentes como máximo.
+
+63
+00:03:52.072 --> 00:03:55.932
+El circuito completo es el que cubre la tabla.
+
+64
+00:03:57.332 --> 00:04:00.039
+¿Dónde ayuda la inteligencia artificial?
+
+65
+00:04:00.039 --> 00:04:05.099
+Puede proponer una primera versión de la tabla a partir del programa,
+
+66
+00:04:05.099 --> 00:04:08.682
+detectar dominios que quedaron sin cubrir y sugerir
+
+67
+00:04:08.682 --> 00:04:11.896
+qué tipo de estación conviene para cada competencia.
+
+68
+00:04:11.896 --> 00:04:15.142
+Pero la tabla expresa decisiones del equipo
+
+69
+00:04:15.142 --> 00:04:18.271
+docente sobre lo que importa en la formación.
+
+70
+00:04:18.271 --> 00:04:21.672
+La inteligencia artificial ordena y sugiere.
+
+71
+00:04:21.672 --> 00:04:22.964
+El equipo decide.
+
+72
+00:04:24.364 --> 00:04:27.231
+Tu práctica de este módulo es el plan de tu ecoe.
+
+73
+00:04:27.231 --> 00:04:32.753
+Definís para qué la vas a usar, elegís las competencias que se evalúan mejor con desempeño,
+
+74
+00:04:32.753 --> 00:04:37.947
+armás la tabla de especificaciones y decidís cuántas estaciones y de qué duración.
+
+75
+00:04:37.947 --> 00:04:40.876
+Es la primera parte del producto final del curso.
+
+76
+00:04:42.276 --> 00:04:45.170
+Ahora seguí con la lectura del módulo, que trae un
+
+77
+00:04:45.170 --> 00:04:47.972
+ejemplo de tabla y el paso a paso para armarla con IA.
+
+78
+00:04:47.972 --> 00:04:49.716
+Nos vemos en el módulo dos.
+
