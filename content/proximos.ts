@@ -39,10 +39,10 @@ export const PROXIMOS: ProximoCurso[] = [
     deliverable: "Circuito de ECOE completo para una asignatura o rotación, con estaciones, guiones, rúbricas y plan de análisis.",
   },
   {
-    title: "Educación para la Salud (EpS) con IA: Materiales para Pacientes y Comunidad",
+    title: "Educación para la Salud con IA: Materiales para Pacientes y Comunidad",
     category: "Educación en Salud",
     summary:
       "Alfabetización en salud y comunicación clara: diagnóstico de la población, lectura fácil, folletos, videos e infografías para pacientes, técnica de enseñar y verificar (teach-back) y validación de los materiales con usuarios, con IA para producir y adaptar.",
-    deliverable: "Kit de materiales de EpS sobre un tema de la especialidad, validado con criterios de comprensión.",
+    deliverable: "Kit de materiales de educación para la salud sobre un tema de la especialidad, validado con criterios de comprensión.",
   },
 ];
