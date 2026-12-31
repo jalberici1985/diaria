@@ -19,7 +19,7 @@ Academia de formación docente en línea (Argentina). El sitio es este proyecto 
 - Logo: componente `components/Logo.tsx` (isotipo de cuatro bloques con calendario, verdes de la marca). Archivos en `public/brand/`.
 - Colores: verde bosque #1F3A2E, verde salvia profundo #3B5948, menta suave #E6EFEA, fondo #F5F6F5, bordes #E2E6E4.
 - Tono institucional, sobrio y directo. Sin eslóganes comerciales ni textos de relleno.
-- Dirección académica: Prof. Mg. Javier Alberici (UADE, sin negrita; sin mención a UBA; miembro de ATEDU, Asociación de Tecnólogos Educativos de Argentina).
+- Dirección académica: Prof. Mg. Javier Alberici (UADE, sin negrita; sin mención a UBA; miembro de ATEDU, Asociación de Tecnólogos Educativos de Argentina, y de SASIM, Sociedad Argentina de Simulación en Ciencias de la Salud y Seguridad del Paciente).
 
 ## Reglas de contenido
 - Redacción: voseo, sin coma antes de «y» (salvo que haga falta para entender) y sin punto y coma.

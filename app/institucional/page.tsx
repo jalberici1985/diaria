@@ -48,7 +48,8 @@ export default function Institucional() {
               Superior en Inteligencia Artificial en Educación (UNAJ), Diplomado en Dirección de Instituciones Educativas (UFASTA) y
               Diplomado en Docencia en Ciencias de la Salud (UCES). Se desempeñó como docente y director de tesis en el Instituto
               Universitario CEMIC y en la Universidad de Ciencias Empresariales y Sociales (UCES). Es miembro de ATEDU (Asociación de
-              Tecnólogos Educativos de Argentina).
+              Tecnólogos Educativos de Argentina) y de SASIM (Sociedad Argentina de Simulación en Ciencias de la Salud y
+              Seguridad del Paciente).
             </p>
             <a
               href="https://ar.linkedin.com/in/javieralberici"
