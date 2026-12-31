@@ -110,4 +110,16 @@ export const MEDIOS: Record<string, Record<number, string>> = {
     3: "/medios/educacion-salud-materiales-ia-m3.mp4",
     4: "/medios/educacion-salud-materiales-ia-m4.mp3",
   },
+  "investigacion-educativa-basada-diseno-ia": {
+    1: "/medios/investigacion-educativa-basada-diseno-ia-m1.mp4",
+    2: "/medios/investigacion-educativa-basada-diseno-ia-m2.mp3",
+    3: "/medios/investigacion-educativa-basada-diseno-ia-m3.mp4",
+    4: "/medios/investigacion-educativa-basada-diseno-ia-m4.mp3",
+  },
+  "articulo-cientifico-trabajo-final-ia": {
+    1: "/medios/articulo-cientifico-trabajo-final-ia-m1.mp4",
+    2: "/medios/articulo-cientifico-trabajo-final-ia-m2.mp3",
+    3: "/medios/articulo-cientifico-trabajo-final-ia-m3.mp4",
+    4: "/medios/articulo-cientifico-trabajo-final-ia-m4.mp3",
+  },
 };
