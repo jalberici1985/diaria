@@ -6,6 +6,7 @@
 // Simulación: arriba, para que se vea la cara del simulador. Pacientes virtuales (15 %) y Herramientas (30 %):
 //   arriba del centro, para que entren el visor y el corazón, y el micrófono.
 // Brecha digital (10 %): casi arriba, para que entre la escuela. DUA: arriba del todo, para que el banderín entre completo.
+// Educación para la Salud (85 %): abajo, para que el folleto entre entero (pedido del director, 31/12/2026).
 // Ética: abajo, con más escritorio y menos pizarrón (pedido del director, 28/12/2026). Los demás, al centro.
 export const posicionBanner = (banner: string) => {
   if (/diseno/.test(banner)) return "object-[50%_20%] md:object-[50%_45%]";
@@ -14,6 +15,7 @@ export const posicionBanner = (banner: string) => {
   if (/herramientas-ia/.test(banner)) return "object-[50%_30%]";
   if (/dua-diseno/.test(banner)) return "object-top";
   if (/brecha-digital/.test(banner)) return "object-[50%_10%]";
+  if (/educacion-salud-materiales/.test(banner)) return "object-[50%_85%]";
   if (/etica-ia/.test(banner)) return "object-[50%_88%] md:object-[50%_80%]";
   if (/ia-desde-cero|tutores-socraticos/.test(banner)) return "object-[50%_40%]";
   if (/claude|gemini|power-bi/.test(banner)) return "object-bottom";
