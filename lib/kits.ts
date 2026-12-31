@@ -490,6 +490,54 @@ export const KITS: Record<string, Kit> = {
       },
     ],
   },
+  "ecoe-diseno-organizacion-ia": {
+    titulo: "Kit «Diseño y organización de una ECOE»",
+    descripcion:
+      "Diez recursos para preparar una ECOE. Tabla de especificaciones, ficha de la estación, guion del paciente estandarizado, lista de cotejo con escala global, formación de evaluadores, cronograma de rotación, prueba piloto, punto de corte por grupo límite, revisión del circuito y pedidos a la IA.",
+    archivo: "kit-11.zip",
+    recursos: [
+      {
+        nombre: "Tabla de especificaciones",
+        formato: "Excel",
+      },
+      {
+        nombre: "Ficha de la estación",
+        formato: "Word",
+      },
+      {
+        nombre: "Guion del paciente estandarizado",
+        formato: "Word",
+      },
+      {
+        nombre: "Lista de cotejo y escala global",
+        formato: "Word",
+      },
+      {
+        nombre: "Formación de evaluadores",
+        formato: "Excel",
+      },
+      {
+        nombre: "Cronograma de rotación",
+        formato: "Excel",
+      },
+      {
+        nombre: "Prueba piloto y logística del día",
+        formato: "Word",
+      },
+      {
+        nombre: "Punto de corte por grupo límite",
+        formato: "Excel",
+      },
+      {
+        nombre: "Revisión del circuito",
+        formato: "Word",
+      },
+      {
+        nombre: "Pedidos a la IA",
+        formato: "Word",
+      },
+    ],
+  },
 };
 
 export const kitDeGuia = (slug: string): Kit | null => KITS[slug] ?? null;

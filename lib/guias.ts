@@ -312,6 +312,35 @@ export const GUIAS_TODAS: Guia[] = [
     muestras: [],
     archivo: "guia-10-dua.pdf",
   },
+  {
+    slug: "ecoe-diseno-organizacion-ia",
+    numero: "11",
+    titulo: "Diseño y organización de una ECOE con IA",
+    subtitulo: "",
+    descripcion:
+      "Explica qué evalúa una Evaluación Clínica Objetiva Estructurada y por qué funciona. Recorre siete pasos con una rotación de ejemplo, desde la tabla de especificaciones, las estaciones y el guion del paciente estandarizado hasta las listas de cotejo, la organización del circuito, el punto de corte y la devolución.",
+    logros: [
+      "Planificar una ECOE con una tabla de especificaciones.",
+      "Escribir estaciones con consigna, caso y guion del paciente estandarizado.",
+      "Armar listas de cotejo y escalas globales que se puedan usar.",
+      "Fijar el punto de corte con un método defendible y devolver los resultados.",
+    ],
+    contenido: [
+      "Evaluar lo que se sabe hacer",
+      "Siete pasos para una ECOE",
+      "Pasos 1 a 3 sobre la tabla, las estaciones y el paciente estandarizado",
+      "Pasos 4 y 5 sobre los instrumentos, los evaluadores y el circuito",
+      "Pasos 6 y 7 sobre el punto de corte, la calidad y la devolución",
+      "Seis pedidos para copiar",
+      "Errores frecuentes, lista de control y referencias",
+    ],
+    paginas: 16,
+    curso: { slug: "ecoe-evaluacion-clinica-ia", titulo: "Diseño de la Evaluación Clínica Objetiva Estructurada (ECOE) con IA" },
+    portada: "/guias/portada-11.jpg",
+    muestras: [],
+    archivo: "guia-11-ecoe.pdf",
+    borrador: true,
+  },
 ];
 
 /** Guías visibles al público (sin las que están en borrador). */
