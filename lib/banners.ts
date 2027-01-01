@@ -15,8 +15,8 @@ export const posicionBanner = (banner: string) => {
   if (/herramientas-ia/.test(banner)) return "object-[50%_30%]";
   if (/dua-diseno/.test(banner)) return "object-top";
   if (/brecha-digital/.test(banner)) return "object-[50%_10%]";
-  // Del Trabajo Final al Artículo (25 %): que se vean los títulos de los pósteres (banner nuevo, 1/1/2027).
-  if (/articulo-cientifico/.test(banner)) return "object-[50%_25%]";
+  // Del Trabajo Final al Artículo (arriba): se ven los títulos de los pósteres y no asoma el cuaderno de abajo (pedido del director, 1/1/2027).
+  if (/articulo-cientifico/.test(banner)) return "object-top";
   if (/educacion-salud-materiales/.test(banner)) return "object-[50%_85%]";
   if (/etica-ia/.test(banner)) return "object-[50%_88%] md:object-[50%_80%]";
   if (/ia-desde-cero|tutores-socraticos/.test(banner)) return "object-[50%_40%]";
