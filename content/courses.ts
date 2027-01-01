@@ -266,7 +266,7 @@ export const SEED_COURSES: SeedCourse[] = [
       ["Datos, instrumentos y ética", "Instrumentos para cada eslabón, triangulación y consentimiento."],
       ["Analizar, mejorar y comunicar", "Análisis temático, la IA como segundo codificador y cierre de ciclos."],
     ],
-    borrador: true,
+    borrador: false,
   },
   {
     slug: "articulo-cientifico-trabajo-final-ia",
@@ -287,7 +287,7 @@ export const SEED_COURSES: SeedCourse[] = [
       ["Escribir con IA sin perder la autoría", "Cada sección, el resumen y la declaración de uso de IA."],
       ["Enviar y responder a los evaluadores", "Carta al editor, decisiones y carta de respuesta."],
     ],
-    borrador: true,
+    borrador: false,
   },
   {
     slug: "simulacion-clinica-salud",
@@ -351,7 +351,7 @@ export const SEED_COURSES: SeedCourse[] = [
       ["Instrumentos, evaluadores y logística", "Listas de cotejo, escalas globales, formación y organización del circuito."],
       ["Resultados y punto de corte", "Grupo límite, regresión límite, estándares conjuntivos y devolución."],
     ],
-    borrador: true,
+    borrador: false,
   },
   {
     slug: "educacion-salud-materiales-ia",
@@ -372,7 +372,7 @@ export const SEED_COURSES: SeedCourse[] = [
       ["Producir materiales: folletos, infografías y videos", "Elección del formato, imágenes y evaluación con el PEMAT."],
       ["Enseñar, verificar y validar", "Técnica de enseñar y verificar y validación con usuarios."],
     ],
-    borrador: true,
+    borrador: false,
   },
   // Sección Inclusión y Ética (lanzada el 28/12/2026): al final del catálogo.
   {

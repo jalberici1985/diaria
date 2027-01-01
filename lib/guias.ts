@@ -339,7 +339,6 @@ export const GUIAS_TODAS: Guia[] = [
     portada: "/guias/portada-11.jpg",
     muestras: [],
     archivo: "guia-11-ecoe.pdf",
-    borrador: true,
   },
 ];
 
