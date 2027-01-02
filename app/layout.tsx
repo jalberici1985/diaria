@@ -25,6 +25,8 @@ export const metadata: Metadata = {
   description:
     "Formación docente continua en línea: herramientas digitales, inteligencia artificial e innovación aplicadas a la práctica docente.",
   metadataBase: new URL(SITE_URL),
+  // Verificación del dominio en Meta (Business Manager). El código es público, no es una credencial.
+  verification: { other: { "facebook-domain-verification": "otvi369rho5r57bufch3wvehr6zcyy" } },
   openGraph: {
     type: "website",
     locale: "es_AR",
