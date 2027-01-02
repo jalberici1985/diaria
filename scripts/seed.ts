@@ -6,7 +6,8 @@ import postgres from "postgres";
 import * as schema from "../lib/db/schema";
 import { ACCREDITATION, DEFAULTS, SEED_COURSES } from "../content/courses";
 
-type Db = ReturnType<typeof drizzle<typeof schema>>;
+// Sirve tanto la base como una transacción abierta (preparar-base.ts carga todo dentro de una).
+type Db = Pick<ReturnType<typeof drizzle<typeof schema>>, "insert" | "delete">;
 
 export async function cargarCursos(db: Db) {
   for (const [i, c] of SEED_COURSES.entries()) {
